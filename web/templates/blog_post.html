@@ -9,18 +9,36 @@
 
     <header class="blog-post-head">
         <a class="blog-back" href="/blog">글 목록</a>
-        <p class="blog-card-meta">
-            <span>{{ post.category }}</span>
+        <p class="blog-card-meta blog-post-meta">
+            <a class="blog-card-category" href="/blog?category={{ post.category_slug }}">{{ post.category }}</a>
             {% if post.date_label %}<time datetime="{{ post.date }}">{{ post.date_label }}</time>{% endif %}
+            <span>{{ post.reading_minutes }}분 읽기</span>
         </p>
         <h1>{{ post.title }}</h1>
         {% if post.description %}<p>{{ post.description }}</p>{% endif %}
     </header>
 
     {% if post.image %}
-    <figure class="blog-post-cover{% if post.image_is_external %} is-external{% endif %}">
+    <figure class="blog-post-cover{% if post.image_is_external %} is-external{% endif %}{% if post.category_slug == 'recommendations' %} is-cover-set{% endif %}">
         <img src="{{ post.image }}{% if not post.image_is_external %}?v=20260527c{% endif %}" alt="{{ post.image_alt }}" loading="eager">
     </figure>
+    {% endif %}
+
+    {% if post.books|length >= 2 %}
+    <nav class="blog-book-strip" aria-labelledby="blog-book-strip-title">
+        <h2 id="blog-book-strip-title">이 글에서 소개하는 책 <span>{{ post.books|length }}권</span></h2>
+        <ol>
+            {% for book in post.books %}
+            <li>
+                <a href="#{{ book.anchor }}">
+                    <span class="blog-book-strip-cover">{% if book.cover %}<img src="{{ book.cover }}" alt="" loading="lazy">{% endif %}</span>
+                    <strong>{{ book.title }}</strong>
+                    <small>{{ book.author }}</small>
+                </a>
+            </li>
+            {% endfor %}
+        </ol>
+    </nav>
     {% endif %}
 
     <div class="blog-body">
@@ -32,15 +50,20 @@
         <div class="blog-comments-head">
             <h2 id="blog-related-title">함께 읽기</h2>
         </div>
-        <div class="blog-list">
+        <div class="blog-list blog-related-list">
             {% for item in related_posts %}
-            <a class="blog-card" href="/blog/{{ item.slug }}">
+            <a class="blog-card{% if item.image %} has-thumb{% endif %}" href="/blog/{{ item.slug }}">
+                {% if item.image %}
+                <span class="blog-card-thumb"><img src="{{ item.image }}{% if not item.image_is_external %}?v=20260527c{% endif %}" alt="" loading="lazy"></span>
+                {% endif %}
+                <span class="blog-card-copy">
                 <span class="blog-card-meta">
                     <span>{{ item.category }}</span>
                     {% if item.date_label %}<time datetime="{{ item.date }}">{{ item.date_label }}</time>{% endif %}
                 </span>
                 <strong>{{ item.title }}</strong>
                 {% if item.description %}<small>{{ item.description }}</small>{% endif %}
+                </span>
             </a>
             {% endfor %}
         </div>

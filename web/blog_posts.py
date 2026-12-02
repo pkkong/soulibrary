@@ -1,3 +1,4 @@
+import hashlib
 import html
 import os
 import re
@@ -213,6 +214,40 @@ def _render_image(line):
     return f'<figure class="{figure_class}"><img src="{safe_url}" alt="{safe_alt}" loading="lazy"{size_attrs}>{caption}</figure>'
 
 
+def _book_anchor(title):
+    digest = hashlib.sha1(title.encode("utf-8")).hexdigest()[:8]
+    return f"book-{digest}"
+
+
+def _post_books(body):
+    books = []
+    seen = set()
+    for raw_line in body.splitlines():
+        match = re.fullmatch(r"\[\[soulib-search:([^\]]+)\]\]", raw_line.strip())
+        if not match:
+            continue
+        parts = [_clean(part) for part in match.group(1).split("|")]
+        if len(parts) < 2 or not parts[0] or parts[0] in seen:
+            continue
+        seen.add(parts[0])
+        books.append(
+            {
+                "title": parts[0],
+                "author": parts[1],
+                "cover": _search_card_cover_url(parts[0]),
+                "anchor": _book_anchor(parts[0]),
+            }
+        )
+    return books
+
+
+def _reading_minutes(body):
+    text = re.sub(r"\[\[soulib-search:[^\]]+\]\]", "", body)
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)
+    chars = len(re.sub(r"\s+", "", text))
+    return max(1, round(chars / 550))
+
+
 def _render_soulib_search_card(line):
     match = re.fullmatch(r"\[\[soulib-search:([^\]]+)\]\]", line)
     if not match:
@@ -238,16 +273,18 @@ def _render_soulib_search_card(line):
     safe_note = html.escape(note)
     cover_url = _search_card_cover_url(title)
     cover_attr = f' data-cover-url="{html.escape(cover_url, quote=True)}"' if cover_url else ""
+    anchor_attr = f' id="{_book_anchor(title)}"'
     return (
-        f'<a class="blog-search-card" href="{safe_href}" data-search-query="{safe_query}" '
+        f'<a class="blog-search-card"{anchor_attr} href="{safe_href}" data-search-query="{safe_query}" '
         f'data-search-title="{safe_title_attr}" data-search-meta="{safe_meta_attr}" '
         f'data-fallback-query="{safe_fallback_query}"{cover_attr} '
-        f'aria-label="Soulib에서 {safe_title} 검색">'
+        f'aria-label="Soulib에서 {safe_title} 대출 가능한 도서관 보기">'
         '<span class="blog-search-card-cover" aria-hidden="true"></span>'
         '<span class="blog-search-card-copy">'
         f'<strong>{safe_title}</strong>'
         f'<span class="blog-search-card-meta">{safe_meta}</span>'
         f'<small class="blog-search-card-note">{safe_note}</small>'
+        '<span class="blog-search-card-cta">대출 가능한 도서관 보기</span>'
         '</span>'
         '</a>'
     )
@@ -375,6 +412,8 @@ def _load_post(path):
         "date": _clean(meta.get("date")),
         "date_label": _display_date(meta.get("date")),
         "html": _render_body(body),
+        "books": _post_books(body),
+        "reading_minutes": _reading_minutes(body),
     }
 
 
