@@ -1,6 +1,6 @@
 # 송파 소장형 연결 인수인계
 
-마지막 검증일: **2026-10-20(KST)**. 송파 소장형 검색은 **production 미복구**다. 이 문서는 다음 작업자가 확인된 사실과 아직 확인하지 못한 원인을 구분해 이어가기 위한 기준이다.
+마지막 검증일: **2026-12-02(KST)**. 송파 소장형 검색은 **production 미복구**다. 이 문서는 다음 작업자가 확인된 사실과 아직 확인하지 못한 원인을 구분해 이어가기 위한 기준이다.
 
 ## 대상과 현재 운영
 
@@ -15,6 +15,8 @@
 | 2026-10-18 일반 인터넷의 국내 로컬 | 공식 host에서 DNS·TCP·인증서 검증을 포함한 TLS·HTTP 200·기존 YES24 parser가 모두 정상 | 해당 로컬 표본에서 공식 주소와 parser가 작동했다. cloud 연결 성공을 입증하지 않는다. |
 | 2026-10-19 같은 Vercel 프로젝트의 고립 `icn1` preview | DNS는 로컬과 같은 대상으로 성공. 진단 종료 15.015초까지 TCP connect가 완료되지 않아 TLS·HTTP에 진입하지 못함 | cloud의 이 표본은 HTTP/HTML 처리 이전에 멈췄다. 운영 timeout을 늘리거나 HTTP header·parser를 바꾸면 해결된다는 근거는 없다. |
 | 2026-10-20 같은 Vercel 프로젝트의 새 고립 `icn1` preview | DNS는 기대한 같은 대상으로 성공했으나 15초 진단 예산 안에 TCP connect가 완료되지 않아 TLS·HTTP 미진입 | 10월 19일의 송파 접속 단계 실패를 재현했으며 production 복구를 입증하지 않는다. |
+| 2026-12-02 production(`iad1` main, relay 제외) | 송파 단독 cache miss 검색이 `ConnectTimeout`(connect 4.5초)으로 실패, `failed_libraries`에 표시 | 미복구 유지. 같은 시각 강서는 검색·상태 조회 성공 |
+| 2026-12-02 해외 cloud fetch(Anthropic WebFetch) | `ebook.splib.or.kr`과 본 사이트 `www.splib.or.kr` 모두 robots.txt조차 응답 없음. 같은 조건에서 강서 host는 응답 | 전자책 host만이 아닌 도메인 단위 접속 정책 가능성을 시사. Vercel 경로의 원인 확정 근거는 아니다. |
 
 실제 cloud 증거는 [10월 19일 진단](https://github.com/pkkong/soulibrary/actions/runs/39179951430)과 [10월 20일 비교 진단](https://github.com/pkkong/soulibrary/actions/runs/39440448290)에서 확인한다. 결과의 `ok: true`는 진단 실행 성공이며, `serviceRecoveryVerified: false`와 함께 읽어야 한다. 진단은 production 설정·도메인·환경변수·지역을 변경하지 않았다.
 

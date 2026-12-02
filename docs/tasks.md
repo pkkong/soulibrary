@@ -17,7 +17,7 @@
 - 데이터 산출물: Git 미포함, 필요 시 별도 백업/작업 환경에서 생성
 - Phase 0 운영 경로 정리: 문서와 inventory만 갱신한 이전 단계. 현재 production은 Vercel + Supabase 기준
 - 운영 inventory: `docs/phase0_operating_inventory.md`
-- 연결 상태(2026-10-19 검증): main `iad1` + 선택적 `icn1` relay 유지. 강서는 현재 검색·상태 조회 미복구이며, 송파 소장형 `songpa_owned`도 미복구·relay 제외. 송파 근거는 [송파 연결 인수인계](songpa_connectivity.md) 참고
+- 연결 상태(2026-12-02 검증): main `iad1` + 선택적 `icn1` relay 유지. 강서는 검색·상태 조회 복구 확인. 송파 소장형 `songpa_owned`는 미복구·relay 제외, 성동 북큐브 검색은 미복구(가짜 0건은 실패로 표시). 송파 근거는 [송파 연결 인수인계](songpa_connectivity.md) 참고
 
 ## PostgreSQL/DB 코드 분류
 
@@ -113,11 +113,11 @@
 - Bookcube·강남·서울도서관·서울교육청: [공통 상태 검수 계약](service_observability.md#책-식별자수량저자-표시)의 구현·오프라인 QA와 [PR #64](https://github.com/pkkong/soulibrary/pull/64) merge `037b7f8`의 [CI](https://github.com/pkkong/soulibrary/actions/runs/39440728669)·[production 배포/inspect/live smoke](https://github.com/pkkong/soulibrary/actions/runs/39440926850)를 통과했다. 실제 상태 조회는 금천·강남·서울도서관·서울교육청과 기존 관악·동작·도봉에서 정상 확인했다. 성동의 상태 조회는 HTTP 502로 운영 검증에 실패했으나 이전 고정 배포에서도 같은 실패가 재현돼 새 parser 회귀로 단정할 근거는 없다.
 - 강서·송파: [새 `icn1` 비교 진단](https://github.com/pkkong/soulibrary/actions/runs/39440448290)에서 강서는 TLS 뒤 운영 예산을 넘는 HTTP 응답 지연, 송파는 DNS 성공 뒤 TCP 미완료를 확인했다. 진단 성공은 복구가 아니며 두 기관 모두 현재 운영 미복구다. 기존 4.5초 기관/relay·5.8초 검색 예산과 TLS·공개 카탈로그 접근 범위를 유지하고 회원용 API·임의 proxy·새 유료 서비스·TLS 검증 완화를 도입하지 않으며, 실제 cache miss 검색의 책 일치·같은 책 상태·타기관 회귀를 통과한 뒤에만 복구로 기록한다.
 
-### 강서 상태 조회·송파 재확인(2026-12-02)
+### 강서 복구·성동 가짜 0건·송파 재확인(2026-12-02)
 
-- 강서: production cache miss 검색은 성공(failed 없음)했으나 같은 책의 `/api/yes24_status`는 반복 HTTP 502(약 4.5초)였다. 국내 브라우저에서 강서 상세 페이지는 0.5~0.7초에 보유·대출·예약 수량을 포함해 응답했다. 원인은 연결이 아니라 강서 skin이 비로그인 상세의 `return_url`·`goods_id` 입력값을 모두 빈 값으로 출력해 책 식별 검사가 상세를 거부하고, 느린 목록 fallback이 예산을 소진한 것이다. 관악·영등포·강동 상세는 `return_url`이 채워져 정상(HTTP 200)이다.
-- 수정: `return_url`이 모두 빈 값일 때만, 책 영역(`ebook-view`, 추천 `bx` 제외) 안의 표지 `image.yes24.com/goods/<id>/` 와 관심도서 `action_go(...,'zzim','<id>')`가 모두 요청 ID와 정확히 일치하고 충돌이 없을 때 상세 수량을 인정한다. 채워진 `return_url`의 기존 엄격 검사는 그대로다. 오프라인 회귀는 통과했고 production 복구는 배포 후 같은 책 상태 조회로 확인한다.
-- 송파 소장형: production 단독 cache miss 검색은 여전히 `ConnectTimeout`(connect 4.5초)이다. 해외 cloud fetch에서는 `ebook.splib.or.kr`과 본 사이트 `www.splib.or.kr` 모두 응답이 없었고, 같은 조건의 강서는 응답했다. 전자책 host만의 문제가 아니라 도메인 단위 접속 정책일 가능성을 시사하지만 원인은 미확정이며, 승인된 경로로 우회할 방법은 아직 없다.
+- 강서: **production 복구 확인.** 원인은 연결이 아니라 강서 skin이 비로그인 상세의 `return_url`·`goods_id` 입력값을 빈 값으로 출력해 책 식별 검사가 상세를 거부하고, 느린 목록 fallback이 relay 4.5초 예산을 소진한 것이었다(배포 전 같은 책 상태 HTTP 502 반복). [PR #66](https://github.com/pkkong/soulibrary/pull/66)은 `return_url`이 모두 빈 값일 때만 책 영역의 표지 `image.yes24.com/goods/<id>/`와 관심도서 `action_go(...,'zzim','<id>')`가 모두 요청 ID와 일치하고 명시된 `goods_id` 입력과 충돌하지 않을 때 상세 수량을 인정한다. 독립 QA 승인 후 배포했고, 배포 뒤 cache miss 검색 2권과 같은 책 상태 조회(HTTP 200·명시 수량), 관악·영등포·강동 상태, 금천·전체 검색 회귀를 확인했다.
+- 성동(북큐브) 검색: production에서 여러 유명 도서가 HTTP 200·0건·실패 기관 없음으로 반환되고 cache되던 **가짜 0건**을 확인했다. 같은 URL은 국내 브라우저에서 결과 목록을 반환했고, 해외 cloud fetch는 검색 목록·0건 안내가 없는 이미지 전용 문서였다. [PR #67](https://github.com/pkkong/soulibrary/pull/67)은 `div.book_list`와(0건이면) "검색결과가 없습니다" 안내가 있는 문서만 정상으로 인정하고 나머지는 실패로 처리한다. 배포 후 성동은 `failed_libraries`로 표시되고 cache되지 않으며 금천 결과·정상 0건은 유지된다. **성동 검색 자체는 미복구**이고 상태 조회 HTTP 502도 같은 해외 경로 문제로 추정하나 미확정이다.
+- 송파 소장형: production 단독 cache miss 검색은 여전히 `ConnectTimeout`(connect 4.5초)이다. 해외 cloud fetch에서는 `ebook.splib.or.kr`과 본 사이트 `www.splib.or.kr` 모두 응답이 없었고 같은 조건의 강서는 응답했다. 도메인 단위 접속 정책일 가능성을 시사하지만 원인은 미확정이며 승인된 우회 경로는 아직 없다.
 
 전체 검색의 QA 책 일치·실패 범위·cache miss/hit, 신고 목록 HTTP 200·`unavailable=false`, sitemap XML도 재검수했다. 각 조건의 단일 표본이며 속도·가용률로 일반화하지 않는다. 정확성 안전장치의 구현·검증 완료와 성동의 상태 조회 실패·강서/송파 연결 미복구는 구분한다.
 
