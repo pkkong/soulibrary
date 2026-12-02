@@ -250,7 +250,9 @@ def parse_yes24_status(html: str, goods_id: str = "", operation: str = ""):
             if any(value.strip() for value in references):
                 if not all(matches_detail(value) for value in references):
                     return None
-            elif not detail_identity_in_view(book):
+            elif (any(value.strip() and value.strip() != goods_id
+                      for value in doc.xpath("//input[@name='goods_id']/@value"))
+                  or not detail_identity_in_view(book)):
                 # Some skins (e.g. Gangseo) render every return_url empty for
                 # signed-out visitors. Accept only when the book's own cover and
                 # wishlist action both name exactly the requested goods_id.

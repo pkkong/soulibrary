@@ -148,6 +148,7 @@ class Yes24IdentityTests(unittest.TestCase):
             blank_return_detail(extra='<img src="https://image.yes24.com/goods/222/L?x=111">'),
             blank_return_detail().replace('<input name="return_url" value="">', ''),
             blank_return_detail().replace('value=""', 'value="/ebook/detail/?goods_id=111"', 1),
+            blank_return_detail().replace('<input name="goods_id" value="">', '<input name="goods_id" value="111">'),
         )
         for document in invalid:
             with self.subTest(document=document):
@@ -155,6 +156,8 @@ class Yes24IdentityTests(unittest.TestCase):
                 with self.assertRaises(RelayError):
                     yes24_status_html(response(document), "yes24_detail", "222")
         self.assertIsNone(parse_yes24_status(blank_return_detail("111"), "222"))
+        matching = blank_return_detail().replace('<input name="goods_id" value="">', '<input name="goods_id" value="222">')
+        self.assertEqual(parse_yes24_status(matching, "222"), {"owned": 3, "loaned": 1, "reserved": 2})
 
     def test_blank_return_url_ignores_nested_recommendations(self):
         nested = book("111", stat(9, 8, 7)).replace('<a href', '<img src="https://image.yes24.com/goods/111/M"><a href')
