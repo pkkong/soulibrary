@@ -1,0 +1,83 @@
+name: Blog Assets
+
+# Downloads book covers and builds the hero image for blog drafts on
+# blog/** branches, then runs the publishing gates. Image CDNs and live
+# library search are reachable from Actions, so drafts can be prepared
+# from environments without outbound network access.
+
+on:
+  push:
+    branches:
+      - "blog/**"
+    paths:
+      - "content/blog/**"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-assets-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pillow
+
+      - name: Fetch covers and compose hero images
+        run: |
+          shopt -s nullglob
+          manifests=(content/blog/_assets/*.json)
+          if [ ${#manifests[@]} -eq 0 ]; then
+            echo "No asset manifests."
+            exit 0
+          fi
+          python scripts/fetch_blog_assets.py "${manifests[@]}"
+
+      - name: Commit generated assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add web/static/img/blog
+          if git diff --cached --quiet; then
+            echo "No asset changes."
+          else
+            git commit -m "Add blog cover assets"
+            git push
+          fi
+
+      - name: Strict quality check for changed posts
+        run: |
+          posts=$(git diff --name-only origin/main...HEAD -- 'content/blog/*.md' | grep -v '/_' || true)
+          echo "posts: $posts"
+          for post in $posts; do
+            [ -f "$post" ] || continue
+            python scripts/blog_quality_check.py --strict "$post"
+          done
+
+      - name: Live search audit for changed posts
+        run: |
+          posts=$(git diff --name-only origin/main...HEAD -- 'content/blog/*.md' | grep -v '/_' || true)
+          for post in $posts; do
+            [ -f "$post" ] || continue
+            PYTHONPATH=web python scripts/blog_live_search_audit.py "$post"
+          done
+
+      - name: Smoke test
+        run: python scripts/smoke_test.py
