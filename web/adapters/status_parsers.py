@@ -219,15 +219,42 @@ def parse_yes24_status(html: str, goods_id: str = "", operation: str = ""):
         return (parsed.path in ("/ebook/detail", "/ebook/detail/")
                 and parse_qs(parsed.query).get("goods_id") == [goods_id])
 
+    def detail_identity_in_view(book):
+        own = [node for node in book.iter() if isinstance(node.tag, str) and nearest(node, "bx") is None
+               and not has_class(node, "bx")]
+        covers, actions = set(), set()
+        for node in own:
+            src = node.get("src") or ""
+            if node.tag == "img" and "image.yes24.com" in src:
+                match = re.fullmatch(r"https?://image\.yes24\.com/goods/([0-9]{1,32})/[A-Za-z]{1,4}", src.strip())
+                if not match:
+                    return False
+                covers.add(match.group(1))
+            onclick = node.get("onclick") or ""
+            if "'zzim'" in onclick:
+                found = re.findall(r"'zzim'\s*,\s*'([^']*)'\s*\)", onclick)
+                if len(found) != 1 or not re.fullmatch(r"[0-9]{1,32}", found[0]):
+                    return False
+                actions.add(found[0])
+        return covers == {goods_id} and actions == {goods_id}
+
     try:
         doc = lxml_html.fromstring(html, parser=lxml_html.HTMLParser(remove_comments=True))
         views = doc.xpath("//div[contains(concat(' ',normalize-space(@class),' '),' ebook-view ')]")
         mode = operation or ("yes24_detail" if views else "yes24_list")
         if mode == "yes24_detail":
             references = doc.xpath("//input[@name='return_url']/@value")
-            if len(views) != 1 or not references or not all(matches_detail(value) for value in references):
+            if len(views) != 1 or not references:
                 return None
             book = views[0]
+            if any(value.strip() for value in references):
+                if not all(matches_detail(value) for value in references):
+                    return None
+            elif not detail_identity_in_view(book):
+                # Some skins (e.g. Gangseo) render every return_url empty for
+                # signed-out visitors. Accept only when the book's own cover and
+                # wishlist action both name exactly the requested goods_id.
+                return None
             stats = [node for node in book.xpath(".//div")
                      if has_class(node, "stat") and nearest(node, "ebook-view") is book
                      and nearest(node, "bx") is None]
