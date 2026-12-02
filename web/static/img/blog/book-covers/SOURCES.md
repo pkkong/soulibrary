@@ -35,3 +35,8 @@ Local files in this directory are used to compose Soulib blog recommendation her
 | `trend-korea-2026.jpg` | `https://image.yes24.com/goods/153064968/L` |
 | `wandeuk.jpg` | `https://image.yes24.com/goods/2870072/L` |
 | `wonder.jpg` | `https://image.yes24.com/goods/14121630/L` |
+| `buffett-letters.jpg` | `https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/640/4801188754640/L4801188754640.jpg` |
+| `buffett-bible.jpg` | `https://ebook.jungnanglib.seoul.kr/upload/21004/content/ebook/4801188754008/L4801188754008.jpg` |
+| `intelligent-investor.jpg` | `https://files.bookers.life/cover/VUNQMDAwMDAwMDE5MA==/20220127/m_9788957825846.jpg` |
+| `buffett-live.jpg` | `https://image.yes24.com/goods/71050619/L` |
+| `buffett-lunch.jpg` | `https://image.yes24.com/goods/19834596/L` |
