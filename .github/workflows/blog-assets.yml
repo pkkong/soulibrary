@@ -43,7 +43,7 @@ jobs:
       - name: Fetch covers and compose hero images
         run: |
           shopt -s nullglob
-          manifests=(content/blog/_assets/*.json)
+          manifests=(content/blog/_assets/*.json content/blog/_drafts/_assets/*.json)
           if [ ${#manifests[@]} -eq 0 ]; then
             echo "No asset manifests."
             exit 0

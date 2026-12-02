@@ -1,0 +1,44 @@
+{
+  "post": "content/blog/bae-suah-hyundae-literary-award-books.md",
+  "hero": "web/static/img/blog/recommendations/bae-suah-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "작별들 순간들",
+      "file": "web/static/img/blog/book-covers/farewells-moments.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/117471371/L",
+        "https://ebook.gangnam.go.kr/images/bookimg/YES24/L_1589597.jpg"
+      ]
+    },
+    {
+      "title": "알려지지 않은 밤과 하루",
+      "file": "web/static/img/blog/book-covers/untold-night-and-day.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/8774919/L",
+        "https://elib.seoul.go.kr/Resources/images/ECO/Msize/PRD000160913M.JPG"
+      ]
+    },
+    {
+      "title": "뱀과 물",
+      "file": "web/static/img/blog/book-covers/snake-and-water.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/57573802/L",
+        "https://image.yes24.com/goods/57573802/M"
+      ]
+    },
+    {
+      "title": "올빼미의 없음",
+      "file": "web/static/img/blog/book-covers/owl-absence.jpg",
+      "urls": [
+        "https://elib.dobong.kr/upload/23364/content/ebook/4808936439866/L4808936439866.jpg"
+      ]
+    },
+    {
+      "title": "불안의 서",
+      "file": "web/static/img/blog/book-covers/book-of-disquiet.jpg",
+      "urls": [
+        "https://elib.seoul.go.kr/Resources/images/ECO/Lsize/PRD000120484.jpg"
+      ]
+    }
+  ]
+}

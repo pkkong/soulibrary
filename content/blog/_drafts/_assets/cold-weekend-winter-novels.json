@@ -1,0 +1,45 @@
+{
+  "post": "content/blog/cold-weekend-winter-novels.md",
+  "hero": "web/static/img/blog/recommendations/winter-novels/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "설국",
+      "file": "web/static/img/blog/book-covers/snow-country.jpg",
+      "urls": [
+        "https://ebook.junggulib.or.kr/upload/20518/content/ebook/4808908062597/L4808908062597.jpg",
+        "https://elib.seoul.go.kr/Resources/images/YES24/Msize/4650900M.jpg"
+      ]
+    },
+    {
+      "title": "작별하지 않는다",
+      "file": "web/static/img/blog/book-covers/we-do-not-part.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/103915489/L",
+        "https://image.yes24.com/goods/103915489/XL"
+      ]
+    },
+    {
+      "title": "이처럼 사소한 것들",
+      "file": "web/static/img/blog/book-covers/small-things-like-these.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/126830888/L",
+        "https://image.yes24.com/goods/126830888/XL"
+      ]
+    },
+    {
+      "title": "크리스마스 캐럴",
+      "file": "web/static/img/blog/book-covers/christmas-carol.jpg",
+      "urls": [
+        "https://elib.seoul.go.kr/Resources/images/OPMS/Msize/CPP0000021529M.jpg",
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/888/4801194591888/L4801194591888.jpg"
+      ]
+    },
+    {
+      "title": "스밀라의 눈에 대한 감각",
+      "file": "web/static/img/blog/book-covers/smilla-sense-of-snow.jpg",
+      "urls": [
+        "https://elib.seoul.go.kr/Resources/images/OPMS/Msize/CPP0000138481M.jpg"
+      ]
+    }
+  ]
+}

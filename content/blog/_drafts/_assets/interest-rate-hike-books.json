@@ -1,0 +1,42 @@
+{
+  "post": "content/blog/interest-rate-hike-books.md",
+  "hero": "web/static/img/blog/recommendations/interest-rate-hike-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "금리의 역습",
+      "file": "web/static/img/blog/book-covers/price-of-time.jpg",
+      "urls": [
+        "https://e-book.l4d.or.kr/upload/20244/content/ebook/4801168125583/L4801168125583.jpg"
+      ]
+    },
+    {
+      "title": "빚으로 지은 집",
+      "file": "web/static/img/blog/book-covers/house-of-debt.jpg",
+      "urls": [
+        "https://elib.seoul.go.kr/Resources/images/ECO/Msize/PRD000154131M.jpg",
+        "https://files.bookers.life/cover/VUNQMDAwMDAwMDIxMw==/20251030/m_9788932963389.jpg"
+      ]
+    },
+    {
+      "title": "돈의 심리학",
+      "file": "web/static/img/blog/book-covers/psychology-of-money.jpg",
+      "urls": [
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/444/4801168343444/L4801168343444.jpg"
+      ]
+    },
+    {
+      "title": "돈의 속성",
+      "file": "web/static/img/blog/book-covers/money-attribute.jpg",
+      "urls": [
+        "https://elib.seoul.go.kr/Resources/images/YES24/Msize/90703686M.jpg"
+      ]
+    },
+    {
+      "title": "경제학 콘서트",
+      "file": "web/static/img/blog/book-covers/undercover-economist.jpg",
+      "urls": [
+        "https://elib.seoul.go.kr/Resources/images/YES24/Msize/10994383M.jpg"
+      ]
+    }
+  ]
+}

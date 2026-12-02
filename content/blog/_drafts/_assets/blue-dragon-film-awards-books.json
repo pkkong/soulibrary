@@ -1,0 +1,46 @@
+{
+  "post": "content/blog/blue-dragon-film-awards-books.md",
+  "hero": "web/static/img/blog/recommendations/blue-dragon-film-awards-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "죽은 왕녀를 위한 파반느",
+      "file": "web/static/img/blog/book-covers/pavane-dead-princess.jpg",
+      "urls": [
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/504/4801171715504/L4801171715504.jpg",
+        "https://elib.seoul.go.kr/Resources/images/YES24/Msize/3808823M.jpg"
+      ]
+    },
+    {
+      "title": "삼미 슈퍼스타즈의 마지막 팬클럽",
+      "file": "web/static/img/blog/book-covers/sammi-superstars.jpg",
+      "urls": [
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/518/4801160404518/L4801160404518.jpg",
+        "https://elib.seoul.go.kr/Resources/images/ECO/Msize/PRD000143303M.jpg"
+      ]
+    },
+    {
+      "title": "카스테라",
+      "file": "web/static/img/blog/book-covers/castella.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/15157746/L",
+        "https://image.yes24.com/goods/15157746/XL"
+      ]
+    },
+    {
+      "title": "단종애사",
+      "file": "web/static/img/blog/book-covers/danjong-aesa.jpg",
+      "urls": [
+        "https://elib.seoul.go.kr/Resources/images/ECO/Msize/PRD000064790M.jpg",
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/461/4801175243461/L4801175243461.jpg"
+      ]
+    },
+    {
+      "title": "박시백의 조선왕조실록 5",
+      "file": "web/static/img/blog/book-covers/joseon-sillok-park-5.jpg",
+      "urls": [
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/676/4801170871676/L4801170871676.jpg",
+        "https://files.bookers.life/cover/VUNQMDAwMDAwMDQ4OA==/20241230/m_9791170872078.jpg"
+      ]
+    }
+  ]
+}

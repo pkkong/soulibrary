@@ -1,0 +1,45 @@
+{
+  "post": "content/blog/kyobo-books-of-the-year-2026.md",
+  "hero": "web/static/img/blog/recommendations/kyobo-books-of-the-year-2026/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "오뒷세이아",
+      "file": "web/static/img/blog/book-covers/odyssey-eulyoo.jpg",
+      "urls": [
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/469/4808932476469/L4808932476469.jpg",
+        "https://image.yes24.com/goods/195485716/L"
+      ]
+    },
+    {
+      "title": "도스토옙스키 번역 일기",
+      "file": "web/static/img/blog/book-covers/dostoevsky-translation-diary.jpg",
+      "urls": [
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/305/4808946423305/L4808946423305.jpg"
+      ]
+    },
+    {
+      "title": "세상이 그대를 속일지라도",
+      "file": "web/static/img/blog/book-covers/world-deceives-you-kim-sangwook.jpg",
+      "urls": [
+        "https://elib.dobong.kr/upload/23364/content/ebook/4808962627145/L4808962627145.jpg",
+        "https://ebook.yangcheon.or.kr/upload/22911/content/ebook/4808962627145/L4808962627145.jpg"
+      ]
+    },
+    {
+      "title": "떨림과 울림",
+      "file": "web/static/img/blog/book-covers/tremble-and-resonance.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/67574252/L",
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/508/4808962622508/L4808962622508.jpg"
+      ]
+    },
+    {
+      "title": "나나 올리브에게",
+      "file": "web/static/img/blog/book-covers/to-nana-olive.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/176338483/L",
+        "https://ebook.yangcheon.or.kr/upload/22911/content/ebook/4801141614073/L4801141614073.jpg"
+      ]
+    }
+  ]
+}

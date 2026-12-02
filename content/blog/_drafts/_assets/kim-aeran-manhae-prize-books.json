@@ -1,0 +1,54 @@
+{
+  "post": "content/blog/kim-aeran-manhae-prize-books.md",
+  "hero": "web/static/img/blog/recommendations/kim-aeran-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "안녕이라 그랬어",
+      "file": "web/static/img/blog/book-covers/kim-aeran-goodbye-said.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/147709913/L",
+        "https://elib.dobong.kr/upload/23364/content/ebook/4801141602377/L4801141602377.jpg"
+      ]
+    },
+    {
+      "title": "바깥은 여름",
+      "file": "web/static/img/blog/book-covers/outside-is-summer.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/44388320/L",
+        "https://elib.dobong.kr/upload/23364/content/ebook/4808954646079/L4808954646079.jpg"
+      ]
+    },
+    {
+      "title": "이중 하나는 거짓말",
+      "file": "web/static/img/blog/book-covers/one-of-these-is-a-lie.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/132261694/L",
+        "https://elib.dobong.kr/upload/23364/content/ebook/4801141601301/L4801141601301.jpg"
+      ]
+    },
+    {
+      "title": "두근두근 내 인생",
+      "file": "web/static/img/blog/book-covers/my-palpitating-life.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/176969116/L",
+        "https://elib.dobong.kr/upload/23364/content/ebook/4808936433871/L4808936433871.jpg"
+      ]
+    },
+    {
+      "title": "비행운",
+      "file": "web/static/img/blog/book-covers/contrail-kim-aeran.jpg",
+      "urls": [
+        "https://elib.dobong.kr/upload/23364/content/ebook/4808932023151/L4808932023151.jpg",
+        "https://ebook.ydplib.or.kr/images/bookimg/L_1570057.jpg"
+      ]
+    },
+    {
+      "title": "잊기 좋은 이름",
+      "file": "web/static/img/blog/book-covers/name-easy-to-forget.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/84895905/L",
+        "https://elib.seoul.go.kr/Resources/images/YES24/Lsize/84895905.jpg"
+      ]
+    }
+  ]
+}
