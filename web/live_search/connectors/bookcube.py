@@ -42,6 +42,25 @@ def _base_list_url(config: dict) -> str:
     )
 
 
+class BookcubeSearchDocumentError(ValueError):
+    """A non-search page (block/notice/login) must be a failure, never a successful zero."""
+
+
+def _validate_search_document(html: str, has_results: bool) -> None:
+    try:
+        doc = lxml_html.fromstring(html)
+    except (ValueError, TypeError, lxml_html.etree.ParserError):
+        raise BookcubeSearchDocumentError("bookcube_invalid_search_document") from None
+    book_lists = doc.xpath("//div[contains(concat(' ', normalize-space(@class), ' '), ' book_list ')]")
+    if len(book_lists) != 1:
+        raise BookcubeSearchDocumentError("bookcube_invalid_search_document")
+    if has_results:
+        return
+    notices = book_lists[0].xpath(".//div[contains(concat(' ', normalize-space(@class), ' '), ' no_data ')]")
+    if not any("검색결과가없습니다" in re.sub(r"\s+", "", "".join(node.itertext())) for node in notices):
+        raise BookcubeSearchDocumentError("bookcube_invalid_search_document")
+
+
 class BookcubeConnector:
     platform = "Bookcube"
 
@@ -59,7 +78,9 @@ class BookcubeConnector:
             url = _search_url(list_url, query, keyoption2, limit)
             response = session.get(url, headers=request_headers(base_url), timeout=timeout, verify=False)
             response.raise_for_status()
-            for result in self._parse_results(response.text, base_url, lib_code, config):
+            parsed = self._parse_results(response.text, base_url, lib_code, config)
+            _validate_search_document(response.text, bool(parsed))
+            for result in parsed:
                 content_id = (result.identifiers or {}).get("content_id") or ""
                 key = content_id or f"{result.title}|{result.author}|{result.publisher}"
                 if key in seen:
