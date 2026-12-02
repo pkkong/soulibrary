@@ -100,6 +100,12 @@ date: 2026-05-21
 - 지원하지 않는 Markdown 문법에 핵심 정보를 넣지 않습니다. 표, 상대 내부 링크, HTML 조각에 의존하지 않습니다.
 - SEO 키워드는 자연스럽게만 사용합니다. 검색어 나열, 일반론 반복, 광고 문구는 저품질로 봅니다.
 
+윤문(AI 티 제거):
+
+- 블로그 글은 발행 전에 `humanize-korean` 스킬([im-not-ai](https://github.com/epoko77-ai/im-not-ai), `.claude/skills/humanize-korean/`)로 윤문합니다. 사실·수치·고유명사·책 제목·인용은 바꾸지 않고 문체만 고칩니다.
+- 자동 점검: `python scripts/blog_humanize_scan.py content/blog/<slug>.md`. `risk_band`가 `high`면 발행하지 않고 윤문을 다시 합니다. `[어휘 점검]` 항목은 문맥을 보고 판단하며 일괄 치환하지 않습니다.
+- 특히 `첫째/둘째/셋째` 서수 나열, `~를 통해`, `단순한 X를 넘어`, `~하는 편이 좋다` 반복, 같은 길이 문장 반복을 피합니다.
+
 발행 전 검증:
 
 - frontmatter의 `title`, `description`, `category`, `category_slug`, `date`가 모두 있어야 합니다.

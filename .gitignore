@@ -50,3 +50,4 @@ dist/
 *.ait
 .granite/
 *.tsbuildinfo
+_workspace/

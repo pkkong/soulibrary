@@ -6320,3 +6320,320 @@ body.has-topbar .search-top {
         grid-row: 1;
     }
 }
+
+/* ==========================================================================
+   Blog magazine v2 (2026-12-03)
+   Tinted landing heroes, book-page style feature blocks, closing CTA.
+   --blog-tint is set per page from the cover art by blog_tint.js.
+   ========================================================================== */
+
+body.page-blog {
+    overflow-x: clip;
+}
+
+.page-blog {
+    --blog-tint: #2a2622;
+    --blog-tint-soft: #f6f3ef;
+}
+
+/* ---- Post hero ---- */
+.page-blog .blog-post-hero {
+    position: relative;
+    margin: 0 calc(50% - 50vw);
+    padding: 26px max(20px, calc(50vw - 340px)) 0;
+    background: linear-gradient(180deg, var(--blog-tint) 0%, var(--blog-tint) 72%, #ffffff 72%);
+    color: #ffffff;
+    transition: background-color 0.4s ease;
+}
+
+.page-blog .blog-post-hero:not(.has-cover-set) {
+    background: linear-gradient(180deg, var(--blog-tint) 0%, var(--blog-tint) 62%, #ffffff 62%);
+}
+
+.page-blog .blog-post-hero-copy {
+    padding-bottom: 26px;
+}
+
+.page-blog .blog-post-hero .blog-back {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 13px;
+}
+
+.page-blog .blog-post-hero .blog-post-meta {
+    margin: 18px 0 12px;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.page-blog .blog-post-hero .blog-post-meta a.blog-card-category {
+    color: #ffffff;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.page-blog .blog-post-hero .blog-card-meta > * + *::before {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.page-blog .blog-post-hero h1 {
+    color: #ffffff;
+    font-size: 30px;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+}
+
+.page-blog .blog-post-hero .blog-post-dek {
+    margin: 14px 0 0;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 16px;
+    line-height: 1.62;
+    word-break: keep-all;
+}
+
+.page-blog .blog-post-hero .blog-post-cover {
+    margin: 0;
+    border-radius: 20px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+}
+
+@media (min-width: 720px) {
+    .page-blog .blog-post-hero {
+        padding-top: 40px;
+    }
+
+    .page-blog .blog-post-hero h1 {
+        font-size: 38px;
+    }
+
+    .page-blog .blog-post-hero .blog-post-dek {
+        font-size: 18px;
+    }
+}
+
+/* ---- Book strip under hero ---- */
+.page-blog .blog-book-strip {
+    margin-top: 28px;
+    border-top: 0;
+    padding-top: 0;
+}
+
+/* ---- Book feature sections (book-page style) ---- */
+.page-blog .blog-body {
+    counter-reset: blog-book;
+}
+
+.page-blog .blog-book-section {
+    counter-increment: blog-book;
+    margin: 56px 0 0;
+}
+
+.page-blog .blog-book-section > h2 {
+    margin: 0 0 18px;
+    font-size: 25px;
+    line-height: 1.3;
+}
+
+.page-blog .blog-book-section > h2::before {
+    content: "BOOK " counter(blog-book, decimal-leading-zero);
+    display: block;
+    margin-bottom: 8px;
+    color: var(--blog-accent);
+    font-size: 12px;
+    font-weight: var(--fw-title);
+    letter-spacing: 0.14em;
+}
+
+.page-blog .blog-search-grid.is-feature {
+    margin: 0 0 26px;
+}
+
+.page-blog .blog-search-card.is-feature {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 34px 22px 26px;
+    border-radius: 22px;
+    background: var(--blog-fill);
+    text-align: center;
+}
+
+.page-blog .blog-search-card.is-feature[data-cover-ready="1"]::before {
+    display: block;
+    inset: -40px;
+    filter: blur(34px) saturate(1.2);
+    opacity: 0.55;
+    transform: scale(1.15);
+}
+
+.page-blog .blog-search-card.is-feature::after,
+.page-blog .blog-search-card.is-feature[data-cover-ready="1"]::after {
+    display: block;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.78));
+}
+
+.page-blog .blog-search-card.is-feature .blog-search-card-cover {
+    flex: 0 0 auto;
+    width: 150px;
+    border-radius: 6px 10px 10px 6px;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.4) inset,
+        0 18px 34px rgba(17, 24, 39, 0.28),
+        0 4px 10px rgba(17, 24, 39, 0.14);
+}
+
+.page-blog .blog-search-card.is-feature .blog-search-card-copy {
+    align-items: center;
+    gap: 6px;
+}
+
+.page-blog .blog-search-card.is-feature strong {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}
+
+.page-blog .blog-search-card.is-feature .blog-search-card-meta {
+    color: var(--blog-ink);
+    font-size: 15px;
+    font-weight: var(--fw-title);
+    text-align: center;
+}
+
+.page-blog .blog-search-card.is-feature .blog-search-card-note {
+    max-width: 30em;
+    color: #48484a;
+    font-size: 14px;
+    text-align: center;
+}
+
+.page-blog .blog-search-card.is-feature .blog-search-card-cta {
+    margin-top: 12px;
+    padding: 11px 18px;
+    font-size: 14px;
+}
+
+.page-blog .blog-search-card.is-feature:hover,
+.page-blog .blog-search-card.is-feature:focus-visible {
+    background: var(--blog-fill);
+}
+
+.page-blog .blog-search-card.is-feature:hover .blog-search-card-cover {
+    transform: translateY(-3px);
+    transition: transform 0.25s ease;
+}
+
+/* ---- Highlight as a pull line ---- */
+.page-blog .blog-body p:has(> mark.blog-highlight:first-child) {
+    margin: 30px 0;
+    padding: 4px 0 4px 18px;
+    border-left: 3px solid var(--blog-accent);
+}
+
+.page-blog .blog-body p > mark.blog-highlight:first-child {
+    background: none;
+    color: var(--blog-ink);
+    font-size: 19px;
+    line-height: 1.6;
+}
+
+/* ---- Closing CTA ---- */
+.page-blog .blog-post-cta {
+    margin: 56px 0 0;
+    padding: 28px 24px;
+    border-radius: 22px;
+    background: var(--blog-tint);
+    color: #ffffff;
+    text-align: center;
+}
+
+.page-blog .blog-post-cta strong {
+    display: block;
+    font-size: 20px;
+    font-weight: var(--fw-display);
+}
+
+.page-blog .blog-post-cta p {
+    margin: 8px auto 18px;
+    max-width: 26em;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 14.5px;
+    line-height: 1.55;
+    word-break: keep-all;
+}
+
+.page-blog .blog-post-cta a {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--blog-tint);
+    font-size: 14px;
+    font-weight: var(--fw-title);
+    text-decoration: none;
+}
+
+/* ---- List: magazine cover for the latest story ---- */
+.page-blog .blog-grid .blog-card.is-feature {
+    margin: 0 calc(50% - 50vw) 8px;
+    padding: 26px max(20px, calc(50vw - 410px)) 30px;
+    border-bottom: 0;
+    background: var(--blog-tint);
+    color: #ffffff;
+}
+
+.page-blog .blog-grid .blog-card.is-feature .blog-card-thumb {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+.page-blog .blog-grid .blog-card.is-feature .blog-card-meta,
+.page-blog .blog-grid .blog-card.is-feature .blog-card-meta .blog-card-category {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.page-blog .blog-grid .blog-card.is-feature .blog-card-meta .blog-card-category {
+    color: #ffffff;
+}
+
+.page-blog .blog-grid .blog-card.is-feature strong {
+    color: #ffffff;
+}
+
+.page-blog .blog-grid .blog-card.is-feature small,
+.page-blog .blog-grid .blog-card.is-feature .blog-card-books em {
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.page-blog .blog-grid .blog-card.is-feature .blog-card-books img {
+    border-color: var(--blog-tint);
+}
+
+.page-blog .blog-grid .blog-card.is-feature::before {
+    content: "이번 주의 책 이야기";
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+    font-weight: var(--fw-title);
+    letter-spacing: 0.08em;
+}
+
+@media (min-width: 640px) {
+    .page-blog .blog-grid .blog-card.is-feature {
+        grid-template-rows: auto 1fr;
+        row-gap: 14px;
+    }
+
+    .page-blog .blog-grid .blog-card.is-feature::before {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .page-blog .blog-grid .blog-card.is-feature .blog-card-thumb,
+    .page-blog .blog-grid .blog-card.is-feature .blog-card-copy {
+        grid-row: 2;
+    }
+}
+
+.page-blog .blog-tabs {
+    margin-bottom: 14px;
+}

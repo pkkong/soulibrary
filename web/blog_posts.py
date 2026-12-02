@@ -380,7 +380,61 @@ def _render_body(body):
             blocks.append(f"<p>{_inline(line)}</p>")
     flush_list()
     flush_search_cards()
-    return "\n".join(blocks)
+    return "\n".join(_feature_book_sections(blocks))
+
+
+def _compact_label(value):
+    return re.sub(r"[^0-9a-z가-힣]", "", html.unescape(re.sub(r"<[^>]+>", "", value or "")).lower())
+
+
+def _feature_book_sections(blocks):
+    """Lift a section's single book card up under its heading.
+
+    When a `##` section is about one book (its heading names the book and the
+    section holds exactly one card), the card is rendered right below the
+    heading as a feature block, the way book pages lead with the cover.
+    """
+    out = []
+    index = 0
+    book_no = 0
+    while index < len(blocks):
+        block = blocks[index]
+        if not block.startswith("<h2"):
+            out.append(block)
+            index += 1
+            continue
+        end = index + 1
+        while end < len(blocks) and not blocks[end].startswith("<h2"):
+            end += 1
+        section = blocks[index + 1 : end]
+        grids = [i for i, b in enumerate(section) if b.startswith('<div class="blog-search-grid">')]
+        heading = _compact_label(block)
+        moved = False
+        if len(grids) == 1 and section[grids[0]].count('class="blog-search-card"') == 1:
+            grid = section[grids[0]]
+            title_match = re.search(r'data-search-title="([^"]*)"', grid)
+            title = _compact_label(title_match.group(1)) if title_match else ""
+            if title and heading and (title in heading or heading in title):
+                book_no += 1
+                feature = grid.replace(
+                    '<div class="blog-search-grid">', '<div class="blog-search-grid is-feature">', 1
+                ).replace(
+                    '<a class="blog-search-card"',
+                    f'<a class="blog-search-card is-feature" data-book-index="{book_no:02d}"',
+                    1,
+                )
+                rest = section[: grids[0]] + section[grids[0] + 1 :]
+                out.append('<section class="blog-book-section">')
+                out.append(block)
+                out.append(feature)
+                out.extend(rest)
+                out.append("</section>")
+                moved = True
+        if not moved:
+            out.append(block)
+            out.extend(section)
+        index = end
+    return out
 
 
 def _display_date(value):

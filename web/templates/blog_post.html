@@ -7,22 +7,23 @@
 <article class="app-shell blog-shell blog-post">
     {% include "partials/blog_nav.html" %}
 
-    <header class="blog-post-head">
-        <a class="blog-back" href="/blog">글 목록</a>
-        <p class="blog-card-meta blog-post-meta">
-            <a class="blog-card-category" href="/blog?category={{ post.category_slug }}">{{ post.category }}</a>
-            {% if post.date_label %}<time datetime="{{ post.date }}">{{ post.date_label }}</time>{% endif %}
-            <span>{{ post.reading_minutes }}분 읽기</span>
-        </p>
-        <h1>{{ post.title }}</h1>
-        {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+    <header class="blog-post-head blog-post-hero{% if post.image and post.category_slug == 'recommendations' %} has-cover-set{% endif %}" data-tint-target>
+        <div class="blog-post-hero-copy">
+            <a class="blog-back" href="/blog">글 목록</a>
+            <p class="blog-card-meta blog-post-meta">
+                <a class="blog-card-category" href="/blog?category={{ post.category_slug }}">{{ post.category }}</a>
+                {% if post.date_label %}<time datetime="{{ post.date }}">{{ post.date_label }}</time>{% endif %}
+                <span>{{ post.reading_minutes }}분 읽기</span>
+            </p>
+            <h1>{{ post.title }}</h1>
+            {% if post.description %}<p class="blog-post-dek">{{ post.description }}</p>{% endif %}
+        </div>
+        {% if post.image %}
+        <figure class="blog-post-cover{% if post.image_is_external %} is-external{% endif %}{% if post.category_slug == 'recommendations' %} is-cover-set{% endif %}">
+            <img src="{{ post.image }}{% if not post.image_is_external %}?v=20260527c{% endif %}" alt="{{ post.image_alt }}" loading="eager"{% if not post.image_is_external %} data-tint-src{% endif %}>
+        </figure>
+        {% endif %}
     </header>
-
-    {% if post.image %}
-    <figure class="blog-post-cover{% if post.image_is_external %} is-external{% endif %}{% if post.category_slug == 'recommendations' %} is-cover-set{% endif %}">
-        <img src="{{ post.image }}{% if not post.image_is_external %}?v=20260527c{% endif %}" alt="{{ post.image_alt }}" loading="eager">
-    </figure>
-    {% endif %}
 
     {% if post.books|length >= 2 %}
     <nav class="blog-book-strip" aria-labelledby="blog-book-strip-title">
@@ -44,6 +45,14 @@
     <div class="blog-body">
         {{ post.html|safe }}
     </div>
+
+    {% if post.books %}
+    <aside class="blog-post-cta">
+        <strong>마음에 드는 책이 있었나요?</strong>
+        <p>서울 공공 전자도서관 어디에 있는지, 지금 빌릴 수 있는지 한 번에 볼 수 있어요.</p>
+        <a href="/search">다른 책 찾아보기</a>
+    </aside>
+    {% endif %}
 
     {% if related_posts %}
     <section class="blog-related" aria-labelledby="blog-related-title">
@@ -125,4 +134,5 @@
 
 {% block scripts %}
 <script src="{{ url_for('static', filename='js/blog_search_cards.js', v='20260527e') }}"></script>
+<script src="{{ url_for('static', filename='js/blog_tint.js', v='20261203a') }}"></script>
 {% endblock %}

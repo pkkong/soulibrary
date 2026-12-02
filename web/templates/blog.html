@@ -45,10 +45,10 @@
         <div class="blog-list blog-grid" aria-label="블로그 글 목록">
             {% for post in posts %}
             {% set featured = loop.first and not active_category_info and not blog_query %}
-            <a class="blog-card{% if post.image %} has-thumb{% endif %}{% if featured %} is-feature{% endif %}{% if post.category_slug != 'recommendations' %} is-guide{% endif %}" href="/blog/{{ post.slug }}">
+            <a class="blog-card{% if post.image %} has-thumb{% endif %}{% if featured %} is-feature{% endif %}{% if post.category_slug != 'recommendations' %} is-guide{% endif %}" href="/blog/{{ post.slug }}"{% if featured %} data-tint-target{% endif %}>
                 {% if post.image %}
                 <span class="blog-card-thumb{% if post.category_slug == 'recommendations' %} is-cover-set{% endif %}">
-                    <img src="{{ post.image }}{% if not post.image_is_external %}?v=20260527c{% endif %}" alt="" loading="{% if loop.index <= 3 %}eager{% else %}lazy{% endif %}">
+                    <img src="{{ post.image }}{% if not post.image_is_external %}?v=20260527c{% endif %}" alt="" loading="{% if loop.index <= 3 %}eager{% else %}lazy{% endif %}"{% if featured and not post.image_is_external %} data-tint-src{% endif %}>
                 </span>
                 {% endif %}
                 <span class="blog-card-copy">
@@ -123,4 +123,8 @@
         </div>
     </section>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/blog_tint.js', v='20261203a') }}"></script>
 {% endblock %}

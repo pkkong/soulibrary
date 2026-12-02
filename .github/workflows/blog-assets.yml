@@ -71,6 +71,11 @@ jobs:
             python scripts/blog_quality_check.py --strict "$post"
           done
 
+      - name: Humanize (AI-tell) scan for changed posts
+        run: |
+          posts=$(git diff --name-only origin/main...HEAD -- 'content/blog/*.md' | grep -v '/_' || true)
+          if [ -n "$posts" ]; then python scripts/blog_humanize_scan.py $posts; fi
+
       - name: Live search audit for changed posts
         run: |
           posts=$(git diff --name-only origin/main...HEAD -- 'content/blog/*.md' | grep -v '/_' || true)
