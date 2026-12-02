@@ -175,6 +175,49 @@ class Yes24IdentityTests(unittest.TestCase):
                 yes24_status_html(response(document), operation, "222")
 
 
+def bookcube_page(items="", notice=""):
+    return ('<html><body><div class="book_list"><div class="bookset"><ul class="viewtype"></ul></div>'
+            + (f'<ul class="list typelist">{items}</ul>' if items else '')
+            + (f'<div class="no_data">{notice}</div>' if notice else '')
+            + '</div></body></html>')
+
+
+BOOKCUBE_ITEM = ('<li class="item"><div class="subject"><a href="javascript:goView(\'A123\');">검증 도서</a></div>'
+                 '<div class="info"><ul class="i1"><li>홍길동 저</li><li>검증출판</li></ul></div></li>')
+
+
+class BookcubeSearchDocumentTests(unittest.TestCase):
+    config = {"name": "성동구 (북큐브)", "homepage_url": "https://ebook.example.test/",
+              "total_count_url": "https://ebook.example.test/FxLibrary/product/list/?itemdv=1&page=1"}
+
+    def search(self, document, field="title"):
+        from live_search.connectors.bookcube import BookcubeConnector
+        session = MagicMock()
+        session.get.return_value = response(document)
+        with patch("live_search.connectors.bookcube.make_session", return_value=session):
+            return BookcubeConnector().search_library("seongdong", self.config, "검증", field, 20, 4.5)
+
+    def test_result_page_and_explicit_no_result_page_are_valid(self):
+        results = self.search(bookcube_page(BOOKCUBE_ITEM))
+        self.assertEqual([(r.title, r.identifiers["content_id"]) for r in results], [("검증 도서", "A123")])
+        self.assertEqual(self.search(bookcube_page(notice="[검증]에 대한 검색결과가 없습니다.")), [])
+
+    def test_non_search_documents_fail_instead_of_returning_zero(self):
+        from live_search.connectors.bookcube import BookcubeSearchDocumentError
+        invalid = (
+            '<html><body><img src="data:image/jpeg;base64,AAAA"></body></html>',
+            '<html><body>로그인이 필요합니다</body></html>',
+            bookcube_page(),
+            bookcube_page(notice="잠시 후 다시 시도해 주세요"),
+            bookcube_page(notice="검색결과가 없습니다") + bookcube_page(notice="검색결과가 없습니다"),
+            '<html><body><div class="no_data">검색결과가 없습니다.</div></body></html>',
+        )
+        for document in invalid:
+            with self.subTest(document=document):
+                with self.assertRaises(BookcubeSearchDocumentError):
+                    self.search(document)
+
+
 class Yes24RouteTests(unittest.TestCase):
     def setUp(self):
         self.env = patch.dict(os.environ, {"LIBRARY_RELAY_ENABLED": "0"})
