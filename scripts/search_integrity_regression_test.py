@@ -47,6 +47,19 @@ def detail(goods_id="222", counts=None):
             + f'<input name="return_url" value="/ebook/detail/?goods_id={goods_id}"></body></html>')
 
 
+def blank_return_detail(goods_id="222", counts=None, cover=None, action=None, extra=""):
+    """Gangseo-style skin: return_url/goods_id inputs are empty for signed-out visitors."""
+    cover = goods_id if cover is None else cover
+    action = goods_id if action is None else action
+    return ('<html><body><div class="ebook-wrap ebook-view"><div class="top">'
+            + (f'<div class="thumb"><img src="https://image.yes24.com/goods/{cover}/L" alt="검증 도서"></div>' if cover else '')
+            + (stat() if counts is None else counts)
+            + (f'<a href="javascript:#" onclick="action_go(\'검증 도서을(를) 관심도서등록 하시겠습니까?\',\'zzim\',\'{action}\');">관심도서</a>' if action else '')
+            + extra + '</div></div>'
+            + '<form action="/action/"><input name="return_url" value=""><input name="goods_id" value=""></form>'
+            + '</body></html>')
+
+
 def response(document, status=200):
     value = requests.Response()
     value.status_code = status
@@ -114,6 +127,43 @@ class Yes24IdentityTests(unittest.TestCase):
         self.assertIsNone(parse_yes24_status(document, "222"))
         document = detail(counts=stat() + book("111", stat(9, 8, 7)))
         self.assertEqual(parse_yes24_status(document, "222"), {"owned": 3, "loaned": 1, "reserved": 2})
+
+    def test_blank_return_url_uses_book_cover_and_wishlist_identity(self):
+        self.assertEqual(parse_yes24_status(blank_return_detail(), "222"), {"owned": 3, "loaned": 1, "reserved": 2})
+        self.assertEqual(parse_yes24_status(blank_return_detail(counts=stat(0, 0, 0)), "222"),
+                         {"owned": 0, "loaned": 0, "reserved": 0})
+        checked = yes24_status_html(response(blank_return_detail()), "yes24_detail", "222")
+        self.assertEqual(parse_yes24_status(checked, "222", "yes24_detail"), {"owned": 3, "loaned": 1, "reserved": 2})
+
+    def test_blank_return_url_without_matching_identity_fails(self):
+        invalid = (
+            blank_return_detail(cover=""),
+            blank_return_detail(action=""),
+            blank_return_detail(cover="111"),
+            blank_return_detail(action="111"),
+            blank_return_detail(cover="2220"),
+            blank_return_detail(action="22"),
+            blank_return_detail(extra='<img src="https://image.yes24.com/goods/111/L">'),
+            blank_return_detail(extra='<a onclick="action_go(\'x\',\'zzim\',\'111\');">x</a>'),
+            blank_return_detail(extra='<img src="https://image.yes24.com/goods/222/L?x=111">'),
+            blank_return_detail().replace('<input name="return_url" value="">', ''),
+            blank_return_detail().replace('value=""', 'value="/ebook/detail/?goods_id=111"', 1),
+            blank_return_detail().replace('<input name="goods_id" value="">', '<input name="goods_id" value="111">'),
+        )
+        for document in invalid:
+            with self.subTest(document=document):
+                self.assertIsNone(parse_yes24_status(document, "222"))
+                with self.assertRaises(RelayError):
+                    yes24_status_html(response(document), "yes24_detail", "222")
+        self.assertIsNone(parse_yes24_status(blank_return_detail("111"), "222"))
+        matching = blank_return_detail().replace('<input name="goods_id" value="">', '<input name="goods_id" value="222">')
+        self.assertEqual(parse_yes24_status(matching, "222"), {"owned": 3, "loaned": 1, "reserved": 2})
+
+    def test_blank_return_url_ignores_nested_recommendations(self):
+        nested = book("111", stat(9, 8, 7)).replace('<a href', '<img src="https://image.yes24.com/goods/111/M"><a href')
+        nested = nested.replace('</div>', '<a onclick="action_go(\'x\',\'zzim\',\'111\');">x</a></div>', 1)
+        self.assertEqual(parse_yes24_status(blank_return_detail(extra=nested), "222"),
+                         {"owned": 3, "loaned": 1, "reserved": 2})
 
     def test_operation_contract_and_shared_helper_retain_identity(self):
         for document, operation in ((detail(), "yes24_detail"), (listing(book()), "yes24_list")):
