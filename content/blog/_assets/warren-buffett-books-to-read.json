@@ -1,0 +1,46 @@
+{
+  "post": "content/blog/warren-buffett-books-to-read.md",
+  "hero": "web/static/img/blog/recommendations/warren-buffett-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "워런 버핏의 주주 서한",
+      "file": "web/static/img/blog/book-covers/buffett-letters.jpg",
+      "urls": [
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/640/4801188754640/L4801188754640.jpg",
+        "https://elib.dobong.kr/upload/23364/content/ebook/4801188754640/L4801188754640.jpg"
+      ]
+    },
+    {
+      "title": "워런 버핏 바이블",
+      "file": "web/static/img/blog/book-covers/buffett-bible.jpg",
+      "urls": [
+        "https://ebook.jungnanglib.seoul.kr/upload/21004/content/ebook/4801188754008/L4801188754008.jpg",
+        "https://ebook.gangnam.go.kr/images/bookimg/YES24/M_854077.jpg"
+      ]
+    },
+    {
+      "title": "현명한 투자자",
+      "file": "web/static/img/blog/book-covers/intelligent-investor.jpg",
+      "urls": [
+        "https://files.bookers.life/cover/VUNQMDAwMDAwMDE5MA==/20220127/m_9788957825846.jpg",
+        "https://elib.seoul.go.kr/Resources/images/YES24/Msize/91160355M.jpg"
+      ]
+    },
+    {
+      "title": "워런 버핏 라이브",
+      "file": "web/static/img/blog/book-covers/buffett-live.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/71050619/L",
+        "https://image.yes24.com/goods/71050619/XL"
+      ]
+    },
+    {
+      "title": "워런 버핏과의 점심식사, 가치투자자로 거듭나다",
+      "file": "web/static/img/blog/book-covers/buffett-lunch.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/19834596/L",
+        "https://image.yes24.com/goods/19834596/XL"
+      ]
+    }
+  ]
+}

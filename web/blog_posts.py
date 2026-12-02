@@ -52,11 +52,16 @@ BLOG_SEARCH_CARD_COVERS = {
     "용의자 X의 헌신": "/static/img/blog/book-covers/suspect-x.jpg",
     "우리가 빛의 속도로 갈 수 없다면": "/static/img/blog/book-covers/kim-lightspeed.jpg",
     "원더": "/static/img/blog/book-covers/wonder.jpg",
+    "워런 버핏 라이브": "/static/img/blog/book-covers/buffett-live.jpg",
+    "워런 버핏 바이블": "/static/img/blog/book-covers/buffett-bible.jpg",
+    "워런 버핏과의 점심식사, 가치투자자로 거듭나다": "/static/img/blog/book-covers/buffett-lunch.jpg",
+    "워런 버핏의 주주 서한": "/static/img/blog/book-covers/buffett-letters.jpg",
     "원씽": "/static/img/blog/book-covers/one-thing.jpg",
     "천 개의 파랑": "/static/img/blog/book-covers/blue-thousand.jpg",
     "클라라와 태양": "/static/img/blog/book-covers/klara-sun.jpg",
     "트렌드 코리아 2026": "/static/img/blog/book-covers/trend-korea-2026.jpg",
     "페인트": "/static/img/blog/book-covers/paint.jpg",
+    "현명한 투자자": "/static/img/blog/book-covers/intelligent-investor.jpg",
 }
 CATEGORY_ALIASES = {
     "이용 안내": "guide",
