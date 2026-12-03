@@ -640,6 +640,8 @@ SEO_LANDING_FLOW = (
 )
 
 SEO_LANDING_RELATED_LINKS = (
+    ("서울 전자도서관에서 빌릴 수 있는 인기 전자책", "/books"),
+    ("구별 전자도서관 가입·이용 방법", "/libraries"),
     ("서울 전자도서관에서 책 찾는 법", "/blog/seoul-ebook-library-search-guide"),
     ("전자도서관 검색 결과가 안 나올 때 확인할 것", "/blog/ebook-library-no-results-check"),
     ("전자도서관 검색과 전자책 통합검색을 빠르게 하는 방법", "/blog/ebook-search-guide"),

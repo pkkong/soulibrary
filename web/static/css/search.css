@@ -6636,3 +6636,10 @@ body.page-blog {
 .books-pager a, .books-pager span { min-width: 32px; padding: 6px 8px; text-align: center; border-radius: 8px; color: #6e6e73; text-decoration: none; }
 .books-pager span[aria-current] { background: #1d1d1f; color: #fff; }
 .seo-landing-section h2 small { color: #8e8e93; font-size: 13px; font-weight: var(--fw-plain); }
+
+.landing-explore-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; }
+.blog-post-cta-more { display: block; margin-top: 10px; font-size: 13px; color: #8e8e93; }
+.blog-post-cta-more a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #d1d1d6; }
+.detail-guide-link { max-width: var(--app-shell-w); margin: 0 auto; padding: 4px 16px 20px; font-size: 13px; }
+.detail-guide-link a { color: #6e6e73; text-decoration: none; }
+.detail-guide-link a::after { content: " ›"; color: #9ca3af; }
