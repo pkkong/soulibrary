@@ -25,7 +25,7 @@
 | `web/data/seo_books_catalog.json` | 실검색으로 소장이 확인된 책 스냅샷(소장 도서관, 표지, 확인일)과 탈락 목록 | **GitHub Actions만** |
 
 - `data/`는 `.vercelignore`로 배포에서 빠지므로 배포에 필요한 데이터는 `web/data/`에 둔다.
-- 공개 조건: 제목·저자 일치 점수 70 이상(`seo_books._best_validation_match`) **그리고** 서로 다른 지역(구/서울도서관/교육청) 2곳 이상 소장. 조건을 못 넘으면 페이지를 만들지 않는다(얇은 페이지 방지).
+- 공개 조건: 제목·저자 일치 점수 70 이상(`seo_books._best_validation_match`), 또는 60 이상이면서 제목 일치/유사·저자 일치/유사 **그리고** 서로 다른 지역(구/서울도서관/교육청) 2곳 이상 소장. 조건을 못 넘으면 페이지를 만들지 않는다(얇은 페이지 방지).
 - 수동 100권과 같은 책(제목+저자 키)이 카탈로그에 있으면 기존 slug를 유지한 채 스냅샷만 붙는다. 카탈로그 전용 책은 `_slugify(title)`로 한글 slug를 만들고 충돌 시 `-2`를 붙인다.
 
 ### 자동화: `.github/workflows/seo-book-catalog.yml`
@@ -59,7 +59,7 @@
   - 블로그 글 추가·수정 → `/blog/<slug>`, `/blog`
   - 카탈로그 변경 → 새 책 또는 소장 지역 수가 바뀐 책 `/books/<slug>`, `/books`
   - 안내 데이터 변경 → `/libraries/*`
-- 전체 재제출은 배포 워크플로 수동 실행 시 `indexnow_all=true`. 같은 URL을 반복 제출하지 않는다.
+- 전체 재제출: 배포 워크플로 수동 실행 시 `indexnow_all=true`, 또는 `web/data/indexnow_full_resubmit.txt` 내용(날짜)을 바꿔 push. 같은 URL을 이유 없이 반복 제출하지 않는다.
 - 이 단계는 `continue-on-error`라 실패해도 배포는 성공으로 남는다. 응답 코드(200/202 정상, 403 키 미확인, 429 과다)만 로그에 남긴다.
 
 ## 5. RSS `/blog/rss.xml` (`/rss.xml` 동일)
@@ -74,6 +74,12 @@
 
 - `python scripts/smoke_test.py`가 확인: 사이트맵 포함, 안내 27곳 링크, 안내 페이지 구조·404, `/books` 렌더, RSS, IndexNow 키 파일, 스냅샷이 있는 책 페이지(소장 지역 링크·og:image·BreadcrumbList), 카탈로그 전용 책 페이지, 안내 페이지의 소장 책 목록.
 - 배포 후 확인: `https://www.soulib.kr/libraries`, `/books`, 임의의 책 페이지, `/blog/rss.xml`, 키 파일.
+
+## 도입 때 겪은 함정 (재발 방지)
+
+- `.vercelignore`의 `data/`가 앵커 없이 쓰여 있어 `web/data/`까지 배포에서 빠졌다 → `/data/`로 고정. `live_smoke.py`가 `/books`에 책이 0권이거나 `/libraries/jongno`에 조사 규칙이 없으면 배포를 실패 처리한다.
+- Vercel Python 런타임이 한글 경로를 WSGI 규약과 다른 형태(퍼센트 인코딩 또는 유니코드)로 넘겨 한글 slug 책 페이지가 404였다 → `app_search._NormalizePathInfo` 미들웨어. smoke가 세 가지 PATH_INFO 형태를 모두 검사한다.
+- 카탈로그 후보에는 출판사가 없어 "제목 유사 + 저자 일치" 실물 매칭이 60점대에 머문다 → 60점 이상이면서 제목·저자가 모두 맞으면 공개(규칙 버전 2). 규칙 버전이 바뀌면 탈락 목록을 다시 확인한다.
 
 ## 남은 일 (사람 손이 필요한 것)
 

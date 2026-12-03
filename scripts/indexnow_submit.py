@@ -9,6 +9,7 @@ Changed pages are worked out from the git diff:
   content/blog/<slug>.md          -> /blog/<slug> (+ /blog)
   web/data/seo_books_catalog.json -> /books/<slug> for new books or changed holdings (+ /books)
   web/data/library_guides_research.json, web/library_guides.py -> /libraries/*
+  web/data/indexnow_full_resubmit.txt changed -> every URL in the live sitemaps
 
 The key file is served by the app at /<key>.txt (see INDEXNOW_KEY in web/app_search.py).
 """
@@ -35,6 +36,8 @@ ENDPOINTS = (
     "https://api.indexnow.org/indexnow",
 )
 CATALOG_REL = "web/data/seo_books_catalog.json"
+# Editing this file (e.g. bumping the date inside) makes the next deploy resubmit every sitemap URL.
+FULL_RESUBMIT_REL = "web/data/indexnow_full_resubmit.txt"
 
 
 def _key():
@@ -67,6 +70,8 @@ def _sitemap_urls():
 
 def _changed_urls(before):
     changed = [line.strip() for line in _git("diff", "--name-only", f"{before}..HEAD").splitlines() if line.strip()]
+    if FULL_RESUBMIT_REL in changed:
+        return _sitemap_urls()
     urls = []
     for path in changed:
         match = re.fullmatch(r"content/blog/([^/_][^/]*)\.md", path)
