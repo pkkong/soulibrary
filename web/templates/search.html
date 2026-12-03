@@ -44,13 +44,6 @@
         <div class="summary-row">
             <div id="status" role="status" aria-live="polite" aria-atomic="true"></div>
         </div>
-        <div class="search-feedback" id="search-feedback" role="status" aria-live="polite" hidden>
-            <p id="search-feedback-text"></p>
-            <div class="search-feedback-actions">
-                <button type="button" id="search-retry" hidden>다시 검색</button>
-                <button type="button" id="search-reset-filters" hidden>필터 해제</button>
-            </div>
-        </div>
 
         <div class="content">
             <div class="loader" id="loading-spinner"></div>
@@ -66,6 +59,13 @@
             </div>
             <div id="results" class="grid"></div>
             <button id="load-more" onclick="renderMore()">더 보기</button>
+            <div class="search-feedback" id="search-feedback" role="status" aria-live="polite" hidden>
+                <p id="search-feedback-text"></p>
+                <div class="search-feedback-actions">
+                    <button type="button" id="search-retry" hidden>다시 검색</button>
+                    <button type="button" id="search-reset-filters" hidden>필터 해제</button>
+                </div>
+            </div>
         </div>
     </div>
 </div>

@@ -1524,6 +1524,24 @@ def library_guide_page(key):
     )
 
 
+@app.errorhandler(404)
+def page_not_found(error):
+    """Korean not-found page for people; APIs and data files keep a plain 404."""
+    try:
+        path = request.path or ""
+        if path.startswith("/api/") or path.endswith((".xml", ".txt", ".json", ".js", ".css", ".png", ".jpg", ".svg", ".ico")):
+            return error
+        return render_template(
+            "not_found.html",
+            show_topbar=False,
+            topbar_desc="",
+            active_tab="home",
+            robots_meta="noindex,follow",
+        ), 404
+    except Exception:
+        return error
+
+
 INDEXNOW_KEY = "951c35924634837c86224f55347d2d9d"
 
 

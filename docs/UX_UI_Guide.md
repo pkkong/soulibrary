@@ -181,3 +181,10 @@ Soulib은 모바일 사용자가 빠르게 책을 검색하고, 어느 전자도
 - 실시간 검색 공급사 분류: `web/live_search/service.py`, `web/live_search/normalizer.py`
 - 오류 신고 라우트: `web/report_routes.py`
 - 오류 신고 템플릿: `web/templates/reports.html`
+
+## 부분 실패 안내 위치 (2026-12-03)
+
+- 검색 결과가 있으면 "N곳의 검색 결과를 불러오지 못했습니다 · 다시 검색"은 결과 목록 **아래**에 작은 회색 한 줄로 둔다(`#results:not(:empty) ~ .search-feedback`). 결과가 없을 때(0건·전체 실패)는 같은 요소가 결과 자리, 즉 위쪽에 보통 크기로 나온다. 문구와 표시 조건은 바꾸지 않았다(`frontend_regression_test.cjs`가 지킨다).
+- 책 상세의 "일부 도서관의 소장 정보를 불러오지 못했습니다"도 도서관 버튼 격자 **아래**에 둔다.
+- 없는 주소는 한국어 404 페이지(`not_found.html`, 검색창 + 홈 링크, `noindex`)를 보여 준다. `/api/`와 xml·txt·정적 파일은 기존 404 그대로.
+- 도서관 버튼은 상태가 오는 대로 대출 가능 → 예약 → 그 외 순으로 정렬된다(`live_book.html` `sortGroup`, 기존 동작).
