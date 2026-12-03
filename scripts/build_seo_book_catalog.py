@@ -33,7 +33,10 @@ KST = timezone(timedelta(hours=9))
 CANDIDATES_PATH = WEB_DIR / "data" / "seo_book_candidates.tsv"
 CATALOG_PATH = WEB_DIR / "data" / "seo_books_catalog.json"
 MIN_SCORE = 70
+# Candidates carry no publisher, so "similar title + matching author" tops out in the 60s.
+RELAXED_MIN_SCORE = 60
 MIN_LIBRARIES = 2
+RULE_VERSION = 2
 
 
 def _today():
@@ -113,8 +116,11 @@ def _check(candidate):
         return None, {"score": -1, "reason": "no_result"}
     libraries = _snapshot_libraries(best)
     district_count = len({seo_books.library_guide_key(lib["code"]) for lib in libraries} - {""})
-    if score < MIN_SCORE or district_count < MIN_LIBRARIES:
-        return None, {"score": score, "reason": "low_score" if score < MIN_SCORE else "few_libraries"}
+    author_ok = any(reason in reasons for reason in ("저자 일치", "저자 유사"))
+    title_ok = any(reason in reasons for reason in ("제목 일치", "제목 유사"))
+    passes = score >= MIN_SCORE or (score >= RELAXED_MIN_SCORE and author_ok and title_ok)
+    if not passes or district_count < MIN_LIBRARIES:
+        return None, {"score": score, "reason": "few_libraries" if passes else "low_score", "rule": RULE_VERSION}
     counts = best.get("counts") or {}
     record = {
         "title": candidate["title"],
@@ -172,7 +178,13 @@ def main():
         key = seo_books._book_key(candidate)
         if key in books and age_days(books[key].get("checked_at")) < args.refresh_days:
             continue
-        if key in rejected and age_days(rejected[key].get("checked_at")) < args.retry_rejected_days:
+        if (
+            key in rejected
+            and rejected[key].get("rule") == RULE_VERSION
+            and age_days(rejected[key].get("checked_at")) < args.retry_rejected_days
+        ):
+            continue
+        if key in rejected and rejected[key].get("reason") == "no_result" and age_days(rejected[key].get("checked_at")) < args.retry_rejected_days:
             continue
         todo.append(candidate)
     todo = todo[: args.max]
