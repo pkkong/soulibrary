@@ -24,12 +24,12 @@
 {% if related_books %}
 <section class="detail-panel seo-book-related" aria-labelledby="seo-related-title">
     <div class="detail-inner">
-        <h2 class="detail-section-title" id="seo-related-title">함께 빌려 볼 만한 책</h2>
+        <h2 class="detail-section-title" id="seo-related-title">{% if related_from_posts %}같은 글에서 함께 소개한 책{% else %}{{ seo_book.author }}의 다른 책{% endif %}</h2>
         <ul class="seo-book-related-grid">
             {% for other in related_books %}
             <li>
-                <a href="/books/{{ other.slug }}">
-                    <span class="seo-book-related-cover">{% if other.snapshot and other.snapshot.image_url %}<img src="{{ other.snapshot.image_url }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}</span>
+                <a href="{{ other.href }}">
+                    <span class="seo-book-related-cover">{% if other.cover %}<img src="{{ other.cover }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}</span>
                     <span class="seo-book-related-title">{{ other.title }}</span>
                     {% if other.author %}<span class="seo-book-related-author">{{ other.author }}</span>{% endif %}
                 </a>

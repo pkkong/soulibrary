@@ -1346,6 +1346,8 @@ def seo_book_page(slug):
     }
     detail_hydrate_url = _seo_book_live_detail_url(seo_book)
     book_story = get_book_story(slug)
+    book_posts, blog_related = _blog_links_for_book(seo_book)
+    related_books = _related_for_book(seo_book, blog_related)
     meta_description = seo_book["summary"]
     if book_story:
         first = re.sub(r"\s+", " ", book_story["text"]).strip()
@@ -1359,9 +1361,10 @@ def seo_book_page(slug):
         book=book,
         seo_book=seo_book,
         snapshot_view=snapshot_view,
-        related_books=get_related_seo_books(seo_book, limit=4),
+        related_books=related_books,
+        related_from_posts=bool(blog_related),
         book_story=book_story,
-        book_posts=_blog_posts_for_book(seo_book),
+        book_posts=book_posts,
         error=None,
         detail_hydrate_url=detail_hydrate_url,
         show_topbar=False,
@@ -1378,17 +1381,58 @@ def seo_book_page(slug):
     )
 
 
-def _blog_posts_for_book(seo_book, limit=3):
+def _blog_links_for_book(seo_book, post_limit=3, related_limit=8):
+    """Posts that featured this book, and the other books those same posts recommended."""
     posts = []
+    related = []
+    seen = {seo_book["slug"]}
     for post in get_blog_posts():
-        for mentioned in post.get("books") or []:
-            match = find_seo_book(mentioned.get("title"), mentioned.get("author"))
+        mentioned = post.get("books") or []
+        own = None
+        for entry in mentioned:
+            match = find_seo_book(entry.get("title"), entry.get("author"))
             if match and match["slug"] == seo_book["slug"]:
-                posts.append({"slug": post["slug"], "title": post["title"], "date_label": post.get("date_label") or "", "anchor": mentioned.get("anchor") or ""})
+                own = entry
                 break
-        if len(posts) >= limit:
-            break
-    return posts
+        if not own:
+            continue
+        if len(posts) < post_limit:
+            posts.append({"slug": post["slug"], "title": post["title"], "date_label": post.get("date_label") or "", "anchor": own.get("anchor") or ""})
+        for entry in mentioned:
+            if entry is own or len(related) >= related_limit:
+                continue
+            match = find_seo_book(entry.get("title"), entry.get("author"))
+            key = match["slug"] if match else f"title:{entry.get('title')}"
+            if key in seen:
+                continue
+            seen.add(key)
+            if match:
+                cover = (match.get("snapshot") or {}).get("image_url") or entry.get("cover") or ""
+                href = f"/books/{quote(match['slug'])}"
+            else:
+                cover = entry.get("cover") or ""
+                href = f"/blog/{post['slug']}#{entry.get('anchor') or ''}"
+            related.append({"href": href, "title": entry.get("title") or "", "author": entry.get("author") or "", "cover": cover})
+    return posts, related
+
+
+def _related_for_book(seo_book, blog_related, limit=8):
+    """Books from the same blog posts first, then the same author. No filler beyond that."""
+    related = list(blog_related[:limit])
+    seen_titles = {item["title"] for item in related} | {seo_book["title"]}
+    for other in get_related_seo_books(seo_book, limit=limit, same_author_only=True):
+        if len(related) >= limit or other["title"] in seen_titles:
+            continue
+        seen_titles.add(other["title"])
+        related.append(
+            {
+                "href": f"/books/{quote(other['slug'])}",
+                "title": other["title"],
+                "author": other.get("author") or "",
+                "cover": (other.get("snapshot") or {}).get("image_url") or "",
+            }
+        )
+    return related
 
 
 def _guide_books(guide, limit=12):

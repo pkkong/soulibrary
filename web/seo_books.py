@@ -527,8 +527,8 @@ def find_seo_book(title, author=""):
     return None
 
 
-def get_related_seo_books(book, limit=6):
-    """Same author first, then books held by a similar set of libraries."""
+def get_related_seo_books(book, limit=6, same_author_only=False):
+    """Same author first, then (unless same_author_only) books held by a similar set of libraries."""
     if not book:
         return []
     books = get_seo_books()
@@ -540,7 +540,7 @@ def get_related_seo_books(book, limit=6):
             other for other in books
             if other["slug"] != book["slug"] and author and _match_text(other.get("author")) == author
         ][:limit]
-    if len(related) < limit and own_codes:
+    if len(related) < limit and own_codes and not same_author_only:
         picked = {other["slug"] for other in related}
         scored = []
         for index, other in enumerate(books):
