@@ -298,7 +298,7 @@
       "signup": null,
       "loan_limit": null,
       "apps": null,
-      "subscription": "구독형 전자책 서비스 운영(본인인증 회원 한정). 권수·기간은 대출정책 표에서 유형별 구분 미확인.",
+      "subscription": "구독형 전자책 서비스 운영(본인인증 회원 한정).",
       "sources": [
         "https://e-book.seocholib.or.kr/info/loanPolicy",
         "https://ebook.seocholib.or.kr/elibrary-front/helpDesk/libraryGuide.ink"

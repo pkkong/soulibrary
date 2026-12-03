@@ -51,7 +51,8 @@
         </dl>
         <p class="guide-source">
             {% if guide.checked_at %}{{ guide.checked_at }} 기준 공식 안내를 정리했어요. 규정은 바뀔 수 있으니 대출 전 공식 안내를 확인하세요.{% endif %}
-            {% for url in guide.sources %} <a href="{{ url }}" target="_blank" rel="noopener">공식 안내{% if guide.sources|length > 1 %} {{ loop.index }}{% endif %}</a>{% endfor %}
+            {% for url in guide.sources %} <a href="{{ url }}" target="_blank" rel="noopener">공식 안내{% if guide.sources|length > 1 %} {{ loop.index }}{% endif %}</a>{% else %} <a href="{{ guide.homepage_url }}" target="_blank" rel="noopener">{{ guide.name }} 공식 안내</a>{% endfor %}
+            {% if not guide.checked %}<br>비어 있는 항목(대출 권수·읽는 앱 등)은 공식 안내에서 확인해 주세요.{% endif %}
         </p>
     </section>
     {% else %}

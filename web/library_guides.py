@@ -8,6 +8,7 @@ were not confirmed from an official source stay empty and are not shown.
 
 import json
 import os
+import re
 import threading
 
 from config import LIBRARIES
@@ -89,6 +90,14 @@ def _collections(key):
     return collections
 
 
+def _public_text(value):
+    """Drop research notes like "(세부 조건 미확인)" from text shown to readers."""
+    if not isinstance(value, str):
+        return ""
+    value = re.sub(r"\s*\([^()]*미확인[^()]*\)", "", value)
+    return value.strip()
+
+
 def _clean_list(value):
     if isinstance(value, str):
         value = [value]
@@ -121,11 +130,11 @@ def get_library_guides():
                 "homepage_url": collections[0]["homepage_url"],
                 "platforms": sorted({row["platform"] for row in collections if row["platform"]}),
                 "has_subscription": any(row["subscription"] for row in collections),
-                "eligibility": (row.get("eligibility") or "").strip(),
-                "signup": (row.get("signup") or "").strip(),
-                "loan_limit": (row.get("loan_limit") or "").strip(),
+                "eligibility": _public_text(row.get("eligibility")),
+                "signup": _public_text(row.get("signup")),
+                "loan_limit": _public_text(row.get("loan_limit")),
                 "apps": _clean_list(row.get("apps")),
-                "subscription_note": (row.get("subscription") or "").strip() if isinstance(row.get("subscription"), str) else "",
+                "subscription_note": _public_text(row.get("subscription")),
                 "sources": _clean_list(row.get("sources"))[:3],
                 "checked": bool(row.get("checked")),
                 "checked_at": checked_at,
