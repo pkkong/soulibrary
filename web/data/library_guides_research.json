@@ -19,32 +19,36 @@
     {
       "key": "junggu",
       "name": "서울중구 통합전자도서관",
-      "eligibility": "회원제 서비스로 대부분 기능은 도서관 회원만 이용 가능(세부 자격 미확인).",
-      "signup": "도서관에 등록된 아이디·비밀번호로 로그인(가입·로그인 문의는 도서관 담당자).",
-      "loan_limit": null,
+      "eligibility": "중구구립도서관 정회원(홈페이지 로그인 후 이용).",
+      "signup": "중구구립도서관 홈페이지 로그인 후 '전자책도서관 바로가기'로 접속. 앱에서는 도서관에 등록된 아이디·비밀번호로 로그인.",
+      "loan_limit": "1인 최대 5권, 14일, 자동 반납.",
       "apps": [
         "교보문고 전자도서관"
       ],
       "subscription": null,
       "sources": [
-        "https://ebook.junggulib.or.kr/elibrary-front/helpDesk/libraryGuide.ink",
+        "https://www.junggulib.or.kr/SJGL/menu/10024/contents/40001/contents.do",
         "https://ebook.junggulib.or.kr/elibrary-front/helpDesk/mobileGuide.ink"
       ],
-      "checked": false
+      "checked": true
     },
     {
       "key": "yongsan",
       "name": "용산구립도서관 전자도서관",
-      "eligibility": "회원제 서비스로 대부분 기능은 도서관 회원만 이용 가능. 서울 외 주소지는 서울 소재 재직·재학 증명서류를 지참해 방문 가입.",
+      "eligibility": "용산구립도서관 정회원(타관 책이음 회원 제외). 서울 외 주소지는 서울 소재 재직·재학 증명서류를 지참해 방문 가입.",
       "signup": "서울온 앱에서 본인인증 후 '용산구립도서관' 통합시설카드를 추가하면 정회원으로 전환되고 즉시 전자책·오디오북 이용 가능.",
-      "loan_limit": null,
-      "apps": null,
+      "loan_limit": "전자책 1인 5권, 14일(1회 7일 연장 가능), 기간 경과 시 자동 반납. 오디오북 1인 5권, 7일(연장 불가).",
+      "apps": [
+        "교보문고 전자도서관",
+        "오디언 도서관"
+      ],
       "subscription": null,
       "sources": [
+        "https://www.yslibrary.or.kr/dream/menu/10099/contents/40027/contents.do",
         "https://www.yslibrary.or.kr/dream/menu/10284/contents/40048/contents.do",
-        "https://ebook.yslibrary.or.kr/elibrary-front/helpDesk/libraryGuide.ink"
+        "https://ebook.yslibrary.or.kr/elibrary-front/helpDesk/mobileGuide.ink"
       ],
-      "checked": false
+      "checked": true
     },
     {
       "key": "seongdong",
@@ -93,24 +97,35 @@
     {
       "key": "jungnang",
       "name": "중랑구립도서관 전자도서관",
-      "eligibility": null,
-      "signup": null,
-      "loan_limit": null,
-      "apps": null,
+      "eligibility": "중랑구 통합 도서관 대출 회원(정회원, 회원증 발급자). 회원가입 대상은 주민등록상 서울시민과 서울 소재 사업장 직장인.",
+      "signup": "중랑구립도서관 홈페이지 가입(휴대폰·아이핀 본인인증) 후 신분증 지참해 방문하거나 홈페이지 '온라인 회원증 발급'으로 정회원 전환. 홈페이지 로그인 후 '전자책 바로가기'로 접속.",
+      "loan_limit": "1인 5권, 7일(연장 불가), 반납예정일 자동 반납(수시 반납 가능).",
+      "apps": [
+        "교보문고 디지털도서관"
+      ],
       "subscription": null,
-      "sources": [],
-      "checked": false
+      "sources": [
+        "https://www.jungnanglib.seoul.kr/intro/menu/10010/contents/40001/contents.do",
+        "https://www.jungnanglib.seoul.kr/intro/menu/10031/contents/40007/contents.do"
+      ],
+      "checked": true
     },
     {
       "key": "seongbuk",
       "name": "성북구립도서관 전자도서관",
-      "eligibility": null,
-      "signup": null,
-      "loan_limit": null,
-      "apps": null,
+      "eligibility": "성북구립도서관 회원.",
+      "signup": "성북구립도서관 홈페이지에서 회원 로그인 후 전자도서관 '일반 e-Book' 바로가기로 이용.",
+      "loan_limit": "1인 3권, 예약 3권(2020년 4월 1일 시행 공지 기준).",
+      "apps": [
+        "교보문고 전자도서관"
+      ],
       "subscription": null,
-      "sources": [],
-      "checked": false
+      "sources": [
+        "https://www.sblib.seoul.kr/library/menu/10016/contents/40008/contents.do",
+        "https://elibrary.sblib.seoul.kr/elibrary-front/board/boardView.ink?blbrSrmb=1&sntnSrmb=6",
+        "https://elibrary.sblib.seoul.kr/elibrary-front/helpDesk/mobileGuide.ink"
+      ],
+      "checked": true
     },
     {
       "key": "gangbuk",
@@ -118,11 +133,14 @@
       "eligibility": "도서대출회원(정회원): 서울시 주민등록자 또는 서울 소재 직장·학교 재직·재학자. 타 시도 주민·외국인은 비대면 정회원 승급 불가.",
       "signup": "도서관 홈페이지 웹회원 가입(아이핀·휴대폰 본인확인) 후 도서관 방문 또는 서울시민카드 앱에서 '강북구립도서관' 시설카드 추가로 정회원 전환.",
       "loan_limit": null,
-      "apps": null,
+      "apps": [
+        "교보문고 디지털도서관"
+      ],
       "subscription": "전자책도서관에 '구독형 E-Book' 별도 메뉴가 있음(세부 조건 미확인).",
       "sources": [
         "https://www.gblib.or.kr/gangbuk/contents/contents.do?gidx=150300",
-        "https://ebook.gblib.or.kr/elibrary-front/helpDesk/libraryGuide.ink"
+        "https://ebook.gblib.or.kr/elibrary-front/helpDesk/libraryGuide.ink",
+        "https://ebook.gblib.or.kr/elibrary-front/helpDesk/mobileGuide.ink"
       ],
       "checked": false
     },
@@ -144,7 +162,7 @@
     {
       "key": "nowon",
       "name": "노원구립도서관 전자도서관",
-      "eligibility": null,
+      "eligibility": "노원구립도서관 회원(회원 로그인 후 이용).",
       "signup": "도서관에 등록된 아이디·비밀번호로 로그인(아이디·비밀번호 문의는 이용 도서관 담당자).",
       "loan_limit": null,
       "apps": [
@@ -152,6 +170,7 @@
       ],
       "subscription": null,
       "sources": [
+        "https://www.nowonlib.kr/EBookLibrary",
         "https://eb.nowonlib.kr/elibrary-front/helpDesk/mobileGuide.ink",
         "https://eb.nowonlib.kr/elibrary-front/member/memberLogin.ink"
       ],
@@ -197,47 +216,67 @@
       "eligibility": "마포구립도서관 회원증 소지자(정회원).",
       "signup": "마포구립도서관 홈페이지 가입(준회원) 후 신분증 지참 방문해 회원증 발급(정회원). 서울시민은 서울온 앱으로 모바일 회원증 발급 가능.",
       "loan_limit": null,
-      "apps": null,
+      "apps": [
+        "교보문고 전자도서관"
+      ],
       "subscription": null,
       "sources": [
-        "https://mplib.mapo.go.kr/intro/contents/service/elibrary.do"
+        "https://mplib.mapo.go.kr/intro/contents/service/elibrary.do",
+        "https://ebook.mapo.go.kr/elibrary-front/helpDesk/mobileGuide.ink"
       ],
       "checked": false
     },
     {
       "key": "yangcheon",
       "name": "양천구립도서관 전자책도서관",
-      "eligibility": null,
-      "signup": null,
-      "loan_limit": null,
-      "apps": null,
-      "subscription": null,
-      "sources": [],
-      "checked": false
+      "eligibility": "양천구립도서관 회원카드 소지자.",
+      "signup": "양천구 통합도서관 홈페이지 가입·본인 인증 후 신분증 지참해 도서관 방문, 통합도서관 회원카드 발급. 전자책은 도서관에 등록된 아이디·비밀번호로 로그인.",
+      "loan_limit": "소장형 1인 3권, 14일(1권당 1회 7일 연장, 예약자 있으면 불가). 예약 5권. 기간 종료 시 자동 반납, 직접 반납 가능.",
+      "apps": [
+        "교보문고 전자도서관",
+        "북큐브",
+        "우리전자책"
+      ],
+      "subscription": "구독형 전자책 제공: 월 5권(매월 초기화), 14일, 연장·예약 불가, 직접 반납 불가(자동 반납), 동시 대출자 수 제한 없음.",
+      "sources": [
+        "https://lib.yangcheon.or.kr/main/site/guide/ebook.do",
+        "https://lib.yangcheon.or.kr/main/site/member/joinIntro.do",
+        "https://ebook.yangcheon.or.kr/elibrary-front/helpDesk/mobileGuide.ink"
+      ],
+      "checked": true
     },
     {
       "key": "gangseo",
       "name": "강서구전자도서관 전자책도서관",
-      "eligibility": null,
+      "eligibility": "강서구립도서관 회원카드 소지자.",
       "signup": "강서구 통합도서관 홈페이지 ID로 로그인.",
-      "loan_limit": null,
-      "apps": null,
-      "subscription": null,
+      "loan_limit": "소장형 1인 5권, 7일(1권당 1회 7일 연장, 예약자 있으면 불가). 예약 3권. 기간 경과 시 자동 반납, 직접 반납 가능.",
+      "apps": [
+        "YES24 전자도서관",
+        "교보문고 전자도서관"
+      ],
+      "subscription": "구독형 전자책(오디오북 포함) 제공: 월 7권, 14일, 연장 불가, 직접 반납 불가(자동 반납), 예약 없이 바로 대출. 월별 예산 소진 시 해당 월 이용 불가. 모바일은 교보문고 전자도서관 앱.",
       "sources": [
+        "https://lib.gangseo.seoul.kr/Ebook",
+        "https://ebook.gangseo.seoul.kr/info/?mode=2",
         "https://ebook.gangseo.seoul.kr/member/?mode=login"
       ],
-      "checked": false
+      "checked": true
     },
     {
       "key": "guro",
       "name": "구로구청 전자도서관",
-      "eligibility": null,
+      "eligibility": "지혜의등대(구로구 통합도서관) 회원. 가입 대상은 서울시 거주 주민등록자, 구로구 소재 직장인·학생이며 구로구 외 지역 가입자는 전자도서관 이용에 제한을 받을 수 있음.",
       "signup": "지혜의등대(구로구 도서관) 홈페이지 로그인 후 [자료검색]-[전자도서관]으로 이동.",
       "loan_limit": null,
-      "apps": null,
+      "apps": [
+        "교보문고 전자도서관"
+      ],
       "subscription": null,
       "sources": [
-        "https://www.guro.go.kr/www/contents.do?key=2506"
+        "https://www.guro.go.kr/www/contents.do?key=2506",
+        "https://lib.guro.go.kr/#/service/service-guide/join",
+        "https://ebook.guro.go.kr/elibrary-front/helpDesk/mobileGuide.ink"
       ],
       "checked": false
     },
@@ -255,15 +294,21 @@
     {
       "key": "yeongdeungpo",
       "name": "영등포구립도서관 전자책도서관",
-      "eligibility": null,
-      "signup": null,
-      "loan_limit": null,
-      "apps": null,
-      "subscription": "구독형 전자책 서비스 시작 공지가 있음(세부 조건 미확인).",
+      "eligibility": "영등포구립도서관 정회원(회원증 소지자). 가입 대상은 서울시민, 서울 소재 학교·직장 소속 국민, 외국인등록자.",
+      "signup": "영등포구 통합 홈페이지 가입(휴대폰·아이핀 본인인증, 준회원) 후 구립도서관 방문해 정회원 승급·회원카드 발급. 영등포구립도서관 홈페이지(또는 앱) 로그인 후 전자책 페이지 접속.",
+      "loan_limit": "소장형 1인 3권, 5일(1회 3일 연장, 예약자 있으면 불가). 예약 3권. 기간 경과 시 자동 반납, 직접 반납 가능.",
+      "apps": [
+        "교보문고 전자도서관",
+        "YES24 전자도서관",
+        "북큐브"
+      ],
+      "subscription": "구독형 전자책 제공: 월 최대 10권, 14일, 연장 불가, 직접 반납 불가(자동 반납), 예약 없이 바로 대출. 월별 예산 소진 시 해당 월 이용 불가. 교보문고 전자도서관 앱에서 '영등포구립도서관(구독)' 검색.",
       "sources": [
+        "https://www.ydplib.or.kr/intro/menu/11068/contents/40010/contents.do",
+        "https://www.ydplib.or.kr/intro/menu/10042/contents/40003/contents.do",
         "https://www.ydplib.or.kr/intro/20001/bbsPostDetail.do?postIdx=8172"
       ],
-      "checked": false
+      "checked": true
     },
     {
       "key": "dongjak",
@@ -283,33 +328,42 @@
     {
       "key": "gwanak",
       "name": "관악구전자도서관 전자책도서관",
-      "eligibility": null,
-      "signup": null,
-      "loan_limit": null,
-      "apps": null,
+      "eligibility": "관악구통합도서관 회원증 발급회원(정회원).",
+      "signup": "관악구통합도서관 홈페이지 로그인 후 [이용안내/전자도서관/전자책]의 '전자책 바로가기'로 접속.",
+      "loan_limit": "1인 5권, 5일(예약자 없을 때 1회 5일 연장). 예약 3권. 반납예정일 자동 반납, 수시 반납 가능.",
+      "apps": [
+        "예스24도서관"
+      ],
       "subscription": null,
-      "sources": [],
-      "checked": false
+      "sources": [
+        "https://lib.gwanak.go.kr/galib/menu/10018/contents/40008/contents.do",
+        "https://e-lib.gwanak.go.kr/info/?mode=2",
+        "https://e-lib.gwanak.go.kr/info/?mode=3"
+      ],
+      "checked": true
     },
     {
       "key": "seocho",
       "name": "서초구 전자도서관",
-      "eligibility": "서초구도서관 회원. 구독형 전자책은 본인인증을 완료한 회원만 이용 가능.",
-      "signup": null,
-      "loan_limit": null,
-      "apps": null,
-      "subscription": "구독형 전자책 서비스 운영(본인인증 회원 한정).",
+      "eligibility": "서초구립도서관 자료 대출회원. 구독형 전자책은 본인인증을 완료한 회원만 이용 가능.",
+      "signup": "서초구 전자도서관 홈페이지에서 실명인증한 계정으로 로그인 후 이용.",
+      "loan_limit": "소장형 1인 10권, 14일(자료당 1회 7일 연장). 예약 5권. 자동 반납·선반납 모두 가능.",
+      "apps": [
+        "교보문고 디지털도서관"
+      ],
+      "subscription": "구독형 전자책 제공(본인인증 회원 한정): 월 5권(운영 상황에 따라 변경 가능), 14일, 연장·예약 불가, 자동 반납만 가능.",
       "sources": [
         "https://e-book.seocholib.or.kr/info/loanPolicy",
-        "https://ebook.seocholib.or.kr/elibrary-front/helpDesk/libraryGuide.ink"
+        "https://e-book.seocholib.or.kr/info/guide",
+        "https://ebook.seocholib.or.kr/elibrary-front/helpDesk/mobileGuide.ink"
       ],
-      "checked": false
+      "checked": true
     },
     {
       "key": "gangnam",
       "name": "강남구 전자도서관",
-      "eligibility": "강남구민, 강남구 재학·재직자(2019년 구청 안내 기준).",
-      "signup": "강남구 전자도서관 회원가입 신청 및 회원인증 완료 후 이용.",
+      "eligibility": "강남구민, 강남구 소재 학교 재학생, 강남구 소재 직장 재직자.",
+      "signup": "강남구 전자도서관 홈페이지에서 약관 동의·가입연령 선택·본인확인 후 회원정보를 등록해 가입.",
       "loan_limit": "1인 5권, 5일(경과 시 자동 반납). 연장 권당 1회 5일(예약자 없을 때). 예약 1인 5권(책당 10명).",
       "apps": [
         "웅진북센 Ebook"
@@ -317,23 +371,28 @@
       "subscription": null,
       "sources": [
         "https://ebook.gangnam.go.kr/elibinfo/inf_use.asp",
-        "https://ebook.gangnam.go.kr/elibinfo/inf_mobile.asp",
-        "https://www.gangnam.go.kr/board/article/3771/view.do?mid=id01_0501"
+        "https://ebook.gangnam.go.kr/elibmreg/mem_policy.asp",
+        "https://ebook.gangnam.go.kr/elibinfo/inf_mobile.asp"
       ],
       "checked": true
     },
     {
       "key": "songpa",
       "name": "송파구전자도서관",
-      "eligibility": null,
-      "signup": null,
-      "loan_limit": null,
-      "apps": null,
-      "subscription": "구독형 전자책 별도 사이트 '송파구통합도서관(구독)'(splib.dkyobobook.co.kr) 운영(세부 조건 미확인).",
+      "eligibility": "송파구립도서관 정회원(회원증 소지자). 가입 대상은 주민등록상 서울시민·경기도민, 서울·경기 소재 직장인·학생. 대출정지(연체) 중이거나 해외 IP에서는 이용 불가.",
+      "signup": "송파구통합도서관 홈페이지 가입(준회원) 후 모바일 회원증 발급 또는 신분증 지참해 도서관 방문으로 대출회원(정회원) 가입. 홈페이지 로그인 후 전자도서관 페이지에서 이용.",
+      "loan_limit": "소장형 1인 5권, 14일, 연장 불가. 예약 1권. 기간 경과 시 자동 반납, 직접 반납 가능.",
+      "apps": [
+        "교보문고 전자도서관",
+        "YES24"
+      ],
+      "subscription": "구독형 전자책 제공(2025.3.4~예산 소진 시까지): 월 3권, 14일, 연장 불가, 직접 반납 불가(자동 반납), 예약 없이 바로 대출. 월별 예산 소진 시 해당 월 이용 불가. 교보문고 전자도서관 앱에서 '송파구통합도서관(구독)' 검색.",
       "sources": [
+        "https://www.splib.or.kr/intro/menu/10019/contents/40002/contents.do",
+        "https://www.splib.or.kr/intro/menu/10034/contents/40011/contents.do",
         "https://splib.dkyobobook.co.kr/main.ink"
       ],
-      "checked": false
+      "checked": true
     },
     {
       "key": "gangdong",
@@ -375,17 +434,17 @@
       "name": "서울특별시교육청 전자도서관",
       "eligibility": "서울시교육청 도서관·평생학습관 대출회원(정회원): 주민등록상 서울시 거주자, 서울 소재 직장·학교 재직·재학자, 서울 거주 재외동포 국내거소신고자·외국인등록자.",
       "signup": "통합도서관 홈페이지에서 준회원 가입 후 소속 도서관 방문 또는 비대면자격확인인증(서울 주민등록자만)으로 정회원 등록, 통합도서관 ID로 전자도서관 최초 1회 로그인.",
-      "loan_limit": null,
+      "loan_limit": "소장형 전자책 1인 10권, 7일(1회 연장 가능, 예약자 있으면 불가). 예약 5권.",
       "apps": [
         "부커스"
       ],
-      "subscription": "구독형 전자책·오디오북 제공(부커스 앱, 기관 '서울시교육청 도서관' 선택). 연장·예약 불가, 자동 반납. 2023.10 시작 당시 1인 월 5권·14일.",
+      "subscription": "구독형 전자책·오디오북 제공(부커스 앱, 기관 '서울시교육청 도서관' 선택): 1인 월 5권, 14일, 연장·예약 불가, 자동 반납.",
       "sources": [
         "https://e-lib.sen.go.kr/contents/guide",
         "https://e-lib.sen.go.kr/contents/rule",
         "https://e-lib.sen.go.kr/contents/bookInf"
       ],
-      "checked": false
+      "checked": true
     }
   ]
 }
