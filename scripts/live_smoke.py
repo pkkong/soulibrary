@@ -78,6 +78,17 @@ def smoke(base, check_shared=True, check_supporting=False):
         assert_status(base, path)
         print(f"ok {path}")
 
+    # Deployed data files (web/data) must reach production: catalog-backed book pages and guide rules.
+    _, books_body = assert_status(base, "/books")
+    books_body = books_body.decode("utf-8", "replace") if isinstance(books_body, bytes) else books_body
+    if "인기 전자책 0권" in books_body or 'href="/books/' not in books_body:
+        raise AssertionError("/books rendered no catalog books; is web/data shipped with the deploy?")
+    _, guide_body = assert_status(base, "/libraries/jongno")
+    guide_body = guide_body.decode("utf-8", "replace") if isinstance(guide_body, bytes) else guide_body
+    if "누가 쓸 수 있나" not in guide_body:
+        raise AssertionError("/libraries/jongno lost its researched joining rules; is web/data shipped?")
+    print("ok /books and /libraries data")
+
     search_payload, _ = assert_status(base, "/api/live_search?query=python")
     validate_live_search(search_payload)
     print("ok /api/live_search")
