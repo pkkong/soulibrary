@@ -4,7 +4,7 @@ import re
 import json
 import secrets
 import traceback
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 
 from db import get_db, using_postgres
 from flask import Flask, render_template, request, jsonify, send_from_directory, Response, abort, url_for, redirect
@@ -12,7 +12,8 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 from blog_comments import create_blog_comment, get_blog_comments
 from blog_posts import get_blog_categories, get_blog_post, get_blog_posts
 from config import LIBRARIES, PLATFORM_LABELS, LIBRARY_SHORT
-from seo_books import get_seo_book_by_slug, get_seo_books
+from seo_books import catalog_generated_at, get_related_seo_books, get_seo_book_by_slug, get_seo_books, library_guide_key
+from library_guides import get_library_guide, get_library_guides
 from live_search_routes import live_search_bp
 from report_routes import report_bp
 from live_search.service import live_search as run_live_search
@@ -489,17 +490,29 @@ def _seo_book_live_detail_url(book):
 
 def _seo_book_structured_data(book, canonical_url):
     data = {
-        "@context": "https://schema.org",
         "@type": "Book",
         "name": book["title"],
         "url": canonical_url,
         "description": book["summary"],
+        "inLanguage": "ko",
+        "bookFormat": "https://schema.org/EBook",
     }
     if book.get("author"):
         data["author"] = {"@type": "Person", "name": book["author"]}
     if book.get("publisher"):
         data["publisher"] = {"@type": "Organization", "name": book["publisher"]}
-    return data
+    image_url = (book.get("snapshot") or {}).get("image_url")
+    if image_url:
+        data["image"] = image_url
+    breadcrumbs = {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Soulib", "item": _public_url("/")},
+            {"@type": "ListItem", "position": 2, "name": "전자책", "item": _public_url("/books")},
+            {"@type": "ListItem", "position": 3, "name": book["title"], "item": canonical_url},
+        ],
+    }
+    return {"@context": "https://schema.org", "@graph": [data, breadcrumbs]}
 
 
 def _home_structured_data(canonical_url):
@@ -1206,6 +1219,79 @@ def discover_page():
     return redirect(url_for("blog_page"), code=301)
 
 
+def _snapshot_view(seo_book):
+    """Group the verified holding snapshot by district guide for server rendering."""
+    snapshot = seo_book.get("snapshot") or {}
+    guides = {guide["key"]: guide for guide in get_library_guides()}
+    places = {}
+    for lib in snapshot.get("libraries") or []:
+        key = library_guide_key(lib.get("code"))
+        guide = guides.get(key)
+        if not guide:
+            continue
+        place = places.setdefault(
+            key,
+            {"key": key, "area": guide["area"], "kinds": set(), "providers": set()},
+        )
+        place["kinds"].add("구독형" if lib.get("service_type") == "Subscription" else "소장형")
+        if lib.get("provider"):
+            place["providers"].add(lib["provider"])
+    ordered = [guides_key for guides_key in guides if guides_key in places]
+    rows = []
+    for key in ordered:
+        place = places[key]
+        rows.append(
+            {
+                "key": key,
+                "area": place["area"],
+                "kinds": "·".join(sorted(place["kinds"], key=lambda kind: kind != "소장형")),
+            }
+        )
+    return {
+        "places": rows,
+        "count": len(rows),
+        "checked_at": snapshot.get("checked_at") or "",
+        "image_url": snapshot.get("image_url") or "",
+    }
+
+
+@app.route("/books")
+def seo_books_index():
+    books = [book for book in get_seo_books() if book.get("snapshot")]
+    books.sort(key=lambda book: -int((book.get("snapshot") or {}).get("library_count") or 0))
+    per_page = 120
+    total = len(books)
+    pages = max(1, (total + per_page - 1) // per_page)
+    try:
+        page = int(request.args.get("page") or 1)
+    except ValueError:
+        page = 1
+    if page < 1 or page > pages:
+        abort(404)
+    page_books = books[(page - 1) * per_page: page * per_page]
+    canonical_url = _public_url("/books" if page == 1 else f"/books?page={page}")
+    meta_title = "서울 전자도서관에서 빌릴 수 있는 인기 전자책 | Soulib"
+    meta_description = "서울 공공 전자도서관이 실제로 소장한 인기 전자책을 모았습니다. 책마다 보유 도서관과 지금 대출 가능한지 확인할 수 있어요."
+    return render_template(
+        "seo_books_index.html",
+        books=page_books,
+        total=total,
+        page=page,
+        pages=pages,
+        guides=get_library_guides(),
+        checked_at=catalog_generated_at(),
+        show_topbar=False,
+        topbar_desc="",
+        active_tab="home",
+        canonical_url=canonical_url,
+        meta_title=meta_title,
+        meta_description=meta_description,
+        og_title=meta_title,
+        og_description=meta_description,
+        og_url=canonical_url,
+    )
+
+
 @app.route("/books/<slug>")
 def seo_book_page(slug):
     seo_book = get_seo_book_by_slug(slug)
@@ -1213,6 +1299,7 @@ def seo_book_page(slug):
         abort(404)
 
     canonical_url = _public_url(f"/books/{slug}")
+    snapshot_view = _snapshot_view(seo_book)
     target = {
         "title": seo_book["title"],
         "author": seo_book.get("author") or "",
@@ -1220,18 +1307,23 @@ def seo_book_page(slug):
     }
     book = {
         **target,
-        "image_url": "",
+        "image_url": snapshot_view["image_url"],
         "counts": {"kyobo": 0, "yes24": 0, "other": 0, "total": 0},
         "libraries": [],
         "library_groups": [],
         "counts_partial": True,
     }
     detail_hydrate_url = _seo_book_live_detail_url(seo_book)
-    meta_title = f"{seo_book['title']} 전자도서관 검색 - 서울 전자도서관 통합검색"
+    if snapshot_view["count"]:
+        meta_title = f"{seo_book['title']} 전자책 무료 대출 - 서울 전자도서관 {snapshot_view['count']}곳 소장"
+    else:
+        meta_title = f"{seo_book['title']} 전자도서관 검색 - 서울 전자도서관 통합검색"
     return render_template(
         "live_book.html",
         book=book,
         seo_book=seo_book,
+        snapshot_view=snapshot_view,
+        related_books=get_related_seo_books(seo_book),
         error=None,
         detail_hydrate_url=detail_hydrate_url,
         show_topbar=False,
@@ -1243,8 +1335,143 @@ def seo_book_page(slug):
         og_title=meta_title,
         og_description=seo_book["summary"],
         og_url=canonical_url,
+        og_image=snapshot_view["image_url"] or None,
         structured_data=_seo_book_structured_data(seo_book, canonical_url),
     )
+
+
+def _guide_books(guide, limit=12):
+    codes = set(guide["codes"])
+    picked = []
+    for book in get_seo_books():
+        snapshot = book.get("snapshot") or {}
+        if not snapshot.get("image_url"):
+            continue
+        if any(lib.get("code") in codes for lib in snapshot.get("libraries") or []):
+            picked.append(book)
+    picked.sort(key=lambda book: -int((book.get("snapshot") or {}).get("library_count") or 0))
+    return picked[:limit], len(picked)
+
+
+@app.route("/libraries")
+def library_guides_index():
+    canonical_url = _public_url("/libraries")
+    meta_title = "서울 구별 전자도서관 이용 방법 총정리 | Soulib"
+    meta_description = "서울 25개 구와 서울도서관, 서울시교육청 전자도서관의 가입 방법, 이용 자격, 전자책 앱, 바로가기를 한곳에 모았습니다."
+    return render_template(
+        "library_guides.html",
+        guides=get_library_guides(),
+        guide=None,
+        show_topbar=False,
+        topbar_desc="",
+        active_tab="home",
+        canonical_url=canonical_url,
+        meta_title=meta_title,
+        meta_description=meta_description,
+        og_title=meta_title,
+        og_description=meta_description,
+        og_url=canonical_url,
+    )
+
+
+@app.route("/libraries/<key>")
+def library_guide_page(key):
+    guide = get_library_guide(key)
+    if not guide:
+        abort(404)
+    canonical_url = _public_url(f"/libraries/{key}")
+    books, book_total = _guide_books(guide)
+    meta_title = f"{guide['title_name']} 이용 방법 - 가입, 앱, 대출 안내 | Soulib"
+    platforms = "·".join(guide["platforms"]) or "전자책"
+    meta_description = (
+        f"{guide['title_name']}({guide['name']}) 가입과 이용 자격, {platforms} 전자책 읽는 앱, "
+        "바로가기 링크와 이 도서관에 있는 인기 전자책을 정리했습니다."
+    )
+    structured = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Library",
+                "name": guide["name"],
+                "url": guide["homepage_url"],
+                "areaServed": f"서울특별시 {guide['area']}" if guide["key"] not in {"seoul", "sen"} else "서울특별시",
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Soulib", "item": _public_url("/")},
+                    {"@type": "ListItem", "position": 2, "name": "구별 전자도서관", "item": _public_url("/libraries")},
+                    {"@type": "ListItem", "position": 3, "name": guide["title_name"], "item": canonical_url},
+                ],
+            },
+        ],
+    }
+    return render_template(
+        "library_guides.html",
+        guides=get_library_guides(),
+        guide=guide,
+        guide_books=books,
+        guide_book_total=book_total,
+        show_topbar=False,
+        topbar_desc="",
+        active_tab="home",
+        canonical_url=canonical_url,
+        meta_title=meta_title,
+        meta_description=meta_description,
+        og_title=meta_title,
+        og_description=meta_description,
+        og_url=canonical_url,
+        structured_data=structured,
+    )
+
+
+INDEXNOW_KEY = "951c35924634837c86224f55347d2d9d"
+
+
+@app.route(f"/{INDEXNOW_KEY}.txt")
+def indexnow_key_file():
+    return Response(INDEXNOW_KEY, mimetype="text/plain")
+
+
+def _rfc822(date_text):
+    try:
+        parsed = time.strptime(date_text[:10], "%Y-%m-%d")
+    except Exception:
+        parsed = time.gmtime()
+    return time.strftime("%a, %d %b %Y 09:00:00 +0900", parsed)
+
+
+@app.route("/blog/rss.xml")
+@app.route("/rss.xml")
+def blog_rss():
+    from xml.sax.saxutils import escape
+
+    base = _sitemap_base_url()
+    posts = get_blog_posts()[:30]
+    parts = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+        "<channel>",
+        "<title>Soulib 블로그</title>",
+        f"<link>{base}/blog</link>",
+        "<description>서울 공공 전자도서관에서 빌려 읽을 수 있는 책 이야기</description>",
+        "<language>ko</language>",
+        f'<atom:link href="{base}/blog/rss.xml" rel="self" type="application/rss+xml"/>',
+    ]
+    if posts:
+        parts.append(f"<lastBuildDate>{_rfc822(posts[0].get('date') or '')}</lastBuildDate>")
+    for post in posts:
+        url = f"{base}/blog/{post['slug']}"
+        parts.append("<item>")
+        parts.append(f"<title>{escape(post.get('title') or '')}</title>")
+        parts.append(f"<link>{url}</link>")
+        parts.append(f'<guid isPermaLink="true">{url}</guid>')
+        parts.append(f"<pubDate>{_rfc822(post.get('date') or '')}</pubDate>")
+        if post.get("description"):
+            parts.append(f"<description>{escape(post['description'])}</description>")
+        parts.append("</item>")
+    parts.append("</channel></rss>")
+    return Response("\n".join(parts), mimetype="application/rss+xml")
 
 
 @app.route('/my-shelf')
@@ -1340,6 +1567,7 @@ def sitemap_index():
     parts = ['<?xml version="1.0" encoding="UTF-8"?>']
     parts.append('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
     parts.append(f"<sitemap><loc>{base}/sitemap-static.xml</loc><lastmod>{today}</lastmod></sitemap>")
+    parts.append(f"<sitemap><loc>{base}/sitemap-ebooks.xml</loc><lastmod>{today}</lastmod></sitemap>")
     for page in range(1, pages + 1):
         parts.append(
             f"<sitemap><loc>{base}/sitemap-books-{page}.xml</loc><lastmod>{today}</lastmod></sitemap>"
@@ -1357,10 +1585,12 @@ def sitemap_static():
         f"{base}/",
         f"{base}/search",
         f"{base}/blog",
+        f"{base}/books",
+        f"{base}/libraries",
         *(f"{base}{page['path']}" for page in SEO_LANDING_PAGES.values()),
     ]
+    urls.extend(f"{base}/libraries/{guide['key']}" for guide in get_library_guides())
     urls.extend(f"{base}/blog/{post['slug']}" for post in get_blog_posts())
-    urls.extend(f"{base}/books/{book['slug']}" for book in get_seo_books())
     parts = ['<?xml version="1.0" encoding="UTF-8"?>']
     parts.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
     for url in urls:
@@ -1368,6 +1598,19 @@ def sitemap_static():
     parts.append("</urlset>")
     xml = "\n".join(parts)
     return Response(xml, mimetype="application/xml")
+
+
+@app.route("/sitemap-ebooks.xml")
+def sitemap_ebooks():
+    base = _sitemap_base_url()
+    today = time.strftime("%Y-%m-%d")
+    parts = ['<?xml version="1.0" encoding="UTF-8"?>']
+    parts.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
+    for book in get_seo_books():
+        lastmod = (book.get("snapshot") or {}).get("checked_at") or today
+        parts.append(f"<url><loc>{base}/books/{quote(book['slug'])}</loc><lastmod>{lastmod}</lastmod></url>")
+    parts.append("</urlset>")
+    return Response("\n".join(parts), mimetype="application/xml")
 
 
 @app.route("/sitemap-books-<int:page>.xml")

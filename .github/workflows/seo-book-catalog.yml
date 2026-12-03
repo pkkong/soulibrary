@@ -1,0 +1,78 @@
+name: SEO Book Catalog
+
+# Verifies candidate titles against Soulib live search and refreshes
+# web/data/seo_books_catalog.json, which powers /books/<slug> pages.
+# Needs network access, so it only runs here (not in local sandboxes).
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "web/data/seo_book_candidates.tsv"
+      - "scripts/build_seo_book_catalog.py"
+  schedule:
+    # Sundays 03:13 KST: re-check holdings older than 3 weeks, retry rejected titles after 45 days.
+    - cron: "13 18 * * 6"
+  workflow_dispatch:
+    inputs:
+      max:
+        description: "Max titles to check this run"
+        required: false
+        default: "3000"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: seo-book-catalog
+  cancel-in-progress: false
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Verify candidates with live search
+        run: python scripts/build_seo_book_catalog.py --max "${{ inputs.max || '3000' }}" --time-budget 18000
+
+      - name: Smoke test with the new catalog
+        run: python scripts/smoke_test.py
+
+      - name: Commit catalog and trigger deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add web/data/seo_books_catalog.json
+          if git diff --cached --quiet; then
+            echo "Catalog unchanged."
+            exit 0
+          fi
+          git commit -m "Refresh verified SEO book catalog"
+          for attempt in 1 2 3; do
+            git pull --rebase --quiet origin main && git push origin HEAD:main && break
+            sleep 10
+          done
+          before="$(git rev-parse HEAD~1)"
+          # Pushes made with GITHUB_TOKEN don't start other workflows, so start the deploy explicitly.
+          gh workflow run vercel-deploy.yml --ref main -f indexnow_before="$before"

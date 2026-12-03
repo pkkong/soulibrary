@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}{{ meta_title }}{% endblock %}
+{% block body_class %}page-seo-landing page-seo-books{% endblock %}
+
+{% block content %}
+<div class="seo-landing-shell guide-shell">
+    <section class="seo-landing-hero guide-hero" aria-labelledby="books-title">
+        <p class="seo-landing-kicker">서울 공공 전자도서관 소장 확인</p>
+        <h1 id="books-title">무료로 빌려 읽는 인기 전자책</h1>
+        <p class="seo-landing-lead">서울 전자도서관이 실제로 갖고 있는 책만 모았어요. 많은 도서관이 소장한 순서로 보여 주고, 책을 누르면 어느 도서관에서 지금 빌릴 수 있는지 확인할 수 있습니다.{% if checked_at %} ({{ checked_at }} 확인){% endif %}</p>
+        <form class="landing-search seo-landing-search" action="/search" method="get">
+            <label class="sr-only" for="books-query">책 검색</label>
+            <input id="books-query" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="찾는 책이 없다면 제목으로 검색">
+            <button type="submit" aria-label="검색">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+            </button>
+        </form>
+    </section>
+
+    <section class="seo-landing-section" aria-labelledby="books-list-title">
+        <h2 id="books-list-title">인기 전자책 {{ total }}권{% if pages > 1 %} <small>({{ page }}/{{ pages }})</small>{% endif %}</h2>
+        <ul class="seo-book-related-grid books-index-grid">
+            {% for book in books %}
+            <li>
+                <a href="/books/{{ book.slug }}">
+                    <span class="seo-book-related-cover">{% if book.snapshot.image_url %}<img src="{{ book.snapshot.image_url }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}</span>
+                    <span class="seo-book-related-title">{{ book.title }}</span>
+                    <span class="seo-book-related-author">{% if book.author %}{{ book.author }} · {% endif %}{{ book.snapshot.library_count }}곳 소장</span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% if pages > 1 %}
+        <nav class="books-pager" aria-label="페이지">
+            {% for n in range(1, pages + 1) %}
+            {% if n == page %}<span aria-current="page">{{ n }}</span>{% else %}<a href="/books{% if n > 1 %}?page={{ n }}{% endif %}">{{ n }}</a>{% endif %}
+            {% endfor %}
+        </nav>
+        {% endif %}
+    </section>
+
+    <section class="seo-landing-section" aria-labelledby="books-guides-title">
+        <h2 id="books-guides-title">내 지역 전자도서관 이용 방법</h2>
+        <div class="seo-landing-related-links guide-other-links">
+            {% for guide in guides %}
+            <a href="/libraries/{{ guide.key }}">{{ guide.area }}</a>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

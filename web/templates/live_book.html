@@ -95,6 +95,9 @@
                 {% include "partials/live_library_groups.html" %}
             </div>
         </section>
+        {% if seo_book %}
+        {% include "partials/seo_book_extra.html" %}
+        {% endif %}
     </div>
 {% endif %}
 {% endblock %}

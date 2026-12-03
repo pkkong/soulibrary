@@ -366,24 +366,185 @@ def _published_dynamic_books():
     ]
 
 
+CATALOG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "seo_books_catalog.json")
+_CATALOG_CACHE = {"mtime": None, "books": [], "generated_at": ""}
+_CATALOG_LOCK = threading.Lock()
+_EMPTY_CATALOG = []
+
+# Library code -> guide page key (/libraries/<key>). Owned/subscription
+# collections of one district share one guide.
+_GUIDE_KEY_OVERRIDES = {
+    "sen_owned": "sen",
+    "sen_subs": "sen",
+    "seoul": "seoul",
+}
+
+
+def library_guide_key(code):
+    code = (code or "").strip()
+    if not code:
+        return ""
+    if code in _GUIDE_KEY_OVERRIDES:
+        return _GUIDE_KEY_OVERRIDES[code]
+    return re.sub(r"_(owned|subs)$", "", code)
+
+
+def clean_author(value):
+    value = _clean_text(value, 120)
+    value = re.sub(r"\s*(지음|저|글|著|외\s*\d*\s*명?)\s*$", "", value)
+    return value.strip(" ,;/")
+
+
+def _catalog_path():
+    return os.environ.get("SEO_BOOKS_CATALOG_PATH") or CATALOG_PATH
+
+
+def _load_catalog():
+    path = _catalog_path()
+    try:
+        mtime = os.path.getmtime(path)
+    except OSError:
+        return _EMPTY_CATALOG, ""
+    with _CATALOG_LOCK:
+        if _CATALOG_CACHE["mtime"] == (path, mtime):
+            return _CATALOG_CACHE["books"], _CATALOG_CACHE["generated_at"]
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+        except Exception:
+            data = {}
+        books = [book for book in data.get("books") or [] if isinstance(book, dict) and _valid_title(book.get("title"))]
+        _CATALOG_CACHE.update({"mtime": (path, mtime), "books": books, "generated_at": data.get("generated_at") or ""})
+        return books, _CATALOG_CACHE["generated_at"]
+
+
+def _snapshot_from_catalog(entry):
+    libraries = [lib for lib in entry.get("libraries") or [] if isinstance(lib, dict) and lib.get("code")]
+    return {
+        "image_url": entry.get("image_url") or "",
+        "library_count": int(entry.get("library_count") or 0),
+        "counts": entry.get("counts") or {},
+        "libraries": libraries,
+        "checked_at": entry.get("checked_at") or "",
+        "matched_title": entry.get("matched_title") or "",
+    }
+
+
+def _catalog_summary(title, snapshot):
+    count = snapshot.get("library_count") or 0
+    if count:
+        return (
+            f"{title} 전자책은 서울 공공 전자도서관 {count}곳에서 소장하고 있습니다. "
+            "어느 도서관에서 지금 바로 빌릴 수 있는지 실시간으로 확인하세요."
+        )
+    return f"{title} 전자책을 서울 전자도서관에서 검색하고, 보유 도서관과 대출 가능 여부를 실시간으로 확인하세요."
+
+
+_BOOKS_CACHE = {"signature": None, "books": [], "by_slug": {}}
+
+
 def get_seo_books():
+    catalog, _generated = _load_catalog()
+    dynamic = _published_dynamic_books()
+    signature = (id(catalog), len(catalog), len(dynamic))
+    if _BOOKS_CACHE["signature"] == signature and not dynamic:
+        return _BOOKS_CACHE["books"]
+
+    catalog_by_key = {_book_key(entry): entry for entry in catalog}
     books = []
     seen = set()
-    for book in [*STATIC_SEO_BOOKS, *_published_dynamic_books()]:
+    used_slugs = set()
+    for book in [*STATIC_SEO_BOOKS, *dynamic]:
         key = _book_key(book)
         if not key or key in seen:
             continue
         seen.add(key)
+        book = dict(book)
+        entry = catalog_by_key.get(key)
+        if entry:
+            book["snapshot"] = _snapshot_from_catalog(entry)
+            book["summary"] = _catalog_summary(book["title"], book["snapshot"])
+            if not book.get("publisher"):
+                book["publisher"] = entry.get("publisher") or ""
+        used_slugs.add(book["slug"])
         books.append(book)
+    for entry in catalog:
+        key = _book_key(entry)
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        title = _clean_text(entry.get("title"), 160)
+        base_slug = CUSTOM_SLUGS.get(title) or _slugify(title)
+        slug = base_slug
+        suffix = 2
+        while slug in used_slugs:
+            slug = f"{base_slug}-{suffix}"
+            suffix += 1
+        used_slugs.add(slug)
+        book = _book(slug, title, clean_author(entry.get("author")), _clean_text(entry.get("publisher"), 160))
+        book["snapshot"] = _snapshot_from_catalog(entry)
+        book["summary"] = _catalog_summary(title, book["snapshot"])
+        books.append(book)
+
+    if not dynamic:
+        _BOOKS_CACHE.update(
+            {"signature": signature, "books": books, "by_slug": {book["slug"]: book for book in books}}
+        )
     return books
 
 
 def get_seo_book_by_slug(slug):
     slug = (slug or "").strip()
-    for book in get_seo_books():
+    books = get_seo_books()
+    if _BOOKS_CACHE["books"] is books:
+        return _BOOKS_CACHE["by_slug"].get(slug)
+    for book in books:
         if book.get("slug") == slug:
             return book
     return None
+
+
+def get_related_seo_books(book, limit=6):
+    """Same author first, then books held by a similar set of libraries."""
+    if not book:
+        return []
+    books = get_seo_books()
+    author = _match_text(book.get("author"))
+    own_codes = {lib.get("code") for lib in (book.get("snapshot") or {}).get("libraries") or []}
+    related = []
+    if author:
+        related = [
+            other for other in books
+            if other["slug"] != book["slug"] and author and _match_text(other.get("author")) == author
+        ][:limit]
+    if len(related) < limit and own_codes:
+        picked = {other["slug"] for other in related}
+        scored = []
+        for index, other in enumerate(books):
+            if other["slug"] == book["slug"] or other["slug"] in picked:
+                continue
+            snapshot = other.get("snapshot") or {}
+            if not snapshot.get("image_url"):
+                continue
+            codes = {lib.get("code") for lib in snapshot.get("libraries") or []}
+            overlap = len(own_codes & codes)
+            # stable variety: mix overlap with a slug hash so pages don't all link the same books
+            jitter = (hash_slug(book["slug"] + other["slug"]) % 7)
+            scored.append((overlap * 10 + jitter, -index, other))
+        scored.sort(key=lambda row: (row[0], row[1]), reverse=True)
+        related.extend(row[2] for row in scored[: limit - len(related)])
+    return related
+
+
+def hash_slug(value):
+    total = 0
+    for char in value:
+        total = (total * 31 + ord(char)) % 1000003
+    return total
+
+
+def catalog_generated_at():
+    return _load_catalog()[1]
 
 
 def record_search_results(query, payload):

@@ -7,7 +7,16 @@ on:
   pull_request:
     branches:
       - main
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      indexnow_before:
+        description: "Previous commit sha; pages changed since it are sent to IndexNow"
+        required: false
+        default: ""
+      indexnow_all:
+        description: "Send every sitemap URL to IndexNow"
+        required: false
+        default: "false"
   repository_dispatch:
     types:
       - deploy
@@ -108,3 +117,18 @@ jobs:
 
       - name: Run live smoke test
         run: python scripts/live_smoke.py "$PRODUCTION_BASE_URL"
+
+      - name: Notify Naver and Bing (IndexNow)
+        continue-on-error: true
+        env:
+          BEFORE_SHA: ${{ github.event.before || inputs.indexnow_before }}
+          SEND_ALL: ${{ inputs.indexnow_all }}
+        run: |
+          git fetch --quiet --depth=200 origin main || true
+          if [ "$SEND_ALL" = "true" ]; then
+            python scripts/indexnow_submit.py --all
+          elif [ -n "$BEFORE_SHA" ] && git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null; then
+            python scripts/indexnow_submit.py --before "$BEFORE_SHA"
+          else
+            echo "No previous commit to diff against; skipping IndexNow."
+          fi

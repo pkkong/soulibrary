@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}{{ meta_title }}{% endblock %}
+{% block body_class %}page-seo-landing page-library-guide{% endblock %}
+
+{% block content %}
+<div class="seo-landing-shell guide-shell">
+{% if guide %}
+    <nav class="guide-breadcrumb" aria-label="위치"><a href="/">Soulib</a> › <a href="/libraries">구별 전자도서관</a> › <span>{{ guide.area }}</span></nav>
+    <section class="seo-landing-hero guide-hero" aria-labelledby="guide-title">
+        <p class="seo-landing-kicker">{{ guide.name }}</p>
+        <h1 id="guide-title">{{ guide.title_name }} 이용 방법</h1>
+        <p class="seo-landing-lead">
+            {{ guide.title_name }}은 {{ guide.platform_phrase }}
+            {% if guide.has_subscription %}소장형과 구독형으로{% else %}소장형으로{% endif %} 제공합니다.
+            가입 조건과 읽는 앱, 바로가기를 정리했어요.
+        </p>
+        <form class="landing-search seo-landing-search" action="/search" method="get">
+            <label class="sr-only" for="guide-query">{{ guide.area }} 전자도서관에서 검색</label>
+            <input type="hidden" name="libraries" value="{{ guide.codes|join(',') }}">
+            <input id="guide-query" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="{{ guide.area }} 전자도서관에서 책 찾기">
+            <button type="submit" aria-label="검색">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+            </button>
+        </form>
+    </section>
+
+    <section class="seo-landing-section" aria-labelledby="guide-collections-title">
+        <h2 id="guide-collections-title">바로가기</h2>
+        <ul class="guide-collections">
+            {% for row in guide.collections %}
+            <li>
+                <a href="{{ row.homepage_url }}" target="_blank" rel="noopener">
+                    <strong>{{ row.name }}</strong>
+                    <span>{{ row.kind }} · {{ row.platform }}</span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    {% if guide.eligibility or guide.signup or guide.loan_limit or guide.apps %}
+    <section class="seo-landing-section" aria-labelledby="guide-rules-title">
+        <h2 id="guide-rules-title">가입과 이용 규칙</h2>
+        <dl class="guide-rules">
+            {% if guide.eligibility %}<div><dt>누가 쓸 수 있나</dt><dd>{{ guide.eligibility }}</dd></div>{% endif %}
+            {% if guide.signup %}<div><dt>가입·로그인</dt><dd>{{ guide.signup }}</dd></div>{% endif %}
+            {% if guide.loan_limit %}<div><dt>대출 규칙</dt><dd>{{ guide.loan_limit }}</dd></div>{% endif %}
+            {% if guide.apps %}<div><dt>읽는 앱</dt><dd>{{ guide.apps|join(', ') }}</dd></div>{% endif %}
+            {% if guide.subscription_note %}<div><dt>구독형 전자책</dt><dd>{{ guide.subscription_note }}</dd></div>{% endif %}
+        </dl>
+        <p class="guide-source">
+            {% if guide.checked_at %}{{ guide.checked_at }} 기준 공식 안내를 정리했어요. 규정은 바뀔 수 있으니 대출 전 공식 안내를 확인하세요.{% endif %}
+            {% for url in guide.sources %} <a href="{{ url }}" target="_blank" rel="noopener">공식 안내{% if guide.sources|length > 1 %} {{ loop.index }}{% endif %}</a>{% endfor %}
+        </p>
+    </section>
+    {% else %}
+    <section class="seo-landing-section" aria-labelledby="guide-rules-title">
+        <h2 id="guide-rules-title">가입과 이용 규칙</h2>
+        <p class="guide-text">이용 자격과 대출 권수는 <a href="{{ guide.homepage_url }}" target="_blank" rel="noopener">{{ guide.name }} 공식 안내</a>에서 확인할 수 있어요. 보통 도서관 홈페이지 회원으로 가입한 뒤 같은 계정으로 전자도서관에 로그인합니다.</p>
+    </section>
+    {% endif %}
+
+    {% if guide_books %}
+    <section class="seo-landing-section" aria-labelledby="guide-books-title">
+        <h2 id="guide-books-title">{{ guide.area }} 전자도서관에 있는 인기 전자책</h2>
+        <ul class="seo-book-related-grid guide-books">
+            {% for book in guide_books %}
+            <li>
+                <a href="/books/{{ book.slug }}">
+                    <span class="seo-book-related-cover"><img src="{{ book.snapshot.image_url }}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+                    <span class="seo-book-related-title">{{ book.title }}</span>
+                    {% if book.author %}<span class="seo-book-related-author">{{ book.author }}</span>{% endif %}
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+        <p class="guide-source">Soulib이 소장을 확인한 인기 전자책 {{ guide_book_total }}권 중 일부예요. 지금 대출 가능한지는 책을 눌러 확인하세요.</p>
+    </section>
+    {% endif %}
+
+    <section class="seo-landing-section" aria-labelledby="guide-others-title">
+        <h2 id="guide-others-title">다른 지역 전자도서관</h2>
+        <div class="seo-landing-related-links guide-other-links">
+            {% for other in guides if other.key != guide.key %}
+            <a href="/libraries/{{ other.key }}">{{ other.area }}</a>
+            {% endfor %}
+        </div>
+    </section>
+{% else %}
+    <section class="seo-landing-hero guide-hero" aria-labelledby="guide-title">
+        <p class="seo-landing-kicker">서울 공공 전자도서관</p>
+        <h1 id="guide-title">구별 전자도서관 이용 방법</h1>
+        <p class="seo-landing-lead">서울의 구립 전자도서관은 대개 그 구에 살거나 일하거나 다니는 사람이 무료로 쓸 수 있어요. 서울도서관과 서울시교육청 전자도서관은 서울 시민이라면 범위가 더 넓습니다. 내 지역을 골라 가입 방법과 바로가기를 확인하세요.</p>
+    </section>
+    <section class="seo-landing-section" aria-labelledby="guide-list-title">
+        <h2 id="guide-list-title">지역 선택</h2>
+        <ul class="guide-index">
+            {% for item in guides %}
+            <li>
+                <a href="/libraries/{{ item.key }}">
+                    <strong>{{ item.area }}</strong>
+                    <span>{{ item.platforms|join('·') }}{% if item.has_subscription %} · 구독형{% endif %}</span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    <section class="seo-landing-section" aria-labelledby="guide-books-link-title">
+        <h2 id="guide-books-link-title">어디서 빌릴 수 있는지 궁금하다면</h2>
+        <p class="guide-text">책 제목으로 검색하면 서울 전자도서관 전체에서 소장 여부와 대출 가능 상태를 한 번에 볼 수 있어요. <a href="/books">인기 전자책 모아보기</a></p>
+    </section>
+{% endif %}
+</div>
+{% endblock %}

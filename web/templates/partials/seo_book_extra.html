@@ -1,0 +1,54 @@
+{% set sv = snapshot_view or {} %}
+{% if sv.count %}
+<section class="detail-panel seo-book-holdings" aria-labelledby="seo-holdings-title">
+    <div class="detail-inner">
+        <h2 class="detail-section-title" id="seo-holdings-title">서울 전자도서관 {{ sv.count }}곳에 있어요</h2>
+        <p class="seo-book-text">
+            <strong>{{ seo_book.title }}</strong>{% if seo_book.author %}({{ seo_book.author }}){% endif %} 전자책은
+            {% for place in sv.places[:3] %}{{ place.area }}{% if not loop.last %}·{% endif %}{% endfor %}{% if sv.count > 3 %} 등 {{ sv.count }}곳{% endif %}의
+            공공 전자도서관이 소장하고 있습니다. 회원이라면 무료로 빌려 읽을 수 있고, 어느 곳에서 지금 바로 빌릴 수 있는지는 위 목록에서 실시간으로 확인됩니다.
+        </p>
+        <ul class="seo-book-places">
+            {% for place in sv.places %}
+            <li><a href="/libraries/{{ place.key }}"><span>{{ place.area }}</span><small>{{ place.kinds }}</small></a></li>
+            {% endfor %}
+        </ul>
+        {% if sv.checked_at %}<p class="seo-book-note">{{ sv.checked_at }} 소장 확인 · 이름을 누르면 그 도서관 가입·이용 방법을 볼 수 있어요</p>{% endif %}
+    </div>
+</section>
+{% endif %}
+
+<section class="detail-panel seo-book-howto" aria-labelledby="seo-howto-title">
+    <div class="detail-inner">
+        <h2 class="detail-section-title" id="seo-howto-title">전자책으로 빌려 읽는 법</h2>
+        <ol class="seo-book-steps">
+            <li><strong>이용할 수 있는 도서관 찾기</strong><span>대부분의 구립 전자도서관은 그 구에 살거나 일하거나 다니는 사람이 쓸 수 있어요. 서울도서관과 서울시교육청 전자도서관은 이용 범위가 더 넓습니다.</span></li>
+            <li><strong>도서관 회원으로 로그인</strong><span>도서관 홈페이지에 가입한 계정으로 전자도서관에 로그인합니다. <a href="/libraries">구별 가입 방법 보기</a></span></li>
+            <li><strong>대출하고 앱에서 읽기</strong><span>위 목록에서 ‘대출가능’인 도서관을 눌러 대출한 뒤, 도서관이 안내하는 전자책 앱(교보·YES24 등)으로 읽으면 됩니다. 모두 대출 중이면 예약을 걸어 두세요.</span></li>
+        </ol>
+    </div>
+</section>
+
+{% if related_books %}
+<section class="detail-panel seo-book-related" aria-labelledby="seo-related-title">
+    <div class="detail-inner">
+        <h2 class="detail-section-title" id="seo-related-title">함께 빌려 볼 만한 전자책</h2>
+        <ul class="seo-book-related-grid">
+            {% for other in related_books %}
+            <li>
+                <a href="/books/{{ other.slug }}">
+                    <span class="seo-book-related-cover">{% if other.snapshot and other.snapshot.image_url %}<img src="{{ other.snapshot.image_url }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}</span>
+                    <span class="seo-book-related-title">{{ other.title }}</span>
+                    {% if other.author %}<span class="seo-book-related-author">{{ other.author }}</span>{% endif %}
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+        <p class="seo-book-note"><a href="/books">서울 전자도서관 인기 전자책 전체 보기</a></p>
+    </div>
+</section>
+{% endif %}
+
+<nav class="seo-book-breadcrumb" aria-label="위치">
+    <a href="/">Soulib</a> › <a href="/books">전자책</a> › <span>{{ seo_book.title }}</span>
+</nav>

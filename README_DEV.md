@@ -237,6 +237,10 @@ Repository secret: GSC_SERVICE_ACCOUNT_JSON 또는 GSC_OAUTH_TOKEN_JSON
 
 OAuth token이 만료되거나 refresh에 실패하면 `SEO Growth`는 스크립트의 기본 `dry-run` fallback에 맡깁니다. 이 상태에서는 Search Console 원시 지표 기반 issue/초안 job은 건너뛰며, 실제 지표 자동화를 안정적으로 복구하려면 만료될 수 있는 `GSC_OAUTH_TOKEN_JSON`보다 `GSC_SERVICE_ACCOUNT_JSON` 전환을 우선합니다.
 
+### 검색 유입 페이지
+
+책 페이지(`/books`, `/books/<slug>`), 구별 전자도서관 안내(`/libraries`, `/libraries/<key>`), IndexNow 알림, 블로그 RSS(`/blog/rss.xml`)의 데이터 위치·공개 조건·자동화(`SEO Book Catalog` 워크플로, 배포 후 IndexNow 단계)는 [docs/seo_search_inflow.md](docs/seo_search_inflow.md)를 따릅니다. 책 카탈로그(`web/data/seo_books_catalog.json`)는 실검색이 필요해 GitHub Actions만 갱신하고, 사람은 후보 TSV만 고칩니다.
+
 ## 배포
 
 `main`에 push 또는 merge되면 GitHub Actions가 먼저 smoke test를 실행합니다. smoke test가 통과하면 Vercel CLI가 production 배포를 실행하고, `https://www.soulib.kr` 기준 live smoke test를 다시 실행합니다.

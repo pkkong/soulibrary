@@ -1089,6 +1089,52 @@ def main():
     if "/api/live_book_detail?" not in seo_page.get_data(as_text=True):
         raise AssertionError("SEO book page did not include async detail hydration")
 
+    catalog_tmp = ROOT_DIR / "web" / "data" / "_tmp_smoke_catalog.json"
+    catalog_tmp.write_text(json.dumps({
+        "version": 1,
+        "generated_at": "2026-12-03",
+        "books": [
+            {
+                "title": "프로젝트 헤일메리", "author": "앤디 위어", "publisher": "알에이치코리아(RHK)",
+                "image_url": "https://image.example.com/hail.jpg", "library_count": 2,
+                "libraries": [
+                    {"code": "gangnam", "short": "강남", "service_type": "Owned", "provider": "교보문고"},
+                    {"code": "gangdong_subs", "short": "강동", "service_type": "Subscription", "provider": "교보문고"},
+                ],
+                "checked_at": "2026-12-03",
+            },
+            {
+                "title": "스모크 카탈로그 전용 책", "author": "테스터", "publisher": "테스트",
+                "image_url": "https://image.example.com/smoke.jpg", "library_count": 2,
+                "libraries": [
+                    {"code": "gangnam", "short": "강남", "service_type": "Owned", "provider": "교보문고"},
+                    {"code": "mapo", "short": "마포", "service_type": "Owned", "provider": "교보문고"},
+                ],
+                "checked_at": "2026-12-03",
+            },
+        ],
+    }, ensure_ascii=False), encoding="utf-8")
+    previous_catalog = os.environ.get("SEO_BOOKS_CATALOG_PATH")
+    os.environ["SEO_BOOKS_CATALOG_PATH"] = str(catalog_tmp)
+    try:
+        snap_page = assert_response(client, "/books/project-hail-mary").get_data(as_text=True)
+        for marker in ("서울 전자도서관 2곳에 있어요", 'href="/libraries/gangnam"', 'href="/libraries/gangdong"',
+                       'property="og:image"', "BreadcrumbList", "전자책으로 빌려 읽는 법"):
+            if marker not in snap_page:
+                raise AssertionError(f"SEO book page with snapshot missing {marker}")
+        catalog_only = assert_response(client, "/books/스모크-카탈로그-전용-책").get_data(as_text=True)
+        if "서울 전자도서관 2곳에 있어요" not in catalog_only:
+            raise AssertionError("catalog-only SEO book page did not render holdings")
+        guide_with_books = assert_response(client, "/libraries/gangnam").get_data(as_text=True)
+        if "/books/project-hail-mary" not in guide_with_books:
+            raise AssertionError("library guide page did not list books held there")
+    finally:
+        if previous_catalog is None:
+            os.environ.pop("SEO_BOOKS_CATALOG_PATH", None)
+        else:
+            os.environ["SEO_BOOKS_CATALOG_PATH"] = previous_catalog
+        catalog_tmp.unlink(missing_ok=True)
+
     original_seo_env = {
         "SEO_AUTO_CAPTURE": os.environ.get("SEO_AUTO_CAPTURE"),
         "SEO_DYNAMIC_BOOKS": os.environ.get("SEO_DYNAMIC_BOOKS"),
@@ -1271,6 +1317,38 @@ def main():
             raise AssertionError(f"static sitemap did not include {path}")
     if "/reports" in static_sitemap_body:
         raise AssertionError("static sitemap should not include /reports")
+    for path in ("/libraries", "/libraries/gangnam", "/libraries/sen", "/books"):
+        if path not in static_sitemap_body:
+            raise AssertionError(f"static sitemap did not include {path}")
+    if "/sitemap-ebooks.xml" not in sitemap_body:
+        raise AssertionError("sitemap index did not include the e-book page sitemap")
+    ebooks_sitemap = assert_response(client, "/sitemap-ebooks.xml").get_data(as_text=True)
+    if "/books/project-hail-mary" not in ebooks_sitemap:
+        raise AssertionError("e-book sitemap did not include static SEO book pages")
+
+    guides_index = assert_response(client, "/libraries").get_data(as_text=True)
+    if guides_index.count('href="/libraries/') < 27:
+        raise AssertionError("library guide index should link all 25 districts plus Seoul Library and SEN")
+    guide_page = assert_response(client, "/libraries/gangnam").get_data(as_text=True)
+    for marker in ('name="libraries" value="gangnam"', "ebook.gangnam.go.kr", "BreadcrumbList", "다른 지역 전자도서관"):
+        if marker not in guide_page:
+            raise AssertionError(f"library guide page missing {marker}")
+    assert_response(client, "/libraries/not-a-district", expected_status=404)
+
+    books_index = assert_response(client, "/books").get_data(as_text=True)
+    if "무료로 빌려 읽는 인기 전자책" not in books_index:
+        raise AssertionError("/books index did not render")
+
+    rss = assert_response(client, "/blog/rss.xml")
+    rss_body = rss.get_data(as_text=True)
+    if "application/rss+xml" not in rss.headers.get("Content-Type", "") or "<item>" not in rss_body:
+        raise AssertionError("blog RSS feed did not render items")
+    if 'type="application/rss+xml"' not in assert_response(client, "/blog").get_data(as_text=True):
+        raise AssertionError("pages should advertise the blog RSS feed")
+
+    indexnow = assert_response(client, f"/{app_search.INDEXNOW_KEY}.txt")
+    if indexnow.get_data(as_text=True).strip() != app_search.INDEXNOW_KEY:
+        raise AssertionError("IndexNow key file did not return the key")
 
     legacy_book = assert_response(client, "/book/1", expected_status=301)
     if not legacy_book.headers.get("Location", "").endswith("/search"):
