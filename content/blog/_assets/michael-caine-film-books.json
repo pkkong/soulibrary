@@ -1,0 +1,45 @@
+{
+  "post": "content/blog/michael-caine-film-books.md",
+  "hero": "web/static/img/blog/recommendations/michael-caine-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "왕이 되려던 사나이",
+      "file": "web/static/img/blog/book-covers/man-who-would-be-king.jpg",
+      "urls": [
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/030/480D251226030/L480D251226030.jpg"
+      ]
+    },
+    {
+      "title": "독수리는 날개치며 내렸다",
+      "file": "web/static/img/blog/book-covers/eagle-has-landed.jpg",
+      "urls": [
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/691/4808949701691/L4808949701691.jpg"
+      ]
+    },
+    {
+      "title": "조용한 미국인",
+      "file": "web/static/img/blog/book-covers/quiet-american.jpg",
+      "urls": [
+        "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4808946720367/L4808946720367.jpg"
+      ]
+    },
+    {
+      "title": "사람의 아이들",
+      "file": "web/static/img/blog/book-covers/children-of-men.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/71047253/L",
+        "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4801189015504/L4801189015504.jpg",
+        "https://image.yes24.com/goods/71047253/M"
+      ]
+    },
+    {
+      "title": "인터스텔라의 과학",
+      "file": "web/static/img/blog/book-covers/science-of-interstellar.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/15790686/L",
+        "https://image.yes24.com/goods/15790686/M",
+        "https://ebook.gangnam.go.kr/images/bookimg/YES24/M_272545.jpg"
+      ]
+    }
+  ]
+}
