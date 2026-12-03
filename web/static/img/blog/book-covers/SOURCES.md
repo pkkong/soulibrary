@@ -76,6 +76,5 @@ Local files in this directory are used to compose Soulib blog recommendation her
 | `astronomer-no-stars.jpg` | `https://image.yes24.com/goods/101327793/L` |
 | `man-who-would-be-king.jpg` | `https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/030/480D251226030/L480D251226030.jpg` |
 | `eagle-has-landed.jpg` | `https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/691/4808949701691/L4808949701691.jpg` |
-| `quiet-american.jpg` | `https://ebook.seocholib.or.kr/upload/20553/content/ebook/4808946720367/L4808946720367.jpg` |
 | `children-of-men.jpg` | `https://image.yes24.com/goods/71047253/L` |
 | `science-of-interstellar.jpg` | `https://image.yes24.com/goods/15790686/L` |
