@@ -4,7 +4,7 @@ import re
 import json
 import secrets
 import traceback
-from urllib.parse import quote, urlencode
+from urllib.parse import quote, unquote_to_bytes, urlencode
 
 from db import get_db, using_postgres
 from flask import Flask, render_template, request, jsonify, send_from_directory, Response, abort, url_for, redirect
@@ -26,6 +26,34 @@ from status_api_routes import (
 
 app = Flask(__name__)
 app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
+
+
+class _NormalizePathInfo:
+    """Make PATH_INFO follow the WSGI convention (raw UTF-8 bytes as latin-1 text).
+
+    Some serverless runtimes pass non-ASCII paths still percent-encoded or already
+    decoded to Unicode; either way Korean slugs like /books/소년이-온다 404 without this.
+    """
+
+    def __init__(self, wsgi_app):
+        self.wsgi_app = wsgi_app
+
+    def __call__(self, environ, start_response):
+        path = environ.get("PATH_INFO") or ""
+        try:
+            if any(ord(char) > 255 for char in path):
+                environ["PATH_INFO"] = path.encode("utf-8").decode("latin-1")
+            elif "%" in path:
+                raw = unquote_to_bytes(path)
+                if any(byte > 127 for byte in raw):
+                    raw.decode("utf-8")
+                    environ["PATH_INFO"] = raw.decode("latin-1")
+        except (UnicodeError, ValueError):
+            pass
+        return self.wsgi_app(environ, start_response)
+
+
+app.wsgi_app = _NormalizePathInfo(app.wsgi_app)
 app.register_blueprint(status_api_bp)
 app.register_blueprint(live_search_bp)
 app.register_blueprint(report_bp)

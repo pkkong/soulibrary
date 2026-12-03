@@ -1123,6 +1123,11 @@ def main():
             if marker not in snap_page:
                 raise AssertionError(f"SEO book page with snapshot missing {marker}")
         catalog_only = assert_response(client, "/books/스모크-카탈로그-전용-책").get_data(as_text=True)
+        from urllib.parse import quote as _quote
+        for raw_path in ("/books/" + _quote("스모크-카탈로그-전용-책"), "/books/스모크-카탈로그-전용-책"):
+            encoded = client.get("/", environ_overrides={"PATH_INFO": raw_path})
+            if encoded.status_code != 200 or "서울 전자도서관 2곳에 있어요" not in encoded.get_data(as_text=True):
+                raise AssertionError(f"Korean SEO book slug failed for runtime PATH_INFO form {raw_path!r}")
         if "서울 전자도서관 2곳에 있어요" not in catalog_only:
             raise AssertionError("catalog-only SEO book page did not render holdings")
         guide_with_books = assert_response(client, "/libraries/gangnam").get_data(as_text=True)
