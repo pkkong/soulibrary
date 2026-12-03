@@ -59,6 +59,7 @@
 - 키: `web/app_search.py`의 `INDEXNOW_KEY`, 키 파일은 앱이 `/<key>.txt`로 서빙. 키는 공개값이다(프로토콜상 비밀 아님).
 - `vercel-deploy.yml` 배포 후 `scripts/indexnow_submit.py`가 바뀐 공개 URL만 `searchadvisor.naver.com/indexnow`와 `api.indexnow.org/indexnow`에 POST한다.
   - 블로그 글 추가·수정 → `/blog/<slug>`, `/blog`
+  - 책 소개 글 추가·수정(`content/books/<slug>.md`) → `/books/<slug>`
   - 카탈로그 변경 → 새 책 또는 소장 지역 수가 바뀐 책 `/books/<slug>`, `/books`
   - 안내 데이터 변경 → `/libraries/*`
 - 전체 재제출: 배포 워크플로 수동 실행 시 `indexnow_all=true`, 또는 `web/data/indexnow_full_resubmit.txt` 내용(날짜)을 바꿔 push. 같은 URL을 이유 없이 반복 제출하지 않는다.

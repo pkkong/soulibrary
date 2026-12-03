@@ -7,6 +7,7 @@ Runs after a production deploy in GitHub Actions.
 
 Changed pages are worked out from the git diff:
   content/blog/<slug>.md          -> /blog/<slug> (+ /blog)
+  content/books/<slug>.md         -> /books/<slug> (book write-up added or edited)
   web/data/seo_books_catalog.json -> /books/<slug> for new books or changed holdings (+ /books)
   web/data/library_guides_research.json, web/library_guides.py -> /libraries/*
   web/data/indexnow_full_resubmit.txt changed -> every URL in the live sitemaps
@@ -49,7 +50,7 @@ def _key():
 
 
 def _git(*args):
-    return subprocess.run(["git", *args], cwd=ROOT_DIR, capture_output=True, text=True, check=False).stdout
+    return subprocess.run(["git", "-c", "core.quotepath=false", *args], cwd=ROOT_DIR, capture_output=True, text=True, check=False).stdout
 
 
 def _fetch(url):
@@ -77,6 +78,9 @@ def _changed_urls(before):
         match = re.fullmatch(r"content/blog/([^/_][^/]*)\.md", path)
         if match and (ROOT_DIR / path).exists():
             urls.extend([f"{BASE}/blog/{quote(match.group(1))}", f"{BASE}/blog"])
+        match = re.fullmatch(r"content/books/([^/_][^/]*)\.md", path)
+        if match and (ROOT_DIR / path).exists():
+            urls.append(f"{BASE}/books/{quote(match.group(1))}")
     if any(path in {"web/data/library_guides_research.json", "web/library_guides.py"} for path in changed):
         from library_guides import get_library_guides
 
