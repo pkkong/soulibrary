@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% if seo_book %}
-{% set page_title = seo_book.title ~ " 전자도서관 검색 - 서울 전자도서관 통합검색" %}
+{% set page_title = meta_title or (seo_book.title ~ " 전자도서관 검색 - 서울 전자도서관 통합검색") %}
 {% elif book %}
 {% set page_title = book.title ~ " - Soulib" %}
 {% else %}
