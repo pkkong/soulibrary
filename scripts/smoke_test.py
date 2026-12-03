@@ -1124,9 +1124,18 @@ def main():
                 raise AssertionError(f"SEO book page with snapshot missing {marker}")
         catalog_only = assert_response(client, "/books/스모크-카탈로그-전용-책").get_data(as_text=True)
         from urllib.parse import quote as _quote
+        from werkzeug.test import EnvironBuilder as _EnvironBuilder
+
         for raw_path in ("/books/" + _quote("스모크-카탈로그-전용-책"), "/books/스모크-카탈로그-전용-책"):
-            encoded = client.get("/", environ_overrides={"PATH_INFO": raw_path})
-            if encoded.status_code != 200 or "서울 전자도서관 2곳에 있어요" not in encoded.get_data(as_text=True):
+            environ = _EnvironBuilder(path="/").get_environ()
+            environ["PATH_INFO"] = raw_path
+            captured = {}
+
+            def _start_response(status, headers, exc_info=None):
+                captured["status"] = status
+
+            body = b"".join(app.wsgi_app(environ, _start_response)).decode("utf-8", "replace")
+            if not captured.get("status", "").startswith("200") or "서울 전자도서관 2곳에 있어요" not in body:
                 raise AssertionError(f"Korean SEO book slug failed for runtime PATH_INFO form {raw_path!r}")
         if "서울 전자도서관 2곳에 있어요" not in catalog_only:
             raise AssertionError("catalog-only SEO book page did not render holdings")
