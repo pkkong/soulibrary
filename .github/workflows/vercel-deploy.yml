@@ -52,6 +52,9 @@ jobs:
       - name: Run blog quality check
         run: python scripts/blog_quality_check.py
 
+      - name: Check book page write-ups
+        run: python scripts/book_story_check.py
+
       - name: Run smoke test
         run: python scripts/smoke_test.py
 

@@ -6622,3 +6622,4 @@ body.page-blog {
 .book-story-body a::after { content: "↗"; font-size: 0.72em; margin-left: 1px; color: #0071e3; vertical-align: super; }
 .book-story-meta { margin: 2px 0 0; color: #8e8e93; font-size: 12px; }
 .seo-book-related .detail-section-title { margin: 2px 0 10px; }
+.seo-book-related .seo-book-related-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 10px; }
