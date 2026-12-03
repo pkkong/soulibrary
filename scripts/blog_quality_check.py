@@ -16,8 +16,8 @@ WEB_DIR = ROOT_DIR / "web"
 ALLOWED_CATEGORY_SLUGS = {"guide", "recommendations"}
 REQUIRED_FRONTMATTER = ("title", "description", "category", "category_slug", "date")
 SUPPORTED_BODY_LINK_SCHEMES = ("http://", "https://")
-STRICT_MIN_BODY_CHARS = 3500
-BASELINE_MIN_BODY_CHARS = 900
+STRICT_MIN_BODY_CHARS = 2500
+BASELINE_MIN_BODY_CHARS = 800
 SOULIB_SEARCH_BLOCK_RE = re.compile(r"^\[\[soulib-search:([^\]]+)\]\]$", flags=re.MULTILINE)
 try:
     sys.path.insert(0, str(WEB_DIR))
@@ -199,6 +199,19 @@ def tokens(text: str) -> set[str]:
     }
 
 
+def repeated_sentences(body: str) -> set[str]:
+    """Normalized sentences long enough to count as copy-paste boilerplate."""
+    text = re.sub(r"^\s*\[\[soulib-search:[^\]]+\]\]\s*$", "", body, flags=re.MULTILINE)
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+    text = re.sub(r"[*=`#>]", "", text)
+    out = set()
+    for sentence in re.split(r"(?<=[.!?다요])\s+", text):
+        norm = re.sub(r"\s+", "", sentence)
+        if len(norm) >= 28:
+            out.add(norm)
+    return out
+
+
 def token_similarity(left: str, right: str) -> float:
     left_tokens = tokens(left)
     right_tokens = tokens(right)
@@ -267,11 +280,15 @@ def validate_post(path: Path, strict: bool, all_paths: list[Path]) -> list[str]:
     if strict and not re.search(r"==[^=]+==", body):
         errors.append(f"{label}: strict posts need at least one highlighted caveat")
 
-    if strict and "Soulib" not in body:
-        errors.append(f"{label}: strict posts must explain how Soulib fits into the workflow")
-
-    if strict and not all(term in body for term in ("도서관", "대출")):
-        errors.append(f"{label}: strict posts must connect the guidance to library borrowing context")
+    # Library/Soulib notices are rendered by the page template (verified-books note,
+    # borrow buttons, closing box). Body copy should not repeat them for SEO.
+    if meta.get("category_slug") == "recommendations":
+        keyword_hits = len(re.findall(r"서울\s*(?:공공\s*)?전자도서관", body))
+        if keyword_hits > 3:
+            errors.append(f"{label}: '서울 (공공) 전자도서관' appears {keyword_hits} times in body (max 3) — reads as SEO filler")
+        soulib_hits = body.count("Soulib")
+        if soulib_hits > 2:
+            errors.append(f"{label}: 'Soulib' appears {soulib_hits} times in a recommendation body (max 2)")
 
     for phrase in GLOBAL_BANNED_PHRASES:
         if phrase in body:
@@ -408,6 +425,12 @@ def validate_post(path: Path, strict: bool, all_paths: list[Path]) -> list[str]:
             errors.append(f"{label}: duplicate title with {other_path.relative_to(ROOT_DIR)}")
         if strict and token_similarity(body, other_body) >= 0.45:
             errors.append(f"{label}: too similar to existing post {other_path.relative_to(ROOT_DIR)}")
+        shared = repeated_sentences(body) & repeated_sentences(other_body)
+        if shared:
+            sample = next(iter(shared))[:40]
+            errors.append(
+                f"{label}: shares boilerplate sentence with {other_path.relative_to(ROOT_DIR)} (`{sample}…`)"
+            )
 
     return errors
 

@@ -25,6 +25,7 @@
             <a href="#{{ book.anchor }}" title="{{ book.title }}"><img src="{{ book.cover }}" alt="{{ book.title }}" loading="eager"{% if loop.first %} data-tint-src{% endif %}></a>
             {% endfor %}
         </nav>
+        <p class="blog-verified-note">소개한 책 {{ post.books|length }}권, 서울 공공 전자도서관 보유 확인{% if post.date_label %} · {{ post.date_label }} 기준{% endif %}</p>
         {% if post.image %}
         <figure class="blog-post-cover is-cover-set is-replaced" hidden>
             <img src="{{ post.image }}?v=20260527c" alt="{{ post.image_alt }}" loading="lazy">

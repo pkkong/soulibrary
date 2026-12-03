@@ -6565,3 +6565,12 @@ body.page-blog {
 .page-blog .blog-book-section > h2::before { font-weight: 600; letter-spacing: 0.06em; }
 .page-blog .blog-body p > mark.blog-highlight:first-child { font-size: 19px; font-weight: 650; }
 .page-blog .blog-related-list .blog-card strong { font-weight: 600; }
+
+.page-blog .blog-verified-note {
+    margin: 22px 0 0;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 12.5px;
+    font-weight: var(--fw-ui);
+    text-align: center;
+    letter-spacing: 0;
+}
