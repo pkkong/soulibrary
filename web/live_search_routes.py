@@ -5,7 +5,7 @@ import os
 import re
 import time
 import traceback
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 
 from flask import Blueprint, jsonify, render_template, request
 
@@ -492,6 +492,21 @@ def api_live_book_detail():
         return jsonify({"error": "실시간 상세 조회 중 오류가 발생했습니다."}), 502
 
 
+def _seo_page_meta(title, author):
+    """If this book has a /books page, point search engines at it (canonical). Never raises."""
+    try:
+        from seo_books import find_seo_book
+
+        book = find_seo_book(title, author)
+        if not book:
+            return {}
+        base = (os.environ.get("PUBLIC_BASE_URL") or os.environ.get("SITEMAP_BASE_URL") or request.url_root).rstrip("/")
+        return {"canonical_url": f"{base}/books/{quote(book['slug'])}"}
+    except Exception as exc:  # the search detail page must render even if this lookup breaks
+        print(f"[live_book seo meta skipped] {exc}")
+        return {}
+
+
 @live_search_bp.route("/live_book")
 def live_book_page():
     cache_key = (request.args.get("key") or "").strip()
@@ -514,6 +529,7 @@ def live_book_page():
             show_topbar=False,
             topbar_desc="",
             active_tab="search",
+            **_seo_page_meta(cached_book.get("title") or target["title"], cached_book.get("author") or target["author"]),
         )
 
     if not target["title"]:
@@ -536,4 +552,5 @@ def live_book_page():
         show_topbar=False,
         topbar_desc="",
         active_tab="search",
+        **_seo_page_meta(target["title"], target["author"]),
     )

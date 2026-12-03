@@ -1362,6 +1362,26 @@ def main():
             raise AssertionError(f"library guide page missing {marker}")
     assert_response(client, "/libraries/not-a-district", expected_status=404)
 
+    # Search detail pages for books that have a /books page point search engines there,
+    # and must still render normally if that lookup fails.
+    detail_with_page = assert_response(client, "/live_book?title=" + quote("프로젝트 헤일메리") + "&author=" + quote("앤디 위어")).get_data(as_text=True)
+    if 'rel="canonical" href="http://localhost/books/project-hail-mary"' not in detail_with_page:
+        raise AssertionError("search detail page should declare the /books page as canonical")
+    detail_without_page = assert_response(client, "/live_book?title=" + quote("존재하지 않는 테스트 책")).get_data(as_text=True)
+    if 'rel="canonical"' in detail_without_page:
+        raise AssertionError("search detail page without a /books page should not declare a canonical")
+    import seo_books as _seo_books_module
+
+    _original_find = _seo_books_module.find_seo_book
+    _seo_books_module.find_seo_book = lambda *args, **kwargs: (_ for _ in ()).throw(RuntimeError("boom"))
+    try:
+        assert_response(client, "/live_book?title=" + quote("프로젝트 헤일메리"))
+        blog_ok = assert_response(client, "/blog/sf-ebook-starter-recommendations").get_data(as_text=True)
+        if "blog-search-card" not in blog_ok:
+            raise AssertionError("blog cards must still render when the book-page lookup fails")
+    finally:
+        _seo_books_module.find_seo_book = _original_find
+
     books_index = assert_response(client, "/books").get_data(as_text=True)
     if "무료로 빌려 읽는 인기 전자책" not in books_index:
         raise AssertionError("/books index did not render")

@@ -1346,8 +1346,12 @@ def seo_book_page(slug):
     }
     detail_hydrate_url = _seo_book_live_detail_url(seo_book)
     book_story = get_book_story(slug)
-    book_posts, blog_related = _blog_links_for_book(seo_book)
-    related_books = _related_for_book(seo_book, blog_related)
+    try:
+        book_posts, blog_related = _blog_links_for_book(seo_book)
+        related_books = _related_for_book(seo_book, blog_related)
+    except Exception as exc:  # extras only; the page and live library list must still render
+        print(f"[seo book extras skipped] {exc}")
+        book_posts, blog_related, related_books = [], [], []
     meta_description = seo_book["summary"]
     if book_story:
         first = re.sub(r"\s+", " ", book_story["text"]).strip()
