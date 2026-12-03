@@ -103791,6 +103791,53 @@
    "checked_at": "2026-12-03"
   },
   {
+   "title": "사람의 아이들",
+   "author": "P. D. 제임스",
+   "publisher": "아작(디자인콤마)",
+   "matched_title": "사람의 아이들",
+   "image_url": "https://image.yes24.com/goods/71047253/M",
+   "library_count": 5,
+   "counts": {
+    "kyobo": 2,
+    "yes24": 2,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "gangdong_owned",
+     "short": "강동",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "jongno",
+     "short": "종로",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "jungnang",
+     "short": "중랑",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 92,
+   "checked_at": "2026-12-04"
+  },
+  {
    "title": "삼국지",
    "author": "나관중",
    "publisher": "일송북",
@@ -106598,6 +106645,47 @@
    "checked_at": "2026-12-03"
   },
   {
+   "title": "독수리는 날개치며 내렸다",
+   "author": "잭 히긴스",
+   "publisher": "동서문화사",
+   "matched_title": "독수리는 날개치며 내렸다",
+   "image_url": "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/691/4808949701691/L4808949701691.jpg",
+   "library_count": 4,
+   "counts": {
+    "kyobo": 4,
+    "yes24": 0,
+    "other": 0
+   },
+   "libraries": [
+    {
+     "code": "gangdong_subs",
+     "short": "강동",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seodaemun_subs",
+     "short": "서대문",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "songpa_subs",
+     "short": "송파",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "yangcheon_subs",
+     "short": "양천",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 92,
+   "checked_at": "2026-12-04"
+  },
+  {
    "title": "돈키호테",
    "author": "미겔 데 세르반테스",
    "publisher": "예원미디어",
@@ -108037,6 +108125,47 @@
    ],
    "score": 77,
    "checked_at": "2026-12-03"
+  },
+  {
+   "title": "왕이 되려던 사나이",
+   "author": "러디어드 키플링",
+   "publisher": "에셀나무",
+   "matched_title": "왕이 되려던 사나이",
+   "image_url": "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/030/480D251226030/L480D251226030.jpg",
+   "library_count": 4,
+   "counts": {
+    "kyobo": 4,
+    "yes24": 0,
+    "other": 0
+   },
+   "libraries": [
+    {
+     "code": "gangdong_subs",
+     "short": "강동",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seodaemun_subs",
+     "short": "서대문",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "songpa_subs",
+     "short": "송파",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "yangcheon_subs",
+     "short": "양천",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 92,
+   "checked_at": "2026-12-04"
   },
   {
    "title": "우리들의 행복한 시간",
@@ -113279,6 +113408,35 @@
    ],
    "score": 64,
    "checked_at": "2026-12-03"
+  },
+  {
+   "title": "인터스텔라의 과학",
+   "author": "킵 손",
+   "publisher": "까치(까치글방)",
+   "matched_title": "인터스텔라의 과학",
+   "image_url": "https://image.yes24.com/goods/15790686/M",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 1,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "gangseo",
+     "short": "강서",
+     "service_type": "Owned",
+     "provider": "YES24"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-04"
   },
   {
    "title": "작은 것들의 신",
@@ -119467,7 +119625,15 @@
    "checked_at": "2026-12-03",
    "score": -1,
    "reason": "no_result"
+  },
+  {
+   "title": "조용한 미국인",
+   "author": "그레이엄 그린",
+   "checked_at": "2026-12-04",
+   "score": 14,
+   "reason": "low_score",
+   "rule": 2
   }
  ],
- "generated_at": "2026-12-03"
+ "generated_at": "2026-12-04"
 }
