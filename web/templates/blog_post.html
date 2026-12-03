@@ -1,13 +1,14 @@
 {% extends "base.html" %}
 
 {% block title %}{{ post.title }} - Soulib 블로그{% endblock %}
+{% block head %}{% include "partials/blog_fonts.html" %}{% endblock %}
 {% block body_class %}page-blog{% endblock %}
 
 {% block content %}
-<article class="app-shell blog-shell blog-post">
+<article class="app-shell blog-shell blog-post" data-tint-target>
     {% include "partials/blog_nav.html" %}
 
-    <header class="blog-post-head blog-post-hero{% if post.image and post.category_slug == 'recommendations' %} has-cover-set{% endif %}" data-tint-target>
+    <header class="blog-post-head blog-post-hero{% if post.books|selectattr("cover")|list|length >= 2 %} has-fan{% endif %}">
         <div class="blog-post-hero-copy">
             <a class="blog-back" href="/blog">글 목록</a>
             <p class="blog-card-meta blog-post-meta">
@@ -18,29 +19,25 @@
             <h1>{{ post.title }}</h1>
             {% if post.description %}<p class="blog-post-dek">{{ post.description }}</p>{% endif %}
         </div>
+        {% set covers = post.books|selectattr("cover")|list %}
+        {% if covers|length >= 2 %}
+        <nav class="blog-cover-fan" aria-label="이 글에서 소개하는 책 {{ post.books|length }}권" data-count="{{ [covers|length, 6]|min }}">
+            {% for book in covers[:6] %}
+            <a href="#{{ book.anchor }}" title="{{ book.title }}"><img src="{{ book.cover }}" alt="{{ book.title }}" loading="eager"{% if loop.first %} data-tint-src{% endif %}></a>
+            {% endfor %}
+        </nav>
         {% if post.image %}
+        <figure class="blog-post-cover is-cover-set is-replaced" hidden>
+            <img src="{{ post.image }}?v=20260527c" alt="{{ post.image_alt }}" loading="lazy">
+        </figure>
+        {% endif %}
+        {% elif post.image %}
         <figure class="blog-post-cover{% if post.image_is_external %} is-external{% endif %}{% if post.category_slug == 'recommendations' %} is-cover-set{% endif %}">
             <img src="{{ post.image }}{% if not post.image_is_external %}?v=20260527c{% endif %}" alt="{{ post.image_alt }}" loading="eager"{% if not post.image_is_external %} data-tint-src{% endif %}>
         </figure>
         {% endif %}
     </header>
 
-    {% if post.books|length >= 2 %}
-    <nav class="blog-book-strip" aria-labelledby="blog-book-strip-title">
-        <h2 id="blog-book-strip-title">이 글에서 소개하는 책 <span>{{ post.books|length }}권</span></h2>
-        <ol>
-            {% for book in post.books %}
-            <li>
-                <a href="#{{ book.anchor }}">
-                    <span class="blog-book-strip-cover">{% if book.cover %}<img src="{{ book.cover }}" alt="" loading="lazy">{% endif %}</span>
-                    <strong>{{ book.title }}</strong>
-                    <small>{{ book.author }}</small>
-                </a>
-            </li>
-            {% endfor %}
-        </ol>
-    </nav>
-    {% endif %}
 
     <div class="blog-body">
         {{ post.html|safe }}
@@ -48,7 +45,7 @@
 
     {% if post.books %}
     <aside class="blog-post-cta">
-        <strong>마음에 드는 책이 있었나요?</strong>
+        <strong>읽고 싶은 책이 생겼다면</strong>
         <p>서울 공공 전자도서관 어디에 있는지, 지금 빌릴 수 있는지 한 번에 볼 수 있어요.</p>
         <a href="/search">다른 책 찾아보기</a>
     </aside>

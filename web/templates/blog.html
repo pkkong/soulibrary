@@ -2,6 +2,7 @@
 
 {% block title %}Soulib 블로그 - 서울시 전자도서 통합검색{% endblock %}
 {% block body_class %}page-blog{% endblock %}
+{% block head %}{% include "partials/blog_fonts.html" %}{% endblock %}
 
 {% block content %}
 <div class="app-shell blog-shell blog-home">
@@ -45,25 +46,28 @@
         <div class="blog-list blog-grid" aria-label="블로그 글 목록">
             {% for post in posts %}
             {% set featured = loop.first and not active_category_info and not blog_query %}
-            <a class="blog-card{% if post.image %} has-thumb{% endif %}{% if featured %} is-feature{% endif %}{% if post.category_slug != 'recommendations' %} is-guide{% endif %}" href="/blog/{{ post.slug }}"{% if featured %} data-tint-target{% endif %}>
-                {% if post.image %}
-                <span class="blog-card-thumb{% if post.category_slug == 'recommendations' %} is-cover-set{% endif %}">
-                    <img src="{{ post.image }}{% if not post.image_is_external %}?v=20260527c{% endif %}" alt="" loading="{% if loop.index <= 3 %}eager{% else %}lazy{% endif %}"{% if featured and not post.image_is_external %} data-tint-src{% endif %}>
+            {% set covers = post.books|selectattr("cover")|list %}
+            {% set use_covers = covers|length >= 2 %}
+            <a class="blog-card{% if featured %} is-feature{% endif %}{% if use_covers %} has-covers{% elif post.image %} has-thumb{% endif %}{% if post.category_slug != 'recommendations' %} is-guide{% endif %}" href="/blog/{{ post.slug }}"{% if featured %} data-tint-target{% endif %}>
+                {% if use_covers %}
+                <span class="blog-card-thumb blog-cover-stack" data-count="{{ [covers|length, 5 if featured else 3]|min }}">
+                    {% for book in covers[:(5 if featured else 3)] %}
+                    <img src="{{ book.cover }}" alt="" loading="{% if loop.index0 < 3 and featured %}eager{% else %}lazy{% endif %}"{% if featured and loop.first %} data-tint-src{% endif %}>
+                    {% endfor %}
+                </span>
+                {% elif post.image %}
+                <span class="blog-card-thumb">
+                    <img src="{{ post.image }}{% if not post.image_is_external %}?v=20260527c{% endif %}" alt="" loading="lazy">
                 </span>
                 {% endif %}
                 <span class="blog-card-copy">
                     <span class="blog-card-meta">
                         <span class="blog-card-category">{{ post.category }}</span>
                         {% if post.date_label %}<time datetime="{{ post.date }}">{{ post.date_label }}</time>{% endif %}
+                        {% if post.books %}<span>책 {{ post.books|length }}권</span>{% endif %}
                     </span>
                     <strong>{{ post.title }}</strong>
                     {% if post.description %}<small>{{ post.description }}</small>{% endif %}
-                    {% if post.books %}
-                    <span class="blog-card-books" aria-label="소개하는 책 {{ post.books|length }}권">
-                        {% for book in post.books[:4] %}{% if book.cover %}<img src="{{ book.cover }}" alt="" loading="lazy">{% endif %}{% endfor %}
-                        <em>책 {{ post.books|length }}권</em>
-                    </span>
-                    {% endif %}
                 </span>
             </a>
             {% else %}
