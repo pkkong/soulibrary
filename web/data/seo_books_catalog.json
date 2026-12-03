@@ -98759,6 +98759,59 @@
    "checked_at": "2026-12-03"
   },
   {
+   "title": "도덕의 계보",
+   "author": "프리드리히 니체",
+   "publisher": "테마여행신문 TTN Theme Travel News Korea",
+   "matched_title": "영어고전977 프리드리히 니체의 도덕의 계보 1887(English Classics977 The Genealogy of Morals by Friedrich Wilhelm Nietzsche)",
+   "image_url": "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/730/480D230123730/L480D230123730.jpg",
+   "library_count": 6,
+   "counts": {
+    "kyobo": 4,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangdong_subs",
+     "short": "강동",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "gangbuk_subs",
+     "short": "강북",
+     "service_type": "Subscription",
+     "provider": "부커스"
+    },
+    {
+     "code": "seodaemun_subs",
+     "short": "서대문",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "sen_subs",
+     "short": "서울교육청",
+     "service_type": "Subscription",
+     "provider": "서울시교육청"
+    },
+    {
+     "code": "songpa_subs",
+     "short": "송파",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "yangcheon_subs",
+     "short": "양천",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 67,
+   "checked_at": "2026-12-03"
+  },
+  {
    "title": "도시의 흉년",
    "author": "박완서",
    "publisher": "세계사",
@@ -100140,6 +100193,59 @@
     }
    ],
    "score": 92,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "안티크리스트",
+   "author": "프리드리히 니체",
+   "publisher": "테마여행신문 TTN Theme Travel News Korea",
+   "matched_title": "영어고전980 프리드리히 니체의 안티크리스트(적그리스도) 1895(English Classics980 The Antichrist by Friedrich Wilhelm Nietzsche)",
+   "image_url": "https://files.bookers.life/cover/VUNQMDAwMDAwMDAzMQ==/20240110/m_9791168058132.jpg",
+   "library_count": 6,
+   "counts": {
+    "kyobo": 4,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangdong_subs",
+     "short": "강동",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "gangbuk_subs",
+     "short": "강북",
+     "service_type": "Subscription",
+     "provider": "부커스"
+    },
+    {
+     "code": "seodaemun_subs",
+     "short": "서대문",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "sen_subs",
+     "short": "서울교육청",
+     "service_type": "Subscription",
+     "provider": "서울시교육청"
+    },
+    {
+     "code": "songpa_subs",
+     "short": "송파",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "yangcheon_subs",
+     "short": "양천",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 67,
    "checked_at": "2026-12-03"
   },
   {
@@ -103591,6 +103697,53 @@
    "checked_at": "2026-12-03"
   },
   {
+   "title": "비곗덩어리",
+   "author": "기 드 모파상",
+   "publisher": "유페이퍼",
+   "matched_title": "비곗덩어리 (Boule de suif) - 고품격 시청각 프랑스어판",
+   "image_url": "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/877/4801189735877/L4801189735877.jpg",
+   "library_count": 5,
+   "counts": {
+    "kyobo": 4,
+    "yes24": 1,
+    "other": 0
+   },
+   "libraries": [
+    {
+     "code": "jongno",
+     "short": "종로",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "gangdong_subs",
+     "short": "강동",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seodaemun_subs",
+     "short": "서대문",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "songpa_subs",
+     "short": "송파",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "yangcheon_subs",
+     "short": "양천",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 67,
+   "checked_at": "2026-12-03"
+  },
+  {
    "title": "빙점",
    "author": "미우라 아야코",
    "publisher": "북아띠",
@@ -105436,6 +105589,53 @@
    "checked_at": "2026-12-03"
   },
   {
+   "title": "해는 또다시 떠오른다",
+   "author": "어니스트 헤밍웨이",
+   "publisher": "동서문화사",
+   "matched_title": "노인과 바다 / 무기여 잘 있거라 / 킬리만자로의 눈 / 해는 또다시 떠오른다",
+   "image_url": "https://elib.seoul.go.kr/Resources/images/ECO/Msize/PRD000162213M.JPG",
+   "library_count": 5,
+   "counts": {
+    "kyobo": 4,
+    "yes24": 0,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "seoul",
+     "short": "서울도서관",
+     "service_type": "Owned",
+     "provider": "OD"
+    },
+    {
+     "code": "gangdong_subs",
+     "short": "강동",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seodaemun_subs",
+     "short": "서대문",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "songpa_subs",
+     "short": "송파",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "yangcheon_subs",
+     "short": "양천",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 67,
+   "checked_at": "2026-12-03"
+  },
+  {
    "title": "행복",
    "author": "법륜",
    "publisher": "정토출판",
@@ -107054,6 +107254,47 @@
    "checked_at": "2026-12-03"
   },
   {
+   "title": "부활",
+   "author": "레프 톨스토이",
+   "publisher": "작가와",
+   "matched_title": "부활 1",
+   "image_url": "https://files.bookers.life/cover/VUNQMDAwMDAwMDM0OA==/20251204/m_9791142150395.jpg",
+   "library_count": 4,
+   "counts": {
+    "kyobo": 2,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "yongsan",
+     "short": "용산",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "junggu",
+     "short": "중구",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "gangbuk_subs",
+     "short": "강북",
+     "service_type": "Subscription",
+     "provider": "부커스"
+    },
+    {
+     "code": "sen_subs",
+     "short": "서울교육청",
+     "service_type": "Subscription",
+     "provider": "서울시교육청"
+    }
+   ],
+   "score": 67,
+   "checked_at": "2026-12-03"
+  },
+  {
    "title": "불량한 자전거 여행",
    "author": "김남중",
    "publisher": "창비",
@@ -107256,6 +107497,47 @@
     }
    ],
    "score": 77,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "생쥐와 인간",
+   "author": "존 스타인벡",
+   "publisher": "동서문화사",
+   "matched_title": "분노의 포도 / 생쥐와 인간",
+   "image_url": "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/582/4808949715582/L4808949715582.jpg",
+   "library_count": 4,
+   "counts": {
+    "kyobo": 4,
+    "yes24": 0,
+    "other": 0
+   },
+   "libraries": [
+    {
+     "code": "gangdong_subs",
+     "short": "강동",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seodaemun_subs",
+     "short": "서대문",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "songpa_subs",
+     "short": "송파",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "yangcheon_subs",
+     "short": "양천",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 67,
    "checked_at": "2026-12-03"
   },
   {
@@ -108993,6 +109275,41 @@
    "checked_at": "2026-12-03"
   },
   {
+   "title": "가난한 사랑 노래",
+   "author": "신경림",
+   "publisher": "실천문학사",
+   "matched_title": "가난한 사랑노래",
+   "image_url": "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4808939205185/L4808939205185.jpg",
+   "library_count": 3,
+   "counts": {
+    "kyobo": 2,
+    "yes24": 0,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "북레일"
+    },
+    {
+     "code": "mapo",
+     "short": "마포",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 92,
+   "checked_at": "2026-12-03"
+  },
+  {
    "title": "갈리아 전기",
    "author": "율리우스 카이사르",
    "publisher": "느낌이있는책",
@@ -110154,6 +110471,41 @@
    "checked_at": "2026-12-03"
   },
   {
+   "title": "소금",
+   "author": "박범신",
+   "publisher": "한겨레출판사",
+   "matched_title": "소금",
+   "image_url": "https://image.yes24.com/goods/8847311/M",
+   "library_count": 3,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 1,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "gangdong_owned",
+     "short": "강동",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "geumcheon",
+     "short": "금천",
+     "service_type": "Owned",
+     "provider": "북큐브"
+    },
+    {
+     "code": "dobong",
+     "short": "도봉",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 92,
+   "checked_at": "2026-12-03"
+  },
+  {
    "title": "소나기",
    "author": "황순원",
    "publisher": "디지털교보문고",
@@ -110965,6 +111317,41 @@
    "checked_at": "2026-12-03"
   },
   {
+   "title": "진이, 지니",
+   "author": "정유정",
+   "publisher": "은행나무",
+   "matched_title": "진이, 지니",
+   "image_url": "https://elib.seoul.go.kr/Resources/images/ECO/Msize/PRD000128776M.jpg",
+   "library_count": 3,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 0,
+    "other": 3
+   },
+   "libraries": [
+    {
+     "code": "seoul",
+     "short": "서울도서관",
+     "service_type": "Owned",
+     "provider": "OD"
+    },
+    {
+     "code": "gangbuk_subs",
+     "short": "강북",
+     "service_type": "Subscription",
+     "provider": "부커스"
+    },
+    {
+     "code": "sen_subs",
+     "short": "서울교육청",
+     "service_type": "Subscription",
+     "provider": "서울시교육청"
+    }
+   ],
+   "score": 92,
+   "checked_at": "2026-12-03"
+  },
+  {
    "title": "집착",
    "author": "아니 에르노",
    "publisher": "문학동네",
@@ -111426,6 +111813,499 @@
    "checked_at": "2026-12-03"
   },
   {
+   "title": "가짜 팔로 하는 포옹",
+   "author": "김중혁",
+   "publisher": "문학동네",
+   "matched_title": "가짜 팔로 하는 포옹",
+   "image_url": "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4808954637107/L4808954637107.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 0,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "웅진북센"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "경애의 마음",
+   "author": "김금희",
+   "publisher": "창비(주)",
+   "matched_title": "경애의 마음",
+   "image_url": "https://e-lib.sen.go.kr:8095/upload/20785/content/ebook/480KB8936434311/L480KB8936434311.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 0,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "sen_owned",
+     "short": "서울교육청",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "jungnang",
+     "short": "중랑",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "계속해보겠습니다",
+   "author": "황정은",
+   "publisher": "창비",
+   "matched_title": "계속해보겠습니다",
+   "image_url": "https://e-lib.sen.go.kr/OPENS/ECO/cover/PRD000104297M.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 0,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "dongdaemun",
+     "short": "동대문",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "sen_owned",
+     "short": "서울교육청",
+     "service_type": "Owned",
+     "provider": "ECO"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "공터에서",
+   "author": "김훈",
+   "publisher": "해냄",
+   "matched_title": "공터에서",
+   "image_url": "https://files.bookers.life/cover/VUNQMDAwMDAwMDQ4OA==/20250328/m_9788965747970.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangbuk_subs",
+     "short": "강북",
+     "service_type": "Subscription",
+     "provider": "부커스"
+    },
+    {
+     "code": "sen_subs",
+     "short": "서울교육청",
+     "service_type": "Subscription",
+     "provider": "서울시교육청"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "괭이부리말 아이들",
+   "author": "김중미",
+   "publisher": "창비",
+   "matched_title": "괭이부리말 아이들",
+   "image_url": "https://e-lib.sen.go.kr:8095/upload/20785/content/ebook/480KB8936401160/L480KB8936401160.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 0,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "dongdaemun",
+     "short": "동대문",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "sen_owned",
+     "short": "서울교육청",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "구해줘",
+   "author": "기욤 뮈소",
+   "publisher": "밝은세상",
+   "matched_title": "구해줘",
+   "image_url": "https://e-lib.sen.go.kr:8095/upload/20785/content/ebook/480KB8984370753/L480KB8984370753.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 0,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "guro",
+     "short": "구로",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "sen_owned",
+     "short": "서울교육청",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "그 후의 삶",
+   "author": "압둘라자크 구르나",
+   "publisher": "문학동네",
+   "matched_title": "그후의 삶",
+   "image_url": "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4808954686594/L4808954686594.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 2,
+    "yes24": 0,
+    "other": 0
+   },
+   "libraries": [
+    {
+     "code": "guro",
+     "short": "구로",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "그래스호퍼",
+   "author": "이사카 고타로",
+   "publisher": "알에이치코리아",
+   "matched_title": "그래스호퍼",
+   "image_url": "https://e-book.l4d.or.kr/upload/20244/content/ebook/4808925564678/L4808925564678.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 2,
+    "yes24": 0,
+    "other": 0
+   },
+   "libraries": [
+    {
+     "code": "dongdaemun",
+     "short": "동대문",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "꺼삐딴 리",
+   "author": "전광용",
+   "publisher": "디지털교보문고",
+   "matched_title": "꺼삐딴 리",
+   "image_url": "https://ebook.guro.go.kr/upload/20491/content/audio/4500004800003/L4500004800003.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 0,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "웅진북센"
+    },
+    {
+     "code": "guro",
+     "short": "구로",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "나니아 연대기",
+   "author": "C.S. 루이스",
+   "publisher": "시공주니어",
+   "matched_title": "나니아 연대기",
+   "image_url": "https://e-lib.sen.go.kr/OPENS/YES24/cover/L_1383923.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "sen_owned",
+     "short": "서울교육청",
+     "service_type": "Owned",
+     "provider": "YES24"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "나인",
+   "author": "천선란",
+   "publisher": "창비",
+   "matched_title": "나인",
+   "image_url": "https://e-lib.sen.go.kr:8095/upload/20785/content/ebook/480KB8936438609/L480KB8936438609.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 0,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "dongdaemun",
+     "short": "동대문",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "sen_owned",
+     "short": "서울교육청",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "내가 사랑하는 사람",
+   "author": "정호승",
+   "publisher": "열림원",
+   "matched_title": "내가 사랑하는 사람",
+   "image_url": "https://ebook.mapo.go.kr/upload/20874/content/ebook/4808970636030/L4808970636030.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 2,
+    "yes24": 0,
+    "other": 0
+   },
+   "libraries": [
+    {
+     "code": "mapo",
+     "short": "마포",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "내가 읽은 김초엽의 우리가 빛의 속도로 갈 수 없다면",
+   "author": "윤지한",
+   "publisher": "작가와",
+   "matched_title": "내가 읽은 김초엽의 우리가 빛의 속도로 갈 수 없다면",
+   "image_url": "https://files.bookers.life/cover/VUNQMDAwMDAwMDM0OA==/20251223/m_9791142151903.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangbuk_subs",
+     "short": "강북",
+     "service_type": "Subscription",
+     "provider": "부커스"
+    },
+    {
+     "code": "sen_subs",
+     "short": "서울교육청",
+     "service_type": "Subscription",
+     "provider": "서울시교육청"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "너만 모르는 엔딩",
+   "author": "최영희",
+   "publisher": "사계절",
+   "matched_title": "너만 모르는 엔딩",
+   "image_url": "https://files.bookers.life/cover/VUNQMDAwMDAwMDY2Ng==/20260715/m_9791160949858.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangbuk_subs",
+     "short": "강북",
+     "service_type": "Subscription",
+     "provider": "부커스"
+    },
+    {
+     "code": "sen_subs",
+     "short": "서울교육청",
+     "service_type": "Subscription",
+     "provider": "서울시교육청"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "높고 푸른 사다리",
+   "author": "공지영",
+   "publisher": "해냄",
+   "matched_title": "높고 푸른 사다리",
+   "image_url": "https://files.bookers.life/cover/VUNQMDAwMDAwMDQ4OA==/20260909/m_9788965748861.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangbuk_subs",
+     "short": "강북",
+     "service_type": "Subscription",
+     "provider": "부커스"
+    },
+    {
+     "code": "sen_subs",
+     "short": "서울교육청",
+     "service_type": "Subscription",
+     "provider": "서울시교육청"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "눈뜬 자들의 도시",
+   "author": "주제 사라마구",
+   "publisher": "해냄",
+   "matched_title": "눈뜬 자들의 도시",
+   "image_url": "https://files.bookers.life/cover/VUNQMDAwMDAwMDQ4OA==/20250328/m_9788965749080.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangbuk_subs",
+     "short": "강북",
+     "service_type": "Subscription",
+     "provider": "부커스"
+    },
+    {
+     "code": "sen_subs",
+     "short": "서울교육청",
+     "service_type": "Subscription",
+     "provider": "서울시교육청"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "달까지 가자",
+   "author": "장류진",
+   "publisher": "창비",
+   "matched_title": "달까지 가자",
+   "image_url": "https://e-lib.sen.go.kr:8095/upload/20785/content/ebook/480KB8936434496/L480KB8936434496.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 0,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "dongdaemun",
+     "short": "동대문",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "sen_owned",
+     "short": "서울교육청",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
    "title": "델 문도",
    "author": "최상희",
    "publisher": "사계절",
@@ -111458,6 +112338,267 @@
     }
    ],
    "score": 92,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "도시와 개들",
+   "author": "마리오 바르가스 요사",
+   "publisher": "문학동네",
+   "matched_title": "도시와 개들",
+   "image_url": "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4808954682350/L4808954682350.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 0,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "교보전자책"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "도쿄 타워",
+   "author": "에쿠니 가오리",
+   "publisher": "소담출판사",
+   "matched_title": "도쿄 타워",
+   "image_url": "https://image.yes24.com/goods/113752070/M",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 1,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "jongno",
+     "short": "종로",
+     "service_type": "Owned",
+     "provider": "YES24"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "돈으로 살 수 없는 것들",
+   "author": "마이클 샌델",
+   "publisher": "와이즈베리",
+   "matched_title": "돈으로 살 수 없는 것들",
+   "image_url": "https://image.yes24.com/goods/8930681/M",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 1,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "웅진북센"
+    },
+    {
+     "code": "gangdong_owned",
+     "short": "강동",
+     "service_type": "Owned",
+     "provider": "YES24"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "뜨거운 피",
+   "author": "김언수",
+   "publisher": "문학동네",
+   "matched_title": "뜨거운 피",
+   "image_url": "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4808954642040/L4808954642040.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 0,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "웅진북센"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "매일 읽겠습니다",
+   "author": "황보름",
+   "publisher": "어떤책",
+   "matched_title": "매일 읽겠습니다",
+   "image_url": "https://files.bookers.life/cover/VUNQMDAwMDAwMDMwNw==/20230204/m_9791196261207.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangbuk_subs",
+     "short": "강북",
+     "service_type": "Subscription",
+     "provider": "부커스"
+    },
+    {
+     "code": "sen_subs",
+     "short": "서울교육청",
+     "service_type": "Subscription",
+     "provider": "서울시교육청"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "먼바다",
+   "author": "공지영",
+   "publisher": "해냄출판사",
+   "matched_title": "먼 바다",
+   "image_url": "https://files.bookers.life/cover/VUNQMDAwMDAwMDQ4OA==/20241113/m_9788965749035.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangbuk_subs",
+     "short": "강북",
+     "service_type": "Subscription",
+     "provider": "부커스"
+    },
+    {
+     "code": "sen_subs",
+     "short": "서울교육청",
+     "service_type": "Subscription",
+     "provider": "서울시교육청"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "멀쩡한 이유정",
+   "author": "유은실",
+   "publisher": "푸른숲",
+   "matched_title": "멀쩡한 이유정",
+   "image_url": "https://e-book.l4d.or.kr/upload/20244/content/ebook/4808971846278/L4808971846278.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 2,
+    "yes24": 0,
+    "other": 0
+   },
+   "libraries": [
+    {
+     "code": "dobong",
+     "short": "도봉",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "dongdaemun",
+     "short": "동대문",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "못 참는 아이 욱하는 부모",
+   "author": "오은영",
+   "publisher": "코리아닷컴",
+   "matched_title": "못 참는 아이 욱하는 부모",
+   "image_url": "https://files.bookers.life/cover/VUNQMDAwMDAwMDQyOA==/20240415/m_9788997396726.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangbuk_subs",
+     "short": "강북",
+     "service_type": "Subscription",
+     "provider": "부커스"
+    },
+    {
+     "code": "sen_subs",
+     "short": "서울교육청",
+     "service_type": "Subscription",
+     "provider": "서울시교육청"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "문재인의 운명",
+   "author": "문재인",
+   "publisher": "가교",
+   "matched_title": "문재인의 운명",
+   "image_url": "https://epbook.eplib.or.kr/res/OPMS/img/9788977771888.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "웅진북센"
+    },
+    {
+     "code": "eunpyeong",
+     "short": "은평",
+     "service_type": "Owned",
+     "provider": "OPMS"
+    }
+   ],
+   "score": 64,
    "checked_at": "2026-12-03"
   },
   {
@@ -111496,6 +112637,441 @@
    "checked_at": "2026-12-03"
   },
   {
+   "title": "사랑이 한 일",
+   "author": "이승우",
+   "publisher": "문학동네",
+   "matched_title": "사랑이 한 일",
+   "image_url": "https://image.yes24.com/goods/96042308/M",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 1,
+    "other": 0
+   },
+   "libraries": [
+    {
+     "code": "gangseo",
+     "short": "강서",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "사랑하기 때문에",
+   "author": "기욤 뮈소",
+   "publisher": "밝은세상",
+   "matched_title": "사랑하기 때문에",
+   "image_url": "https://e-lib.sen.go.kr:8095/upload/20785/content/ebook/480KB8984370869/L480KB8984370869.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 0,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "guro",
+     "short": "구로",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "sen_owned",
+     "short": "서울교육청",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "사일런트 페이션트",
+   "author": "알렉스 마이클리디스",
+   "publisher": "해냄출판사",
+   "matched_title": "사일런트 페이션트",
+   "image_url": "https://files.bookers.life/cover/VUNQMDAwMDAwMDQ4OA==/20250108/m_9788965748885.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangbuk_subs",
+     "short": "강북",
+     "service_type": "Subscription",
+     "provider": "부커스"
+    },
+    {
+     "code": "sen_subs",
+     "short": "서울교육청",
+     "service_type": "Subscription",
+     "provider": "서울시교육청"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "서편제",
+   "author": "이청준",
+   "publisher": "디지털교보문고",
+   "matched_title": "서편제",
+   "image_url": "https://ebook.guro.go.kr/upload/20491/content/audio/4500005010005/L4500005010005.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 0,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "웅진북센"
+    },
+    {
+     "code": "guro",
+     "short": "구로",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "선의 법칙",
+   "author": "편혜영",
+   "publisher": "문학동네",
+   "matched_title": "선의 법칙",
+   "image_url": "https://ebook.gangnam.go.kr/images/bookimg/submain/B978/B9788954636940.gif",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "웅진북센"
+    },
+    {
+     "code": "geumcheon",
+     "short": "금천",
+     "service_type": "Owned",
+     "provider": "북큐브"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "소피의 세계",
+   "author": "요슈타인 가아더",
+   "publisher": "현암사",
+   "matched_title": "소피의 세계",
+   "image_url": "https://files.bookers.life/cover/VUNQMDAwMDAwMDQ4Mw==/20260514/m_9788932318561.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangbuk_subs",
+     "short": "강북",
+     "service_type": "Subscription",
+     "provider": "부커스"
+    },
+    {
+     "code": "sen_subs",
+     "short": "서울교육청",
+     "service_type": "Subscription",
+     "provider": "서울시교육청"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "수상한 도서관",
+   "author": "박현숙",
+   "publisher": "북멘토",
+   "matched_title": "수상한 도서관",
+   "image_url": "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/956/4808963192956/L4808963192956.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 0,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "sen_owned",
+     "short": "서울교육청",
+     "service_type": "Owned",
+     "provider": "웅진OPMS"
+    },
+    {
+     "code": "seodaemun_subs",
+     "short": "서대문",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "수상한 아파트",
+   "author": "박현숙",
+   "publisher": "북멘토",
+   "matched_title": "수상한 아파트",
+   "image_url": "https://e-lib.sen.go.kr/OPENS/BOOXEN/cover/9788963191638.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 0,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "sen_owned",
+     "short": "서울교육청",
+     "service_type": "Owned",
+     "provider": "웅진OPMS"
+    },
+    {
+     "code": "seodaemun_subs",
+     "short": "서대문",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "수상한 편의점",
+   "author": "박현숙",
+   "publisher": "북멘토",
+   "matched_title": "수상한 편의점",
+   "image_url": "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/642/4808963192642/L4808963192642.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 0,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "sen_owned",
+     "short": "서울교육청",
+     "service_type": "Owned",
+     "provider": "웅진OPMS"
+    },
+    {
+     "code": "seodaemun_subs",
+     "short": "서대문",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "슈퍼인텔리전스",
+   "author": "닉 보스트롬",
+   "publisher": "까치(까치글방)",
+   "matched_title": "슈퍼인텔리전스",
+   "image_url": "https://e-book.l4d.or.kr/upload/20244/content/DRMContent/YES24/bookimg/114510529.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 0,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "dongdaemun",
+     "short": "동대문",
+     "service_type": "Owned",
+     "provider": "YES24"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "심청, 연꽃의 길",
+   "author": "황석영",
+   "publisher": "문학동네",
+   "matched_title": "심청, 연꽃의 길",
+   "image_url": "https://ebook.gangnam.go.kr/images/bookimg/submain/B978/B9788954603317.gif",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "웅진북센"
+    },
+    {
+     "code": "geumcheon",
+     "short": "금천",
+     "service_type": "Owned",
+     "provider": "북큐브"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "알로하, 나의 엄마들",
+   "author": "이금이",
+   "publisher": "창비",
+   "matched_title": "알로하, 나의 엄마들",
+   "image_url": "https://e-book.l4d.or.kr/upload/20244/content/ebook/4808936477936/L4808936477936.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 2,
+    "yes24": 0,
+    "other": 0
+   },
+   "libraries": [
+    {
+     "code": "dongdaemun",
+     "short": "동대문",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "jungnang",
+     "short": "중랑",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "야만적인 앨리스씨",
+   "author": "황정은",
+   "publisher": "문학동네",
+   "matched_title": "야만적인 앨리스씨",
+   "image_url": "https://image.yes24.com/goods/11565920/XL",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 1,
+    "other": 0
+   },
+   "libraries": [
+    {
+     "code": "gwanak",
+     "short": "관악",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "언제 들어도 좋은 말",
+   "author": "이석원",
+   "publisher": "을유문화사",
+   "matched_title": "언제 들어도 좋은 말",
+   "image_url": "https://ebook.gwangjinlib.seoul.kr:446/upload/21221/content/ebook/4808932474458/L4808932474458.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 2,
+    "yes24": 0,
+    "other": 0
+   },
+   "libraries": [
+    {
+     "code": "gwangjin",
+     "short": "광진",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "jungnang",
+     "short": "중랑",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "연수",
+   "author": "장류진",
+   "publisher": "창비",
+   "matched_title": "연수",
+   "image_url": "https://e-lib.sen.go.kr:8095/upload/20785/content/ebook/480KBD230736000/L480KBD230736000.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 0,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "dongdaemun",
+     "short": "동대문",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "sen_owned",
+     "short": "서울교육청",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
    "title": "연적",
    "author": "김호연",
    "publisher": "나무옆의자",
@@ -111529,6 +113105,586 @@
    ],
    "score": 92,
    "checked_at": "2026-12-03"
+  },
+  {
+   "title": "열세 번째 아이",
+   "author": "이은용",
+   "publisher": "문학동네",
+   "matched_title": "열세 번째 아이",
+   "image_url": "https://image.yes24.com/goods/12265780/M",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 1,
+    "other": 0
+   },
+   "libraries": [
+    {
+     "code": "gangseo",
+     "short": "강서",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "dongdaemun",
+     "short": "동대문",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "우리가 읽은 소설 가이드 김초엽의 지구 끝의 온실",
+   "author": "렛베일북스 편집부",
+   "publisher": "스마트북",
+   "matched_title": "우리가 읽은 소설 가이드 김초엽의 지구 끝의 온실",
+   "image_url": "https://files.bookers.life/cover/VUNQMDAwMDAwMDYwNA==/20251226/m_9791175726512.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangbuk_subs",
+     "short": "강북",
+     "service_type": "Subscription",
+     "provider": "부커스"
+    },
+    {
+     "code": "sen_subs",
+     "short": "서울교육청",
+     "service_type": "Subscription",
+     "provider": "서울시교육청"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "우리가 읽은 소설 가이드 김호연의 불편한 편의점",
+   "author": "렛베일북스 편집부",
+   "publisher": "스마트북",
+   "matched_title": "우리가 읽은 소설 가이드 김호연의 불편한 편의점",
+   "image_url": "https://files.bookers.life/cover/VUNQMDAwMDAwMDYwNA==/20251226/m_9791175726062.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangbuk_subs",
+     "short": "강북",
+     "service_type": "Subscription",
+     "provider": "부커스"
+    },
+    {
+     "code": "sen_subs",
+     "short": "서울교육청",
+     "service_type": "Subscription",
+     "provider": "서울시교육청"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "이 시대의 사랑",
+   "author": "최승자",
+   "publisher": "문학과지성사",
+   "matched_title": "이 시대의 사랑",
+   "image_url": "https://image.yes24.com/goods/95585516/XL",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 1,
+    "other": 0
+   },
+   "libraries": [
+    {
+     "code": "gwanak",
+     "short": "관악",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "seodaemun_owned",
+     "short": "서대문",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "이해찬 회고록",
+   "author": "이해찬",
+   "publisher": "돌베개",
+   "matched_title": "이해찬 회고록",
+   "image_url": "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/980/480D221094980/L480D221094980.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 0,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "sen_owned",
+     "short": "서울교육청",
+     "service_type": "Owned",
+     "provider": "인터파크"
+    },
+    {
+     "code": "seodaemun_subs",
+     "short": "서대문",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "인생은 소설이다",
+   "author": "기욤 뮈소",
+   "publisher": "밝은세상",
+   "matched_title": "인생은 소설이다",
+   "image_url": "https://e-lib.sen.go.kr/OPENS/IPAPRIKA/cover/9788984374164.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "인터파크"
+    },
+    {
+     "code": "sen_owned",
+     "short": "서울교육청",
+     "service_type": "Owned",
+     "provider": "인터파크"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "작은 것들의 신",
+   "author": "아룬다티 로이",
+   "publisher": "문학동네",
+   "matched_title": "작은 것들의 신",
+   "image_url": "https://image.yes24.com/goods/105053477/XL",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 1,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "gwanak",
+     "short": "관악",
+     "service_type": "Owned",
+     "provider": "YES24"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "제2의 성",
+   "author": "시몬 드 보부아르",
+   "publisher": "을유문화사",
+   "matched_title": "제2의 성",
+   "image_url": "https://files.bookers.life/cover/VUNQMDAwMDAwMDQxMw==/20240110/m_9788932422572.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangbuk_subs",
+     "short": "강북",
+     "service_type": "Subscription",
+     "provider": "부커스"
+    },
+    {
+     "code": "sen_subs",
+     "short": "서울교육청",
+     "service_type": "Subscription",
+     "provider": "서울시교육청"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "즐거운 나의 집",
+   "author": "공지영",
+   "publisher": "해냄",
+   "matched_title": "즐거운 나의 집",
+   "image_url": "https://files.bookers.life/cover/VUNQMDAwMDAwMDQ4OA==/20250206/m_9788965748854.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangbuk_subs",
+     "short": "강북",
+     "service_type": "Subscription",
+     "provider": "부커스"
+    },
+    {
+     "code": "sen_subs",
+     "short": "서울교육청",
+     "service_type": "Subscription",
+     "provider": "서울시교육청"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "찰리와 초콜릿 공장",
+   "author": "로알드 달",
+   "publisher": "시공주니어",
+   "matched_title": "찰리와 초콜릿 공장",
+   "image_url": "https://files.bookers.life/cover/VUNQMDAwMDAwMDYyOQ==/20260220/m_9791165793340.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangbuk_subs",
+     "short": "강북",
+     "service_type": "Subscription",
+     "provider": "부커스"
+    },
+    {
+     "code": "sen_subs",
+     "short": "서울교육청",
+     "service_type": "Subscription",
+     "provider": "서울시교육청"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "천 번을 흔들려야 어른이 된다",
+   "author": "김난도",
+   "publisher": "오우아",
+   "matched_title": "천 번을 흔들려야 어른이 된다",
+   "image_url": "https://image.yes24.com/goods/8161772/M",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 1,
+    "other": 0
+   },
+   "libraries": [
+    {
+     "code": "gangdong_owned",
+     "short": "강동",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "dongdaemun",
+     "short": "동대문",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "천국에서 만난 다섯 사람",
+   "author": "미치 앨봄",
+   "publisher": "세종서적",
+   "matched_title": "천국에서 만난 다섯사람",
+   "image_url": "https://image.yes24.com/goods/8970345/M",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 1,
+    "other": 0
+   },
+   "libraries": [
+    {
+     "code": "gangseo",
+     "short": "강서",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "guro",
+     "short": "구로",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "철학의 위안",
+   "author": "알랭 드 보통",
+   "publisher": "청미래",
+   "matched_title": "철학의 위안",
+   "image_url": "https://image.yes24.com/goods/15522826/M",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 1,
+    "other": 0
+   },
+   "libraries": [
+    {
+     "code": "gangseo",
+     "short": "강서",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "dongdaemun",
+     "short": "동대문",
+     "service_type": "Owned",
+     "provider": "YES24"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "최초의 인간",
+   "author": "알베르 카뮈",
+   "publisher": "열린책들",
+   "matched_title": "최초의 인간",
+   "image_url": "https://ebook.jungnanglib.seoul.kr/upload/21004/content/ebook/4808932909172/L4808932909172.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 0,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "jungnang",
+     "short": "중랑",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "추락",
+   "author": "J.M. 쿳시",
+   "publisher": "문학동네",
+   "matched_title": "추락",
+   "image_url": "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4801141600151/L4801141600151.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 0,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "교보전자책"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "출판하는 마음",
+   "author": "은유",
+   "publisher": "제철소",
+   "matched_title": "출판하는 마음",
+   "image_url": "https://image.yes24.com/goods/74216279/M",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 1,
+    "other": 0
+   },
+   "libraries": [
+    {
+     "code": "gangseo",
+     "short": "강서",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "dongdaemun",
+     "short": "동대문",
+     "service_type": "Owned",
+     "provider": "YES24"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "커피가 식기 전에",
+   "author": "가와구치 도시카즈",
+   "publisher": "비빔북스",
+   "matched_title": "커피가 식기 전에",
+   "image_url": "https://image.yes24.com/goods/77184742/M",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 2,
+    "other": 0
+   },
+   "libraries": [
+    {
+     "code": "gangseo",
+     "short": "강서",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "jongno",
+     "short": "종로",
+     "service_type": "Owned",
+     "provider": "YES24"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "콘트라베이스",
+   "author": "파트리크 쥐스킨트",
+   "publisher": "열린책들",
+   "matched_title": "콘트라베이스",
+   "image_url": "https://image.yes24.com/goods/18174705/M",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 1,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "gangdong_owned",
+     "short": "강동",
+     "service_type": "Owned",
+     "provider": "YES24"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "토마토 컵라면",
+   "author": "차정은",
+   "publisher": "부크크(Bookk)",
+   "matched_title": "토마토 컵라면",
+   "image_url": "https://image.yes24.com/goods/151050380/XL",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 1,
+    "other": 0
+   },
+   "libraries": [
+    {
+     "code": "gwanak",
+     "short": "관악",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "gwangjin",
+     "short": "광진",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
+  },
+  {
+   "title": "합체",
+   "author": "박지리",
+   "publisher": "사계절",
+   "matched_title": "합체",
+   "image_url": "https://files.bookers.life/cover/VUNQMDAwMDAwMDY2Ng==/20260715/m_9791160949971.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangbuk_subs",
+     "short": "강북",
+     "service_type": "Subscription",
+     "provider": "부커스"
+    },
+    {
+     "code": "sen_subs",
+     "short": "서울교육청",
+     "service_type": "Subscription",
+     "provider": "서울시교육청"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-03"
   }
  ],
  "rejected": [
@@ -111540,46 +113696,28 @@
    "reason": "no_result"
   },
   {
-   "title": "우리가 읽은 소설 가이드 김호연의 불편한 편의점",
-   "author": "렛베일북스 편집부",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
-   "title": "내가 읽은 김초엽의 우리가 빛의 속도로 갈 수 없다면",
-   "author": "윤지한",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
-   "title": "우리가 읽은 소설 가이드 김초엽의 지구 끝의 온실",
-   "author": "렛베일북스 편집부",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
    "title": "수상한 사람들 - 히가시노 게이고 장편소설",
    "author": "히가시노 게이고",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "범인 없는 살인의 밤 (개정판) - 히가시노 게이고 문학선",
    "author": "히가시노 게이고",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "흰",
    "author": "한강",
    "checked_at": "2026-12-03",
    "score": -100,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "빛과 실",
@@ -111600,21 +113738,24 @@
    "author": "양귀자",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "모순",
    "author": "양귀자",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "천 년의 사랑",
    "author": "양귀자",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "나는 소망한다 내게 금지된 것을",
@@ -111628,21 +113769,24 @@
    "author": "정대건",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "초역 부처의 말",
    "author": "코이케 류노스케",
    "checked_at": "2026-12-03",
    "score": 14,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "어른의 행복은 조용하다",
    "author": "태수",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "하루 한 장 나의 어휘력을 위한 필사 노트",
@@ -111659,46 +113803,36 @@
    "reason": "no_result"
   },
   {
-   "title": "경애의 마음",
-   "author": "김금희",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
-   "title": "토마토 컵라면",
-   "author": "차정은",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
    "title": "자몽살구클럽",
    "author": "한로로",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "조국의 함성",
    "author": "조국",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "듀얼 브레인",
    "author": "이선 몰릭",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "넥서스",
    "author": "유발 하라리",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "박태웅의 AI 강의 2025",
@@ -111736,18 +113870,12 @@
    "reason": "no_result"
   },
   {
-   "title": "이해찬 회고록",
-   "author": "이해찬",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
    "title": "불변의 법칙",
    "author": "모건 하우절",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "최태성의 한국사 수업",
@@ -111761,7 +113889,8 @@
    "author": "프랑수아즈 사강",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "한국이 싫어서",
@@ -111774,8 +113903,9 @@
    "title": "댓글부대",
    "author": "장강명",
    "checked_at": "2026-12-03",
-   "score": -1,
-   "reason": "low_score"
+   "score": 64,
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "재수사",
@@ -111789,7 +113919,8 @@
    "author": "장강명",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "인생의 허무를 어떻게 할 것인가",
@@ -111803,14 +113934,15 @@
    "author": "벤저민 하디",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "항소이유서",
    "author": "유시민",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "no_result"
   },
   {
    "title": "해가 지는 곳으로",
@@ -111824,14 +113956,16 @@
    "author": "나태주",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "너도 그렇다",
    "author": "나태주",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "내가 한 말을 내가 오해하지 않기로 함",
@@ -111845,35 +113979,32 @@
    "author": "김호연",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
-  },
-  {
-   "title": "공터에서",
-   "author": "김훈",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "허송세월",
    "author": "김훈",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "보다",
    "author": "김영하",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "나의 문화유산답사기",
    "author": "유홍준",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "나의 인생만사 답사기",
@@ -111883,39 +114014,36 @@
    "reason": "no_result"
   },
   {
-   "title": "매일 읽겠습니다",
-   "author": "황보름",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
    "title": "자본주의",
    "author": "정지아",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "생각의 비밀",
    "author": "김승호",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "팩트풀니스",
    "author": "한스 로슬링",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "12가지 인생의 법칙",
    "author": "조던 피터슨",
    "checked_at": "2026-12-03",
    "score": 46,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "보건교사 안은영",
@@ -111929,21 +114057,24 @@
    "author": "정세랑",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "이만큼 가까이",
    "author": "정세랑",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "옥상에서 만나요",
    "author": "정세랑",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "재인, 재욱, 재훈",
@@ -111957,7 +114088,8 @@
    "author": "조남주",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "사하맨션",
@@ -111985,7 +114117,8 @@
    "author": "유발 하라리",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "나미야 잡화점의 기적",
@@ -111999,7 +114132,8 @@
    "author": "유발 하라리",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "21세기를 위한 21가지 제언",
@@ -112009,46 +114143,28 @@
    "reason": "no_result"
   },
   {
-   "title": "즐거운 나의 집",
-   "author": "공지영",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
-   "title": "높고 푸른 사다리",
-   "author": "공지영",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
    "title": "도가니",
    "author": "공지영",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "해리",
    "author": "공지영",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
-  },
-  {
-   "title": "먼바다",
-   "author": "공지영",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "엄마를 부탁해",
    "author": "신경숙",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "아버지에게 갔었어",
@@ -112062,28 +114178,24 @@
    "author": "정유정",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "7년의 밤",
    "author": "정유정",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
-  },
-  {
-   "title": "진이, 지니",
-   "author": "정유정",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "완전한 행복",
    "author": "정유정",
    "checked_at": "2026-12-03",
-   "score": 14,
-   "reason": "low_score"
+   "score": 64,
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "영원한 천국",
@@ -112096,36 +114208,41 @@
    "title": "서른의 반격",
    "author": "손원평",
    "checked_at": "2026-12-03",
-   "score": -1,
-   "reason": "low_score"
+   "score": 64,
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "튜브",
    "author": "손원평",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "프리즘",
    "author": "손원평",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "노르웨이의 숲",
    "author": "무라카미 하루키",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "상실의 시대",
    "author": "무라카미 하루키",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "직업으로서의 소설가",
@@ -112153,21 +114270,24 @@
    "author": "무라카미 하루키",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "양을 쫓는 모험",
    "author": "무라카미 하루키",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "댄스 댄스 댄스",
    "author": "무라카미 하루키",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "어둠의 저편",
@@ -112198,46 +114318,36 @@
    "reason": "no_result"
   },
   {
-   "title": "천 번을 흔들려야 어른이 된다",
-   "author": "김난도",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
    "title": "세계는 넓고 할 일은 많다",
    "author": "김우중",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "홀로서기",
    "author": "서정윤",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "정의란 무엇인가",
    "author": "마이클 샌델",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "공정하다는 착각",
    "author": "마이클 샌델",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
-  },
-  {
-   "title": "돈으로 살 수 없는 것들",
-   "author": "마이클 샌델",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "그대, 스스로를 고용하라",
@@ -112251,14 +114361,16 @@
    "author": "아르투어 쇼펜하우어",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "문장들",
    "author": "아르투어 쇼펜하우어",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "고요함의 지혜",
@@ -112272,7 +114384,8 @@
    "author": "로버트 기요사키",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "웰씽킹 플러스",
@@ -112286,35 +114399,40 @@
    "author": "대니얼 카너먼",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "노이즈",
    "author": "대니얼 카너먼",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "아웃라이어",
    "author": "말콤 글래드웰",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "블링크",
    "author": "말콤 글래드웰",
    "checked_at": "2026-12-03",
    "score": 14,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "타인의 해석",
    "author": "말콤 글래드웰",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "성공하는 사람들의 7가지 습관",
@@ -112328,7 +114446,8 @@
    "author": "테드 창",
    "checked_at": "2026-12-03",
    "score": -100,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "종이 동물원",
@@ -112336,13 +114455,6 @@
    "checked_at": "2026-12-03",
    "score": -1,
    "reason": "no_result"
-  },
-  {
-   "title": "구해줘",
-   "author": "기욤 뮈소",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
   },
   {
    "title": "당신 거기 있어 줄래요?",
@@ -112356,21 +114468,24 @@
    "author": "기욤 뮈소",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "센트럴 파크",
    "author": "기욤 뮈소",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "아가씨와 밤",
    "author": "기욤 뮈소",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "파리의 아파트",
@@ -112391,14 +114506,8 @@
    "author": "기욤 뮈소",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
-  },
-  {
-   "title": "인생은 소설이다",
-   "author": "기욤 뮈소",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "안젤리크",
@@ -112415,13 +114524,6 @@
    "reason": "no_result"
   },
   {
-   "title": "사랑하기 때문에",
-   "author": "기욤 뮈소",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
    "title": "천사의 부름",
    "author": "기욤 뮈소",
    "checked_at": "2026-12-03",
@@ -112433,7 +114535,8 @@
    "author": "알랭 드 보통",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "낭만적 연애와 그 후의 일상",
@@ -112446,57 +114549,65 @@
    "title": "일의 기쁨과 슬픔",
    "author": "알랭 드 보통",
    "checked_at": "2026-12-03",
-   "score": 42,
-   "reason": "low_score"
+   "score": 64,
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "우리는 사랑일까",
    "author": "알랭 드 보통",
    "checked_at": "2026-12-03",
-   "score": -1,
-   "reason": "low_score"
+   "score": 64,
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "뇌",
    "author": "베르나르 베르베르",
    "checked_at": "2026-12-03",
    "score": -100,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "나무",
    "author": "베르나르 베르베르",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "잠",
    "author": "베르나르 베르베르",
    "checked_at": "2026-12-03",
    "score": -100,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "죽음",
    "author": "베르나르 베르베르",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "신",
    "author": "베르나르 베르베르",
    "checked_at": "2026-12-03",
    "score": -100,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "총 균 쇠",
    "author": "재레드 다이아몬드",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "문명의 붕괴",
@@ -112510,14 +114621,16 @@
    "author": "재레드 다이아몬드",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "만들어진 신",
    "author": "리처드 도킨스",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "눈먼 시계공",
@@ -112531,28 +114644,32 @@
    "author": "칼 세이건",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "창백한 푸른 점",
    "author": "칼 세이건",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "콘택트",
    "author": "칼 세이건",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "시간의 역사",
    "author": "스티븐 호킹",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "엔드 오브 타임",
@@ -112566,7 +114683,8 @@
    "author": "스티븐 호킹",
    "checked_at": "2026-12-03",
    "score": -111,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "김상욱의 양자 공부",
@@ -112600,8 +114718,9 @@
    "title": "마음챙김",
    "author": "엘렌 랭어",
    "checked_at": "2026-12-03",
-   "score": 49,
-   "reason": "low_score"
+   "score": 31,
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "시대예보: 핵개인의 시대",
@@ -112618,32 +114737,28 @@
    "reason": "no_result"
   },
   {
-   "title": "언제 들어도 좋은 말",
-   "author": "이석원",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
    "title": "외눈박이 물고기의 사랑",
    "author": "류시화",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "무소유",
    "author": "법정",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "아름다운 마무리",
    "author": "법정",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "산에는 꽃이 피네",
@@ -112657,7 +114772,8 @@
    "author": "법륜",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "지금 이대로 좋다",
@@ -112671,7 +114787,8 @@
    "author": "법륜",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "나는 다만, 조금 느릴 뿐이다",
@@ -112692,7 +114809,8 @@
    "author": "모드 르안",
    "checked_at": "2026-12-03",
    "score": 46,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "사는 게 뭐라고",
@@ -112706,7 +114824,8 @@
    "author": "이명수",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "죽는 게 뭐라고",
@@ -112741,7 +114860,8 @@
    "author": "히가시노 게이고",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "라플라스의 마녀",
@@ -112769,7 +114889,8 @@
    "author": "히가시노 게이고",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "매스커레이드 이브",
@@ -112783,7 +114904,8 @@
    "author": "히가시노 게이고",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "매스커레이드 나이트",
@@ -112811,14 +114933,16 @@
    "author": "히가시노 게이고",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "졸업",
    "author": "히가시노 게이고",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "몽환화",
@@ -112846,7 +114970,8 @@
    "author": "히가시노 게이고",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "둘 중 누군가 그녀를 죽였다",
@@ -112916,28 +115041,32 @@
    "author": "히가시노 게이고",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "레몬",
    "author": "히가시노 게이고",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "화차",
    "author": "미야베 미유키",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "이유",
    "author": "미야베 미유키",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "솔로몬의 위증",
@@ -112951,35 +115080,40 @@
    "author": "요시다 슈이치",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "퍼레이드",
    "author": "요시다 슈이치",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "고백",
    "author": "미나토 가나에",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "속죄",
    "author": "미나토 가나에",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "왕복서간",
    "author": "미나토 가나에",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "야행관람차",
@@ -112993,42 +115127,40 @@
    "author": "미나토 가나에",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "골든 슬럼버",
    "author": "이사카 고타로",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "사신 치바",
    "author": "이사카 고타로",
    "checked_at": "2026-12-03",
    "score": 14,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "마리아비틀",
    "author": "이사카 고타로",
    "checked_at": "2026-12-03",
    "score": 54,
-   "reason": "low_score"
-  },
-  {
-   "title": "그래스호퍼",
-   "author": "이사카 고타로",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "중력 삐에로",
    "author": "이사카 고타로",
    "checked_at": "2026-12-03",
    "score": 14,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "명랑한 갱이 지구를 돌린다",
@@ -113042,21 +115174,16 @@
    "author": "요시모토 바나나",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "티티새",
    "author": "요시모토 바나나",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
-  },
-  {
-   "title": "도쿄 타워",
-   "author": "에쿠니 가오리",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "웨하스 의자",
@@ -113064,13 +115191,6 @@
    "checked_at": "2026-12-03",
    "score": -1,
    "reason": "no_result"
-  },
-  {
-   "title": "커피가 식기 전에",
-   "author": "가와구치 도시카즈",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
   },
   {
    "title": "또 같은 꿈을 꾸었어",
@@ -113091,7 +115211,8 @@
    "author": "오쿠다 히데오",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "남쪽으로 튀어!",
@@ -113104,8 +115225,8 @@
    "title": "인 더 풀",
    "author": "오쿠다 히데오",
    "checked_at": "2026-12-03",
-   "score": -111,
-   "reason": "low_score"
+   "score": -1,
+   "reason": "no_result"
   },
   {
    "title": "남아 있는 나날",
@@ -113119,14 +115240,16 @@
    "author": "가즈오 이시구로",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "클라라와 태양",
    "author": "가즈오 이시구로",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "파묻힌 거인",
@@ -113175,49 +115298,56 @@
    "author": "다카노 가즈아키",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "점과 선",
    "author": "마쓰모토 세이초",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "어나더",
    "author": "아야츠지 유키토",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "마음",
    "author": "나쓰메 소세키",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "창가의 토토",
    "author": "구로야나기 테츠코",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "라이온의 간식",
    "author": "오가와 이토",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "박사가 사랑한 수식",
    "author": "오가와 요코",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "해리 포터와 마법사의 돌",
@@ -113276,13 +115406,6 @@
    "reason": "no_result"
   },
   {
-   "title": "나니아 연대기",
-   "author": "C.S. 루이스",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
    "title": "걸 온 더 트레인",
    "author": "폴라 호킨스",
    "checked_at": "2026-12-03",
@@ -113294,28 +115417,32 @@
    "author": "댄 브라운",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "천사와 악마",
    "author": "댄 브라운",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "인페르노",
    "author": "댄 브라운",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "오리진",
    "author": "댄 브라운",
    "checked_at": "2026-12-03",
    "score": 46,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "로스트 심벌",
@@ -113329,21 +115456,24 @@
    "author": "애거사 크리스티",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "오리엔트 특급 살인",
    "author": "애거사 크리스티",
    "checked_at": "2026-12-03",
    "score": 14,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "애크로이드 살인사건",
    "author": "애거사 크리스티",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "나일 강의 죽음",
@@ -113364,7 +115494,8 @@
    "author": "애거사 크리스티",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "스노우맨",
@@ -113434,28 +115565,24 @@
    "author": "최은영",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "연년세세",
    "author": "황정은",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "디디의 우산",
    "author": "황정은",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
-  },
-  {
-   "title": "계속해보겠습니다",
-   "author": "황정은",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "백의 그림자",
@@ -113465,13 +115592,6 @@
    "reason": "no_result"
   },
   {
-   "title": "야만적인 앨리스씨",
-   "author": "황정은",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
    "title": "파씨의 입문",
    "author": "황정은",
    "checked_at": "2026-12-03",
@@ -113479,25 +115599,20 @@
    "reason": "no_result"
   },
   {
-   "title": "뜨거운 피",
-   "author": "김언수",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
    "title": "우아한 거짓말",
    "author": "김려령",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "가시고백",
    "author": "김려령",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "기억을 가져온 아이",
@@ -113511,14 +115626,16 @@
    "author": "김려령",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "나나",
    "author": "이희영",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "죽이고 싶은 아이",
@@ -113535,32 +115652,28 @@
    "reason": "no_result"
   },
   {
-   "title": "최초의 인간",
-   "author": "알베르 카뮈",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
    "title": "성",
    "author": "프란츠 카프카",
    "checked_at": "2026-12-03",
    "score": -100,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "빌헬름 마이스터의 수업시대",
    "author": "요한 볼프강 폰 괴테",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "아홉 가지 이야기",
    "author": "J.D. 샐린저",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "프래니와 주이",
@@ -113584,32 +115697,20 @@
    "reason": "no_result"
   },
   {
-   "title": "해는 또다시 떠오른다",
-   "author": "어니스트 헤밍웨이",
-   "checked_at": "2026-12-03",
-   "score": 67,
-   "reason": "low_score"
-  },
-  {
-   "title": "부활",
-   "author": "레프 톨스토이",
-   "checked_at": "2026-12-03",
-   "score": 67,
-   "reason": "low_score"
-  },
-  {
    "title": "개를 데리고 다니는 부인",
    "author": "안톤 체호프",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "코",
    "author": "니콜라이 고골",
    "checked_at": "2026-12-03",
    "score": -100,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "거장과 마르가리타",
@@ -113630,28 +115731,32 @@
    "author": "미하일 불가코프",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "테스",
    "author": "토머스 하디",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "파도",
    "author": "버지니아 울프",
    "checked_at": "2026-12-03",
    "score": 57,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "채털리 부인의 연인",
    "author": "D.H. 로렌스",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "인간의 굴레에서",
@@ -113665,21 +115770,24 @@
    "author": "서머싯 몸",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "인생의 베일",
    "author": "서머싯 몸",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "파리대왕",
    "author": "윌리엄 골딩",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "시계태엽 오렌지",
@@ -113693,70 +115801,72 @@
    "author": "존 스타인벡",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
-  },
-  {
-   "title": "생쥐와 인간",
-   "author": "존 스타인벡",
-   "checked_at": "2026-12-03",
-   "score": 67,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "고도를 기다리며",
    "author": "사뮈엘 베케트",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "욕망이라는 이름의 전차",
    "author": "테네시 윌리엄스",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "유리 동물원",
    "author": "테네시 윌리엄스",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "압살롬, 압살롬!",
    "author": "윌리엄 포크너",
    "checked_at": "2026-12-03",
-   "score": 49,
-   "reason": "low_score"
+   "score": 27,
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "빌러비드",
    "author": "토니 모리슨",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "가장 푸른 눈",
    "author": "토니 모리슨",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "솔로몬의 노래",
    "author": "토니 모리슨",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "길 위에서",
    "author": "잭 케루악",
    "checked_at": "2026-12-03",
-   "score": 31,
-   "reason": "low_score"
+   "score": 27,
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "캐치-22",
@@ -113777,14 +115887,16 @@
    "author": "켄 키지",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "로드",
    "author": "코맥 매카시",
    "checked_at": "2026-12-03",
-   "score": 31,
-   "reason": "low_score"
+   "score": 27,
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "핏빛 자오선",
@@ -113812,42 +115924,32 @@
    "author": "마거릿 애트우드",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "노트르담 드 파리",
    "author": "빅토르 위고",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
-  },
-  {
-   "title": "비곗덩어리",
-   "author": "기 드 모파상",
-   "checked_at": "2026-12-03",
-   "score": 67,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "말",
    "author": "장 폴 사르트르",
    "checked_at": "2026-12-03",
    "score": -100,
-   "reason": "low_score"
-  },
-  {
-   "title": "제2의 성",
-   "author": "시몬 드 보부아르",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "연인",
    "author": "마르그리트 뒤라스",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "하늘의 뿌리",
@@ -113864,13 +115966,6 @@
    "reason": "no_result"
   },
   {
-   "title": "콘트라베이스",
-   "author": "파트리크 쥐스킨트",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
    "title": "깊이에의 강요",
    "author": "파트리크 쥐스킨트",
    "checked_at": "2026-12-03",
@@ -113882,21 +115977,24 @@
    "author": "미하엘 엔데",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "백년의 고독",
    "author": "가브리엘 가르시아 마르케스",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "콜레라 시대의 사랑",
    "author": "가브리엘 가르시아 마르케스",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "예고된 죽음의 연대기",
@@ -113924,7 +116022,8 @@
    "author": "호르헤 루이스 보르헤스",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "보이지 않는 도시들",
@@ -113948,13 +116047,6 @@
    "reason": "no_result"
   },
   {
-   "title": "눈뜬 자들의 도시",
-   "author": "주제 사라마구",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
    "title": "참을 수 없는 존재의 가벼움",
    "author": "밀란 쿤데라",
    "checked_at": "2026-12-03",
@@ -113966,14 +116058,16 @@
    "author": "밀란 쿤데라",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "불멸",
    "author": "밀란 쿤데라",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "무의미의 축제",
@@ -113987,7 +116081,8 @@
    "author": "밀란 쿤데라",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "내 이름은 빨강",
@@ -114001,7 +116096,8 @@
    "author": "오르한 파묵",
    "checked_at": "2026-12-03",
    "score": -100,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "순수 박물관",
@@ -114015,14 +116111,16 @@
    "author": "오르한 파묵",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "연을 쫓는 아이",
    "author": "할레드 호세이니",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "그리고 산이 울렸다",
@@ -114039,25 +116137,20 @@
    "reason": "no_result"
   },
   {
-   "title": "작은 것들의 신",
-   "author": "아룬다티 로이",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
    "title": "한밤의 아이들",
    "author": "살만 루슈디",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "파운데이션",
    "author": "아이작 아시모프",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "솔라리스",
@@ -114071,14 +116164,16 @@
    "author": "아이작 아시모프",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "듄",
    "author": "프랭크 허버트",
    "checked_at": "2026-12-03",
    "score": -100,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "안드로이드는 전기양을 꿈꾸는가?",
@@ -114106,7 +116201,8 @@
    "author": "어슐러 K. 르 귄",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "엔더의 게임",
@@ -114134,21 +116230,24 @@
    "author": "아니 에르노",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "부끄러움",
    "author": "아니 에르노",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "사건",
    "author": "아니 에르노",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "젊은 남자",
@@ -114172,18 +116271,12 @@
    "reason": "no_result"
   },
   {
-   "title": "그 후의 삶",
-   "author": "압둘라자크 구르나",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
    "title": "방랑자들",
    "author": "올가 토카르추크",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "태고의 시간들",
@@ -114253,42 +116346,48 @@
    "author": "파트릭 모디아노",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "붉은 수수밭",
    "author": "모옌",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "개구리",
    "author": "모옌",
    "checked_at": "2026-12-03",
-   "score": 31,
-   "reason": "low_score"
+   "score": 27,
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "인생",
    "author": "위화",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "형제",
    "author": "위화",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "영혼의 산",
    "author": "가오싱젠",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "황금 노트북",
@@ -114309,42 +116408,39 @@
    "author": "엘프리데 옐리네크",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
-  },
-  {
-   "title": "추락",
-   "author": "J.M. 쿳시",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "야만인을 기다리며",
    "author": "J.M. 쿳시",
    "checked_at": "2026-12-03",
-   "score": 54,
-   "reason": "low_score"
+   "score": -1,
+   "reason": "no_result"
   },
   {
    "title": "운명",
    "author": "임레 케르테스",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "진주",
    "author": "존 스타인벡",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "대지",
    "author": "펄 S. 벅",
    "checked_at": "2026-12-03",
-   "score": 31,
-   "reason": "low_score"
+   "score": 42,
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "페드로 파라모",
@@ -114361,13 +116457,6 @@
    "reason": "no_result"
   },
   {
-   "title": "도시와 개들",
-   "author": "마리오 바르가스 요사",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
    "title": "나쁜 소녀의 짓궂음",
    "author": "마리오 바르가스 요사",
    "checked_at": "2026-12-03",
@@ -114379,98 +116468,96 @@
    "author": "트리나 폴러스",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "아낌없이 주는 나무",
    "author": "셸 실버스타인",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "시튼 동물기",
    "author": "어니스트 톰프슨 시턴",
    "checked_at": "2026-12-03",
    "score": 46,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "국가",
    "author": "플라톤",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
-  },
-  {
-   "title": "도덕의 계보",
-   "author": "프리드리히 니체",
-   "checked_at": "2026-12-03",
-   "score": 67,
-   "reason": "low_score"
-  },
-  {
-   "title": "안티크리스트",
-   "author": "프리드리히 니체",
-   "checked_at": "2026-12-03",
-   "score": 67,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "이것이냐 저것이냐",
    "author": "쇠렌 키르케고르",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "정신분석 강의",
    "author": "지그문트 프로이트",
    "checked_at": "2026-12-03",
-   "score": 49,
-   "reason": "low_score"
+   "score": 42,
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "소유냐 존재냐",
    "author": "에리히 프롬",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "예루살렘의 아이히만",
    "author": "한나 아렌트",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "인간의 조건",
    "author": "한나 아렌트",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "전체주의의 기원",
    "author": "한나 아렌트",
    "checked_at": "2026-12-03",
    "score": 39,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "감시와 처벌",
    "author": "미셸 푸코",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "슬픈 열대",
    "author": "클로드 레비스트로스",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "문명화 과정",
@@ -114484,21 +116571,24 @@
    "author": "칼 포퍼",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "과학혁명의 구조",
    "author": "토머스 쿤",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "오리엔탈리즘",
    "author": "에드워드 사이드",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "상상의 공동체",
@@ -114512,126 +116602,136 @@
    "author": "최인훈",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "회색인",
    "author": "최인훈",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "천변풍경",
    "author": "박태원",
    "checked_at": "2026-12-03",
-   "score": 49,
-   "reason": "low_score"
+   "score": 27,
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "고향",
    "author": "이기영",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "아리랑",
    "author": "조정래",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "한강",
    "author": "조정래",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "천년의 질문",
    "author": "조정래",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "정글만리",
    "author": "조정래",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "혼불",
    "author": "최명희",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "장길산",
    "author": "황석영",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "손님",
    "author": "황석영",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "객지",
    "author": "황석영",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "바리데기",
    "author": "황석영",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "무기의 그늘",
    "author": "황석영",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "수인",
    "author": "황석영",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "오래된 정원",
    "author": "황석영",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
-  },
-  {
-   "title": "심청, 연꽃의 길",
-   "author": "황석영",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "친절한 복희씨",
    "author": "박완서",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "너무도 쓸쓸한 당신",
@@ -114645,7 +116745,8 @@
    "author": "이문열",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "관촌수필",
@@ -114655,81 +116756,84 @@
    "reason": "no_result"
   },
   {
-   "title": "서편제",
-   "author": "이청준",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
    "title": "눈길",
    "author": "이청준",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "벌레 이야기",
    "author": "이청준",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "축제",
    "author": "이청준",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "소문의 벽",
    "author": "이청준",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "아제아제 바라아제",
    "author": "한승원",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "길 없는 길",
    "author": "최인호",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "별들의 고향",
    "author": "최인호",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "깊고 푸른 밤",
    "author": "최인호",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "낯익은 타인들의 도시",
    "author": "최인호",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "카인의 후예",
    "author": "황순원",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "나무들 비탈에 서다",
@@ -114743,21 +116847,16 @@
    "author": "황순원",
    "checked_at": "2026-12-03",
    "score": -100,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "불꽃",
    "author": "선우휘",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
-  },
-  {
-   "title": "꺼삐딴 리",
-   "author": "전광용",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "사평역",
@@ -114771,14 +116870,16 @@
    "author": "임철우",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "행성어 서점",
    "author": "김초엽",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "므레모사",
@@ -114788,32 +116889,11 @@
    "reason": "no_result"
   },
   {
-   "title": "나인",
-   "author": "천선란",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
    "title": "랑과 나의 사막",
    "author": "천선란",
    "checked_at": "2026-12-03",
    "score": -1,
    "reason": "no_result"
-  },
-  {
-   "title": "달까지 가자",
-   "author": "장류진",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
-   "title": "연수",
-   "author": "장류진",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
   },
   {
    "title": "에이프릴 마치의 춤",
@@ -114837,25 +116917,20 @@
    "reason": "no_result"
   },
   {
-   "title": "알로하, 나의 엄마들",
-   "author": "이금이",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
    "title": "딸에 대하여",
    "author": "김혜진",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "경청",
    "author": "김혜진",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "불과 나의 자서전",
@@ -114869,49 +116944,56 @@
    "author": "김혜진",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "레몬",
    "author": "권여선",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "안녕 주정뱅이",
    "author": "권여선",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "오늘 뭐 먹지?",
    "author": "권여선",
    "checked_at": "2026-12-03",
    "score": -100,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "푸르른 틈새",
    "author": "권여선",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "디어 랄프 로렌",
    "author": "손보미",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "작은 동네",
    "author": "손보미",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "우아한 밤과 고양이들",
@@ -114931,8 +117013,9 @@
    "title": "괜찮은 사람",
    "author": "강화길",
    "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
+   "score": 31,
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "마이너리그",
@@ -114967,7 +117050,8 @@
    "author": "이승우",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "지상의 노래",
@@ -114975,13 +117059,6 @@
    "checked_at": "2026-12-03",
    "score": -1,
    "reason": "no_result"
-  },
-  {
-   "title": "사랑이 한 일",
-   "author": "이승우",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
   },
   {
    "title": "캉탕",
@@ -115009,14 +117086,16 @@
    "author": "헬레나 노르베리 호지",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "바벨",
    "author": "정용준",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "내가 말하고 있잖아",
@@ -115030,7 +117109,8 @@
    "author": "정용준",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "상냥한 사람",
@@ -115058,14 +117138,16 @@
    "author": "조해진",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "단순한 진심",
    "author": "조해진",
    "checked_at": "2026-12-03",
    "score": -83,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "완벽한 생애",
@@ -115086,14 +117168,8 @@
    "author": "편혜영",
    "checked_at": "2026-12-03",
    "score": -100,
-   "reason": "low_score"
-  },
-  {
-   "title": "선의 법칙",
-   "author": "편혜영",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "죽은 자로 하여금",
@@ -115121,7 +117197,8 @@
    "author": "장기하",
    "checked_at": "2026-12-03",
    "score": -100,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "실패를 사랑하는 직업",
@@ -115135,28 +117212,31 @@
    "author": "이혁진",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "페퍼민트",
    "author": "백온유",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "경우 없는 세계",
    "author": "백온유",
    "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
+   "score": -1,
+   "reason": "no_result"
   },
   {
    "title": "스노볼",
    "author": "박소영",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "모두 깜언",
@@ -115164,13 +117244,6 @@
    "checked_at": "2026-12-03",
    "score": -1,
    "reason": "no_result"
-  },
-  {
-   "title": "괭이부리말 아이들",
-   "author": "김중미",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
   },
   {
    "title": "조커와 나",
@@ -115184,7 +117257,8 @@
    "author": "최나미",
    "checked_at": "2026-12-03",
    "score": 14,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "정본 백석 시집",
@@ -115212,7 +117286,8 @@
    "author": "도종환",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "슬픔이 기쁨에게",
@@ -115226,14 +117301,8 @@
    "author": "정호승",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
-  },
-  {
-   "title": "내가 사랑하는 사람",
-   "author": "정호승",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "서울의 예수",
@@ -115247,14 +117316,16 @@
    "author": "기형도",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "우리는 매일매일",
    "author": "진은영",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "훔쳐가는 노래",
@@ -115264,18 +117335,12 @@
    "reason": "no_result"
   },
   {
-   "title": "이 시대의 사랑",
-   "author": "최승자",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
    "title": "즐거운 일기",
    "author": "최승자",
    "checked_at": "2026-12-03",
    "score": -111,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "서른, 잔치는 끝났다",
@@ -115296,14 +117361,16 @@
    "author": "심보선",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "이별의 능력",
    "author": "김행숙",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "희지의 세계",
@@ -115338,14 +117405,16 @@
    "author": "오은",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "다독임",
    "author": "오은",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "없음의 대명사",
@@ -115359,7 +117428,8 @@
    "author": "김혜순",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "날개 환상통",
@@ -115394,7 +117464,8 @@
    "author": "임유영",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "너의 슬픔이 끼어들 때",
@@ -115408,7 +117479,8 @@
    "author": "유선혜",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "캣콜링",
@@ -115422,7 +117494,8 @@
    "author": "박소란",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "한 사람의 닫힌 문",
@@ -115436,14 +117509,16 @@
    "author": "문태준",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "맨발",
    "author": "문태준",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "아침은 생각한다",
@@ -115471,14 +117546,8 @@
    "author": "신경림",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
-  },
-  {
-   "title": "가난한 사랑 노래",
-   "author": "신경림",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "저문 강에 삽을 씻고",
@@ -115492,28 +117561,32 @@
    "author": "김지하",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "타는 목마름으로",
    "author": "김지하",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "금강",
    "author": "신동엽",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "대설주의보",
    "author": "최승호",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "바닷가 우체국",
@@ -115526,8 +117599,9 @@
    "title": "연어",
    "author": "안도현",
    "checked_at": "2026-12-03",
-   "score": 49,
-   "reason": "low_score"
+   "score": 27,
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "그리운 여우",
@@ -115555,14 +117629,16 @@
    "author": "이외수",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "들개",
    "author": "이외수",
    "checked_at": "2026-12-03",
-   "score": 27,
-   "reason": "low_score"
+   "score": 31,
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "꿈꾸는 식물",
@@ -115590,14 +117666,16 @@
    "author": "김홍신",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "투명인간",
    "author": "성석제",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "차남들의 세계사",
@@ -115621,25 +117699,20 @@
    "reason": "no_result"
   },
   {
-   "title": "소금",
-   "author": "박범신",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
    "title": "나마스테",
    "author": "박범신",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "불멸의 이순신",
    "author": "김탁환",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "방각본 살인 사건",
@@ -115667,14 +117740,16 @@
    "author": "이정명",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "달콤한 나의 도시",
    "author": "정이현",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "낭만적 사랑과 사회",
@@ -115682,13 +117757,6 @@
    "checked_at": "2026-12-03",
    "score": -1,
    "reason": "no_result"
-  },
-  {
-   "title": "가짜 팔로 하는 포옹",
-   "author": "김중혁",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
   },
   {
    "title": "좀비들",
@@ -115702,7 +117770,8 @@
    "author": "김영탁",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "떠도는 땅",
@@ -115716,7 +117785,8 @@
    "author": "김숨",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "초급 한국어",
@@ -115726,18 +117796,12 @@
    "reason": "no_result"
   },
   {
-   "title": "합체",
-   "author": "박지리",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
    "title": "마주",
    "author": "최은미",
    "checked_at": "2026-12-03",
-   "score": 31,
-   "reason": "low_score"
+   "score": 27,
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "중급 한국어",
@@ -115751,7 +117815,8 @@
    "author": "박연준",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "멋있으면 다 언니",
@@ -115779,7 +117844,8 @@
    "author": "이성복",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "래여애반다라",
@@ -115828,7 +117894,8 @@
    "author": "하상욱",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "다정한 구원",
@@ -115856,14 +117923,16 @@
    "author": "김정현",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "연탄길",
    "author": "이철환",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "보도 섀퍼의 돈",
@@ -115884,28 +117953,32 @@
    "author": "하워드 막스",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "안티프래질",
    "author": "나심 니콜라스 탈레브",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "블랙 스완",
    "author": "나심 니콜라스 탈레브",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "좋은 기업을 넘어 위대한 기업으로",
    "author": "짐 콜린스",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "성공하는 기업들의 8가지 습관",
@@ -115919,7 +117992,8 @@
    "author": "에릭 리스",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "슈독",
@@ -115933,14 +118007,16 @@
    "author": "월터 아이작슨",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "포지셔닝",
    "author": "알 리스",
    "checked_at": "2026-12-03",
-   "score": 39,
-   "reason": "low_score"
+   "score": 46,
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "컨테이저스",
@@ -115954,28 +118030,32 @@
    "author": "칩 히스",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "생각의 탄생",
    "author": "로버트 루트번스타인",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "나는 아내와의 결혼을 후회한다",
    "author": "김정운",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "노는 만큼 성공한다",
    "author": "김정운",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "사다리 걷어차기",
@@ -115989,7 +118069,8 @@
    "author": "스티븐 레빗",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "죽은 경제학자의 살아있는 아이디어",
@@ -116003,49 +118084,48 @@
    "author": "제러미 리프킨",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "노동의 종말",
    "author": "제러미 리프킨",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "소유의 종말",
    "author": "제러미 리프킨",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "특이점이 온다",
    "author": "레이 커즈와일",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
-  },
-  {
-   "title": "슈퍼인텔리전스",
-   "author": "닉 보스트롬",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "인간의 유래",
    "author": "찰스 다윈",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "이중나선",
    "author": "제임스 왓슨",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "유전자의 내밀한 역사",
@@ -116073,14 +118153,16 @@
    "author": "정재승",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "고맙습니다",
    "author": "올리버 색스",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "최재천의 공부",
@@ -116101,7 +118183,8 @@
    "author": "에드워드 윌슨",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "개미제국의 발견",
@@ -116115,35 +118198,40 @@
    "author": "최재천",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "인간과 동물",
    "author": "최재천",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "코드 북",
    "author": "사이먼 싱",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "빅뱅",
    "author": "사이먼 싱",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "카오스",
    "author": "제임스 글릭",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "인포메이션",
@@ -116157,21 +118245,24 @@
    "author": "브라이언 그린",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "퀀텀 스토리",
    "author": "짐 배곳",
    "checked_at": "2026-12-03",
    "score": 46,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "엘러건트 유니버스",
    "author": "브라이언 그린",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "우리가 날씨다",
@@ -116185,21 +118276,16 @@
    "author": "피터 싱어",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "지구를 위한다는 착각",
    "author": "마이클 셸런버거",
    "checked_at": "2026-12-03",
    "score": 14,
-   "reason": "low_score"
-  },
-  {
-   "title": "철학의 위안",
-   "author": "알랭 드 보통",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "행복의 정복",
@@ -116213,7 +118299,8 @@
    "author": "버트런드 러셀",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "나는 왜 그리스도인이 아닌가",
@@ -116221,13 +118308,6 @@
    "checked_at": "2026-12-03",
    "score": -1,
    "reason": "no_result"
-  },
-  {
-   "title": "소피의 세계",
-   "author": "요슈타인 가아더",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
   },
   {
    "title": "강신주의 감정수업",
@@ -116241,7 +118321,8 @@
    "author": "강신주",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "투명사회",
@@ -116283,7 +118364,8 @@
    "author": "리처드 니스벳",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "적정한 삶",
@@ -116318,21 +118400,24 @@
    "author": "시오노 나나미",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "십자군 이야기",
    "author": "시오노 나나미",
    "checked_at": "2026-12-03",
    "score": -1,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "역사",
    "author": "헤로도토스",
    "checked_at": "2026-12-03",
    "score": 31,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "다시 찾는 우리 역사",
@@ -116346,7 +118431,8 @@
    "author": "조영래",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "김대중 자서전",
@@ -116360,21 +118446,16 @@
    "author": "노무현",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "진보의 미래",
    "author": "노무현",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
-  },
-  {
-   "title": "문재인의 운명",
-   "author": "문재인",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "변방에서 중심으로",
@@ -116389,13 +118470,6 @@
    "checked_at": "2026-12-03",
    "score": -1,
    "reason": "no_result"
-  },
-  {
-   "title": "출판하는 마음",
-   "author": "은유",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
   },
   {
    "title": "글쓰기 생각쓰기",
@@ -116416,7 +118490,8 @@
    "author": "김정선",
    "checked_at": "2026-12-03",
    "score": -100,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "요즘 어른을 위한 최소한의 어휘력",
@@ -116458,7 +118533,8 @@
    "author": "태수",
    "checked_at": "2026-12-03",
    "score": 54,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "어떻게 말해줘야 할까",
@@ -116466,13 +118542,6 @@
    "checked_at": "2026-12-03",
    "score": -1,
    "reason": "no_result"
-  },
-  {
-   "title": "못 참는 아이 욱하는 부모",
-   "author": "오은영",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
   },
   {
    "title": "삐뽀삐뽀 119 소아과",
@@ -116486,7 +118555,8 @@
    "author": "로널드 퍼거슨",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "완벽한 공부법",
@@ -116500,14 +118570,16 @@
    "author": "고영성",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "어떻게 공부할 것인가",
    "author": "헨리 뢰디거",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "슬로 생산성",
@@ -116521,7 +118593,8 @@
    "author": "그렉 맥커운",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "가난한 찰리의 연감",
@@ -116549,42 +118622,32 @@
    "author": "남충식",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
-  },
-  {
-   "title": "천국에서 만난 다섯 사람",
-   "author": "미치 앨봄",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "누가 내 치즈를 옮겼을까?",
    "author": "스펜서 존슨",
    "checked_at": "2026-12-03",
    "score": -100,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "선물",
    "author": "스펜서 존슨",
    "checked_at": "2026-12-03",
-   "score": 31,
-   "reason": "low_score"
+   "score": 42,
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "책도둑",
    "author": "마커스 주삭",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
-  },
-  {
-   "title": "사일런트 페이션트",
-   "author": "알렉스 마이클리디스",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "링컨 하이웨이",
@@ -116605,14 +118668,16 @@
    "author": "요시노 겐자부로",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "괴델, 에셔, 바흐",
    "author": "더글러스 호프스태터",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "당신을 위한 공간은 없다",
@@ -116640,7 +118705,8 @@
    "author": "에른스트 곰브리치",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "우리 몸 연대기",
@@ -116661,7 +118727,8 @@
    "author": "피터 드러커",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "화성에서 온 남자 금성에서 온 여자",
@@ -116675,21 +118742,16 @@
    "author": "로알드 달",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
-  },
-  {
-   "title": "찰리와 초콜릿 공장",
-   "author": "로알드 달",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "멋진 여우 씨",
    "author": "로알드 달",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "제임스와 거대한 복숭아",
@@ -116717,7 +118779,8 @@
    "author": "E.B. 화이트",
    "checked_at": "2026-12-03",
    "score": 46,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "스튜어트 리틀",
@@ -116783,18 +118846,12 @@
    "reason": "no_result"
   },
   {
-   "title": "수상한 아파트",
-   "author": "박현숙",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
    "title": "수상한 우리 반",
    "author": "박현숙",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "수상한 학원",
@@ -116804,25 +118861,12 @@
    "reason": "no_result"
   },
   {
-   "title": "수상한 도서관",
-   "author": "박현숙",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
-   "title": "수상한 편의점",
-   "author": "박현숙",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
    "title": "수상한 화장실",
    "author": "박현숙",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "만복이네 떡집",
@@ -116857,7 +118901,8 @@
    "author": "한윤섭",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "내 짝꿍 최영대",
@@ -116878,7 +118923,8 @@
    "author": "김성진",
    "checked_at": "2026-12-03",
    "score": -111,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "화요일의 두꺼비",
@@ -116892,14 +118938,16 @@
    "author": "R.J. 팔라시오",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "구덩이",
    "author": "루이스 새커",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "기억 전달자",
@@ -116920,14 +118968,16 @@
    "author": "루이스 세풀베다",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "꼬마 니콜라",
    "author": "르네 고시니",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "사자왕 형제의 모험",
@@ -116941,7 +118991,8 @@
    "author": "수잔 콜린스",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "메이즈 러너",
@@ -116962,7 +119013,8 @@
    "author": "존 그린",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "페이퍼 타운",
@@ -116990,21 +119042,24 @@
    "author": "앤디 그리피스",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "열두 살에 부자가 된 키라",
    "author": "보도 섀퍼",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "초콜릿 전쟁",
    "author": "오이시 마코토",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "변신 돼지",
@@ -117025,7 +119080,8 @@
    "author": "한스 마그누스 엔첸스베르거",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "한밤중 달빛 식당",
@@ -117067,35 +119123,24 @@
    "author": "홍민정",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "고양이 해결사 깜냥 2",
    "author": "홍민정",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "최기봉을 찾아라!",
    "author": "김선정",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
-  },
-  {
-   "title": "너만 모르는 엔딩",
-   "author": "최영희",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
-  },
-  {
-   "title": "열세 번째 아이",
-   "author": "이은용",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "내 이름은 망고",
@@ -117116,21 +119161,24 @@
    "author": "유은정",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "어쩌다 중학생 같은 걸 하고 있을까",
    "author": "황영미",
    "checked_at": "2026-12-03",
    "score": 14,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "시간을 달리는 소녀",
    "author": "쓰쓰이 야스타카",
    "checked_at": "2026-12-03",
    "score": 42,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "푸른 늑대의 파수꾼",
@@ -117144,7 +119192,8 @@
    "author": "김혜온",
    "checked_at": "2026-12-03",
    "score": 46,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "열세 살 우리는",
@@ -117172,7 +119221,8 @@
    "author": "크리스 그라번스타인",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "하이킹 걸즈",
@@ -117193,7 +119243,8 @@
    "author": "김혜정",
    "checked_at": "2026-12-03",
    "score": -111,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "닌자걸스",
@@ -117207,14 +119258,16 @@
    "author": "배미주",
    "checked_at": "2026-12-03",
    "score": 49,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "여름이 반짝",
    "author": "김수빈",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "피그맨",
@@ -117229,13 +119282,6 @@
    "checked_at": "2026-12-03",
    "score": -1,
    "reason": "no_result"
-  },
-  {
-   "title": "멀쩡한 이유정",
-   "author": "유은실",
-   "checked_at": "2026-12-03",
-   "score": 64,
-   "reason": "low_score"
   },
   {
    "title": "샘마을 몽당깨비",
@@ -117298,7 +119344,8 @@
    "author": "수지 모건스턴",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "짜장 짬뽕 탕수육",
@@ -117312,14 +119359,16 @@
    "author": "박기범",
    "checked_at": "2026-12-03",
    "score": 27,
-   "reason": "low_score"
+   "reason": "low_score",
+   "rule": 2
   },
   {
    "title": "나는 비단길로 간다",
    "author": "이현",
    "checked_at": "2026-12-03",
    "score": 64,
-   "reason": "low_score"
+   "reason": "few_libraries",
+   "rule": 2
   },
   {
    "title": "1945, 철원",
