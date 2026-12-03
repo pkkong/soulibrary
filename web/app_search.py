@@ -12,7 +12,7 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 from blog_comments import create_blog_comment, get_blog_comments
 from blog_posts import get_blog_categories, get_blog_post, get_blog_posts
 from config import LIBRARIES, PLATFORM_LABELS, LIBRARY_SHORT
-from seo_books import catalog_generated_at, get_related_seo_books, get_seo_book_by_slug, get_seo_books, library_guide_key
+from seo_books import catalog_generated_at, find_seo_book, get_related_seo_books, get_seo_book_by_slug, get_seo_books, library_guide_key
 from library_guides import get_library_guide, get_library_guides
 from book_stories import get_book_story
 from live_search_routes import live_search_bp
@@ -1361,6 +1361,7 @@ def seo_book_page(slug):
         snapshot_view=snapshot_view,
         related_books=get_related_seo_books(seo_book, limit=4),
         book_story=book_story,
+        book_posts=_blog_posts_for_book(seo_book),
         error=None,
         detail_hydrate_url=detail_hydrate_url,
         show_topbar=False,
@@ -1375,6 +1376,19 @@ def seo_book_page(slug):
         og_image=snapshot_view["image_url"] or None,
         structured_data=_seo_book_structured_data(seo_book, canonical_url),
     )
+
+
+def _blog_posts_for_book(seo_book, limit=3):
+    posts = []
+    for post in get_blog_posts():
+        for mentioned in post.get("books") or []:
+            match = find_seo_book(mentioned.get("title"), mentioned.get("author"))
+            if match and match["slug"] == seo_book["slug"]:
+                posts.append({"slug": post["slug"], "title": post["title"], "date_label": post.get("date_label") or "", "anchor": mentioned.get("anchor") or ""})
+                break
+        if len(posts) >= limit:
+            break
+    return posts
 
 
 def _guide_books(guide, limit=12):

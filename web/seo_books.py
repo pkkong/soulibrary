@@ -504,6 +504,29 @@ def get_seo_book_by_slug(slug):
     return None
 
 
+_TITLE_INDEX = {"books": None, "index": None}
+
+
+def find_seo_book(title, author=""):
+    """Book page for a title (and optionally author) mentioned elsewhere, e.g. a blog card."""
+    title_key = _match_text(title)
+    author_key = _match_text(clean_author(author))
+    if not title_key:
+        return None
+    books = get_seo_books()
+    index = _TITLE_INDEX.get("index") if _TITLE_INDEX.get("books") is books else None
+    if index is None:
+        index = {}
+        for candidate in books:
+            index.setdefault(_match_text(candidate.get("title")), []).append(candidate)
+        _TITLE_INDEX.update({"books": books, "index": index})
+    for book in index.get(title_key, []):
+        book_author = _match_text(book.get("author"))
+        if not author_key or not book_author or author_key in book_author or book_author in author_key:
+            return book
+    return None
+
+
 def get_related_seo_books(book, limit=6):
     """Same author first, then books held by a similar set of libraries."""
     if not book:

@@ -294,10 +294,20 @@ def _render_soulib_search_card(line):
     search_query = title
     if not title:
         return None
-    href = f"/search?q={quote(search_query)}&field=title"
+    search_href = f"/search?q={quote(search_query)}&field=title"
     if meta:
-        href += f"&refine={quote(meta)}"
+        search_href += f"&refine={quote(meta)}"
+    href = search_href
+    try:
+        from seo_books import find_seo_book
+
+        book_page = find_seo_book(title, meta)
+    except Exception:
+        book_page = None
+    if book_page:
+        href = f"/books/{quote(book_page['slug'])}"
     safe_href = html.escape(href, quote=True)
+    safe_search_href = html.escape(search_href, quote=True)
     safe_query = html.escape(search_query, quote=True)
     safe_fallback_query = html.escape(fallback_query, quote=True)
     safe_title = html.escape(title)
@@ -309,7 +319,7 @@ def _render_soulib_search_card(line):
     cover_attr = f' data-cover-url="{html.escape(cover_url, quote=True)}"' if cover_url else ""
     anchor_attr = f' id="{_book_anchor(title)}"'
     return (
-        f'<a class="blog-search-card"{anchor_attr} href="{safe_href}" data-search-query="{safe_query}" '
+        f'<a class="blog-search-card"{anchor_attr} href="{safe_href}" data-search-href="{safe_search_href}" data-search-query="{safe_query}" '
         f'data-search-title="{safe_title_attr}" data-search-meta="{safe_meta_attr}" '
         f'data-fallback-query="{safe_fallback_query}"{cover_attr} '
         f'aria-label="Soulib에서 {safe_title} 대출 가능한 도서관 보기">'

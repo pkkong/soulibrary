@@ -8,6 +8,19 @@
 </section>
 {% endif %}
 
+{% if book_posts %}
+<section class="detail-panel book-posts" aria-labelledby="book-posts-title">
+    <div class="detail-inner">
+        <h2 class="detail-section-title" id="book-posts-title">이 책을 소개한 글</h2>
+        <ul class="book-posts-list">
+            {% for post in book_posts %}
+            <li><a href="/blog/{{ post.slug }}{% if post.anchor %}#{{ post.anchor }}{% endif %}"><span>{{ post.title }}</span>{% if post.date_label %}<small>{{ post.date_label }}</small>{% endif %}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+{% endif %}
+
 {% if related_books %}
 <section class="detail-panel seo-book-related" aria-labelledby="seo-related-title">
     <div class="detail-inner">
