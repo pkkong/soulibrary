@@ -6576,30 +6576,8 @@ body.page-blog {
 }
 
 /* ===== SEO book pages, book index, library guides (2026-12) ===== */
-.seo-book-holdings .detail-section-title,
-.seo-book-howto .detail-section-title,
-.seo-book-related .detail-section-title { margin: 2px 0 10px; }
-.seo-book-text { margin: 0 0 12px; color: #3a3a3c; font-size: 15px; line-height: 1.65; word-break: keep-all; }
-.seo-book-text strong { color: #111827; font-weight: var(--fw-title); }
-.seo-book-places { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.seo-book-places a {
-    display: inline-flex; align-items: baseline; gap: 5px;
-    padding: 6px 10px; border-radius: 999px; background: #f2f2f7;
-    color: #1d1d1f; font-size: 13px; line-height: 1.2; text-decoration: none;
-}
-.seo-book-places a:hover { background: #e8e8ed; }
-.seo-book-places small { color: #8e8e93; font-size: 11px; }
 .seo-book-note { margin: 10px 0 0; color: #8e8e93; font-size: 12px; line-height: 1.5; }
-.seo-book-note a, .seo-book-steps a, .guide-text a, .guide-source a { color: #1d1d1f; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #c7c7cc; }
-.seo-book-steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: 12px; }
-.seo-book-steps li { counter-increment: step; display: grid; grid-template-columns: 24px 1fr; column-gap: 10px; row-gap: 2px; }
-.seo-book-steps li::before {
-    content: counter(step); grid-row: span 2;
-    width: 22px; height: 22px; border-radius: 999px; background: #f2f2f7; color: #6e6e73;
-    display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: var(--fw-ui);
-}
-.seo-book-steps strong { color: #111827; font-size: 14px; font-weight: var(--fw-title); }
-.seo-book-steps span { color: #6e6e73; font-size: 13px; line-height: 1.55; word-break: keep-all; }
+.guide-text a, .guide-source a { color: #1d1d1f; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #c7c7cc; }
 .seo-book-related-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 16px 12px; }
 .seo-book-related-grid a { display: flex; flex-direction: column; gap: 4px; color: inherit; text-decoration: none; }
 .seo-book-related-cover {
@@ -6609,8 +6587,7 @@ body.page-blog {
 .seo-book-related-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .seo-book-related-title { color: #1d1d1f; font-size: 13px; line-height: 1.35; font-weight: var(--fw-ui); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: keep-all; }
 .seo-book-related-author { color: #8e8e93; font-size: 12px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.seo-book-breadcrumb { max-width: var(--app-shell-w); margin: 0 auto; padding: 14px 16px calc(var(--bottom-nav-h) + 24px); color: #8e8e93; font-size: 12px; }
-.seo-book-breadcrumb a, .guide-breadcrumb a { color: #8e8e93; text-decoration: none; }
+.guide-breadcrumb a { color: #8e8e93; text-decoration: none; }
 
 .guide-hero { min-height: 0; padding: 28px 0 30px; }
 .guide-breadcrumb { color: #8e8e93; font-size: 12px; padding-top: 4px; }
@@ -6638,8 +6615,10 @@ body.page-blog {
 .seo-landing-section h2 small { color: #8e8e93; font-size: 13px; font-weight: var(--fw-plain); }
 
 .landing-explore-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; }
-.blog-post-cta-more { display: block; margin-top: 10px; font-size: 13px; color: #8e8e93; }
-.blog-post-cta-more a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #d1d1d6; }
-.detail-guide-link { max-width: var(--app-shell-w); margin: 0 auto; padding: 4px 16px 20px; font-size: 13px; }
-.detail-guide-link a { color: #6e6e73; text-decoration: none; }
-.detail-guide-link a::after { content: " ›"; color: #9ca3af; }
+.book-story-body p { margin: 0 0 14px; color: #2c2c2e; font-size: 15.5px; line-height: 1.78; text-align: justify; word-break: keep-all; }
+.book-story-body h3 { margin: 20px 0 8px; font-size: 15px; font-weight: var(--fw-title); color: #111827; }
+.book-story-body strong { color: #111827; font-weight: var(--fw-title); }
+.book-story-body a { color: #111827; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; text-decoration-color: rgba(0, 113, 227, 0.45); }
+.book-story-body a::after { content: "↗"; font-size: 0.72em; margin-left: 1px; color: #0071e3; vertical-align: super; }
+.book-story-meta { margin: 2px 0 0; color: #8e8e93; font-size: 12px; }
+.seo-book-related .detail-section-title { margin: 2px 0 10px; }

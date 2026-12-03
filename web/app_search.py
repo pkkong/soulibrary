@@ -14,6 +14,7 @@ from blog_posts import get_blog_categories, get_blog_post, get_blog_posts
 from config import LIBRARIES, PLATFORM_LABELS, LIBRARY_SHORT
 from seo_books import catalog_generated_at, get_related_seo_books, get_seo_book_by_slug, get_seo_books, library_guide_key
 from library_guides import get_library_guide, get_library_guides
+from book_stories import get_book_story
 from live_search_routes import live_search_bp
 from report_routes import report_bp
 from live_search.service import live_search as run_live_search
@@ -1344,6 +1345,11 @@ def seo_book_page(slug):
         "counts_partial": True,
     }
     detail_hydrate_url = _seo_book_live_detail_url(seo_book)
+    book_story = get_book_story(slug)
+    meta_description = seo_book["summary"]
+    if book_story:
+        first = re.sub(r"\s+", " ", book_story["text"]).strip()
+        meta_description = (first[:150].rsplit(" ", 1)[0] + "…") if len(first) > 150 else first
     if snapshot_view["count"]:
         meta_title = f"{seo_book['title']} 전자책 무료 대출 - 서울 전자도서관 {snapshot_view['count']}곳 소장"
     else:
@@ -1353,7 +1359,8 @@ def seo_book_page(slug):
         book=book,
         seo_book=seo_book,
         snapshot_view=snapshot_view,
-        related_books=get_related_seo_books(seo_book),
+        related_books=get_related_seo_books(seo_book, limit=4),
+        book_story=book_story,
         error=None,
         detail_hydrate_url=detail_hydrate_url,
         show_topbar=False,
@@ -1361,9 +1368,9 @@ def seo_book_page(slug):
         active_tab="search",
         canonical_url=canonical_url,
         meta_title=meta_title,
-        meta_description=seo_book["summary"],
+        meta_description=meta_description,
         og_title=meta_title,
-        og_description=seo_book["summary"],
+        og_description=meta_description,
         og_url=canonical_url,
         og_image=snapshot_view["image_url"] or None,
         structured_data=_seo_book_structured_data(seo_book, canonical_url),

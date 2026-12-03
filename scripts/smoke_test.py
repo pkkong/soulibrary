@@ -1118,11 +1118,26 @@ def main():
     os.environ["SEO_BOOKS_CATALOG_PATH"] = str(catalog_tmp)
     try:
         snap_page = assert_response(client, "/books/project-hail-mary").get_data(as_text=True)
-        for marker in ("서울 전자도서관 2곳에 있어요", 'href="/libraries/gangnam"', 'href="/libraries/gangdong"',
-                       'property="og:image"', "BreadcrumbList", "전자책으로 빌려 읽는 법"):
+        for marker in ('property="og:image"', "BreadcrumbList", "서울 전자도서관 2곳 소장"):
             if marker not in snap_page:
                 raise AssertionError(f"SEO book page with snapshot missing {marker}")
-        catalog_only = assert_response(client, "/books/스모크-카탈로그-전용-책").get_data(as_text=True)
+        for clutter in ("전자책으로 빌려 읽는 법", 'class="seo-book-places"', "seo-book-breadcrumb"):
+            if clutter in snap_page:
+                raise AssertionError(f"SEO book page should not render boilerplate block {clutter}")
+        story_path = ROOT_DIR / "content" / "books" / "스모크-카탈로그-전용-책.md"
+        story_path.write_text(
+            "---\ntitle: 스모크 카탈로그 전용 책\nupdated: 2026-12-03\n---\n\n"
+            "첫 문단은 [기사 문구](https://example.com/a)에 링크를 건다.\n\n둘째 문단은 **굵게** 쓴다.\n",
+            encoding="utf-8",
+        )
+        try:
+            catalog_only = assert_response(client, "/books/스모크-카탈로그-전용-책").get_data(as_text=True)
+        finally:
+            story_path.unlink(missing_ok=True)
+        for marker in ('class="book-story-body"', 'href="https://example.com/a"', "<strong>굵게</strong>",
+                       '<meta name="description" content="첫 문단은 기사 문구에 링크를 건다.'):
+            if marker not in catalog_only:
+                raise AssertionError(f"book story did not render: {marker}")
         from urllib.parse import quote as _quote
         from werkzeug.test import EnvironBuilder as _EnvironBuilder
 
@@ -1135,10 +1150,8 @@ def main():
                 captured["status"] = status
 
             body = b"".join(app.wsgi_app(environ, _start_response)).decode("utf-8", "replace")
-            if not captured.get("status", "").startswith("200") or "서울 전자도서관 2곳에 있어요" not in body:
+            if not captured.get("status", "").startswith("200") or "서울 전자도서관 2곳 소장" not in body:
                 raise AssertionError(f"Korean SEO book slug failed for runtime PATH_INFO form {raw_path!r}")
-        if "서울 전자도서관 2곳에 있어요" not in catalog_only:
-            raise AssertionError("catalog-only SEO book page did not render holdings")
         guide_with_books = assert_response(client, "/libraries/gangnam").get_data(as_text=True)
         if "/books/project-hail-mary" not in guide_with_books:
             raise AssertionError("library guide page did not list books held there")
