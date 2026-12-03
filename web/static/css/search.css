@@ -6507,3 +6507,36 @@ body.page-blog {
     margin-left: auto;
     margin-right: auto;
 }
+
+/* External source links: Newneek-style emphasis on the linked fact */
+.page-blog .blog-body a[href^="http"]:not(.blog-search-card):not([href*="soulib.kr"]) {
+    color: var(--blog-ink);
+    font-weight: var(--fw-title);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: color-mix(in srgb, var(--blog-tint) 55%, transparent);
+    text-underline-offset: 4px;
+    text-decoration-skip-ink: none;
+    transition: background-color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.page-blog .blog-body a[href^="http"]:not(.blog-search-card):not([href*="soulib.kr"])::after {
+    content: "↗";
+    display: inline-block;
+    margin-left: 2px;
+    color: var(--blog-tint);
+    font-size: 0.78em;
+    font-weight: 700;
+    vertical-align: 0.12em;
+    text-decoration: none;
+}
+
+.page-blog .blog-body a[href^="http"]:not(.blog-search-card):not([href*="soulib.kr"]):hover {
+    background: var(--blog-tint-soft);
+    text-decoration-color: var(--blog-tint);
+}
+
+.page-blog .blog-body strong {
+    color: var(--blog-ink);
+    font-weight: 700;
+}

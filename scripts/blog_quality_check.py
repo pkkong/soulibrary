@@ -248,6 +248,15 @@ def validate_post(path: Path, strict: bool, all_paths: list[Path]) -> list[str]:
     if chars < min_chars:
         errors.append(f"{label}: body is too short ({chars} chars, minimum {min_chars})")
 
+    attribution = re.search(
+        r"\]\([^)]+\)\s*(?:에|의)?\s*따르면|\]\([^)]+\)\s*(?:이|가|은|는)?\s*(?:전했|보도했|밝혔)|같은 기사에 따르면",
+        body,
+    )
+    if attribution:
+        errors.append(
+            f"{label}: source attribution phrase `{attribution.group(0)[-12:]}` — link the fact itself instead of '매체에 따르면'"
+        )
+
     headings = re.findall(r"^##\s+", body, flags=re.MULTILINE)
     if strict and len(headings) < 5:
         errors.append(f"{label}: strict posts need at least 5 `##` sections")
