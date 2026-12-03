@@ -4,7 +4,7 @@
 .env.*
 apps-in-toss/
 crawler/
-data/
+/data/
 docs/reports/
 automations/
 tmp_ux_review/
