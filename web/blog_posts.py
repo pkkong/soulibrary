@@ -99,7 +99,6 @@ BLOG_SEARCH_CARD_COVERS = {
     "나나 올리브에게": "/static/img/blog/book-covers/to-nana-olive.jpg",
     "왕이 되려던 사나이": "/static/img/blog/book-covers/man-who-would-be-king.jpg",
     "독수리는 날개치며 내렸다": "/static/img/blog/book-covers/eagle-has-landed.jpg",
-    "조용한 미국인": "/static/img/blog/book-covers/quiet-american.jpg",
     "사람의 아이들": "/static/img/blog/book-covers/children-of-men.jpg",
     "인터스텔라의 과학": "/static/img/blog/book-covers/science-of-interstellar.jpg",
 }
