@@ -18,6 +18,14 @@ on:
           - audit
           - queue-issue
           - draft-pr
+      auth_failure_mode:
+        description: "Search Console auth failure handling (fail = verify real collection)"
+        required: true
+        default: "dry-run"
+        type: choice
+        options:
+          - dry-run
+          - fail
 
 permissions:
   contents: read
@@ -91,6 +99,7 @@ jobs:
             --url-inspection-limit "$inspection_limit"
             --state-file .seo-growth-state/state.json
             --write-state
+            --auth-failure-mode "${{ inputs.auth_failure_mode || 'dry-run' }}"
           )
           if [ -n "${GSC_SITE_URL:-}" ]; then
             audit_args+=(--site-url "$GSC_SITE_URL")
