@@ -6,6 +6,7 @@
       "title": "내일 또 내일 또 내일",
       "file": "web/static/img/blog/book-covers/tomorrow-and-tomorrow-zevin.jpg",
       "urls": [
+        "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9788954694940.jpg",
         "https://ebook.junggulib.or.kr/upload/20518/content/ebook/4808954694940/L4808954694940.jpg",
         "https://ebook.guro.go.kr/upload/20491/content/ebook/4808954694940/L4808954694940.jpg",
         "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4808954694940/L4808954694940.jpg"
@@ -15,6 +16,7 @@
       "title": "이와타씨에게 묻다",
       "file": "web/static/img/blog/book-covers/ask-iwata.jpg",
       "urls": [
+        "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9781189318247.jpg",
         "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/247/4801189318247/L4801189318247.jpg",
         "https://image.yes24.com/goods/102892932/XL"
       ]
@@ -23,6 +25,8 @@
       "title": "게임 기획자의 일",
       "file": "web/static/img/blog/book-covers/game-planner-work.jpg",
       "urls": [
+        "https://image.yes24.com/goods/111162826/XL",
+        "https://image.yes24.com/goods/111162826/L",
         "https://elib.seoul.go.kr/Resources/images/ECO/Lsize/PRD000150974.jpg",
         "https://elib.seoul.go.kr/Resources/images/ECO/Msize/PRD000150974M.jpg"
       ]
@@ -31,6 +35,8 @@
       "title": "닌텐도 이야기",
       "file": "web/static/img/blog/book-covers/nintendo-story-kim.jpg",
       "urls": [
+        "https://image.yes24.com/goods/5118675/XL",
+        "https://image.yes24.com/goods/5118675/L",
         "https://elib.seoul.go.kr/Resources/images/YES24/Msize/5118675M.jpg"
       ]
     }

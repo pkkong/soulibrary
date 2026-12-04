@@ -6,6 +6,8 @@
       "title": "의자놀이",
       "file": "web/static/img/blog/book-covers/chair-game-gong-jiyoung.jpg",
       "urls": [
+        "https://image.yes24.com/goods/7434153/XL",
+        "https://image.yes24.com/goods/7434153/L",
         "https://elib.seoul.go.kr/Resources/images/YES24/Lsize/7434153.jpg",
         "https://elib.seoul.go.kr/Resources/images/YES24/Msize/7434153M.jpg",
         "https://ebook.ydplib.or.kr/images/bookimg/M_96455.jpg"
@@ -15,6 +17,8 @@
       "title": "전태일 평전",
       "file": "web/static/img/blog/book-covers/jeon-taeil-biography.jpg",
       "urls": [
+        "https://image.yes24.com/goods/92527188/XL",
+        "https://image.yes24.com/goods/92527188/L",
         "https://ebook.ydplib.or.kr/images/bookimg/150/12345/A00120028.jpg"
       ]
     },
@@ -22,6 +26,7 @@
       "title": "쇳밥일지",
       "file": "web/static/img/blog/book-covers/soetbap-diary.jpg",
       "urls": [
+        "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9788954688109.jpg",
         "https://image.yes24.com/goods/112363991/M",
         "https://elib.dobong.kr/upload/23364/content/ebook/4808954688109/L4808954688109.jpg",
         "https://eb.nowonlib.kr/upload/24236/content/ebook/4808954688109/L4808954688109.jpg"
@@ -31,6 +36,8 @@
       "title": "벌레 이야기",
       "file": "web/static/img/blog/book-covers/bug-story-yi-cheongjun.jpg",
       "urls": [
+        "https://image.yes24.com/goods/11682949/XL",
+        "https://image.yes24.com/goods/11682949/L",
         "https://ebook.ydplib.or.kr/images/bookimg/150/12345/A03022264.jpg"
       ]
     }

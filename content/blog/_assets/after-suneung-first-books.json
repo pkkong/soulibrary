@@ -6,6 +6,8 @@
       "title": "데미안",
       "file": "web/static/img/blog/book-covers/demian-hesse.jpg",
       "urls": [
+        "https://image.yes24.com/goods/4650897/XL",
+        "https://image.yes24.com/goods/4650897/L",
         "https://image.yes24.com/goods/7918100/M",
         "https://elib.seoul.go.kr/Resources/images/YES24/Msize/4650897M.jpg",
         "https://elib.seoul.go.kr/Resources/images/ECO/Msize/PRD000152389M.JPG"
@@ -15,6 +17,7 @@
       "title": "호밀밭의 파수꾼",
       "file": "web/static/img/blog/book-covers/catcher-in-the-rye.jpg",
       "urls": [
+        "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9788973810284.jpg",
         "https://elib.seoul.go.kr/Resources/images/YES24/Lsize/4294196.jpg",
         "https://image.yes24.com/goods/126414465/M",
         "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4808973810284/L4808973810284.jpg"
@@ -33,6 +36,7 @@
       "title": "열두 발자국",
       "file": "web/static/img/blog/book-covers/twelve-footsteps.jpg",
       "urls": [
+        "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9781167740862.jpg",
         "https://elib.seoul.go.kr/Resources/images/OPMS/Lsize/9791160560534.jpg",
         "https://elib.seoul.go.kr/Resources/images/OPMS/Msize/9791160560534.jpg",
         "https://ebook.guro.go.kr/upload/20491/content/ebook/4801167740862/L4801167740862.jpg"

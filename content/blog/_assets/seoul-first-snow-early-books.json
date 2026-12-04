@@ -14,6 +14,7 @@
       "title": "백석 전 시집",
       "file": "web/static/img/blog/book-covers/baek-seok-complete-poems.jpg",
       "urls": [
+        "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9781157956990.jpg",
         "https://elib.seoul.go.kr/Resources/images/ECO/Msize/PRD000155312M.JPG",
         "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/990/4801157956990/L4801157956990.jpg"
       ]
@@ -22,6 +23,7 @@
       "title": "눈의 여왕",
       "file": "web/static/img/blog/book-covers/snow-queen-andersen.jpg",
       "urls": [
+        "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9791160267976.jpg",
         "https://image.yes24.com/goods/23416179/M",
         "https://files.bookers.life/cover/VUNQMDAwMDAwMDYxMA==/20251201/m_9791160267976.jpg"
       ]
@@ -30,6 +32,7 @@
       "title": "눈보라 체이스",
       "file": "web/static/img/blog/book-covers/snowstorm-chase.jpg",
       "urls": [
+        "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9781161902846.jpg",
         "https://image.yes24.com/goods/58583793/XL",
         "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/846/4801161902846/L4801161902846.jpg"
       ]

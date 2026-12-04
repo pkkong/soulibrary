@@ -6,6 +6,7 @@
       "title": "호모 루덴스",
       "file": "web/static/img/blog/book-covers/homo-ludens.jpg",
       "urls": [
+        "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9788994054056.jpg",
         "https://elibrary.sblib.seoul.kr/upload/20085/content/ebook/4808994054056/L4808994054056.jpg",
         "https://elib.dobong.kr/upload/23364/content/ebook/4808994054056/L4808994054056.jpg"
       ]
@@ -14,6 +15,8 @@
       "title": "누구나 게임을 한다",
       "file": "web/static/img/blog/book-covers/reality-is-broken.jpg",
       "urls": [
+        "https://image.yes24.com/goods/6332162/XL",
+        "https://image.yes24.com/goods/6332162/L",
         "https://elib.seoul.go.kr/Resources/images/YES24/Lsize/6332162.jpg",
         "https://elib.seoul.go.kr/Resources/images/YES24/Msize/6332162M.jpg"
       ]
@@ -22,6 +25,7 @@
       "title": "1만 시간의 재발견",
       "file": "web/static/img/blog/book-covers/peak-ericsson.jpg",
       "urls": [
+        "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9781186805283.jpg",
         "https://image.yes24.com/goods/29189868/M",
         "https://elibrary.sblib.seoul.kr/upload/20085/content/ebook/4801186805283/L4801186805283.jpg",
         "https://e-lib.sen.go.kr/OPENS/YES24/cover/M_494518.jpg"
@@ -40,6 +44,7 @@
       "title": "그릿",
       "file": "web/static/img/blog/book-covers/grit-duckworth.jpg",
       "urls": [
+        "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9781186805399.jpg",
         "https://image.yes24.com/goods/32800513/XL",
         "https://elib.seoul.go.kr/Resources/images/ALADIN/Lsize/182407863.jpg",
         "https://elibrary.sblib.seoul.kr/upload/20085/content/ebook/4801186805399/L4801186805399.jpg"

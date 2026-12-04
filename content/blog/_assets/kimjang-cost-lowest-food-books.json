@@ -23,6 +23,8 @@
       "title": "식탁 위의 한국사",
       "file": "web/static/img/blog/book-covers/korean-history-on-the-table.jpg",
       "urls": [
+        "https://image.yes24.com/goods/10847671/XL",
+        "https://image.yes24.com/goods/10847671/L",
         "https://elib.seoul.go.kr/Resources/images/ECO/Lsize/PRD000134861.jpg",
         "https://elib.seoul.go.kr/Resources/images/ECO/Msize/PRD000134861M.jpg"
       ]
@@ -31,6 +33,7 @@
       "title": "내가 백년식당에서 배운 것들",
       "file": "web/static/img/blog/book-covers/hundred-year-restaurant-lessons.jpg",
       "urls": [
+        "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9781191056427.jpg",
         "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/427/4801191056427/L4801191056427.jpg",
         "https://ebook.sdm.or.kr/upload/20305/content/ebook/4801191056427/L4801191056427.jpg",
         "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4801191056427/L4801191056427.jpg"
@@ -40,6 +43,7 @@
       "title": "오늘 뭘 먹지?",
       "file": "web/static/img/blog/book-covers/kwon-yeoseon-what-to-eat.jpg",
       "urls": [
+        "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9781160401616.jpg",
         "https://image.yes24.com/goods/61559050/XL",
         "https://image.yes24.com/goods/61559050/M",
         "https://ebook.gblib.or.kr/upload/20331/content/ebook/4801160401616/L4801160401616.jpg"
