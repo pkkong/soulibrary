@@ -154,7 +154,7 @@ BLOG_SEARCH_CARD_COVERS = {
     "우리 음식의 언어": "/static/img/blog/book-covers/language-of-korean-food.jpg",
     "식탁 위의 한국사": "/static/img/blog/book-covers/korean-history-on-the-table.jpg",
     "내가 백년식당에서 배운 것들": "/static/img/blog/book-covers/hundred-year-restaurant-lessons.jpg",
-    "오늘 뭘 먹지?": "/static/img/blog/book-covers/kwon-yeoseon-what-to-eat.jpg",
+    "오늘 뭐 먹지?": "/static/img/blog/book-covers/kwon-yeoseon-what-to-eat.jpg",
     "BTS: THE REVIEW 방탄소년단을 리뷰하다": "/static/img/blog/book-covers/bts-the-review.jpg",
     "BTS 예술혁명": "/static/img/blog/book-covers/bts-art-revolution.jpg",
     "아리랑 1 (개정판)": "/static/img/blog/book-covers/arirang-jo-jungrae-1.jpg",
