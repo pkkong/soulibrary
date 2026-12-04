@@ -40,6 +40,8 @@ gcloud auth application-default login \
 
 한 번 로그인하면 `~/.config/gcloud/application_default_credentials.json`(impersonated, 키 아님)이 생겨 맥의 모든 프로젝트에서 `google.auth.default()`가 같은 권한으로 동작한다.
 
+맥 mini 설정 기록(2026-12-04): Homebrew가 없고 기본 Python이 3.9라 공식 설치 스크립트가 `TypeError: unsupported operand type(s) for |`로 실패했다. `uv`로 Python 3.12를 설치하고 `CLOUDSDK_PYTHON`(`~/.zshrc`)을 지정한 뒤 `~/google-cloud-sdk/install.sh`로 설치했다. 위 로그인 후 `searchconsole.googleapis.com/webmasters/v3/sites`에서 `https://www.soulib.kr/`·`siteFullUser`를 확인했다.
+
 ## 검증 방법과 결과
 
 - `gh workflow run seo-growth.yml -f mode=audit -f auth_failure_mode=fail` — 인증·속성 권한이 없으면 실패한다.
