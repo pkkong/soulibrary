@@ -176,3 +176,7 @@ Local files in this directory are used to compose Soulib blog recommendation her
 | `peak-ericsson.jpg` | `https://image.yes24.com/goods/29135134/XL` |
 | `grit-duckworth.jpg` | `https://image.yes24.com/goods/69622442/XL` |
 | `demian-hesse.jpg` | `https://image.yes24.com/goods/176787/XL` |
+| `sociality-of-birds-pyun.jpg` | `https://image.yes24.com/goods/195031340/XL` |
+| `touch-of-time-eun.jpg` | `https://ebook.junggulib.or.kr/upload/20518/content/ebook/4801141617227/L4801141617227.jpg` |
+| `report-to-academy-lee-giho.jpg` | `https://ebook.junggulib.or.kr/upload/20518/content/ebook/4801141690961/L4801141690961.jpg` |
+| `another-love-choi-eunmi.jpg` | `https://image.yes24.com/goods/191820312/XL` |
