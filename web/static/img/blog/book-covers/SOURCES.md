@@ -78,7 +78,6 @@ Local files in this directory are used to compose Soulib blog recommendation her
 | `eagle-has-landed.jpg` | `https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/691/4808949701691/L4808949701691.jpg` |
 | `children-of-men.jpg` | `https://image.yes24.com/goods/71047253/L` |
 | `science-of-interstellar.jpg` | `https://image.yes24.com/goods/15790686/L` |
-| `demian-hesse.jpg` | `https://image.yes24.com/goods/4650897/XL` |
 | `what-is-studying-kim-youngmin.jpg` | `https://image.yes24.com/goods/92338212/XL` |
 | `how-to-live-yu-simin.jpg` | `https://image.yes24.com/goods/8638926/XL` |
 | `prophet-song-lynch.jpg` | `https://image.yes24.com/goods/138338101/XL` |
