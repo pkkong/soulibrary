@@ -36,6 +36,18 @@ USER_AGENT = (
 )
 
 
+def looks_like_placeholder(img: Image.Image) -> bool:
+    """Store CDNs answer missing covers with a near-blank 'no image' card (e.g. Kyobo's
+    "제공된 상품이미지가 없습니다"). Real covers are rarely almost entirely pale and flat."""
+    from PIL import ImageStat
+
+    gray = img.convert("L").resize((60, 90))
+    stat = ImageStat.Stat(gray)
+    mean, std = stat.mean[0], stat.stddev[0]
+    pale_share = sum(1 for value in gray.getdata() if value > 225) / (60 * 90)
+    return mean > 225 and std < 25 and pale_share > 0.85
+
+
 def download_cover(urls: list[str]) -> tuple[Image.Image, str]:
     errors = []
     for url in urls:
@@ -45,6 +57,9 @@ def download_cover(urls: list[str]) -> tuple[Image.Image, str]:
             img = Image.open(io.BytesIO(resp.content)).convert("RGB")
             if img.width < 80 or img.height < 110:
                 errors.append(f"{url}: too small {img.size}")
+                continue
+            if looks_like_placeholder(img):
+                errors.append(f"{url}: looks like a 'no image' placeholder")
                 continue
             return img, url
         except Exception as exc:  # noqa: BLE001

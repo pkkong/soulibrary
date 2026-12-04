@@ -6,7 +6,8 @@
       "title": "궤도",
       "file": "web/static/img/blog/book-covers/orbital-harvey.jpg",
       "urls": [
-        "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9781194413395.jpg",
+        "https://image.yes24.com/goods/147563743/XL",
+        "https://image.yes24.com/goods/147563743/L",
         "https://image.yes24.com/goods/148548540/XL",
         "https://image.yes24.com/goods/148548540/M",
         "https://e-lib.sen.go.kr/OPENS/YES24/cover/536818755.jpg",
@@ -27,7 +28,8 @@
       "title": "셔기 베인",
       "file": "web/static/img/blog/book-covers/shuggie-bain.jpg",
       "urls": [
-        "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9781191922005.jpg",
+        "https://image.yes24.com/goods/105392853/XL",
+        "https://image.yes24.com/goods/105392853/L",
         "https://ebook.junggulib.or.kr/upload/20518/content/ebook/4801191922005/L4801191922005.jpg",
         "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4801191922005/L4801191922005.jpg",
         "https://ebook.gangnam.go.kr/images/bookimg/YES24/369555120.jpg"
@@ -37,7 +39,9 @@
       "title": "예감은 틀리지 않는다",
       "file": "web/static/img/blog/book-covers/sense-of-an-ending.jpg",
       "urls": [
-        "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9788963708386.jpg",
+        "https://image.yes24.com/goods/6669883/XL",
+        "https://image.yes24.com/goods/6669883/L",
+        "https://image.yes24.com/goods/140985758/XL",
         "https://image.yes24.com/goods/11079280/XL",
         "https://elib.seoul.go.kr/Resources/images/YB/Lsize/1210191000363.jpg",
         "https://image.yes24.com/goods/11079280/M",
@@ -48,7 +52,8 @@
       "title": "파이 이야기",
       "file": "web/static/img/blog/book-covers/life-of-pi.jpg",
       "urls": [
-        "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9781160262781.jpg",
+        "https://image.yes24.com/goods/108391144/XL",
+        "https://image.yes24.com/goods/108391144/L",
         "https://elib.seoul.go.kr/Resources/images/YB/Lsize/1210269000025.jpg",
         "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/781/4801160262781/L4801160262781.jpg",
         "https://image.yes24.com/goods/7845447/M"

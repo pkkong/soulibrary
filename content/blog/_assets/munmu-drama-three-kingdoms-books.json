@@ -6,7 +6,8 @@
       "title": "삼국사기",
       "file": "web/static/img/blog/book-covers/samguk-sagi.jpg",
       "urls": [
-        "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9788935911431.jpg",
+        "https://image.yes24.com/goods/2655417/XL",
+        "https://image.yes24.com/goods/2655417/L",
         "https://image.yes24.com/goods/20103708/M",
         "https://ebook.junggulib.or.kr/upload/20518/content/ebook/4808935911431/L4808935911431.jpg",
         "https://epbook.eplib.or.kr/res/OPMS/img/9788991702783.jpg"
@@ -16,7 +17,9 @@
       "title": "삼국유사",
       "file": "web/static/img/blog/book-covers/samguk-yusa.jpg",
       "urls": [
-        "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9788974747879.jpg",
+        "https://image.yes24.com/goods/98801199/XL",
+        "https://image.yes24.com/goods/98801199/L",
+        "https://image.yes24.com/goods/2803937/XL",
         "https://image.yes24.com/goods/20103704/M",
         "https://files.bookers.life/cover/VUNQMDAwMDAwMDYyMQ==/20261013/m_9788974747879.jpg",
         "https://epbook.eplib.or.kr/res/OPMS/img/9788991702738.jpg"
@@ -34,8 +37,8 @@
       "title": "안시성 1",
       "file": "web/static/img/blog/book-covers/ansiseong-1.jpg",
       "urls": [
-        "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9791188504268.jpg",
-        "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9781188504238.jpg",
+        "https://image.yes24.com/goods/57464520/XL",
+        "https://image.yes24.com/goods/57464520/L",
         "https://files.bookers.life/cover/VUNQMDAwMDAwMDM4MQ==/20231123/m_9791188504268.jpg",
         "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4801188504238/L4801188504238.jpg",
         "https://image.yes24.com/goods/57518030/M"
@@ -45,7 +48,8 @@
       "title": "한국사 편지 1",
       "file": "web/static/img/blog/book-covers/korean-history-letters-1.jpg",
       "urls": [
-        "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9791188990900.jpg",
+        "https://image.yes24.com/goods/3282717/XL",
+        "https://image.yes24.com/goods/3282717/L",
         "https://elib.seoul.go.kr/Resources/images/ECO/Lsize/PRD000152357.JPG",
         "https://files.bookers.life/cover/VUNQMDAwMDAwMDQ4OA==/20241230/m_9791188990900.jpg",
         "https://elib.seoul.go.kr/Resources/images/ECO/Msize/PRD000152357M.JPG"

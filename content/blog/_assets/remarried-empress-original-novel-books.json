@@ -14,7 +14,8 @@
       "title": "제인 에어",
       "file": "web/static/img/blog/book-covers/jane-eyre.jpg",
       "urls": [
-        "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9781139737524.jpg",
+        "https://image.yes24.com/goods/195223032/XL",
+        "https://image.yes24.com/goods/195223032/L",
         "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/524/4801139737524/L4801139737524.jpg",
         "https://elib.seoul.go.kr/Resources/images/OPMS/Msize/CPP0000021774M.jpg"
       ]
@@ -31,7 +32,8 @@
       "title": "마리 앙투아네트",
       "file": "web/static/img/blog/book-covers/marie-antoinette-zweig.jpg",
       "urls": [
-        "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9781190626263.jpg",
+        "https://image.yes24.com/goods/1785730/XL",
+        "https://image.yes24.com/goods/1785730/L",
         "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4801190626263/L4801190626263.jpg"
       ]
     }
