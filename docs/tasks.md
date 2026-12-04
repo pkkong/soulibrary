@@ -123,7 +123,7 @@
 
 ### 나머지 감사 항목
 
-1. (2026-12-04 확인) SEO Growth 예약 실행은 2026-10-26 이후 확인한 표본 10건 모두 `Search Console credentials unavailable` → dry-run fallback이었다(워크플로는 성공 표시, 실제 수집 0). `GSC_OAUTH_TOKEN_JSON`은 무효, `GSC_SERVICE_ACCOUNT_JSON`은 비어 있다. 복구 경로: 서비스 계정 생성·JSON 키 → Search Console 속성 사용자 추가 → 저장소 secret 등록(키 원문은 사람이 직접 입력) → `gh workflow run seo-growth.yml -f mode=audit -f auth_failure_mode=fail`(PR #69)로 실제 수집 확인. 현재 SEO Growth는 GA4 Data API를 사용하지 않으므로 GA4 뷰어 권한은 향후 사용자 지표 자동화용이다. 운영 페이지의 GA4 `g/collect` 전송은 확인했으나 속성 수집은 미확인.
+1. (2026-12-04 복구) Search Console 실수집을 키 없는 Workload Identity로 복구했다([설정 기록](google_analytics_access.md), PR #71·#72). 이전 상태: SEO Growth 예약 실행은 2026-10-26 이후 확인한 표본 10건 모두 `Search Console credentials unavailable` → dry-run fallback이었다(워크플로는 성공 표시, 실제 수집 0). `GSC_OAUTH_TOKEN_JSON`은 무효, `GSC_SERVICE_ACCOUNT_JSON`은 비어 있다. 복구 경로: 서비스 계정 생성·JSON 키 → Search Console 속성 사용자 추가 → 저장소 secret 등록(키 원문은 사람이 직접 입력) → `gh workflow run seo-growth.yml -f mode=audit -f auth_failure_mode=fail`(PR #69)로 실제 수집 확인. 현재 SEO Growth는 GA4 Data API를 사용하지 않으므로 GA4 뷰어 권한은 향후 사용자 지표 자동화용이다. 운영 페이지의 GA4 `g/collect` 전송은 확인했으나 속성 수집은 미확인.
    GSC 인증 유지·재만료·실수집 검증, GA 내부 방문/QA 실제 제외, 맞춤항목 처리와 미완성 기간 이후 집계 확인. 이벤트 실수집은 원시 수치를 공개하지 않고 ignored 보고서에 근거를 남긴다
 2. 검색 cache/동시 요청/partial 신뢰는 앞선 QA·배포를 확인했다. 후속 deadline/cache 변경도 회귀를 통과했다. 릴리즈는 CI·배포·live smoke까지 확인한다.
 3. 상세 후보 공통 deadline, 도봉 fallback 협력형 시간 예산, 상태 TTL cache 상한은 구현·QA 완료. 실행 중 HTTP 강제 중단/전체 hard wall과 공급사별 TLS 예외 범위는 남은 한계이며 별도 조사한다
