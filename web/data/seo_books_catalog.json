@@ -94271,6 +94271,65 @@
    "checked_at": "2026-12-03"
   },
   {
+   "title": "새들의 사회성",
+   "author": "편혜영",
+   "publisher": "문학동네",
+   "matched_title": "새들의 사회성",
+   "image_url": "https://image.yes24.com/goods/195031340/M",
+   "library_count": 7,
+   "counts": {
+    "kyobo": 4,
+    "yes24": 2,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "gwanak",
+     "short": "관악",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "dongjak",
+     "short": "동작",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "mapo",
+     "short": "마포",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "yangcheon_owned",
+     "short": "양천",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "jongno",
+     "short": "종로",
+     "service_type": "Owned",
+     "provider": "YES24"
+    }
+   ],
+   "score": 92,
+   "checked_at": "2026-12-05"
+  },
+  {
    "title": "소공녀",
    "author": "프랜시스 호지슨 버넷",
    "publisher": "아람북스",
@@ -107916,6 +107975,47 @@
    "checked_at": "2026-12-03"
   },
   {
+   "title": "시간의 감촉",
+   "author": "은희경",
+   "publisher": "문학동네",
+   "matched_title": "시간의 감촉",
+   "image_url": "https://image.yes24.com/goods/192315654/M",
+   "library_count": 4,
+   "counts": {
+    "kyobo": 2,
+    "yes24": 1,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "jongno",
+     "short": "종로",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "junggu",
+     "short": "중구",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 92,
+   "checked_at": "2026-12-05"
+  },
+  {
    "title": "신곡",
    "author": "단테 알리기에리",
    "publisher": "스타북스",
@@ -109793,6 +109893,41 @@
    ],
    "score": 92,
    "checked_at": "2026-12-03"
+  },
+  {
+   "title": "다른 사랑",
+   "author": "최은미",
+   "publisher": "문학동네",
+   "matched_title": "다른 사랑",
+   "image_url": "https://image.yes24.com/goods/191820312/M",
+   "library_count": 3,
+   "counts": {
+    "kyobo": 1,
+    "yes24": 1,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "교보전자책"
+    },
+    {
+     "code": "gangdong_owned",
+     "short": "강동",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 92,
+   "checked_at": "2026-12-05"
   },
   {
    "title": "단순한 열정",
@@ -119633,7 +119768,15 @@
    "score": 14,
    "reason": "low_score",
    "rule": 2
+  },
+  {
+   "title": "예술원에 드리는 보고",
+   "author": "이기호",
+   "checked_at": "2026-12-05",
+   "score": 64,
+   "reason": "few_libraries",
+   "rule": 2
   }
  ],
- "generated_at": "2026-12-04"
+ "generated_at": "2026-12-05"
 }
