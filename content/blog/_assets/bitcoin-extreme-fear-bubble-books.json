@@ -1,0 +1,42 @@
+{
+  "post": "content/blog/bitcoin-extreme-fear-bubble-books.md",
+  "hero": "web/static/img/blog/recommendations/bitcoin-bubble-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "대중의 미망과 광기",
+      "file": "web/static/img/blog/book-covers/mackay-popular-delusions.jpg",
+      "urls": [
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/560/480D261101560/L480D261101560.jpg",
+        "https://image.yes24.com/goods/61818795/M",
+        "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4801162950020/L4801162950020.jpg"
+      ]
+    },
+    {
+      "title": "금융투기의 역사",
+      "file": "web/static/img/blog/book-covers/devil-take-the-hindmost.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/105498156/XL",
+        "https://elib.seoul.go.kr/Resources/images/ALADIN/Lsize/284618539.jpg",
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/848/4808957821848/L4808957821848.jpg"
+      ]
+    },
+    {
+      "title": "버블: 부의 대전환",
+      "file": "web/static/img/blog/book-covers/boom-and-bust-bubble.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/97260304/XL",
+        "https://elib.seoul.go.kr/Resources/images/ECO/Lsize/PRD000143876.JPG",
+        "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4801130635294/L4801130635294.jpg"
+      ]
+    },
+    {
+      "title": "달러는 왜 비트코인을 싫어하는가",
+      "file": "web/static/img/blog/book-covers/bitcoin-standard-ko.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/101867400/XL",
+        "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4801161340334/L4801161340334.jpg",
+        "https://ebook.mapo.go.kr/upload/20874/content/ebook/4801161340334/L4801161340334.jpg"
+      ]
+    }
+  ]
+}

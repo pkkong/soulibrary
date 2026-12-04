@@ -1,0 +1,39 @@
+{
+  "post": "content/blog/mama-2026-bts-arirang-books.md",
+  "hero": "web/static/img/blog/recommendations/bts-arirang-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "BTS: THE REVIEW 방탄소년단을 리뷰하다",
+      "file": "web/static/img/blog/book-covers/bts-the-review.jpg",
+      "urls": [
+        "https://elib.seoul.go.kr/Resources/images/YB/Lsize/1210016000836.jpg",
+        "https://elib.seoul.go.kr/Resources/images/YB/Msize/1210016000836M.jpg",
+        "https://image.yes24.com/goods/73048382/M"
+      ]
+    },
+    {
+      "title": "BTS 예술혁명",
+      "file": "web/static/img/blog/book-covers/bts-art-revolution.jpg",
+      "urls": [
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/538/4808972970538/L4808972970538.jpg",
+        "https://files.bookers.life/cover/VUNQMDAwMDAwMDQ4OA==/20250108/m_9788972970569.jpg"
+      ]
+    },
+    {
+      "title": "아리랑 1 (개정판)",
+      "file": "web/static/img/blog/book-covers/arirang-jo-jungrae-1.jpg",
+      "urls": [
+        "https://files.bookers.life/cover/VUNQMDAwMDAwMDQ4OA==/20250813/m_9788965742210_0.jpg",
+        "https://e-lib.sen.go.kr/OPENS/IPAPRIKA/cover/9788965742210.jpg"
+      ]
+    },
+    {
+      "title": "뮤지코필리아",
+      "file": "web/static/img/blog/book-covers/musicophilia.jpg",
+      "urls": [
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/532/4808994963532/L4808994963532.jpg",
+        "https://files.bookers.life/cover/VUNQMDAwMDAwMDQ4OA==/20250206/m_9791159920943.jpg"
+      ]
+    }
+  ]
+}

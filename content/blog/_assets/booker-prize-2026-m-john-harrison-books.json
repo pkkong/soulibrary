@@ -1,0 +1,52 @@
+{
+  "post": "content/blog/booker-prize-2026-m-john-harrison-books.md",
+  "hero": "web/static/img/blog/recommendations/booker-prize-2026-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "궤도",
+      "file": "web/static/img/blog/book-covers/orbital-harvey.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/148548540/XL",
+        "https://image.yes24.com/goods/148548540/M",
+        "https://e-lib.sen.go.kr/OPENS/YES24/cover/536818755.jpg",
+        "https://elibrary.sblib.seoul.kr/upload/20085/content/ebook/4801194413395/L4801194413395.jpg"
+      ]
+    },
+    {
+      "title": "예언자의 노래",
+      "file": "web/static/img/blog/book-covers/prophet-song-lynch.jpg",
+      "urls": [
+        "https://elib.seoul.go.kr/Resources/images/ECO/Lsize/PRD000165220.JPG",
+        "https://elib.seoul.go.kr/Resources/images/ECO/Msize/PRD000165220M.JPG"
+      ]
+    },
+    {
+      "title": "셔기 베인",
+      "file": "web/static/img/blog/book-covers/shuggie-bain.jpg",
+      "urls": [
+        "https://ebook.junggulib.or.kr/upload/20518/content/ebook/4801191922005/L4801191922005.jpg",
+        "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4801191922005/L4801191922005.jpg",
+        "https://ebook.gangnam.go.kr/images/bookimg/YES24/369555120.jpg"
+      ]
+    },
+    {
+      "title": "예감은 틀리지 않는다",
+      "file": "web/static/img/blog/book-covers/sense-of-an-ending.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/11079280/XL",
+        "https://elib.seoul.go.kr/Resources/images/YB/Lsize/1210191000363.jpg",
+        "https://image.yes24.com/goods/11079280/M",
+        "https://elibrary.sblib.seoul.kr/upload/20085/content/ebook/4808963708386/L4808963708386.jpg"
+      ]
+    },
+    {
+      "title": "파이 이야기",
+      "file": "web/static/img/blog/book-covers/life-of-pi.jpg",
+      "urls": [
+        "https://elib.seoul.go.kr/Resources/images/YB/Lsize/1210269000025.jpg",
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/781/4801160262781/L4801160262781.jpg",
+        "https://image.yes24.com/goods/7845447/M"
+      ]
+    }
+  ]
+}

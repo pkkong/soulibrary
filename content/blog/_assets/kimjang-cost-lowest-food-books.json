@@ -1,0 +1,49 @@
+{
+  "post": "content/blog/kimjang-cost-lowest-food-books.md",
+  "hero": "web/static/img/blog/recommendations/kimjang-cost-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "사계절 김치 레시피",
+      "file": "web/static/img/blog/book-covers/four-seasons-kimchi-recipe.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/178437118/L",
+        "https://image.yes24.com/goods/178437118/M"
+      ]
+    },
+    {
+      "title": "우리 음식의 언어",
+      "file": "web/static/img/blog/book-covers/language-of-korean-food.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/32992000/XL",
+        "https://image.yes24.com/goods/32992000/M",
+        "https://bookimg.bookcube.com/150/2302/230200444.jpg"
+      ]
+    },
+    {
+      "title": "식탁 위의 한국사",
+      "file": "web/static/img/blog/book-covers/korean-history-on-the-table.jpg",
+      "urls": [
+        "https://elib.seoul.go.kr/Resources/images/ECO/Lsize/PRD000134861.jpg",
+        "https://elib.seoul.go.kr/Resources/images/ECO/Msize/PRD000134861M.jpg"
+      ]
+    },
+    {
+      "title": "내가 백년식당에서 배운 것들",
+      "file": "web/static/img/blog/book-covers/hundred-year-restaurant-lessons.jpg",
+      "urls": [
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/427/4801191056427/L4801191056427.jpg",
+        "https://ebook.sdm.or.kr/upload/20305/content/ebook/4801191056427/L4801191056427.jpg",
+        "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4801191056427/L4801191056427.jpg"
+      ]
+    },
+    {
+      "title": "오늘 뭘 먹지?",
+      "file": "web/static/img/blog/book-covers/kwon-yeoseon-what-to-eat.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/61559050/XL",
+        "https://image.yes24.com/goods/61559050/M",
+        "https://ebook.gblib.or.kr/upload/20331/content/ebook/4801160401616/L4801160401616.jpg"
+      ]
+    }
+  ]
+}

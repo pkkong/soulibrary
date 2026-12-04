@@ -1,0 +1,38 @@
+{
+  "post": "content/blog/possible-love-lee-chang-dong-books.md",
+  "hero": "web/static/img/blog/recommendations/possible-love-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "의자놀이",
+      "file": "web/static/img/blog/book-covers/chair-game-gong-jiyoung.jpg",
+      "urls": [
+        "https://elib.seoul.go.kr/Resources/images/YES24/Lsize/7434153.jpg",
+        "https://elib.seoul.go.kr/Resources/images/YES24/Msize/7434153M.jpg",
+        "https://ebook.ydplib.or.kr/images/bookimg/M_96455.jpg"
+      ]
+    },
+    {
+      "title": "전태일 평전",
+      "file": "web/static/img/blog/book-covers/jeon-taeil-biography.jpg",
+      "urls": [
+        "https://ebook.ydplib.or.kr/images/bookimg/150/12345/A00120028.jpg"
+      ]
+    },
+    {
+      "title": "쇳밥일지",
+      "file": "web/static/img/blog/book-covers/soetbap-diary.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/112363991/M",
+        "https://elib.dobong.kr/upload/23364/content/ebook/4808954688109/L4808954688109.jpg",
+        "https://eb.nowonlib.kr/upload/24236/content/ebook/4808954688109/L4808954688109.jpg"
+      ]
+    },
+    {
+      "title": "벌레 이야기",
+      "file": "web/static/img/blog/book-covers/bug-story-yi-cheongjun.jpg",
+      "urls": [
+        "https://ebook.ydplib.or.kr/images/bookimg/150/12345/A03022264.jpg"
+      ]
+    }
+  ]
+}

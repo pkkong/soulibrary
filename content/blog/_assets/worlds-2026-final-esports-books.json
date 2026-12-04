@@ -1,0 +1,49 @@
+{
+  "post": "content/blog/worlds-2026-final-esports-books.md",
+  "hero": "web/static/img/blog/recommendations/worlds-2026-esports-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "호모 루덴스",
+      "file": "web/static/img/blog/book-covers/homo-ludens.jpg",
+      "urls": [
+        "https://elibrary.sblib.seoul.kr/upload/20085/content/ebook/4808994054056/L4808994054056.jpg",
+        "https://elib.dobong.kr/upload/23364/content/ebook/4808994054056/L4808994054056.jpg"
+      ]
+    },
+    {
+      "title": "누구나 게임을 한다",
+      "file": "web/static/img/blog/book-covers/reality-is-broken.jpg",
+      "urls": [
+        "https://elib.seoul.go.kr/Resources/images/YES24/Lsize/6332162.jpg",
+        "https://elib.seoul.go.kr/Resources/images/YES24/Msize/6332162M.jpg"
+      ]
+    },
+    {
+      "title": "1만 시간의 재발견",
+      "file": "web/static/img/blog/book-covers/peak-ericsson.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/29189868/M",
+        "https://elibrary.sblib.seoul.kr/upload/20085/content/ebook/4801186805283/L4801186805283.jpg",
+        "https://e-lib.sen.go.kr/OPENS/YES24/cover/M_494518.jpg"
+      ]
+    },
+    {
+      "title": "최고의 팀은 무엇이 다른가",
+      "file": "web/static/img/blog/book-covers/culture-code-coyle.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/59416142/XL",
+        "https://elib.seoul.go.kr/Resources/images/ECO/Lsize/PRD000150172.JPG",
+        "https://image.yes24.com/goods/59416142/M"
+      ]
+    },
+    {
+      "title": "그릿",
+      "file": "web/static/img/blog/book-covers/grit-duckworth.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/32800513/XL",
+        "https://elib.seoul.go.kr/Resources/images/ALADIN/Lsize/182407863.jpg",
+        "https://elibrary.sblib.seoul.kr/upload/20085/content/ebook/4801186805399/L4801186805399.jpg"
+      ]
+    }
+  ]
+}

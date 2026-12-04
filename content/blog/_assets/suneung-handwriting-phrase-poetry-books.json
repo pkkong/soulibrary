@@ -1,0 +1,39 @@
+{
+  "post": "content/blog/suneung-handwriting-phrase-poetry-books.md",
+  "hero": "web/static/img/blog/recommendations/suneung-handwriting-poetry/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "그대가 곁에 없어 바람에 꽃이 집니다",
+      "file": "web/static/img/blog/book-covers/kang-wonseok-first-poems.jpg",
+      "urls": [
+        "https://files.bookers.life/cover/VUNQMDAwMDAwMDA2Nw==/20210817/m_9791190372053.jpg"
+      ]
+    },
+    {
+      "title": "너에게 해 주고 싶은 말",
+      "file": "web/static/img/blog/book-covers/kang-wonseok-words-for-you.jpg",
+      "urls": [
+        "https://elib.seoul.go.kr/Resources/images/ECO/Lsize/PRD000164120.JPG",
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/490/480D241018490/L480D241018490.jpg",
+        "https://files.bookers.life/cover/VUNQMDAwMDAwMDQ4OA==/20251228/m_9791198068392.jpg"
+      ]
+    },
+    {
+      "title": "하늘과 바람과 별과 시",
+      "file": "web/static/img/blog/book-covers/sky-wind-star-poem.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/24535046/XL",
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/540/480D231181540/L480D231181540.jpg",
+        "https://image.yes24.com/goods/24535046/M"
+      ]
+    },
+    {
+      "title": "정지용 시집",
+      "file": "web/static/img/blog/book-covers/jeong-jiyong-poems.jpg",
+      "urls": [
+        "https://elib.seoul.go.kr/Resources/images/ECO/Msize/PRD000097657M.jpg",
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/886/4801164176886/L4801164176886.jpg"
+      ]
+    }
+  ]
+}

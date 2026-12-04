@@ -1,0 +1,39 @@
+{
+  "post": "content/blog/samsung-lions-korean-series-baseball-books.md",
+  "hero": "web/static/img/blog/recommendations/korean-series-baseball-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "야구 교과서",
+      "file": "web/static/img/blog/book-covers/baseball-textbook-hample.jpg",
+      "urls": [
+        "https://e-lib.sen.go.kr:8095/upload/20785/content/ebook/480KB8964946077/L480KB8964946077.jpg",
+        "https://elibrary.sblib.seoul.kr/upload/20085/content/ebook/4808964946077/L4808964946077.jpg"
+      ]
+    },
+    {
+      "title": "스마트 베이스볼",
+      "file": "web/static/img/blog/book-covers/smart-baseball.jpg",
+      "urls": [
+        "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4801188719069/L4801188719069.jpg"
+      ]
+    },
+    {
+      "title": "야구X수학",
+      "file": "web/static/img/blog/book-covers/baseball-x-math.jpg",
+      "urls": [
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/301/4801170436301/L4801170436301.jpg",
+        "https://elib.seoul.go.kr/Resources/images/ECO/Msize/PRD000166157M.JPG",
+        "https://files.bookers.life/cover/VUNQMDAwMDAwMDY1NA==/20260731/m_9791170436331.jpg"
+      ]
+    },
+    {
+      "title": "인생은 순간이다",
+      "file": "web/static/img/blog/book-covers/life-is-a-moment-kim-sunggeun.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/123906680/M",
+        "https://elibrary.sblib.seoul.kr/upload/20085/content/ebook/4801130648386/L4801130648386.jpg",
+        "https://eb.nowonlib.kr/upload/24236/content/ebook/4801130648386/L4801130648386.jpg"
+      ]
+    }
+  ]
+}

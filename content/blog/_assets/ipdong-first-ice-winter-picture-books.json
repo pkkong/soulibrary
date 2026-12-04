@@ -1,0 +1,38 @@
+{
+  "post": "content/blog/ipdong-first-ice-winter-picture-books.md",
+  "hero": "web/static/img/blog/recommendations/ipdong-winter-picture-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "장갑",
+      "file": "web/static/img/blog/book-covers/mitten-romanyshyn.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/71859883/M",
+        "https://files.bookers.life/cover/VUNQMDAwMDAwMDA3NA==/20210826/m_9788962193244.jpg"
+      ]
+    },
+    {
+      "title": "긴긴 겨울잠에 폭 빠진 동물들",
+      "file": "web/static/img/blog/book-covers/hibernating-animals.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/29173539/M",
+        "https://e-book.l4d.or.kr/upload/20244/content/ebook/4808968301889/L4808968301889.jpg",
+        "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4808968301889/L4808968301889.jpg"
+      ]
+    },
+    {
+      "title": "팥죽 할멈과 호랑이",
+      "file": "web/static/img/blog/book-covers/patjuk-halmeom-tiger.jpg",
+      "urls": [
+        "https://files.bookers.life/cover/VUNQMDAwMDAwMDYyOQ==/20260219/m_9791169253925.jpg"
+      ]
+    },
+    {
+      "title": "맛있는 자연 공부",
+      "file": "web/static/img/blog/book-covers/delicious-nature-study.jpg",
+      "urls": [
+        "https://ebook.sdm.or.kr/upload/20305/content/ebook/4801157412199/L4801157412199.jpg",
+        "https://ebook.yslibrary.or.kr/upload/23243/content/ebook/4801157412199/L4801157412199.jpg"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "post": "content/blog/munmu-drama-three-kingdoms-books.md",
+  "hero": "web/static/img/blog/recommendations/munmu-drama-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "삼국사기",
+      "file": "web/static/img/blog/book-covers/samguk-sagi.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/20103708/M",
+        "https://ebook.junggulib.or.kr/upload/20518/content/ebook/4808935911431/L4808935911431.jpg",
+        "https://epbook.eplib.or.kr/res/OPMS/img/9788991702783.jpg"
+      ]
+    },
+    {
+      "title": "삼국유사",
+      "file": "web/static/img/blog/book-covers/samguk-yusa.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/20103704/M",
+        "https://files.bookers.life/cover/VUNQMDAwMDAwMDYyMQ==/20261013/m_9788974747879.jpg",
+        "https://epbook.eplib.or.kr/res/OPMS/img/9788991702738.jpg"
+      ]
+    },
+    {
+      "title": "조선상고사",
+      "file": "web/static/img/blog/book-covers/joseon-sanggosa.jpg",
+      "urls": [
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/340/480D200533340/L480D200533340.jpg",
+        "https://ebook.ydplib.or.kr/images/bookimg/M_28770.jpg"
+      ]
+    },
+    {
+      "title": "안시성 1",
+      "file": "web/static/img/blog/book-covers/ansiseong-1.jpg",
+      "urls": [
+        "https://files.bookers.life/cover/VUNQMDAwMDAwMDM4MQ==/20231123/m_9791188504268.jpg",
+        "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4801188504238/L4801188504238.jpg",
+        "https://image.yes24.com/goods/57518030/M"
+      ]
+    },
+    {
+      "title": "한국사 편지 1",
+      "file": "web/static/img/blog/book-covers/korean-history-letters-1.jpg",
+      "urls": [
+        "https://elib.seoul.go.kr/Resources/images/ECO/Lsize/PRD000152357.JPG",
+        "https://files.bookers.life/cover/VUNQMDAwMDAwMDQ4OA==/20241230/m_9791188990900.jpg",
+        "https://elib.seoul.go.kr/Resources/images/ECO/Msize/PRD000152357M.JPG"
+      ]
+    }
+  ]
+}

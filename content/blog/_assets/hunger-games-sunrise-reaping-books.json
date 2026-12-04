@@ -1,0 +1,38 @@
+{
+  "post": "content/blog/hunger-games-sunrise-reaping-books.md",
+  "hero": "web/static/img/blog/recommendations/hunger-games-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "헝거 게임",
+      "file": "web/static/img/blog/book-covers/hunger-games-1.jpg",
+      "urls": [
+        "https://elib.seoul.go.kr/Resources/images/OPMS/Lsize/CPP0000424622.jpg",
+        "https://elib.seoul.go.kr/Resources/images/OPMS/Msize/CPP0000424622M.jpg",
+        "https://e-lib.sen.go.kr/OPENS/BOOXEN/cover/9788937832611.jpg"
+      ]
+    },
+    {
+      "title": "캣칭 파이어",
+      "file": "web/static/img/blog/book-covers/hunger-games-catching-fire.jpg",
+      "urls": [
+        "https://e-lib.sen.go.kr/OPENS/BOOXEN/cover/9788937832994.jpg"
+      ]
+    },
+    {
+      "title": "모킹제이",
+      "file": "web/static/img/blog/book-covers/hunger-games-mockingjay.jpg",
+      "urls": [
+        "https://e-lib.sen.go.kr/OPENS/BOOXEN/cover/9788937833229.jpg"
+      ]
+    },
+    {
+      "title": "파리대왕",
+      "file": "web/static/img/blog/book-covers/lord-of-the-flies.jpg",
+      "urls": [
+        "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4808930704519/L4808930704519.jpg",
+        "https://ebook.guro.go.kr/upload/20491/content/ebook/4808959951451/L4808959951451.jpg",
+        "https://ebook.ydplib.or.kr/images/bookimg/964121.jpg"
+      ]
+    }
+  ]
+}

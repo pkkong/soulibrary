@@ -1,0 +1,51 @@
+{
+  "post": "content/blog/eun-heekyung-booksellers-author-of-year.md",
+  "hero": "web/static/img/blog/recommendations/eun-heekyung-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "새의 선물",
+      "file": "web/static/img/blog/book-covers/birds-gift-eun.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/4470900/XL",
+        "https://ebook.gblib.or.kr/upload/20331/content/ebook/4808954613651/L4808954613651.jpg",
+        "https://e-lib.sen.go.kr/OPENS/YES24/cover/9783068.jpg"
+      ]
+    },
+    {
+      "title": "빛의 과거",
+      "file": "web/static/img/blog/book-covers/light-of-the-past.jpg",
+      "urls": [
+        "https://elib.seoul.go.kr/Resources/images/ECO/Lsize/PRD000129617.jpg",
+        "https://e-lib.sen.go.kr/OPENS/IPAPRIKA/cover/9788932035734.jpg",
+        "https://elibrary.sblib.seoul.kr/upload/20085/content/ebook/4808932035635/L4808932035635.jpg"
+      ]
+    },
+    {
+      "title": "소년을 위로해줘",
+      "file": "web/static/img/blog/book-covers/comfort-the-boy.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/4437321/M",
+        "https://ebook.gblib.or.kr/upload/20331/content/ebook/4808954613507/L4808954613507.jpg",
+        "https://e-lib.sen.go.kr/OPENS/YES24/cover/9551292.jpg"
+      ]
+    },
+    {
+      "title": "장미의 이름은 장미",
+      "file": "web/static/img/blog/book-covers/rose-is-rose-eun.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/107006063/M",
+        "https://elibrary.sblib.seoul.kr/upload/20085/content/ebook/4808954684736/L4808954684736.jpg",
+        "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4808954684736/L4808954684736.jpg"
+      ]
+    },
+    {
+      "title": "또 못 버린 물건들",
+      "file": "web/static/img/blog/book-covers/things-not-thrown-away.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/124007847/XL",
+        "https://elib.dobong.kr/upload/23364/content/ebook/4801191859592/L4801191859592.jpg",
+        "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4801191859592/L4801191859592.jpg"
+      ]
+    }
+  ]
+}

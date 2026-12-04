@@ -1,0 +1,38 @@
+{
+  "post": "content/blog/seoul-first-snow-early-books.md",
+  "hero": "web/static/img/blog/recommendations/seoul-first-snow-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "흰",
+      "file": "web/static/img/blog/book-covers/white-han-kang.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/60761081/XL",
+        "https://image.yes24.com/goods/60761081/M"
+      ]
+    },
+    {
+      "title": "백석 전 시집",
+      "file": "web/static/img/blog/book-covers/baek-seok-complete-poems.jpg",
+      "urls": [
+        "https://elib.seoul.go.kr/Resources/images/ECO/Msize/PRD000155312M.JPG",
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/990/4801157956990/L4801157956990.jpg"
+      ]
+    },
+    {
+      "title": "눈의 여왕",
+      "file": "web/static/img/blog/book-covers/snow-queen-andersen.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/23416179/M",
+        "https://files.bookers.life/cover/VUNQMDAwMDAwMDYxMA==/20251201/m_9791160267976.jpg"
+      ]
+    },
+    {
+      "title": "눈보라 체이스",
+      "file": "web/static/img/blog/book-covers/snowstorm-chase.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/58583793/XL",
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/846/4801161902846/L4801161902846.jpg"
+      ]
+    }
+  ]
+}
