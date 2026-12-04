@@ -1,0 +1,42 @@
+{
+  "post": "content/blog/novelists-pick-novels-of-the-year-2026.md",
+  "hero": "web/static/img/blog/recommendations/novelists-pick-2026/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "새들의 사회성",
+      "file": "web/static/img/blog/book-covers/sociality-of-birds-pyun.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/195031340/XL",
+        "https://image.yes24.com/goods/195031340/L",
+        "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4801141617777/L4801141617777.jpg",
+        "https://ebook.mapo.go.kr/upload/20874/content/ebook/4801141617777/L4801141617777.jpg"
+      ]
+    },
+    {
+      "title": "시간의 감촉",
+      "file": "web/static/img/blog/book-covers/touch-of-time-eun.jpg",
+      "urls": [
+        "https://ebook.junggulib.or.kr/upload/20518/content/ebook/4801141617227/L4801141617227.jpg",
+        "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4801141617227/L4801141617227.jpg",
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/227/4801141617227/L4801141617227.jpg"
+      ]
+    },
+    {
+      "title": "예술원에 드리는 보고",
+      "file": "web/static/img/blog/book-covers/report-to-academy-lee-giho.jpg",
+      "urls": [
+        "https://ebook.junggulib.or.kr/upload/20518/content/ebook/4801141690961/L4801141690961.jpg",
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/961/4801141690961/L4801141690961.jpg"
+      ]
+    },
+    {
+      "title": "다른 사랑",
+      "file": "web/static/img/blog/book-covers/another-love-choi-eunmi.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/191820312/XL",
+        "https://image.yes24.com/goods/191820312/L",
+        "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4801141617012/L4801141617012.jpg"
+      ]
+    }
+  ]
+}

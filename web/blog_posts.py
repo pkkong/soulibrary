@@ -199,6 +199,10 @@ BLOG_SEARCH_CARD_COVERS = {
     "1만 시간의 재발견": "/static/img/blog/book-covers/peak-ericsson.jpg",
     "최고의 팀은 무엇이 다른가": "/static/img/blog/book-covers/culture-code-coyle.jpg",
     "그릿": "/static/img/blog/book-covers/grit-duckworth.jpg",
+    "새들의 사회성": "/static/img/blog/book-covers/sociality-of-birds-pyun.jpg",
+    "시간의 감촉": "/static/img/blog/book-covers/touch-of-time-eun.jpg",
+    "예술원에 드리는 보고": "/static/img/blog/book-covers/report-to-academy-lee-giho.jpg",
+    "다른 사랑": "/static/img/blog/book-covers/another-love-choi-eunmi.jpg",
 }
 CATEGORY_ALIASES = {
     "이용 안내": "guide",
