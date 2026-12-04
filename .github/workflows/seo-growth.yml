@@ -37,6 +37,9 @@ concurrency:
 jobs:
   audit:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     outputs:
       run_mode: ${{ steps.mode.outputs.run_mode }}
       run_date: ${{ steps.mode.outputs.run_date }}
@@ -85,6 +88,18 @@ jobs:
           restore-keys: |
             seo-growth-state-
 
+      - name: Authenticate to Google without a stored key
+        id: google_auth
+        # Keyless Workload Identity Federation (pool "github", owner pkkong).
+        # On failure the audit keeps its dry-run fallback unless fail mode is selected.
+        continue-on-error: true
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/8174482050/locations/global/workloadIdentityPools/github/providers/github-pkkong
+          service_account: soulib-analytics@project-49fcfd63-fb99-4416-94f.iam.gserviceaccount.com
+          create_credentials_file: true
+          export_environment_variables: true
+
       - name: Run SEO growth audit
         run: |
           set -euo pipefail
@@ -104,7 +119,7 @@ jobs:
           if [ -n "${GSC_SITE_URL:-}" ]; then
             audit_args+=(--site-url "$GSC_SITE_URL")
           fi
-          if [ -z "${GSC_SERVICE_ACCOUNT_JSON:-}" ] && [ -z "${GSC_OAUTH_TOKEN_JSON:-}" ]; then
+          if [ -z "${GSC_SERVICE_ACCOUNT_JSON:-}" ] && [ -z "${GSC_OAUTH_TOKEN_JSON:-}" ] && [ -z "${GOOGLE_APPLICATION_CREDENTIALS:-}" ]; then
             audit_args+=(--dry-run)
           fi
           if [ -z "${GSC_SITE_URL:-}" ]; then

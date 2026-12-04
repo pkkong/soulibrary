@@ -156,6 +156,20 @@ def load_service_account_credentials(service_account, credentials_file, credenti
     if not path.exists():
         auth_unavailable(f"Search Console credential file does not exist: {path}")
     try:
+        credential_type = json.loads(path.read_text(encoding="utf-8")).get("type")
+    except (OSError, ValueError, AttributeError):
+        credential_type = None
+    if credential_type and credential_type != "service_account":
+        # Keyless credentials (e.g. GitHub Actions Workload Identity Federation
+        # "external_account" or local "impersonated_service_account") from ADC files.
+        try:
+            import google.auth
+
+            credentials, _ = google.auth.load_credentials_from_file(str(path), scopes=SCOPES)
+            return credentials
+        except Exception as exc:
+            auth_unavailable(f"Search Console credential file could not be loaded: {type(exc).__name__}")
+    try:
         return service_account.Credentials.from_service_account_file(str(path), scopes=SCOPES)
     except Exception as exc:
         auth_unavailable(f"Search Console credential file could not be loaded: {exc}")
