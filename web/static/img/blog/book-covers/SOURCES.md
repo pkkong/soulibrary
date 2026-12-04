@@ -175,3 +175,4 @@ Local files in this directory are used to compose Soulib blog recommendation her
 | `homo-ludens.jpg` | `https://image.yes24.com/goods/62002444/XL` |
 | `peak-ericsson.jpg` | `https://image.yes24.com/goods/29135134/XL` |
 | `grit-duckworth.jpg` | `https://image.yes24.com/goods/69622442/XL` |
+| `demian-hesse.jpg` | `https://image.yes24.com/goods/176787/XL` |
