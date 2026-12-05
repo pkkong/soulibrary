@@ -107032,6 +107032,47 @@
    "checked_at": "2026-12-03"
   },
   {
+   "title": "민중의 적",
+   "author": "헨릭 입센",
+   "publisher": "신원문화사(주)",
+   "matched_title": "민중의 적 (밀레니엄북스-26)",
+   "image_url": "https://ebook.junggulib.or.kr/upload/20518/content/ebook/4808935911837/L4808935911837.jpg",
+   "library_count": 4,
+   "counts": {
+    "kyobo": 2,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "웅진북센"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "eunpyeong",
+     "short": "은평",
+     "service_type": "Owned",
+     "provider": "OPMS"
+    },
+    {
+     "code": "junggu",
+     "short": "중구",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 77,
+   "checked_at": "2026-12-06"
+  },
+  {
    "title": "바냐 아저씨",
    "author": "안톤 체호프",
    "publisher": "본투비",
@@ -113777,6 +113818,35 @@
    "checked_at": "2026-12-03"
   },
   {
+   "title": "최척전",
+   "author": "조위한",
+   "publisher": "해성전자북",
+   "matched_title": "최척 전",
+   "image_url": "https://files.bookers.life/cover/VUNQMDAwMDAwMDAyOA==/20210503/m_1071987.jpg",
+   "library_count": 2,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 0,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangbuk_subs",
+     "short": "강북",
+     "service_type": "Subscription",
+     "provider": "부커스"
+    },
+    {
+     "code": "sen_subs",
+     "short": "서울교육청",
+     "service_type": "Subscription",
+     "provider": "서울시교육청"
+    }
+   ],
+   "score": 64,
+   "checked_at": "2026-12-06"
+  },
+  {
    "title": "최초의 인간",
    "author": "알베르 카뮈",
    "publisher": "열린책들",
@@ -119778,5 +119848,5 @@
    "rule": 2
   }
  ],
- "generated_at": "2026-12-05"
+ "generated_at": "2026-12-06"
 }
