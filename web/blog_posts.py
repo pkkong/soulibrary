@@ -203,6 +203,12 @@ BLOG_SEARCH_CARD_COVERS = {
     "시간의 감촉": "/static/img/blog/book-covers/touch-of-time-eun.jpg",
     "예술원에 드리는 보고": "/static/img/blog/book-covers/report-to-academy-lee-giho.jpg",
     "다른 사랑": "/static/img/blog/book-covers/another-love-choi-eunmi.jpg",
+    "생쥐와 인간": "/static/img/blog/book-covers/of-mice-and-men-steinbeck.jpg",
+    "리어왕": "/static/img/blog/book-covers/king-lear-shakespeare.jpg",
+    "고도를 기다리며": "/static/img/blog/book-covers/waiting-for-godot-beckett.jpg",
+    "민중의 적": "/static/img/blog/book-covers/enemy-of-the-people-ibsen.jpg",
+    "최척전": "/static/img/blog/book-covers/choe-cheok-jeon.jpg",
+    "안티고네": "/static/img/blog/book-covers/antigone-sophocles.jpg",
 }
 CATEGORY_ALIASES = {
     "이용 안내": "guide",

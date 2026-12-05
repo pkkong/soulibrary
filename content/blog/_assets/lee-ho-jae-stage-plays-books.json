@@ -1,0 +1,60 @@
+{
+  "post": "content/blog/lee-ho-jae-stage-plays-books.md",
+  "hero": "web/static/img/blog/recommendations/lee-ho-jae-stage/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "생쥐와 인간",
+      "file": "web/static/img/blog/book-covers/of-mice-and-men-steinbeck.jpg",
+      "urls": [
+        "https://files.bookers.life/cover/VUNQMDAwMDAwMDUwMg==/20261117/m_9791124060858.jpg"
+      ]
+    },
+    {
+      "title": "리어왕",
+      "file": "web/static/img/blog/book-covers/king-lear-shakespeare.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/13228874/XL",
+        "https://image.yes24.com/goods/13228874/L",
+        "https://image.yes24.com/goods/9111982/XL",
+        "https://elib.seoul.go.kr/Resources/images/ECO/Msize/PRD000153960M.jpg",
+        "https://files.bookers.life/cover/VUNQMDAwMDAwMDY3Mw==/20260805/m_9788962827873.jpg"
+      ]
+    },
+    {
+      "title": "고도를 기다리며",
+      "file": "web/static/img/blog/book-covers/waiting-for-godot-beckett.jpg",
+      "urls": [
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/300/480D250590300/L480D250590300.jpg",
+        "https://ebook.seocholib.or.kr/upload/20553/content/ebook/480D250590300/L480D250590300.jpg",
+        "https://ebook.dongjak.go.kr/upload/24295/content/ebook/480D250590300/L480D250590300.jpg"
+      ]
+    },
+    {
+      "title": "민중의 적",
+      "file": "web/static/img/blog/book-covers/enemy-of-the-people-ibsen.jpg",
+      "urls": [
+        "https://files.bookers.life/cover/VUNQMDAwMDAwMDAyNA==/20260908/m_9791176152655.jpg",
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/837/4808935911837/L4808935911837.jpg",
+        "https://ebook.junggulib.or.kr/upload/20518/content/ebook/4808935911837/L4808935911837.jpg"
+      ]
+    },
+    {
+      "title": "최척전",
+      "file": "web/static/img/blog/book-covers/choe-cheok-jeon.jpg",
+      "urls": [
+        "https://files.bookers.life/cover/VUNQMDAwMDAwMDAyOA==/20210503/m_1071987.jpg",
+        "https://files.bookers.life/cover/VUNQMDAwMDAwMDUwMg==/20250109/m_9791193805718.jpg",
+        "https://elib.seoul.go.kr/Resources/images/ECO/Lsize/PRD000161407.JPG"
+      ]
+    },
+    {
+      "title": "안티고네",
+      "file": "web/static/img/blog/book-covers/antigone-sophocles.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/11465604/XL",
+        "https://image.yes24.com/goods/11465604/L",
+        "https://files.bookers.life/cover/VUNQMDAwMDAwMDExMg==/20251125/m_9791194890652.jpg"
+      ]
+    }
+  ]
+}
