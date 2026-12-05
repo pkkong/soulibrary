@@ -180,3 +180,9 @@ Local files in this directory are used to compose Soulib blog recommendation her
 | `touch-of-time-eun.jpg` | `https://ebook.junggulib.or.kr/upload/20518/content/ebook/4801141617227/L4801141617227.jpg` |
 | `report-to-academy-lee-giho.jpg` | `https://ebook.junggulib.or.kr/upload/20518/content/ebook/4801141690961/L4801141690961.jpg` |
 | `another-love-choi-eunmi.jpg` | `https://image.yes24.com/goods/191820312/XL` |
+| `of-mice-and-men-steinbeck.jpg` | `https://files.bookers.life/cover/VUNQMDAwMDAwMDUwMg==/20261117/m_9791124060858.jpg` |
+| `king-lear-shakespeare.jpg` | `https://image.yes24.com/goods/13228874/XL` |
+| `waiting-for-godot-beckett.jpg` | `https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/300/480D250590300/L480D250590300.jpg` |
+| `enemy-of-the-people-ibsen.jpg` | `https://files.bookers.life/cover/VUNQMDAwMDAwMDAyNA==/20260908/m_9791176152655.jpg` |
+| `choe-cheok-jeon.jpg` | `https://files.bookers.life/cover/VUNQMDAwMDAwMDAyOA==/20210503/m_1071987.jpg` |
+| `antigone-sophocles.jpg` | `https://image.yes24.com/goods/11465604/XL` |
