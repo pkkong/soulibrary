@@ -16,7 +16,9 @@
     function pageType(path) {
         if (path === "/") return "home";
         if (/^\/search\/?$/.test(path)) return "search";
-        if (/^\/(?:live_book|book|books)(?:\/|$)/.test(path)) return "detail";
+        if (/^\/books(?:\/|$)/.test(path)) return "book_page";
+        if (/^\/libraries(?:\/|$)/.test(path)) return "library_guide";
+        if (/^\/(?:live_book|book)(?:\/|$)/.test(path)) return "detail";
         if (/^\/my-shelf\/?$/.test(path)) return "shelf";
         if (/^\/shelf(?:\/|$)/.test(path)) return "shared_shelf";
         if (/^\/reports\/?$/.test(path)) return "reports";
@@ -27,6 +29,8 @@
     function safePath(path) {
         const type = pageType(path);
         if (type === "blog") return /^\/blog(?:\/[a-z0-9-]+)?\/?$/.test(path) ? path : "/blog";
+        if (type === "book_page") return /^\/books(?:\/[^/?#]+)?\/?$/.test(path) ? path : "/books";
+        if (type === "library_guide") return /^\/libraries(?:\/[a-z0-9_-]+)?\/?$/.test(path) ? path : "/libraries";
         if (new Set(["/ebook-search", "/digital-library-search", "/seoul-ebook-library-search"]).has(path)) return path;
         return {home: "/", search: "/search", detail: "/live_book", shelf: "/my-shelf", shared_shelf: "/shelf/shared", reports: "/reports", guide: "/"}[type];
     }

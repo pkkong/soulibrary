@@ -8,7 +8,7 @@
 - 연락처, 공유 서재 slug, 원문 전체 URL 등 분석에 불필요한 값은 보내지 않는다. 페이지 분류와 정제된 경로를 사용하고 referrer와 동적 페이지 제목도 검수한다.
 - production canonical domain에서 수집하고 로컬·preview·admin·ops 방문과 검수 트래픽의 혼입을 확인한다. 분석 전송 실패가 제품 기능을 막으면 안 된다.
 - 구현은 `web/static/js/analytics.js`의 `SoulibAnalytics`를 사용한다. 정제된 수동 `page_view`와 허용된 이용 이벤트를 보내고 GA 기본 세션·참여 지표를 유지한다. 웹 stream의 enhanced measurement는 OFF로 유지하여 자동 search/outbound/form 이벤트의 중복·원문 전송을 방지한다.
-- 공유 서재 방문은 `page_type=shared_shelf`, page URL과 내부 referrer의 경로 `/shelf/shared`로 집계한다. 실제 slug는 보내지 않는다. 공개 블로그와 SEO landing 경로는 보존하고 query string·fragment는 제거한다.
+- 공유 서재 방문은 `page_type=shared_shelf`, page URL과 내부 referrer의 경로 `/shelf/shared`로 집계한다. 실제 slug는 보내지 않는다. 공개 블로그와 SEO landing 경로는 보존하고 query string·fragment는 제거한다. 책 페이지 `/books/<slug>`(`page_type=book_page`)와 도서관 안내 `/libraries/<key>`(`page_type=library_guide`)도 공개 경로라 그대로 보낸다. 2026-12-06 이전에는 각각 `/live_book`, `/`로 합쳐져 따로 셀 수 없었다.
 - 수집 승인과 공개는 별개다. 실제 traffic 숫자, 개별 query, 페이지별 성과, account/property 식별자, 자세한 감사 보고서는 ignored 로컬 artifact 또는 승인된 분석 저장소에서만 다룬다.
 - 공개 JSON·Markdown·`--public-summary` 표준 출력은 같은 명시적 allowlist를 사용하고 private 원본은 보존한다. 검색어에서 파생한 id·title, unknown fields, encoded query와 traffic metric bucket의 간접 누출도 fixture 회귀로 검사한다.
 

@@ -96,7 +96,7 @@ detail.analytics.track('detail_open');
 assert.equal(detail.events.at(-1)[2].page_location, 'https://www.soulib.kr/live_book');
 assert(!JSON.stringify(detail.events).includes('PRIVATE_KEY'));
 assert(!JSON.stringify(detail.events).includes('PRIVATE_TITLE'));
-for (const publicPath of ['/blog/soulib-guide', '/ebook-search', '/digital-library-search', '/seoul-ebook-library-search']) {
+for (const publicPath of ['/blog/soulib-guide', '/books', '/books/%EC%95%84%EB%AA%AC%EB%93%9C', '/libraries', '/libraries/jongno', '/ebook-search', '/digital-library-search', '/seoul-ebook-library-search']) {
     const publicPage = page(`https://www.soulib.kr${publicPath}?token=PRIVATE_QUERY`);
     assert.equal(publicPage.events.at(-1)[2].page_location, `https://www.soulib.kr${publicPath}`);
     assert(!JSON.stringify(publicPage.events).includes('PRIVATE_QUERY'));
