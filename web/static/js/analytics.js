@@ -2,7 +2,7 @@
     const MEASUREMENT_ID = "G-WS1N5XY56P";
     const OPT_OUT_KEY = "soulib.analytics.optOut";
     const PRODUCTION_HOSTS = new Set(["soulib.kr", "www.soulib.kr"]);
-    const EVENTS = new Set(["search_start", "search_result", "search_error", "detail_open", "library_outbound", "shelf_save", "report_success"]);
+    const EVENTS = new Set(["search_start", "search_result", "search_error", "detail_open", "library_outbound", "shelf_save", "report_success", "blog_book_click"]);
     const FIELDS = new Set(["title_author", "title", "author", "publisher"]);
     const ERRORS = new Set(["http", "api", "network", "invalid_response", "unknown"]);
     let initialized = false;
@@ -86,6 +86,10 @@
             clean.provider = new Set(["교보", "YES24", "기타"]).has(params.provider) ? params.provider : "기타";
         } else if (name === "shelf_save") clean.list_count = number(params.list_count);
         else if (name === "report_success") clean.success = true;
+        else if (name === "blog_book_click") {
+            clean.destination = params.destination === "book_page" ? "book_page" : "search";
+            clean.book_title = String(params.book_title || "").trim().slice(0, 100);
+        }
         return clean;
     }
 
@@ -136,6 +140,16 @@
         if (pageType(window.location.pathname) === "detail" && document.querySelector("[data-detail-cover]")) track("detail_open");
     });
     document.addEventListener("click", event => {
+        // 블로그 글의 책 카드 → 책 페이지/검색으로 넘어간 클릭. 책 제목은 공개 글에 실린 정보다.
+        const card = event.target.closest && event.target.closest("a.blog-search-card");
+        if (card && !event.defaultPrevented) {
+            const href = card.getAttribute("href") || "";
+            track("blog_book_click", {
+                destination: href.startsWith("/books/") ? "book_page" : "search",
+                book_title: card.dataset.searchTitle || "",
+            });
+            return;
+        }
         const link = event.target.closest && event.target.closest("a[data-analytics-provider]");
         if (!link || event.defaultPrevented) return;
         try {

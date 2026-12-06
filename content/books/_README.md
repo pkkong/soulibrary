@@ -51,7 +51,7 @@ python scripts/book_story_check.py content/books/달러구트-꿈-백화점.md
 
 ## 진행 순서와 기록
 
-1. 대상: 아직 글이 없는 책 중 소장 도서관이 많은 순서(`book_stories.story_slugs()`로 이미 쓴 책 제외).
+1. 대상: `_priority.txt`에 적힌 책부터 위에서 아래로 쓴다(검색 노출이 생긴 책, 블로그에 소개된 책). 목록을 다 쓰면 아직 글이 없는 책 중 소장 도서관이 많은 순서로 넘어간다. 이미 쓴 책(`book_stories.story_slugs()`)과 `_skipped.tsv`의 책은 건너뛴다. 그날 발행한 블로그 글에 나온 책은 `_priority.txt` 끝에 덧붙인다.
 2. Content Writer가 작성 → 다른 에이전트인 Editor/Fact Checker가 **모든 링크를 열어** 문장마다 출처와 대조하고, 과장·출처에 없는 내용·원문 복제를 고친다. 2026-12-03 첫 검수에서 28편 중 26편에 출처에 없는 세부 묘사나 과장이 있었다. 작성자 자체 검증만으로는 부족하다.
 3. 신간 소개·보도자료·학생 기자 글만 있는 책은 쓰지 않는다. 건너뛴 책은 `_skipped.tsv`에 `slug<TAB>사유<TAB>날짜`로 남겨 다시 시도하지 않게 한다.
 4. push하면 배포 후 IndexNow가 바뀐 책 페이지를 네이버·빙에 알린다.

@@ -759,8 +759,8 @@ def main():
     landing_body = landing.get_data(as_text=True)
     if "landing-shell" not in landing_body:
         raise AssertionError("landing page did not render expected markup")
-    if "<title>서울시 전자도서 통합검색</title>" not in landing_body:
-        raise AssertionError("landing page title should keep the service name")
+    if "<title>서울시 전자도서 통합검색 - 서울 전자도서관 한 번에 검색</title>" not in landing_body:
+        raise AssertionError("landing page title should lead with the service name, then the search keyword")
     if "서울 전자도서관 통합검색" not in landing_body:
         raise AssertionError("landing page should keep the original visible headline")
     if "Soulib - 전자도서관 검색" in landing_body:

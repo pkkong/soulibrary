@@ -37,6 +37,7 @@
 | `library_outbound` | 도서관 이용 링크 선택 | `provider`: 교보/YES24/기타 |
 | `shelf_save` | 실제 서재 저장 성공 | `list_count` |
 | `report_success` | 실제 신고 저장 성공 | `success=true` |
+| `blog_book_click` | 블로그 글의 책 카드 클릭(2026-12-06~) | `destination`: book_page/search, `book_title`(공개 글에 실린 책 제목, 100자) |
 
 - 새 검색/재시도/상세 이동의 이벤트 중복을 확인한다. API 호출 수와 실제 사용자 행동 수를 구분한다.
 - `report_success`는 실제 생성된 신고를 기준으로 한다. `?saved=1`, honeypot 또는 실패 응답은 성공 이벤트로 세지 않는다.

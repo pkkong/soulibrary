@@ -984,10 +984,11 @@ if "기타" not in PROVIDER_LABEL_TO_PLATFORMS:
 @app.route('/')
 def index():
     canonical_url = _public_url("/")
-    meta_title = "서울시 전자도서 통합검색"
+    # 서비스명을 앞에 두고, 실제 검색어(서울 전자도서관, 전자도서관 검색)를 뒤에 붙인다.
+    meta_title = "서울시 전자도서 통합검색 - 서울 전자도서관 한 번에 검색"
     meta_description = (
-        "전자책 검색, 전자도서관 검색. "
-        "서울시 전자도서 통합검색에서 서울 전자도서관의 보유 도서관과 대출 가능 여부를 확인하세요."
+        "서울도서관, 서울시교육청과 25개 구 전자도서관을 한 번에 검색하세요. "
+        "전자책이 있는 도서관과 지금 바로 대출 가능한지 함께 보여 줍니다."
     )
     return render_template(
         "index.html",
@@ -1480,11 +1481,15 @@ def library_guide_page(key):
         abort(404)
     canonical_url = _public_url(f"/libraries/{key}")
     books, book_total = _guide_books(guide)
-    meta_title = f"{guide['title_name']} 이용 방법 - 가입, 앱, 대출 안내 | Soulib"
+    loan_limit = (guide.get("loan_limit") or "").strip()
+    loan_label = "대출 권수" if loan_limit else "대출 안내"
+    meta_title = f"{guide['title_name']} 이용방법 - 회원가입, {loan_label}, 전자책 앱 | Soulib"
     platforms = "·".join(guide["platforms"]) or "전자책"
+    loan_first = loan_limit.split(".")[0].strip()
+    loan_phrase = f" 대출은 {loan_first}." if loan_first else ""
     meta_description = (
-        f"{guide['title_name']}({guide['name']}) 가입과 이용 자격, {platforms} 전자책 읽는 앱, "
-        "바로가기 링크와 이 도서관에 있는 인기 전자책을 정리했습니다."
+        f"{guide['title_name']}({guide['name']}) 회원가입과 이용 자격, {platforms} 전자책 앱을 정리했습니다."
+        f"{loan_phrase} 지금 빌릴 수 있는 인기 전자책도 함께 확인하세요."
     )
     structured = {
         "@context": "https://schema.org",

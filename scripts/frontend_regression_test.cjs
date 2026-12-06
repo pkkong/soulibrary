@@ -101,6 +101,22 @@ for (const publicPath of ['/blog/soulib-guide', '/books', '/books/%EC%95%84%EB%A
     assert.equal(publicPage.events.at(-1)[2].page_location, `https://www.soulib.kr${publicPath}`);
     assert(!JSON.stringify(publicPage.events).includes('PRIVATE_QUERY'));
 }
+const blogPost = page('https://www.soulib.kr/blog/kimjang-cost-lowest-food-books?utm=PRIVATE_QUERY');
+function blogCardClick(href, title) {
+    const card = {getAttribute: () => href, dataset: {searchTitle: title}};
+    blogPost.listeners.click({defaultPrevented: false, target: {closest: selector => selector === 'a.blog-search-card' ? card : null}});
+    return blogPost.events.at(-1);
+}
+let clicked = blogCardClick('/books/%EC%95%84%EB%AA%AC%EB%93%9C', '아몬드');
+assert.equal(clicked[1], 'blog_book_click');
+assert.equal(clicked[2].destination, 'book_page');
+assert.equal(clicked[2].book_title, '아몬드');
+assert.equal(clicked[2].page_location, 'https://www.soulib.kr/blog/kimjang-cost-lowest-food-books');
+clicked = blogCardClick('/search?q=PRIVATE_SEARCH', 'x'.repeat(300));
+assert.equal(clicked[2].destination, 'search');
+assert.equal(clicked[2].book_title.length, 100);
+assert(!JSON.stringify(blogPost.events).includes('PRIVATE_SEARCH'));
+assert(!JSON.stringify(blogPost.events).includes('PRIVATE_QUERY'));
 production.analytics.setOptOut();
 assert.equal(production.analytics.track('report_success'), false);
 production.analytics.setOptOut(false);
