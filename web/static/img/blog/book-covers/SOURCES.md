@@ -186,3 +186,7 @@ Local files in this directory are used to compose Soulib blog recommendation her
 | `enemy-of-the-people-ibsen.jpg` | `https://files.bookers.life/cover/VUNQMDAwMDAwMDAyNA==/20260908/m_9791176152655.jpg` |
 | `choe-cheok-jeon.jpg` | `https://files.bookers.life/cover/VUNQMDAwMDAwMDAyOA==/20210503/m_1071987.jpg` |
 | `antigone-sophocles.jpg` | `https://image.yes24.com/goods/11465604/XL` |
+| `murder-on-the-orient-express-christie.jpg` | `https://ebook.seocholib.or.kr/upload/20553/content/ebook/4808949701219/L4808949701219.jpg` |
+| `hakuba-sanso-murder-higashino.jpg` | `https://image.yes24.com/goods/90323016/XL` |
+| `hakugin-jack-higashino.jpg` | `https://image.yes24.com/goods/108416578/XL` |
+| `shippu-rondo-higashino.jpg` | `https://image.yes24.com/goods/35386310/XL` |
