@@ -1,0 +1,51 @@
+{
+  "post": "content/blog/snowstorm-film-snowbound-mystery-novels.md",
+  "hero": "web/static/img/blog/recommendations/snowstorm-mystery/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "오리엔트 특급 살인",
+      "file": "web/static/img/blog/book-covers/murder-on-the-orient-express-christie.jpg",
+      "urls": [
+        "https://ebook.guro.go.kr/upload/20491/content/ebook/4808949701219/L4808949701219.jpg",
+        "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4808949701219/L4808949701219.jpg"
+      ]
+    },
+    {
+      "title": "하쿠바산장 살인사건",
+      "file": "web/static/img/blog/book-covers/hakuba-sanso-murder-higashino.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/90323016/XL",
+        "https://image.yes24.com/goods/90323016/L",
+        "https://elib.seoul.go.kr/Resources/images/YES24/Lsize/90323016.jpg",
+        "https://elib.seoul.go.kr/Resources/images/YES24/Msize/90323016M.jpg",
+        "https://e-lib.sen.go.kr/OPENS/BOOXEN/cover/9788925588247.jpg",
+        "https://ebook.yangcheon.or.kr/upload/22911/content/ebook/4808925569130/L4808925569130.jpg",
+        "https://ebook.gblib.or.kr/upload/20331/content/ebook/4808925569130/L4808925569130.jpg"
+      ]
+    },
+    {
+      "title": "백은의 잭",
+      "file": "web/static/img/blog/book-covers/hakugin-jack-higashino.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/108416578/XL",
+        "https://image.yes24.com/goods/108416578/L",
+        "https://image.yes24.com/goods/108416578/M",
+        "https://files.bookers.life/cover/VUNQMDAwMDAwMDMyMA==/20230228/m_9791138408042.jpg",
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/035/4801138405035/L4801138405035.jpg",
+        "https://elibrary.sblib.seoul.kr/upload/20085/content/ebook/4801138405035/L4801138405035.jpg"
+      ]
+    },
+    {
+      "title": "질풍론도",
+      "file": "web/static/img/blog/book-covers/shippu-rondo-higashino.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/35386310/XL",
+        "https://image.yes24.com/goods/35386310/L",
+        "https://elib.seoul.go.kr/Resources/images/YES24/Msize/35386310M.jpg",
+        "https://elibrary.sblib.seoul.kr/upload/20085/content/ebook/4808965701866/L4808965701866.jpg",
+        "https://e-book.l4d.or.kr/upload/20244/content/ebook/4808965701866/L4808965701866.jpg",
+        "https://ebook.seocholib.or.kr/upload/20553/content/ebook/4808965701866/L4808965701866.jpg"
+      ]
+    }
+  ]
+}

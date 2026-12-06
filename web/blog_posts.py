@@ -209,6 +209,10 @@ BLOG_SEARCH_CARD_COVERS = {
     "민중의 적": "/static/img/blog/book-covers/enemy-of-the-people-ibsen.jpg",
     "최척전": "/static/img/blog/book-covers/choe-cheok-jeon.jpg",
     "안티고네": "/static/img/blog/book-covers/antigone-sophocles.jpg",
+    "오리엔트 특급 살인": "/static/img/blog/book-covers/murder-on-the-orient-express-christie.jpg",
+    "하쿠바산장 살인사건": "/static/img/blog/book-covers/hakuba-sanso-murder-higashino.jpg",
+    "백은의 잭": "/static/img/blog/book-covers/hakugin-jack-higashino.jpg",
+    "질풍론도": "/static/img/blog/book-covers/shippu-rondo-higashino.jpg",
 }
 CATEGORY_ALIASES = {
     "이용 안내": "guide",
