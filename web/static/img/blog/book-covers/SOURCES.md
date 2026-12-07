@@ -212,3 +212,8 @@ Local files in this directory are used to compose Soulib blog recommendation her
 | `you-too-haneulmallinari.jpg` | `https://image.yes24.com/goods/103336941/XL` |
 | `house-of-books-and-play.jpg` | `https://image.yes24.com/goods/3248548/XL` |
 | `time-shop-lee-nayoung.jpg` | `https://image.yes24.com/goods/11319732/XL` |
+| `miss-hammurabi-moon-yuseok.jpg` | `https://image.yes24.com/goods/35158004/XL` |
+| `a-dolls-house-ibsen.jpg` | `https://image.yes24.com/goods/149405539/XL` |
+| `gone-girl-gillian-flynn.jpg` | `https://image.yes24.com/goods/38827306/XL` |
+| `aging-family-cheon-myeonggwan.jpg` | `https://image.yes24.com/goods/5303106/XL` |
+| `ordinary-married-life-lim-kyungsun.jpg` | `https://image.yes24.com/goods/99756782/XL` |
