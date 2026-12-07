@@ -235,6 +235,11 @@ BLOG_SEARCH_CARD_COVERS = {
     "너도 하늘말나리야": "/static/img/blog/book-covers/you-too-haneulmallinari.jpg",
     "책과 노니는 집": "/static/img/blog/book-covers/house-of-books-and-play.jpg",
     "시간 가게": "/static/img/blog/book-covers/time-shop-lee-nayoung.jpg",
+    "미스 함무라비": "/static/img/blog/book-covers/miss-hammurabi-moon-yuseok.jpg",
+    "인형의 집": "/static/img/blog/book-covers/a-dolls-house-ibsen.jpg",
+    "나를 찾아줘": "/static/img/blog/book-covers/gone-girl-gillian-flynn.jpg",
+    "고령화 가족": "/static/img/blog/book-covers/aging-family-cheon-myeonggwan.jpg",
+    "평범한 결혼생활": "/static/img/blog/book-covers/ordinary-married-life-lim-kyungsun.jpg",
 }
 CATEGORY_ALIASES = {
     "이용 안내": "guide",
