@@ -143,6 +143,57 @@ def get_library_guides():
     return guides
 
 
+_APP_GROUPS = [
+    ("YES24", ("yes24", "예스24")),
+    ("교보문고", ("교보",)),
+    ("북큐브", ("북큐브",)),
+    ("웅진북센", ("웅진",)),
+    ("부커스·북커스", ("부커스", "북커스")),
+    ("알라딘", ("알라딘",)),
+    ("리브로피아", ("리브로피아",)),
+    ("오디언", ("오디언",)),
+]
+
+
+def loan_summary(text):
+    """Short loan facts for the comparison table, read from the official-notice text.
+
+    Returns {"count": "10권", "days": "15일", "renew": "불가"|"가능"|""}; empty strings
+    when the notice did not say. The full text stays on each guide page.
+    """
+    # E-book rules only: audiobook sentences carry their own limits.
+    sentences = [part for part in re.split(r"(?<=[.])\s+", text or "") if not part.strip().startswith("오디오북")]
+    text = " ".join(sentences)
+    count = re.search(r"(\d+)\s*권", text)
+    days = re.search(r"(?<!월 )(?<!월)(\d+)\s*일", text)
+    renew = ""
+    if re.search(r"연장\s*(불가|없음)", text):
+        renew = "불가"
+    elif "연장" in text:
+        renew = "가능"
+    return {
+        "count": f"{count.group(1)}권" if count else "",
+        "days": f"{days.group(1)}일" if days else "",
+        "renew": renew,
+    }
+
+
+def guides_by_app(guides):
+    """Which districts use which reader app (from each guide's researched app list)."""
+    groups = []
+    for label, needles in _APP_GROUPS:
+        members = []
+        for guide in guides:
+            names = " ".join(guide.get("apps") or []).lower()
+            if not names:
+                names = " ".join(guide.get("platforms") or []).lower()
+            if any(needle in names for needle in needles):
+                members.append(guide)
+        if members:
+            groups.append({"label": label, "guides": members})
+    return groups
+
+
 def get_library_guide(key):
     for guide in get_library_guides():
         if guide["key"] == key:

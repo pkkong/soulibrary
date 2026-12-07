@@ -39,3 +39,14 @@
     </div>
 </section>
 {% endif %}
+
+{% if snapshot_view and snapshot_view.places %}
+<section class="detail-panel book-guide-links" aria-labelledby="book-guide-links-title">
+    <div class="detail-inner">
+        <h2 class="detail-section-title" id="book-guide-links-title">이 책이 있는 전자도서관 이용 방법</h2>
+        <div class="seo-landing-related-links guide-other-links">
+            {% for place in snapshot_view.places %}<a href="/libraries/{{ place.key }}">{{ place.area }}</a>{% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}

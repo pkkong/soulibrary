@@ -13,7 +13,7 @@ from blog_comments import create_blog_comment, get_blog_comments
 from blog_posts import get_blog_categories, get_blog_post, get_blog_posts
 from config import LIBRARIES, PLATFORM_LABELS, LIBRARY_SHORT
 from seo_books import catalog_generated_at, find_seo_book, get_related_seo_books, get_seo_book_by_slug, get_seo_books, library_guide_key
-from library_guides import get_library_guide, get_library_guides
+from library_guides import get_library_guide, get_library_guides, guides_by_app, loan_summary
 from book_stories import get_book_story
 from live_search_routes import live_search_bp
 from report_routes import report_bp
@@ -1440,7 +1440,7 @@ def _related_for_book(seo_book, blog_related, limit=8):
     return related
 
 
-def _guide_books(guide, limit=12):
+def _guide_books(guide, limit=24):
     codes = set(guide["codes"])
     picked = []
     for book in get_seo_books():
@@ -1456,11 +1456,28 @@ def _guide_books(guide, limit=12):
 @app.route("/libraries")
 def library_guides_index():
     canonical_url = _public_url("/libraries")
-    meta_title = "서울 구별 전자도서관 이용 방법 총정리 | Soulib"
-    meta_description = "서울 25개 구와 서울도서관, 서울시교육청 전자도서관의 가입 방법, 이용 자격, 전자책 앱, 바로가기를 한곳에 모았습니다."
+    guides = get_library_guides()
+    compare_rows = []
+    for item in guides:
+        try:
+            summary = loan_summary(item.get("loan_limit"))
+        except Exception:  # comparison is extra; the guide list must still render
+            summary = {"count": "", "days": "", "renew": ""}
+        compare_rows.append({"guide": item, **summary})
+    try:
+        app_groups = guides_by_app(guides)
+    except Exception:
+        app_groups = []
+    meta_title = "서울 전자도서관 비교 - 구별 대출 권수·기간·전자책 앱 한눈에 | Soulib"
+    meta_description = (
+        "서울 25개 구와 서울도서관, 서울시교육청 전자도서관의 대출 권수, 대출 기간, 연장 여부, "
+        "읽는 앱과 이용 자격을 한 표로 비교했습니다."
+    )
     return render_template(
         "library_guides.html",
-        guides=get_library_guides(),
+        guides=guides,
+        compare_rows=compare_rows,
+        app_groups=app_groups,
         guide=None,
         show_topbar=False,
         topbar_desc="",

@@ -91,9 +91,42 @@
 {% else %}
     <section class="seo-landing-hero guide-hero" aria-labelledby="guide-title">
         <p class="seo-landing-kicker">서울 공공 전자도서관</p>
-        <h1 id="guide-title">구별 전자도서관 이용 방법</h1>
-        <p class="seo-landing-lead">서울의 구립 전자도서관은 대개 그 구에 살거나 일하거나 다니는 사람이 무료로 쓸 수 있어요. 서울도서관과 서울시교육청 전자도서관은 서울 시민이라면 범위가 더 넓습니다. 내 지역을 골라 가입 방법과 바로가기를 확인하세요.</p>
+        <h1 id="guide-title">서울 전자도서관 비교와 이용 방법</h1>
+        <p class="seo-landing-lead">서울의 구립 전자도서관은 대개 그 구에 살거나 일하거나 다니는 사람이 무료로 쓸 수 있어요. 서울도서관과 서울시교육청 전자도서관은 서울 시민이라면 범위가 더 넓습니다. 대출 권수와 기간, 읽는 앱을 비교하고 내 지역 가입 방법을 확인하세요.</p>
     </section>
+    {% if compare_rows %}
+    <section class="seo-landing-section" aria-labelledby="guide-compare-title">
+        <h2 id="guide-compare-title">대출 권수·기간 비교</h2>
+        <div class="guide-compare-wrap">
+            <table class="guide-compare">
+                <thead><tr><th scope="col">도서관</th><th scope="col">권수</th><th scope="col">기간</th><th scope="col">연장</th><th scope="col">읽는 앱</th></tr></thead>
+                <tbody>
+                {% for row in compare_rows %}
+                <tr>
+                    <th scope="row"><a href="/libraries/{{ row.guide.key }}">{{ row.guide.area }}</a></th>
+                    <td>{{ row.count or "–" }}</td>
+                    <td>{{ row.days or "–" }}</td>
+                    <td>{{ row.renew or "–" }}</td>
+                    <td>{{ (row.guide.apps|join(', ')) or (row.guide.platforms|join('·')) or "–" }}</td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p class="guide-source">각 도서관 공식 안내{% if guides and guides[0].checked_at %}({{ guides[0].checked_at }} 기준){% endif %}에서 소장형 전자책 기준으로 옮겼어요. "–"는 공식 안내에서 확인하지 못한 항목이에요. 규정은 바뀔 수 있으니 대출 전 지역 안내에서 공식 링크를 확인하세요.</p>
+    </section>
+    {% endif %}
+    {% if app_groups %}
+    <section class="seo-landing-section" aria-labelledby="guide-apps-title">
+        <h2 id="guide-apps-title">앱별로 보기</h2>
+        <dl class="guide-rules guide-apps">
+            {% for group in app_groups %}
+            <div><dt>{{ group.label }}</dt><dd>{% for item in group.guides %}<a href="/libraries/{{ item.key }}">{{ item.area }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>
+            {% endfor %}
+        </dl>
+        <p class="guide-source">도서관마다 쓰는 전자책 앱이 달라서, 여러 구에 가입했다면 앱을 따로 설치해야 할 수 있어요.</p>
+    </section>
+    {% endif %}
     <section class="seo-landing-section" aria-labelledby="guide-list-title">
         <h2 id="guide-list-title">지역 선택</h2>
         <ul class="guide-index">

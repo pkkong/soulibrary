@@ -6639,3 +6639,17 @@ body.page-blog {
 .not-found p { margin: 0 0 28px; color: #6e6e73; font-size: 15px; line-height: 1.6; word-break: keep-all; }
 .not-found-links { display: flex; justify-content: center; gap: 20px; font-size: 15px; }
 .not-found-links a { color: #1d1d1f; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #c7c7cc; }
+
+/* /libraries comparison table and app groups (2026-12-07). Plain rows, no borders inside cards. */
+.guide-compare-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -4px; }
+.guide-compare { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+.guide-compare th, .guide-compare td { padding: 9px 6px; text-align: left; vertical-align: top; border-top: 1px solid #f2f2f7; word-break: keep-all; }
+.guide-compare thead th { border-top: 0; color: #8e8e93; font-size: 12px; font-weight: var(--fw-plain); white-space: nowrap; }
+.guide-compare tbody th { font-weight: var(--fw-title); white-space: nowrap; }
+.guide-compare tbody th a { color: #1d1d1f; text-decoration: none; }
+.guide-compare td { color: #3a3a3c; white-space: nowrap; }
+.guide-compare td:last-child { white-space: normal; min-width: 120px; color: #6e6e73; font-size: 13px; }
+.guide-apps dd a { color: #1d1d1f; text-decoration: none; }
+.guide-apps dd a:hover { text-decoration: underline; }
+.book-guide-links .detail-section-title { margin: 2px 0 10px; }
+.book-guide-links .guide-other-links a { color: #3a3a3c; font-size: 14px; text-decoration: none; }

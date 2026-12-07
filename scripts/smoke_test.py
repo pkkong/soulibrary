@@ -1152,6 +1152,8 @@ def main():
             body = b"".join(app.wsgi_app(environ, _start_response)).decode("utf-8", "replace")
             if not captured.get("status", "").startswith("200") or "서울 전자도서관 2곳 소장" not in body:
                 raise AssertionError(f"Korean SEO book slug failed for runtime PATH_INFO form {raw_path!r}")
+            if "이 책이 있는 전자도서관 이용 방법" not in body or 'href="/libraries/' not in body:
+                raise AssertionError("SEO book page should link the guides of libraries holding it")
         guide_with_books = assert_response(client, "/libraries/gangnam").get_data(as_text=True)
         if "/books/project-hail-mary" not in guide_with_books:
             raise AssertionError("library guide page did not list books held there")
@@ -1356,6 +1358,9 @@ def main():
     guides_index = assert_response(client, "/libraries").get_data(as_text=True)
     if guides_index.count('href="/libraries/') < 27:
         raise AssertionError("library guide index should link all 25 districts plus Seoul Library and SEN")
+    for marker in ("대출 권수·기간 비교", '<table class="guide-compare">', "앱별로 보기", "서울 전자도서관 비교"):
+        if marker not in guides_index:
+            raise AssertionError(f"library guide index missing comparison marker {marker}")
     guide_page = assert_response(client, "/libraries/gangnam").get_data(as_text=True)
     for marker in ('name="libraries" value="gangnam"', "ebook.gangnam.go.kr", "BreadcrumbList", "다른 지역 전자도서관"):
         if marker not in guide_page:
