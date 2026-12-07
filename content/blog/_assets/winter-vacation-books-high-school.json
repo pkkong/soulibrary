@@ -1,0 +1,69 @@
+{
+  "post": "content/blog/winter-vacation-books-high-school.md",
+  "hero": "web/static/img/blog/recommendations/winter-vacation-books-high-school/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "시를 잊은 그대에게",
+      "file": "web/static/img/blog/book-covers/forgot-poetry-jeong-jaechan.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/24850509/XL",
+        "https://image.yes24.com/goods/24850509/L",
+        "https://image.yes24.com/goods/18489338/XL",
+        "https://image.yes24.com/goods/18489338/L",
+        "https://elib.seoul.go.kr/Resources/images/YES24/Msize/24850509M.jpg"
+      ]
+    },
+    {
+      "title": "지구 끝의 온실",
+      "file": "web/static/img/blog/book-covers/greenhouse-at-end-of-earth.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/103026125/XL",
+        "https://image.yes24.com/goods/103026125/L",
+        "https://elib.seoul.go.kr/Resources/images/YES24/Msize/104396016M.jpg"
+      ]
+    },
+    {
+      "title": "수학의 쓸모",
+      "file": "web/static/img/blog/book-covers/aiq-math-usefulness.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/89607340/XL",
+        "https://image.yes24.com/goods/89607340/L",
+        "https://image.yes24.com/goods/89987595/XL",
+        "https://image.yes24.com/goods/89987595/L",
+        "https://ebook.yangcheon.or.kr/upload/22911/content/ebook/4801165210992/L4801165210992.jpg"
+      ]
+    },
+    {
+      "title": "수학이 생명의 언어라면",
+      "file": "web/static/img/blog/book-covers/math-language-of-life.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/132552750/XL",
+        "https://image.yes24.com/goods/132552750/L",
+        "https://image.yes24.com/goods/133220919/XL",
+        "https://image.yes24.com/goods/133220919/L",
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/953/4808962624953/L4808962624953.jpg"
+      ]
+    },
+    {
+      "title": "넛지",
+      "file": "web/static/img/blog/book-covers/nudge-final-edition.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/110157236/XL",
+        "https://image.yes24.com/goods/110157236/L",
+        "https://image.yes24.com/goods/110222823/XL",
+        "https://image.yes24.com/goods/110222823/L",
+        "https://elib.seoul.go.kr/Resources/images/YES24/Msize/7042064M.jpg"
+      ]
+    },
+    {
+      "title": "휴가 갈 땐, 주기율표",
+      "file": "web/static/img/blog/book-covers/vacation-periodic-table.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/105393329/XL",
+        "https://image.yes24.com/goods/105393329/L",
+        "https://image.yes24.com/goods/105747093/XL",
+        "https://image.yes24.com/goods/105747093/L"
+      ]
+    }
+  ]
+}

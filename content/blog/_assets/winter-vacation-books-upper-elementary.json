@@ -1,0 +1,51 @@
+{
+  "post": "content/blog/winter-vacation-books-upper-elementary.md",
+  "hero": "web/static/img/blog/recommendations/winter-vacation-books-upper-elementary/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "몽실 언니",
+      "file": "web/static/img/blog/book-covers/mongsil-unni.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/6750104/XL",
+        "https://image.yes24.com/goods/6750104/L",
+        "https://e-lib.sen.go.kr:8095/upload/20785/content/ebook/480KB8936461331/L480KB8936461331.jpg"
+      ]
+    },
+    {
+      "title": "괭이부리말 아이들",
+      "file": "web/static/img/blog/book-covers/kkaengiburimal-children.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/8451376/XL",
+        "https://image.yes24.com/goods/8451376/L",
+        "https://e-lib.sen.go.kr:8095/upload/20785/content/ebook/480KB8936401160/L480KB8936401160.jpg"
+      ]
+    },
+    {
+      "title": "너도 하늘말나리야",
+      "file": "web/static/img/blog/book-covers/you-too-haneulmallinari.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/103336941/XL",
+        "https://image.yes24.com/goods/103336941/L",
+        "https://image.yes24.com/goods/115381005/M"
+      ]
+    },
+    {
+      "title": "책과 노니는 집",
+      "file": "web/static/img/blog/book-covers/house-of-books-and-play.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/3248548/XL",
+        "https://image.yes24.com/goods/3248548/L",
+        "https://image.yes24.com/goods/5697694/XL"
+      ]
+    },
+    {
+      "title": "시간 가게",
+      "file": "web/static/img/blog/book-covers/time-shop-lee-nayoung.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/11319732/XL",
+        "https://image.yes24.com/goods/11319732/L",
+        "https://image.yes24.com/goods/11319732/M"
+      ]
+    }
+  ]
+}
