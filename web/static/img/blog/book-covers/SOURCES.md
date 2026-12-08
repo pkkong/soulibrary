@@ -217,3 +217,13 @@ Local files in this directory are used to compose Soulib blog recommendation her
 | `gone-girl-gillian-flynn.jpg` | `https://image.yes24.com/goods/38827306/XL` |
 | `aging-family-cheon-myeonggwan.jpg` | `https://image.yes24.com/goods/5303106/XL` |
 | `ordinary-married-life-lim-kyungsun.jpg` | `https://image.yes24.com/goods/99756782/XL` |
+| `abundance-klein-thompson.jpg` | `https://image.yes24.com/goods/177556933/XL` |
+| `coming-wave-suleyman.jpg` | `https://image.yes24.com/goods/124406515/XL` |
+| `song-of-the-cell-mukherjee.jpg` | `https://image.yes24.com/goods/125132023/XL` |
+| `code-breaker-isaacson.jpg` | `https://image.yes24.com/goods/107509918/XL` |
+| `why-we-sleep-walker.jpg` | `https://image.yes24.com/goods/69761743/XL` |
+| `educated-westover.jpg` | `https://image.yes24.com/goods/85122333/XL` |
+| `yojeol-cho-yonghun.jpg` | `https://image.yes24.com/goods/103855368/XL` |
+| `life-art-yoon-hyejung.jpg` | `https://image.yes24.com/goods/110813126/XL` |
+| `want-to-write-not-to-write.jpg` | `https://image.yes24.com/goods/110393033/XL` |
+| `that-summers-end-lee-seongbok.jpg` | `https://image.yes24.com/goods/116751944/XL` |
