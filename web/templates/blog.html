@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Soulib 블로그 - 서울시 전자도서 통합검색{% endblock %}
+{% block title %}{% if active_category_info %}{{ meta_title }}{% else %}Soulib 블로그 - 서울시 전자도서 통합검색{% endif %}{% endblock %}
 {% block body_class %}page-blog{% endblock %}
 
 {% block content %}

@@ -848,6 +848,8 @@ def main():
     themes_body = assert_response(client, "/blog/category/themes").get_data(as_text=True)
     if "겨울방학" not in themes_body or not re.search(r'rel="canonical" href="[^"]*/blog/category/themes"', themes_body):
         raise AssertionError("themes topic page should list theme posts with its own canonical URL")
+    if "<title>방학 권장도서·상황별 추천 전자책 - Soulib 블로그</title>" not in themes_body:
+        raise AssertionError("topic page should use its own search title")
     trending_body = assert_response(client, "/blog/category/trending").get_data(as_text=True)
     if "겨울방학 권장도서" in trending_body:
         raise AssertionError("trending topic page should not list theme posts")
