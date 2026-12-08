@@ -6677,3 +6677,7 @@ figure.blog-chart ol li::before { content: none; }
 .blog-video-thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
 .blog-video-play > span { position: relative; z-index: 1; }
 .blog-video-label { text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+/* Thumbnail cards: let the video's own thumbnail speak; caption sits below the card. */
+.blog-video-play .blog-video-label, .blog-video-play .blog-video-note { display: none; }
+.blog-video-thumb { opacity: .9; }
+.blog-video-icon { background: rgba(0,0,0,.55); }
