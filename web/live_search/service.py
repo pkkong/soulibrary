@@ -189,7 +189,11 @@ def counts_partial_provenance(query: str, item: dict, meta: dict | None = None) 
         *(error.get("library_code") for diagnostic in diagnostics for error in diagnostic.get("errors") or []),
     ])
     reasons = {reason for reason in item.get("counts_partial_reasons") or [] if reason in COUNTS_PARTIAL_REASONS}
-    unavailable = set(_failure_codes([*(meta.get("unavailable_libraries") or []), *_unavailable_codes(diagnostics)]))
+    unavailable = set(_failure_codes([
+        *(item.get("unavailable_libraries") or []),
+        *(meta.get("unavailable_libraries") or []),
+        *_unavailable_codes(diagnostics),
+    ]))
     if failed_libraries or meta.get("partial") or any(
         diagnostic.get("error_count") or diagnostic.get("errors") for diagnostic in diagnostics
     ):
@@ -203,12 +207,18 @@ def counts_partial_provenance(query: str, item: dict, meta: dict | None = None) 
     query_key, title_key = normalize_text(query), normalize_text(item.get("title"))
     if query_key and title_key and query_key != title_key:
         reasons.add("query_scope")
-    return {
+    provenance = {
         # A legacy partial flag without provenance is deliberately left generic.
         "counts_partial": bool(item.get("counts_partial") or reasons),
         "counts_partial_reasons": [reason for reason in COUNTS_PARTIAL_REASONS if reason in reasons],
         "failed_libraries": failed_libraries,
     }
+    known_gaps = [code for code in failed_libraries if code in unavailable]
+    if known_gaps:
+        # Carried on the item so a later recomputation without the search meta
+        # (detail copies, cached fallbacks) keeps the same classification.
+        provenance["unavailable_libraries"] = known_gaps
+    return provenance
 
 
 def _split_csv(value: str) -> list[str]:
