@@ -3,6 +3,7 @@ title: 마이클 케인을 보내며, 그가 연기한 이야기를 원작으로
 description: 마이클 케인이 출연한 영화의 원작 소설과 영화 속 과학을 풀어 쓴 책까지, 서울 전자도서관에서 찾을 수 있는 네 권으로 그의 필모그래피를 다시 따라갑니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-12-04
 image: /static/img/blog/recommendations/michael-caine-books/hero-cover-set.png
 image_alt: 왕이 되려던 사나이, 독수리는 날개치며 내렸다, 사람의 아이들, 인터스텔라의 과학 책 표지 세트

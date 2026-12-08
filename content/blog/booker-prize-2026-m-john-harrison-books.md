@@ -3,6 +3,7 @@ title: 부커상 2026 수상작은 M. 존 해리슨, 번역본을 기다리며 �
 description: 2026 부커상 수상작은 81세 M. 존 해리슨의 『모든 것의 끝』입니다. 우리말로 읽을 수 있을 때까지 먼저 펼쳐 볼 역대 부커상 수상작 다섯 권을 골랐습니다.
 category: 책 추천
 category_slug: recommendations
+topic: awards
 date: 2026-11-10
 image: /static/img/blog/recommendations/booker-prize-2026-books/hero-cover-set.png
 image_alt: 궤도, 예언자의 노래, 셔기 베인, 예감은 틀리지 않는다, 파이 이야기 책 표지 세트

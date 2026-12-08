@@ -3,6 +3,7 @@ title: 배우 이호재의 60년 무대를 따라 읽는 여섯 편, 생쥐와 �
 description: 연극배우 이호재가 1963년 데뷔작부터 마지막 무대까지 올랐던 작품 가운데 희곡과 고전소설로 읽을 수 있는 여섯 편을 골라, 서울 전자도서관에서 찾을 수 있게 차례대로 정리했습니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-12-06
 image: /static/img/blog/recommendations/lee-ho-jae-stage/hero-cover-set.png
 image_alt: 생쥐와 인간, 리어왕, 고도를 기다리며, 민중의 적, 최척전, 안티고네 책 표지 세트

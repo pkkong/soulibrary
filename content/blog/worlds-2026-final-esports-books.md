@@ -3,6 +3,7 @@ title: 롤드컵 2026 결승 젠지 BLG전이 끝난 새벽, 게임과 팀을 �
 description: 롤드컵 2026 결승에서 젠지가 BLG에 1대3으로 져 준우승에 머물렀습니다. 롤드컵 결승을 지켜본 뒤 게임과 연습, 팀워크를 다른 눈으로 보게 해 줄 책 다섯 권을 골랐습니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-11-15
 image: /static/img/blog/recommendations/worlds-2026-esports-books/hero-cover-set.png
 image_alt: 호모 루덴스, 누구나 게임을 한다, 1만 시간의 재발견, 최고의 팀은 무엇이 다른가, 그릿 책 표지 세트

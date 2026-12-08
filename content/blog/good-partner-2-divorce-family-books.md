@@ -3,6 +3,7 @@ title: '굿파트너2' 14.6% 자체 최고, 이혼 뒤에 남는 가족을 들�
 description: 장나라·김혜윤 주연 SBS '굿파트너2'가 6회 시청률 14.6%로 자체 최고를 새로 쓰고 넷플릭스 한국 시리즈 1위에 다시 올랐습니다. 법정 안팎의 결혼과 이혼, 그 뒤에 남는 가족을 다룬 소설·희곡·에세이 다섯 권을 골랐습니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-12-08
 image: /static/img/blog/recommendations/good-partner-2-books/hero-cover-set.png
 image_alt: 미스 함무라비, 인형의 집, 나를 찾아줘, 고령화 가족, 평범한 결혼생활 책 표지 세트

@@ -3,6 +3,7 @@ title: 서울 첫눈이 작년보다 26일 빨리 온 날, 창밖 눈을 보며 
 description: 2026년 서울 첫눈이 11월 8일 관측됐습니다. 1973년 이후 여섯 번째로 이른 첫눈 소식과 함께, 첫눈 오는 날 읽기 좋은 소설과 시집, 동화 네 권을 골랐습니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-11-08
 image: /static/img/blog/recommendations/seoul-first-snow-books/hero-cover-set.png
 image_alt: 흰, 백석 전 시집, 눈의 여왕, 눈보라 체이스 책 표지 세트

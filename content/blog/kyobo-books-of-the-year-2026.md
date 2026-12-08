@@ -3,6 +3,7 @@ title: 독자들이 고른 올해의 책, 한 해를 정리하며 몇 권쯤 따
 description: 교보문고 독자 투표로 정한 2026 올해의 책 가운데 서울 공공 전자도서관에서 바로 찾을 수 있는 책과 함께 읽기 좋은 책을 골랐습니다.
 category: 책 추천
 category_slug: recommendations
+topic: awards
 date: 2026-12-01
 image: /static/img/blog/recommendations/kyobo-books-of-the-year-2026/hero-cover-set.png
 image_alt: 오뒷세이아, 도스토옙스키 번역 일기, 세상이 그대를 속일지라도, 떨림과 울림, 나나 올리브에게 책 표지 세트

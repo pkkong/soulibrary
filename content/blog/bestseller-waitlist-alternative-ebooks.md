@@ -3,6 +3,7 @@ title: 예약이 길 때, 대신 읽어도 좋은 책들
 description: 예약 대기가 길 때 비슷한 독서 만족을 줄 수 있는 책을 주제와 읽기 상황별로 나눠 봤습니다.
 category: 책 추천
 category_slug: recommendations
+topic: awards
 date: 2026-05-27
 image: /static/img/blog/recommendations/bestseller-alternatives/hero-cover-set.png
 image_alt: 세이노의 가르침, 아주 작은 습관의 힘, 불편한 편의점, 달러구트 꿈 백화점, 미드나잇 라이브러리, 역행자 책 표지 세트

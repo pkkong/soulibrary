@@ -3,6 +3,7 @@ title: 비트코인 급락에 공포탐욕지수 12, 버블의 역사를 다시 
 description: 비트코인 시세가 6만2000달러선까지 밀리고 공포탐욕지수가 '극단적 공포'인 12를 찍었습니다. 튤립 광풍부터 닷컴 버블까지, 시장이 무너지던 순간을 기록한 책 네 권을 골랐습니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-11-17
 image: /static/img/blog/recommendations/bitcoin-bubble-books/hero-cover-set.png
 image_alt: 대중의 미망과 광기, 금융투기의 역사, 버블 부의 대전환, 달러는 왜 비트코인을 싫어하는가 책 표지 세트

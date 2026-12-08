@@ -3,6 +3,7 @@ title: 재혼 황후 드라마 보고 원작이 궁금할 때, 이어 읽을 결
 description: 디즈니플러스 '재혼 황후' 공개 뒤 원작 웹소설을 찾는 분들을 위해, 드라마 속 이혼과 재혼, 궁정의 시선을 닮은 고전 소설 네 권을 골랐습니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-11-05
 image: /static/img/blog/recommendations/remarried-empress-books/hero-cover-set.png
 image_alt: 레베카, 제인 에어, 안나 카레니나, 마리 앙투아네트 책 표지 세트

@@ -3,6 +3,7 @@ title: 초등 저학년 겨울방학 권장도서, 전자도서관에서 빌려 
 description: 초등 1~3학년 겨울방학 권장도서·추천도서로 자주 꼽히는 동화 다섯 권을 골랐습니다. 『나쁜 어린이 표』부터 『샬롯의 거미줄』까지 서울 공공 전자도서관에서 무료로 빌려 읽을 수 있는 책입니다.
 category: 책 추천
 category_slug: recommendations
+topic: themes
 date: 2026-12-07
 image: /static/img/blog/recommendations/winter-vacation-books-early-elementary/hero-cover-set.png
 image_alt: 나쁜 어린이 표, 가방 들어주는 아이, 밤티 마을 큰돌이네 집, 내 이름은 삐삐 롱스타킹, 샬롯의 거미줄 책 표지 세트

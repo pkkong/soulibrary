@@ -3,6 +3,7 @@ title: 중학생 겨울방학 권장도서, 사서와 교사들이 권한 소설
 description: 국립어린이청소년도서관 사서와 중학교 교사들이 권한 소설 가운데 서울 공공 전자도서관에서 빌릴 수 있는 중학생 겨울방학 권장도서 6권입니다. 줄거리와 읽을 포인트, 아이와 나눌 질문까지 정리했습니다.
 category: 책 추천
 category_slug: recommendations
+topic: themes
 date: 2026-12-07
 image: /static/img/blog/recommendations/winter-vacation-books-middle-school/hero-cover-set.png
 image_alt: 체리새우 비밀글입니다, 아무도 들어오지 마시오, 푸른 사다리, 수레바퀴 아래서, 설이, 훌훌 책 표지 세트

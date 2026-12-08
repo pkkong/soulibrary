@@ -3,6 +3,7 @@ title: 출근길에도 흐름이 끊기지 않는 추리소설
 description: 긴 설명보다 바로 몰입되는 추리소설을 찾는 독자를 위해 이동 중에도 흐름을 잃지 않는 책을 골랐습니다.
 category: 책 추천
 category_slug: recommendations
+topic: themes
 date: 2026-05-27
 image: /static/img/blog/recommendations/commute-mystery/hero-cover-set.png
 image_alt: 출퇴근에 끊어 읽기 좋은 추리소설 표지 세트

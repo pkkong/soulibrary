@@ -3,6 +3,7 @@ title: 하루키 신작 가호가 베스트셀러 1위인 지금, 하루키를 �
 description: 무라카미 하루키 신작 『가호』가 몇 주째 종합 베스트셀러 1위를 지키고 있습니다. 데뷔작부터 직전 장편까지, 『가호』 전후로 함께 읽을 하루키 소설 다섯 권과 읽는 순서를 정리했습니다.
 category: 책 추천
 category_slug: recommendations
+topic: awards
 date: 2026-11-13
 image: /static/img/blog/recommendations/murakami-gaho-books/hero-cover-set.png
 image_alt: 바람의 노래를 들어라, 해변의 카프카, 1Q84, 기사단장 죽이기, 도시와 그 불확실한 벽 책 표지 세트

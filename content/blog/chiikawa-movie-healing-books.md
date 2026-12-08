@@ -3,6 +3,7 @@ title: 치이카와 극장판 300만, 먼작귀처럼 귀엽고 짠한 책 다�
 description: 「극장판 치이카와: 인어 섬의 비밀」이 개봉 53일 만에 300만 관객을 넘었습니다. 먼작귀 치이카와처럼 작고 귀여운데 보고 나면 어딘가 짠해지는 이야기를 책으로 이어 읽어 봅니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-11-21
 image: /static/img/blog/recommendations/chiikawa-books/hero-cover-set.png
 image_alt: 소년과 두더지와 여우와 말, 곰돌이 푸 행복한 일은 매일 있어, 무민 가족과 보이지 않는 손님, 빨강머리 앤이 하는 말, 어린 왕자 책 표지 세트

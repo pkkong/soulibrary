@@ -3,6 +3,7 @@ title: 오늘 밤 슈퍼문과 좀생이별, 보름달 아래에서 펼칠 달 �
 description: 11월 24일 밤 올해 들어 가장 크게 보이는 슈퍼문, 이른바 비버문이 플레이아데스 성단 곁에 뜹니다. 언제 어느 쪽 하늘을 보면 되는지 정리하고, 오늘 보름달을 올려다본 뒤 이어 읽을 달과 우주 책 네 권을 소개합니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-11-24
 image: /static/img/blog/recommendations/supermoon-moon-books/hero-cover-set.png
 image_alt: 천문학자는 별을 보지 않는다, 위험한 과학책, 별의 계승자, 달의 궁전 책 표지 세트

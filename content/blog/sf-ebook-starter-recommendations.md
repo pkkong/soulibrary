@@ -3,6 +3,7 @@ title: 프로젝트 헤일메리 다음엔 무엇을 읽을까
 description: 프로젝트 헤일메리를 재미있게 읽은 사람에게 이어 읽기 좋은 SF를 결이 다른 방향으로 나눠 골랐습니다.
 category: 책 추천
 category_slug: recommendations
+topic: themes
 date: 2026-05-26
 image: /static/img/blog/recommendations/sf-next-read/hero-cover-set.png
 image_alt: 프로젝트 헤일메리와 이어 읽기 좋은 SF 책 표지 세트

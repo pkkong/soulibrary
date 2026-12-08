@@ -4,10 +4,20 @@
 2. 아래 형식을 복사해서 작성합니다.
 3. 저장 후 `/blog`에서 자동으로 보이는지 확인합니다.
 
-현재 공개 카테고리는 두 개입니다.
+`category_slug`는 두 가지이고, 책 추천 글은 `topic:`으로 독자용 분류를 한 번 더 정합니다(2026-12-08~). 블로그 상단 탭과 `/blog/category/<topic>` 페이지가 이 값으로 만들어집니다.
 
-- `이용 안내` (`category_slug: guide`): Soulib 사용법, 서울온 준비, 전자책 앱 설치, 대출 상태, 오류 신고 등 이용 흐름 안내
-- `책 추천` (`category_slug: recommendations`): 신간, 베스트셀러, 주제별 추천
+- `이용 안내` (`category_slug: guide`): Soulib 사용법, 서울온 준비, 전자책 앱 설치, 대출 상태, 오류 신고 등 이용 흐름 안내. topic은 쓰지 않습니다.
+- `책 추천` (`category_slug: recommendations`) + `topic:` 하나(필수):
+  - `trending` 지금 화제: 그날 뉴스·화제작·생활 이슈와 엮은 글(매일 자동 발행 글의 기본값)
+  - `awards` 수상작·베스트셀러: 문학상 수상, 올해의 책, 베스트셀러 순위가 글의 중심일 때
+  - `celebrity` 셀럽 추천: 유명인이 **직접 추천했거나 읽었다고 밝힌** 책. 그 사람에 관한 책이나 그 사람 소식과 엮은 글은 `trending`입니다. 책마다 추천 사실을 주요 언론이나 본인 공식 채널로 링크합니다.
+  - `themes` 테마 추천: 방학 권장도서, 계절, 출퇴근, 입문서처럼 날짜와 상관없이 오래 읽히는 글
+
+본문 사진·영상·그래프(2026-12-08~):
+
+- 공식 포스터, 드라마·영화 스틸컷, 인물 사진, 기사 사진은 넣지 않습니다(저작권·초상권). 화제작 글에는 대신 방송사·배급사 **공식 YouTube 채널**의 예고편을 `[[youtube:영상ID|캡션]]` 한 줄로 넣습니다. 처음엔 재생 버튼만 보이고 누를 때 플레이어가 뜹니다. 공식 채널 영상인지 채널명을 확인하고, 팬 업로드·재업로드는 쓰지 않습니다.
+- 기사에 나온 숫자(시청률, 관객 수, 가격, 금리 등)는 `[[chart:제목|단위|라벨=값;라벨=값|출처 이름|출처 URL]]`로 간단한 막대그래프를 그릴 수 있습니다. 값은 링크한 출처에 있는 숫자만 씁니다(2~12개).
+- 자연·우주·계절 글의 사진은 자유 이용 사진만: NASA(퍼블릭 도메인), Wikimedia Commons(라이선스 확인), 대한민국 정책브리핑(공공누리 1유형). 매니페스트 `photos`에 `file`(web/static/img/blog/photos/…), `url`(위 사이트의 원본 이미지 주소), `credit`, `license`, `page`를 적으면 Blog Assets 워크플로가 받아 `photos/SOURCES.md`에 기록합니다. 본문에는 `![설명 — 사진: NASA](/static/img/blog/photos/파일.jpg)`처럼 캡션에 출처를 씁니다. 사람이 알아볼 수 있게 찍힌 사진은 쓰지 않습니다.
 
 예시:
 
@@ -122,7 +132,7 @@ date: 2026-05-21
 발행 전 검증:
 
 - frontmatter의 `title`, `description`, `category`, `category_slug`, `date`가 모두 있어야 합니다.
-- `category_slug`는 `guide` 또는 `recommendations`만 사용합니다.
+- `category_slug`는 `guide` 또는 `recommendations`만 사용합니다. `recommendations`면 `topic:`(trending/awards/celebrity/themes)이 반드시 있어야 합니다.
 - 이미지가 있으면 실제 파일이 존재해야 하고, `image_alt`와 본문 alt/caption이 구체적이어야 합니다.
 - 내부 링크가 필요하면 `/blog/<slug>` 상대경로 대신 `https://www.soulib.kr/blog/<slug>` 형식을 씁니다.
 - 자동 발행 글은 `##` 섹션 5개 이상, 구체적 행동을 표시한 `**굵게**`, 중요한 오해 방지를 표시한 `==형광펜==`을 포함해야 합니다.

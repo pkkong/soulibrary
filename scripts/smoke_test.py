@@ -1,3 +1,4 @@
+import re
 import copy
 import json
 import os
@@ -165,7 +166,7 @@ def blog_primary_cards(html):
 
 def assert_blog_images_load(client):
     posts = get_blog_posts()
-    paths = ["/blog", "/blog?category=guide", "/blog?category=recommendations"]
+    paths = ["/blog", "/blog?category=recommendations"] + [f"/blog/category/{topic}" for topic in ("trending", "awards", "celebrity", "themes", "guide")]
     paths.extend(f"/blog/{post['slug']}" for post in posts)
     failures = []
     seen = set()
@@ -819,7 +820,7 @@ def main():
             f"expected {newest_date}, got {rendered_blog_cards[0].get('date')}"
         )
     assert_blog_images_load(client)
-    guide_blog = assert_response(client, "/blog?category=guide")
+    guide_blog = assert_response(client, "/blog/category/guide")
     guide_blog_body = guide_blog.get_data(as_text=True)
     if (
         "blog-filter-head" not in guide_blog_body
@@ -828,9 +829,31 @@ def main():
         or "이용 안내" not in guide_blog_body
     ):
         raise AssertionError("blog category filter did not render guide posts")
-    legacy_library_blog = assert_response(client, "/blog?category=library")
-    if "서울 전자도서관을 처음 이용할 때 준비할 것" not in legacy_library_blog.get_data(as_text=True):
-        raise AssertionError("legacy blog library category did not map to guide posts")
+    for legacy_path, target in (("/blog?category=library", "/blog/category/guide"), ("/blog?category=guide", "/blog/category/guide"), ("/blog?category=themes", "/blog/category/themes")):
+        legacy = client.get(legacy_path)
+        if legacy.status_code != 301 or not legacy.headers.get("Location", "").endswith(target):
+            raise AssertionError(f"legacy blog category {legacy_path} should 301 to {target}")
+    assert_response(client, "/blog/category/not-a-topic", expected_status=404)
+    from blog_posts import _render_chart, _render_video
+    video = _render_video("[[youtube:dQw4w9WgXcQ|공식 예고편]]") or ""
+    if 'data-youtube-id="dQw4w9WgXcQ"' not in video or "<iframe" in video or "<img" in video:
+        raise AssertionError("youtube token should render a tap-to-play card without loading the player or a remote thumbnail")
+    if _render_video("[[youtube:bad id|x]]") is not None:
+        raise AssertionError("invalid youtube ids must not render")
+    chart = _render_chart("[[chart:시청률|%|1회=10.1;6회=14.6|닐슨코리아|https://example.com/a]]") or ""
+    if 'class="blog-chart"' not in chart or "14.6%" not in chart or "닐슨코리아" not in chart:
+        raise AssertionError("chart token should render bars with values and a source")
+    if _render_chart("[[chart:x|%|no-numbers|y]]") is not None:
+        raise AssertionError("chart token without numbers must not render")
+    themes_body = assert_response(client, "/blog/category/themes").get_data(as_text=True)
+    if "겨울방학" not in themes_body or not re.search(r'rel="canonical" href="[^"]*/blog/category/themes"', themes_body):
+        raise AssertionError("themes topic page should list theme posts with its own canonical URL")
+    trending_body = assert_response(client, "/blog/category/trending").get_data(as_text=True)
+    if "겨울방학 권장도서" in trending_body:
+        raise AssertionError("trending topic page should not list theme posts")
+    for post in get_blog_posts():
+        if post.get("category_slug") == "recommendations" and post.get("topic") not in {"trending", "awards", "celebrity", "themes"}:
+            raise AssertionError(f"book post {post['slug']} has no reader-facing topic")
     searched_blog = assert_response(client, f"/blog?blog_q={quote('서울온')}")
     searched_blog_body = searched_blog.get_data(as_text=True)
     if (

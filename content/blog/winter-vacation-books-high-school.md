@@ -3,6 +3,7 @@ title: 고등학교 입학 전에 읽어 둘 6권, 예비 고1·고등학생 겨
 description: 고등학교 국어·수학·사회·과학 교사들이 예비 고1에게 권한 책 가운데 서울 공공 전자도서관에서 빌릴 수 있는 고등학생 겨울방학 권장도서 6권을 골랐습니다. 시와 SF 소설부터 통계, 행동경제학, 화학, 수리생물학까지 교과별로 읽는 법을 담았습니다.
 category: 책 추천
 category_slug: recommendations
+topic: themes
 date: 2026-12-07
 image: /static/img/blog/recommendations/winter-vacation-books-high-school/hero-cover-set.png
 image_alt: 시를 잊은 그대에게, 지구 끝의 온실, 수학의 쓸모, 수학이 생명의 언어라면, 넛지, 휴가 갈 땐 주기율표 책 표지 세트

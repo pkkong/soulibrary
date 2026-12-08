@@ -3,6 +3,7 @@ title: 김애란의 수상 소감을 듣고, 그의 소설을 다시 펼치고 �
 description: 만해문학상 수상작 『안녕이라 그랬어』부터 첫 장편과 첫 산문집까지, 서울 공공 전자도서관에서 찾을 수 있는 김애란의 책을 읽기 좋은 순서로 묶었습니다.
 category: 책 추천
 category_slug: recommendations
+topic: awards
 date: 2026-11-29
 image: /static/img/blog/recommendations/kim-aeran-books/hero-cover-set.png
 image_alt: 안녕이라 그랬어, 바깥은 여름, 이중 하나는 거짓말, 두근두근 내 인생, 비행운, 잊기 좋은 이름 책 표지 세트

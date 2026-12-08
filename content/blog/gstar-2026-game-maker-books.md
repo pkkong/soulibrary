@@ -3,6 +3,7 @@ title: 지스타 2026 폐막, 게임을 만드는 사람들의 이야기를 읽�
 description: 지스타 2026이 관람객 20만여 명을 모으고 막을 내렸습니다. 부스 뒤에서 게임을 만드는 사람들의 이야기가 궁금해졌다면 게임 개발자가 주인공인 소설부터 현업 기획자의 에세이까지 네 권을 펼쳐 보세요.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-11-23
 image: /static/img/blog/recommendations/gstar-game-maker-books/hero-cover-set.png
 image_alt: 내일 또 내일 또 내일, 이와타씨에게 묻다, 게임 기획자의 일, 닌텐도 이야기 책 표지 세트

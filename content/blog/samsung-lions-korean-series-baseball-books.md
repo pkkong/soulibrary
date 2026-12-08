@@ -3,6 +3,7 @@ title: 삼성 라이온즈 12년 만의 한국시리즈 우승과 구자욱 MVP,
 description: 삼성 라이온즈가 2026 한국시리즈에서 kt를 꺾고 12년 만에 우승했습니다. 구자욱 MVP의 기록을 다시 보며, 야구를 더 깊이 즐기게 해 주는 책 네 권을 골랐습니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-11-09
 image: /static/img/blog/recommendations/korean-series-baseball-books/hero-cover-set.png
 image_alt: 야구 교과서, 스마트 베이스볼, 야구X수학, 인생은 순간이다 책 표지 세트

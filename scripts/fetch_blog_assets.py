@@ -6,8 +6,13 @@ Reads one or more manifests at content/blog/_assets/<slug>.json:
     {
       "post": "content/blog/<slug>.md",
       "hero": "web/static/img/blog/recommendations/<topic>/hero-cover-set.png",
-      "covers": [{"title": "...", "file": "web/static/img/blog/book-covers/x.jpg", "urls": ["https://..."]}]
+      "covers": [{"title": "...", "file": "web/static/img/blog/book-covers/x.jpg", "urls": ["https://..."]}],
+      "photos": [{"file": "web/static/img/blog/photos/x.jpg", "url": "https://...", "credit": "NASA", "license": "Public domain", "page": "https://..."}]
     }
+
+"photos" (optional) are free-licence pictures for the post body, only from PHOTO_HOSTS
+(public-domain NASA, Wikimedia Commons, 대한민국 정책브리핑 공공누리). No people,
+posters or film stills. Each is recorded in web/static/img/blog/photos/SOURCES.md.
 
 Existing cover files are kept. Each newly downloaded cover is recorded in
 web/static/img/blog/book-covers/SOURCES.md. The hero image is rebuilt only
@@ -26,7 +31,12 @@ from pathlib import Path
 import requests
 from PIL import Image, ImageDraw, ImageFilter
 
+from urllib.parse import urlparse
+
 ROOT = Path(__file__).resolve().parents[1]
+PHOTO_SOURCES_MD = ROOT / "web/static/img/blog/photos/SOURCES.md"
+PHOTO_HOSTS = ("images-assets.nasa.gov", "images.nasa.gov", "www.nasa.gov", "upload.wikimedia.org", "www.korea.kr", "korea.kr")
+PHOTO_MAX_WIDTH = 1200
 SOURCES_MD = ROOT / "web/static/img/blog/book-covers/SOURCES.md"
 COVER_HEIGHT = 400
 HERO_SIZE = (1200, 760)
@@ -129,6 +139,32 @@ def compose_hero(cover_paths: list[Path], out_path: Path) -> None:
     canvas.convert("RGB").save(out_path, "PNG", optimize=True)
 
 
+def download_photo(photo: dict) -> list[str]:
+    path = ROOT / photo["file"]
+    if path.exists():
+        return []
+    url = photo["url"]
+    host = urlparse(url).hostname or ""
+    if host not in PHOTO_HOSTS:
+        raise RuntimeError(f"photo host not allowed: {host} (allowed: {', '.join(PHOTO_HOSTS)})")
+    if not photo.get("credit") or not photo.get("license"):
+        raise RuntimeError(f"photo {path.name} needs credit and license")
+    resp = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=30)
+    resp.raise_for_status()
+    img = Image.open(io.BytesIO(resp.content)).convert("RGB")
+    if img.width > PHOTO_MAX_WIDTH:
+        img = img.resize((PHOTO_MAX_WIDTH, round(img.height * PHOTO_MAX_WIDTH / img.width)), Image.LANCZOS)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(path, "JPEG", quality=85)
+    if not PHOTO_SOURCES_MD.exists():
+        PHOTO_SOURCES_MD.write_text("| file | source | credit | license |\n|---|---|---|---|\n", encoding="utf-8")
+    text = PHOTO_SOURCES_MD.read_text(encoding="utf-8")
+    if f"| `{path.name}` |" not in text:
+        page = photo.get("page") or url
+        PHOTO_SOURCES_MD.write_text(text + f"| `{path.name}` | {page} | {photo['credit']} | {photo['license']} |\n", encoding="utf-8")
+    return [f"photo {path.name} <- {url}"]
+
+
 def process(manifest_path: Path, force_hero: bool) -> list[str]:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     changed: list[str] = []
@@ -147,6 +183,8 @@ def process(manifest_path: Path, force_hero: bool) -> list[str]:
     if force_hero or not hero.exists() or changed:
         compose_hero(cover_paths, hero)
         changed.append(f"hero {hero.relative_to(ROOT)}")
+    for photo in manifest.get("photos") or []:
+        changed.extend(download_photo(photo))
     return changed
 
 

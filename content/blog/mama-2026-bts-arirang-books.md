@@ -3,6 +3,7 @@ title: MAMA 2026 BTS 5관왕, 앨범 '아리랑'을 듣고 이어 읽을 네 권
 description: 2026 MAMA에서 BTS가 정규 5집 '아리랑'으로 올해의 앨범을 받는 등 5관왕에 올랐습니다. 마마 대상 소식 뒤에 BTS 아리랑을 조금 더 깊게 들어 보고 싶은 사람에게 맞는 책 네 권입니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-11-22
 image: /static/img/blog/recommendations/bts-arirang-books/hero-cover-set.png
 image_alt: BTS THE REVIEW 방탄소년단을 리뷰하다, BTS 예술혁명, 조정래 아리랑 1, 뮤지코필리아 책 표지 세트

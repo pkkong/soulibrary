@@ -3,6 +3,7 @@ title: 갑자기 추워진 주말, 눈과 겨울이 배경인 소설 다섯 권
 description: 11월 마지막 주말 기온이 크게 떨어지고 일부 지역에 한파주의보가 내려진 날, 집에서 천천히 읽기 좋은 겨울 배경 소설을 서울 전자도서관에서 찾을 수 있는 책으로 골랐습니다.
 category: 책 추천
 category_slug: recommendations
+topic: themes
 date: 2026-11-28
 image: /static/img/blog/recommendations/winter-novels/hero-cover-set.png
 image_alt: 설국, 작별하지 않는다, 이처럼 사소한 것들, 크리스마스 캐럴, 스밀라의 눈에 대한 감각 책 표지 세트

@@ -3,6 +3,7 @@ title: 수능 끝나고 할 일 목록에 책 한 권, 시험 다음 날 펼칠 
 description: 수능 끝나고 할 일을 찾는 수험생에게, 시험 범위가 아닌 책을 처음 고르는 사람을 위한 수험생 책 추천 다섯 권. 데미안과 호밀밭의 파수꾼부터 공부란 무엇인가, 열두 발자국, 어떻게 살 것인가까지 담았습니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-11-20
 image: /static/img/blog/recommendations/after-suneung-books/hero-cover-set.png
 image_alt: 데미안, 호밀밭의 파수꾼, 공부란 무엇인가, 열두 발자국, 어떻게 살 것인가 책 표지 세트

@@ -3,6 +3,7 @@ title: 서점의 날 올해의 작가 은희경, 그의 소설을 어디서부�
 description: 제10회 서점의 날에 전국 서점인들이 뽑은 올해의 작가는 은희경입니다. 데뷔작 『새의 선물』부터 산문집까지, 은희경 소설을 처음 읽거나 다시 읽을 때 고를 다섯 권을 정리했습니다.
 category: 책 추천
 category_slug: recommendations
+topic: awards
 date: 2026-11-11
 image: /static/img/blog/recommendations/eun-heekyung-books/hero-cover-set.png
 image_alt: 새의 선물, 빛의 과거, 소년을 위로해줘, 장미의 이름은 장미, 또 못 버린 물건들 책 표지 세트

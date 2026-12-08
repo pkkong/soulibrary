@@ -3,6 +3,7 @@ title: 자기계발서 제목이 과하게 느껴질 때, 남는 책 고르는 �
 description: 자극적인 문구에 지친 독자를 위해 실제 생활에 남는 자기계발·경제경영 도서를 상황별로 골랐습니다.
 category: 책 추천
 category_slug: recommendations
+topic: themes
 date: 2026-05-27
 image: /static/img/blog/recommendations/business-starter/hero-cover-set.png
 image_alt: 자기계발과 경제경영 입문 도서 표지 세트

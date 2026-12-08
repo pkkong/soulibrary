@@ -3,6 +3,7 @@ title: 초등 고학년 겨울방학 권장도서, 4~6학년이 전자도서관�
 description: 초등 4~6학년 겨울방학 권장도서와 필독서로 꾸준히 이름이 오르는 장편 동화 다섯 권입니다. 『몽실 언니』, 『책과 노니는 집』, 『시간 가게』처럼 서울 공공 전자도서관에서 무료로 빌려 읽을 수 있는 책만 골랐습니다.
 category: 책 추천
 category_slug: recommendations
+topic: themes
 date: 2026-12-07
 image: /static/img/blog/recommendations/winter-vacation-books-upper-elementary/hero-cover-set.png
 image_alt: 몽실 언니, 괭이부리말 아이들, 너도 하늘말나리야, 책과 노니는 집, 시간 가게 책 표지 세트

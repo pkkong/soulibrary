@@ -3,6 +3,7 @@ title: 한 번 실패한 로켓이 다시 날아오른 날, 우주를 향한 사
 description: 이노스페이스의 준궤도 로켓 '세빛'이 재도전 끝에 시험비행에 성공한 날, 실패를 딛고 다시 발사대에 선 사람들과 우주를 연구하는 사람들의 책을 골랐습니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-11-30
 image: /static/img/blog/recommendations/sebit-rocket-books/hero-cover-set.png
 image_alt: 리프트오프, 변두리 로켓, 퍼스트맨, 천문학자는 별을 보지 않는다 책 표지 세트

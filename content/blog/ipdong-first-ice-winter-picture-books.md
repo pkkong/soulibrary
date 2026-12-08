@@ -3,6 +3,7 @@ title: 입동 아침 서울 첫얼음, 아이와 겨울을 맞으며 함께 볼 
 description: 입동인 11월 7일 서울에 올가을 첫얼음이 얼었습니다. 첫얼음과 겨울잠, 동짓날 팥죽까지 아이와 겨울 채비를 이야기할 때 펼치기 좋은 그림책과 어린이 과학책 네 권을 골랐습니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-11-07
 image: /static/img/blog/recommendations/ipdong-winter-picture-books/hero-cover-set.png
 image_alt: 장갑, 긴긴 겨울잠에 폭 빠진 동물들, 팥죽 할멈과 호랑이, 맛있는 자연 공부 책 표지 세트

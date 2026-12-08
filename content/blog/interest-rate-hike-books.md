@@ -3,6 +3,7 @@ title: 기준금리가 다시 오른 날, 돈과 빚을 차분히 생각하게 �
 description: 한국은행이 기준금리를 연 3.25%로 올린 날, 금리의 역사와 가계 부채, 돈을 대하는 태도를 다룬 책을 서울 전자도서관에서 찾을 수 있는 책으로 골랐습니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-11-26
 image: /static/img/blog/recommendations/interest-rate-hike-books/hero-cover-set.png
 image_alt: 금리의 역습, 빚으로 지은 집, 돈의 심리학, 돈의 속성, 경제학 콘서트 책 표지 세트

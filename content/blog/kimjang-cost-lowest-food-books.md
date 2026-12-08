@@ -3,6 +3,7 @@ title: 2026 김장비용 2020년대 최저, 배춧값 내린 해에 펼치는 �
 description: 2026 김장비용이 전통시장 기준 28만8500원으로 2020년대 들어 가장 낮아졌습니다. 배추 가격이 내린 이유와 김장 시기를 정리하고, 김장하는 주말 앞뒤로 읽을 김치·음식 책 다섯 권을 골랐습니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-11-16
 image: /static/img/blog/recommendations/kimjang-cost-books/hero-cover-set.png
 image_alt: 사계절 김치 레시피, 우리 음식의 언어, 식탁 위의 한국사, 내가 백년식당에서 배운 것들, 오늘 뭐 먹지? 책 표지 세트

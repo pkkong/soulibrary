@@ -3,6 +3,7 @@ title: 소설가 50명이 뽑은 올해의 소설 1위 편혜영, 작가들이 �
 description: 교보문고가 발표한 '2026 올해의 소설·시'에서 소설가들이 고른 편혜영, 은희경, 이기호, 최은미의 신작 네 권을 서울 전자도서관에서 찾아 읽을 수 있게 정리했습니다.
 category: 책 추천
 category_slug: recommendations
+topic: awards
 date: 2026-12-05
 image: /static/img/blog/recommendations/novelists-pick-2026/hero-cover-set.png
 image_alt: 새들의 사회성, 시간의 감촉, 예술원에 드리는 보고, 다른 사랑 책 표지 세트

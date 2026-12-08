@@ -3,6 +3,7 @@ title: 대하사극 문무 첫 방송, 연개소문과 김춘추의 시대를 �
 description: KBS 대하사극 문무가 11월 14일 첫 방송을 시작했습니다. 장혁의 연개소문, 이현욱의 김법민이 살았던 삼국통일 전쟁기를 문무 드라마와 함께 읽을 역사서와 소설 다섯 권으로 정리했습니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-11-14
 image: /static/img/blog/recommendations/munmu-drama-books/hero-cover-set.png
 image_alt: 삼국사기, 삼국유사, 조선상고사, 안시성, 한국사 편지 책 표지 세트

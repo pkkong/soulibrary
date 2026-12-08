@@ -3,6 +3,7 @@ title: 콜린스 올해의 단어 '모깅', 남보다 앞서야 마음이 놓이
 description: 콜린스 사전이 2026 올해의 단어로 고른 '모깅(mogging)'의 뜻과 유래를 정리하고, 비교와 서열 경쟁을 한 발 떨어져 보게 해 주는 책 다섯 권을 골랐습니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-11-04
 image: /static/img/blog/recommendations/mogging-status-books/hero-cover-set.png
 image_alt: 지위 게임, 불안 세대, 인스타 브레인, 피로사회, 도둑맞은 집중력 책 표지 세트

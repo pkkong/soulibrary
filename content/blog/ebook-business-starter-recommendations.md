@@ -3,6 +3,7 @@ title: 경제경영서, 처음엔 한 가지 질문으로 고르기
 description: 경제경영 입문자가 부담 없이 고를 수 있도록 돈, 습관, 집중, 트렌드 관점의 책을 나눠 봤습니다.
 category: 책 추천
 category_slug: recommendations
+topic: themes
 date: 2026-05-27
 image: /static/img/blog/recommendations/business-starter/hero-cover-set.png
 image_alt: 돈의 속성, 부의 추월차선, 아주 작은 습관의 힘, 원씽, 트렌드 코리아 2026, 세이노의 가르침 책 표지 세트

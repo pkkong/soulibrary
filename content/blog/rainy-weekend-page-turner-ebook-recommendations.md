@@ -3,6 +3,7 @@ title: 비 오는 주말, 한 권을 끝내고 싶을 때
 description: 비 오는 주말에 몰입하기 좋은 미스터리를 사건의 밀도와 읽는 호흡에 맞춰 골랐습니다.
 category: 책 추천
 category_slug: recommendations
+topic: themes
 date: 2026-05-27
 image: /static/img/blog/recommendations/rainy-weekend/hero-cover-set.png
 image_alt: 장마철 주말 몰입 독서에 어울리는 미스터리 책 표지 세트

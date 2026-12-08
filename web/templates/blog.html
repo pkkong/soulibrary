@@ -11,7 +11,7 @@
     <nav class="blog-tabs" aria-label="블로그 주제">
         <a href="/blog" class="{% if not active_category_info and not blog_query %}is-active{% endif %}">전체</a>
         {% for category in categories %}
-        <a href="/blog?category={{ category.slug }}" class="{% if active_category_info and active_category_info.slug == category.slug %}is-active{% endif %}">{{ category.title }}</a>
+        <a href="/blog/category/{{ category.slug }}" class="{% if active_category_info and active_category_info.slug == category.slug %}is-active{% endif %}">{{ category.title }}</a>
         {% endfor %}
     </nav>
 
@@ -115,7 +115,7 @@
         </div>
         <div class="blog-category-grid">
             {% for category in categories %}
-            <a class="blog-category-card{% if category.count == 0 %} is-empty{% endif %}" id="category-{{ category.slug }}" href="/blog?category={{ category.slug }}">
+            <a class="blog-category-card{% if category.count == 0 %} is-empty{% endif %}" id="category-{{ category.slug }}" href="/blog/category/{{ category.slug }}">
                 <div>
                     <strong>{{ category.title }}</strong>
                     <small>{{ category.description }}</small>

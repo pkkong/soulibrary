@@ -27,6 +27,43 @@ BLOG_CATEGORIES = [
         "description": "신간, 베스트셀러, 주제별 추천 목록을 준비합니다.",
     },
 ]
+# Reader-facing topics shown in the blog navigation (2026-12-08). Book posts keep
+# category_slug "recommendations" (layout, cover sets and quality checks depend on it)
+# and add `topic:` in front matter. Guide posts use the "guide" topic.
+BLOG_TOPICS = [
+    {
+        "slug": "trending",
+        "title": "지금 화제",
+        "description": "그날의 뉴스와 화제작에서 이어 읽을 책",
+        "meta_title": "지금 화제인 이슈와 이어 읽을 책",
+    },
+    {
+        "slug": "awards",
+        "title": "수상작·베스트셀러",
+        "description": "문학상 수상작, 올해의 책, 베스트셀러",
+        "meta_title": "문학상 수상작·베스트셀러 전자책 모음",
+    },
+    {
+        "slug": "celebrity",
+        "title": "셀럽 추천",
+        "description": "유명인이 직접 추천하거나 읽은 책",
+        "meta_title": "연예인·유명인 추천 책 모음",
+    },
+    {
+        "slug": "themes",
+        "title": "테마 추천",
+        "description": "방학 권장도서, 계절, 출퇴근처럼 상황별로 고른 책",
+        "meta_title": "방학 권장도서·상황별 추천 전자책",
+    },
+    {
+        "slug": "guide",
+        "title": "이용 안내",
+        "description": "Soulib 사용법, 서울온 준비, 전자책 앱과 대출 상태",
+        "meta_title": "전자도서관 이용 안내",
+    },
+]
+BLOG_TOPIC_SLUGS = {item["slug"] for item in BLOG_TOPICS}
+DEFAULT_BOOK_TOPIC = "trending"
 BLOG_SEARCH_CARD_COVERS = {
     "13.67": "/static/img/blog/book-covers/thirteen-sixtyseven.jpg",
     "긴긴밤": "/static/img/blog/book-covers/long-night.jpg",
@@ -391,6 +428,67 @@ def _render_image(line):
     return f'<figure class="{figure_class}"><img src="{safe_url}" alt="{safe_alt}" loading="lazy"{size_attrs}>{caption}</figure>'
 
 
+_YOUTUBE_LINE = re.compile(r"\[\[youtube:([A-Za-z0-9_-]{11})\|([^\]]{1,120})\]\]")
+_CHART_LINE = re.compile(r"\[\[chart:([^|\]]{1,80})\|([^|\]]{0,12})\|([^|\]]{3,600})\|([^|\]]{1,80})(?:\|(https?://[^|\]\s]+))?\]\]")
+
+
+def _render_video(line):
+    """Official trailer/clip: `[[youtube:VIDEO_ID|캡션]]`.
+
+    Renders a plain play card; the YouTube player (privacy-enhanced domain) loads
+    only when the reader taps it, so the page stays fast and nothing is copied here.
+    """
+    match = _YOUTUBE_LINE.fullmatch(line)
+    if not match:
+        return None
+    video_id, caption = match.group(1), _clean(match.group(2))
+    safe_caption = html.escape(caption)
+    return (
+        f'<figure class="blog-video"><button type="button" class="blog-video-play" '
+        f'data-youtube-id="{video_id}" aria-label="영상 재생: {html.escape(caption, quote=True)}">'
+        f'<span class="blog-video-icon" aria-hidden="true"></span><span class="blog-video-label">{safe_caption}</span>'
+        f'<span class="blog-video-note">누르면 YouTube 영상이 재생돼요</span></button>'
+        f'<figcaption>{safe_caption} · <a href="https://www.youtube.com/watch?v={video_id}" target="_blank" rel="noopener">YouTube에서 보기</a></figcaption></figure>'
+    )
+
+
+def _render_chart(line):
+    """Small bar chart drawn in HTML from numbers cited in the post.
+
+    `[[chart:제목|단위|라벨=값;라벨=값|출처 이름|출처 URL]]` — values must come from the linked source.
+    """
+    match = _CHART_LINE.fullmatch(line)
+    if not match:
+        return None
+    title, unit, raw_rows, source_name, source_url = (match.group(i) for i in range(1, 6))
+    rows = []
+    for part in raw_rows.split(";"):
+        if "=" not in part:
+            return None
+        label, value = part.rsplit("=", 1)
+        try:
+            number = float(value.strip().replace(",", ""))
+        except ValueError:
+            return None
+        rows.append((_clean(label), number, value.strip()))
+    if not 2 <= len(rows) <= 12:
+        return None
+    top = max(abs(number) for _, number, _ in rows) or 1
+    bars = "".join(
+        f'<li><span class="blog-chart-label">{html.escape(label)}</span>'
+        f'<span class="blog-chart-bar"><span style="width:{max(2, round(abs(number) / top * 100))}%"></span></span>'
+        f'<span class="blog-chart-value">{html.escape(shown)}{html.escape(_clean(unit))}</span></li>'
+        for label, number, shown in rows
+    )
+    source = html.escape(_clean(source_name))
+    if source_url:
+        source = f'<a href="{html.escape(source_url, quote=True)}" target="_blank" rel="noopener">{source}</a>'
+    return (
+        f'<figure class="blog-chart"><figcaption class="blog-chart-title">{html.escape(_clean(title))}</figcaption>'
+        f'<ol>{bars}</ol><p class="blog-chart-source">출처: {source}</p></figure>'
+    )
+
+
 def _book_anchor(title):
     digest = hashlib.sha1(title.encode("utf-8")).hexdigest()[:8]
     return f"book-{digest}"
@@ -538,7 +636,7 @@ def _render_body(body):
             flush_list()
             search_cards.append(search_card_html)
             continue
-        image_html = _render_image(line)
+        image_html = _render_image(line) or _render_video(line) or _render_chart(line)
         if image_html:
             flush_list()
             flush_search_cards()
@@ -634,12 +732,23 @@ def _display_date(value):
         return value
 
 
+def _topic_for(meta, category_slug):
+    if category_slug != "recommendations":
+        return "guide"
+    topic = re.sub(r"[^0-9A-Za-z_-]", "", _clean(meta.get("topic")))
+    if topic in BLOG_TOPIC_SLUGS and topic != "guide":
+        return topic
+    return DEFAULT_BOOK_TOPIC
+
+
 def _load_post(path):
     with open(path, "r", encoding="utf-8") as f:
         meta, body = _parse_frontmatter(f.read())
     slug = os.path.splitext(os.path.basename(path))[0]
     title = _clean(meta.get("title")) or slug
     category_slug, category_title = _category_for(meta)
+    topic = _topic_for(meta, category_slug)
+    topic_title = next((item["title"] for item in BLOG_TOPICS if item["slug"] == topic), category_title)
     image = _safe_image(meta.get("image"))
     return {
         "slug": slug,
@@ -648,8 +757,9 @@ def _load_post(path):
         "image": image,
         "image_is_external": image.startswith("http://") or image.startswith("https://"),
         "image_alt": _clean(meta.get("image_alt")) or title,
-        "category": category_title,
+        "category": topic_title,
         "category_slug": category_slug,
+        "topic": topic,
         "date": _clean(meta.get("date")),
         "date_label": _display_date(meta.get("date")),
         "html": _render_body(body),
@@ -683,19 +793,20 @@ def get_blog_post(slug):
 
 
 def get_blog_categories(posts=None):
+    """Navigation entries: one per reader-facing topic, with post counts."""
     posts = posts if posts is not None else get_blog_posts()
     counts = {}
     latest = {}
     for post in posts:
-        slug = post.get("category_slug") or "guide"
+        slug = post.get("topic") or "guide"
         counts[slug] = counts.get(slug, 0) + 1
         if slug not in latest:
             latest[slug] = post
     return [
         {
-            **category,
-            "count": counts.get(category["slug"], 0),
-            "latest": latest.get(category["slug"]),
+            **topic,
+            "count": counts.get(topic["slug"], 0),
+            "latest": latest.get(topic["slug"]),
         }
-        for category in BLOG_CATEGORIES
+        for topic in BLOG_TOPICS
     ]

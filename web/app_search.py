@@ -1099,8 +1099,23 @@ def onboarding_placement_preview_page():
     )
 
 
+@app.route("/blog/category/<topic>")
+def blog_topic_page(topic):
+    topic = re.sub(r"[^0-9A-Za-z_-]", "", topic or "")
+    if topic not in {item["slug"] for item in get_blog_categories([])}:
+        abort(404)
+    return blog_page(path_topic=topic)
+
+
 @app.route("/blog")
-def blog_page():
+def blog_page(path_topic=""):
+    legacy_category = re.sub(r"[^0-9A-Za-z_-]", "", request.args.get("category") or "")
+    if legacy_category and not path_topic:
+        # Old ?category= links: topics moved to /blog/category/<topic> (2026-12-08).
+        if legacy_category == "library":
+            legacy_category = "guide"
+        if legacy_category in {item["slug"] for item in get_blog_categories([])}:
+            return redirect(f"/blog/category/{legacy_category}", code=301)
     all_posts = get_blog_posts()
     guide_post = get_blog_post("soulib-guide")
     starter_posts = [
@@ -1114,9 +1129,8 @@ def blog_page():
     ]
     categories = get_blog_categories(all_posts)
     category_slugs = {category["slug"] for category in categories}
-    active_category = re.sub(r"[^0-9A-Za-z_-]", "", request.args.get("category") or "")
-    if active_category == "library":
-        active_category = "guide"
+    active_category = path_topic
+    show_all_books = legacy_category == "recommendations" and not path_topic
     if active_category not in category_slugs:
         active_category = ""
     active_category_info = next((category for category in categories if category["slug"] == active_category), None)
@@ -1125,7 +1139,9 @@ def blog_page():
     query_norm = blog_query.casefold()
     posts = []
     for post in all_posts:
-        if active_category and post.get("category_slug") != active_category:
+        if active_category and post.get("topic") != active_category:
+            continue
+        if show_all_books and post.get("category_slug") != "recommendations":
             continue
         haystack = " ".join(
             [
@@ -1152,9 +1168,17 @@ def blog_page():
         show_topbar=False,
         topbar_desc="",
         active_tab="blog",
-        canonical_url=_public_url("/blog"),
-        meta_title="Soulib 블로그 - 전자책 검색과 도서관 이용 가이드",
-        meta_description="Soulib 이용 안내와 서울시 전자도서관에서 찾아볼 만한 책 추천을 정리합니다.",
+        canonical_url=_public_url(f"/blog/category/{active_category}" if active_category else "/blog"),
+        meta_title=(
+            f"{active_category_info['meta_title']} - Soulib 블로그"
+            if active_category_info
+            else "Soulib 블로그 - 전자책 검색과 도서관 이용 가이드"
+        ),
+        meta_description=(
+            f"{active_category_info['description']}. 서울 공공 전자도서관에서 빌릴 수 있는 책으로 골랐습니다."
+            if active_category_info and active_category != "guide"
+            else "Soulib 이용 안내와 서울시 전자도서관에서 찾아볼 만한 책 추천을 정리합니다."
+        ),
     )
 
 
@@ -1167,7 +1191,7 @@ def _blog_post_response(post, comment_error="", saved_comment=None, status_code=
     related_posts = [
         item
         for item in blog_posts
-        if item.get("slug") != post.get("slug") and item.get("category_slug") == post.get("category_slug")
+        if item.get("slug") != post.get("slug") and item.get("topic") == post.get("topic")
     ][:2]
     if len(related_posts) < 2:
         related_posts.extend(
@@ -1729,7 +1753,13 @@ def sitemap_static():
         *(f"{base}{page['path']}" for page in SEO_LANDING_PAGES.values()),
     ]
     urls.extend(f"{base}/libraries/{guide['key']}" for guide in get_library_guides())
-    urls.extend(f"{base}/blog/{post['slug']}" for post in get_blog_posts())
+    blog_posts_for_sitemap = get_blog_posts()
+    urls.extend(
+        f"{base}/blog/category/{topic['slug']}"
+        for topic in get_blog_categories(blog_posts_for_sitemap)
+        if topic["count"]
+    )
+    urls.extend(f"{base}/blog/{post['slug']}" for post in blog_posts_for_sitemap)
     parts = ['<?xml version="1.0" encoding="UTF-8"?>']
     parts.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
     for url in urls:

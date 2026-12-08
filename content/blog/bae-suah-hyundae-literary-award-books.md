@@ -3,6 +3,7 @@ title: 현대문학상 소식을 듣고 배수아를 처음 펼쳐 보려는 사
 description: 배수아가 「결혼기념일」로 제72회 현대문학상을 받은 날, 그의 산문과 장편, 소설집, 그가 우리말로 옮긴 책까지 서울 전자도서관에서 찾을 수 있는 책으로 묶었습니다.
 category: 책 추천
 category_slug: recommendations
+topic: awards
 date: 2026-11-27
 image: /static/img/blog/recommendations/bae-suah-books/hero-cover-set.png
 image_alt: 작별들 순간들, 알려지지 않은 밤과 하루, 뱀과 물, 올빼미의 없음, 불안의 서 책 표지 세트

@@ -3,6 +3,7 @@ title: 2027 수능 필적 확인 문구는 강원석 '비상', 그 한 줄에서
 description: 2027 수능 필적 확인 문구는 강원석 시 '비상'의 "끝없이 높은 하늘로 한없이 넓은 바다로"였습니다. 문구가 어떻게 골라지는지 살펴보고, 강원석 시집과 역대 필적 확인 문구의 출처가 된 시집을 함께 골랐습니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-11-19
 image: /static/img/blog/recommendations/suneung-handwriting-poetry/hero-cover-set.png
 image_alt: 그대가 곁에 없어 바람에 꽃이 집니다, 너에게 해 주고 싶은 말, 하늘과 바람과 별과 시, 정지용 시집 표지 세트

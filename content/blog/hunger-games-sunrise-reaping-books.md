@@ -3,6 +3,7 @@ title: 헝거게임 50번째 추첨의 날 개봉, 헝거게임 원작은 어떤
 description: 헤이미치의 과거를 그린 '헝거게임 50번째 추첨의 날'이 11월 18일 한국에서 전 세계 최초로 개봉했습니다. 원작 선라이즈 온 더 리핑 이야기와 함께, 영화 전후로 읽을 헝거 게임 3부작과 『파리대왕』을 정리했습니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-11-18
 image: /static/img/blog/recommendations/hunger-games-books/hero-cover-set.png
 image_alt: 헝거 게임, 캣칭 파이어, 모킹제이, 파리대왕 책 표지 세트

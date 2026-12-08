@@ -3,6 +3,7 @@ title: 청룡영화상이 끝난 밤, 영화 속 이야기를 책으로 이어 �
 description: 제47회 청룡영화상에서 상을 받은 「파반느」와 「왕과 사는 남자」를 출발점으로, 원작 소설과 단종의 역사를 다룬 책을 서울 전자도서관에서 찾을 수 있는 책으로 골랐습니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-11-25
 image: /static/img/blog/recommendations/blue-dragon-film-awards-books/hero-cover-set.png
 image_alt: 죽은 왕녀를 위한 파반느, 삼미 슈퍼스타즈의 마지막 팬클럽, 카스테라, 단종애사, 박시백의 조선왕조실록 5 책 표지 세트

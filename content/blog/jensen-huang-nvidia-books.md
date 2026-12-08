@@ -3,6 +3,7 @@ title: 젠슨 황 엔비디아 CEO 사임, 33년을 이끈 창업자가 떠난 �
 description: 젠슨 황이 엔비디아 CEO와 이사직에서 물러났습니다. 엔비디아가 어떻게 AI 반도체의 중심이 됐는지, 창업자 이후의 엔비디아를 볼 때 무엇을 알아 두면 좋은지 엔비디아 책 다섯 권으로 정리했습니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-11-12
 image: /static/img/blog/recommendations/jensen-huang-nvidia-books/hero-cover-set.png
 image_alt: 엔비디아 젠슨 황 생각하는 기계, 엔비디아 웨이, 칩 워, 반도체 삼국지, 혁신기업의 딜레마 책 표지 세트

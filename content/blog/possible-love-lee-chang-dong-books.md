@@ -3,6 +3,7 @@ title: 이창동 '가능한 사랑' 넷플릭스 공개, 영화 뒤에 이어 �
 description: 이창동 감독의 베니스 수상작 '가능한 사랑'이 넷플릭스에 공개됐습니다. 해고 노동자 부부의 이야기를 본 뒤 함께 읽을 기록과 소설 네 권을 골랐습니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-11-06
 image: /static/img/blog/recommendations/possible-love-books/hero-cover-set.png
 image_alt: 의자놀이, 전태일 평전, 쇳밥일지, 벌레 이야기 책 표지 세트

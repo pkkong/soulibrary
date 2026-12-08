@@ -3,6 +3,7 @@ title: 아이와 같이 읽고 이야기하기 좋은 책
 description: 초등 고학년부터 중학생 자녀와 보호자가 함께 읽기 좋은 책을 대화 주제와 난이도로 나눠 봤습니다.
 category: 책 추천
 category_slug: recommendations
+topic: themes
 date: 2026-05-27
 image: /static/img/blog/recommendations/family-reading/hero-cover-set.png
 image_alt: 긴긴밤, 마당을 나온 암탉, 아몬드, 페인트, 완득이, 아름다운 아이 책 표지 세트

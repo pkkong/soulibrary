@@ -14,6 +14,7 @@ ROOT_DIR = Path(__file__).resolve().parents[1]
 BLOG_DIR = ROOT_DIR / "content" / "blog"
 WEB_DIR = ROOT_DIR / "web"
 ALLOWED_CATEGORY_SLUGS = {"guide", "recommendations"}
+ALLOWED_BOOK_TOPICS = {"trending", "awards", "celebrity", "themes"}
 REQUIRED_FRONTMATTER = ("title", "description", "category", "category_slug", "date")
 SUPPORTED_BODY_LINK_SCHEMES = ("http://", "https://")
 STRICT_MIN_BODY_CHARS = 2500
@@ -246,6 +247,8 @@ def validate_post(path: Path, strict: bool, all_paths: list[Path]) -> list[str]:
 
     if meta.get("category_slug") and meta["category_slug"] not in ALLOWED_CATEGORY_SLUGS:
         errors.append(f"{label}: category_slug must be one of {sorted(ALLOWED_CATEGORY_SLUGS)}")
+    if meta.get("category_slug") == "recommendations" and meta.get("topic") not in ALLOWED_BOOK_TOPICS:
+        errors.append(f"{label}: book posts need `topic:` one of {sorted(ALLOWED_BOOK_TOPICS)} (trending=그날 이슈, awards=수상작·베스트셀러, celebrity=유명인 추천, themes=상황·계절·방학 등)")
 
     if meta.get("date"):
         try:

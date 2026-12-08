@@ -3,6 +3,7 @@ title: 넷플릭스 '오만과 편견' 공개, 원작과 제인 오스틴 소설
 description: 엠마 코린과 잭 로던이 주연한 넷플릭스 '오만과 편견'이 12월 3일 공개됐습니다. 드라마를 보기 전후로 오만과 편견 원작과 제인 오스틴 소설 네 편, 오스틴이 읽은 책 이야기까지 이어 읽는 순서를 정리했습니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-12-03
 image: /static/img/blog/recommendations/austen-books/hero-cover-set.png
 image_alt: 오만과 편견, 이성과 감성, 엠마, 설득, 제인 오스틴의 책장 책 표지 세트

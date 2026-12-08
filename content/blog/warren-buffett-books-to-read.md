@@ -3,6 +3,7 @@ title: 버핏을 떠나보내며 다시 꺼내 읽을 책들
 description: 워런 버핏이 직접 쓴 글, 그가 평생 곁에 둔 책, 그를 가까이서 본 사람들의 기록까지 서울 전자도서관에서 찾을 수 있는 책으로 묶었습니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-12-02
 image: /static/img/blog/recommendations/warren-buffett-books/hero-cover-set.png
 image_alt: 워런 버핏의 주주 서한, 워런 버핏 바이블, 현명한 투자자, 워런 버핏 라이브, 워런 버핏과의 점심식사 책 표지 세트

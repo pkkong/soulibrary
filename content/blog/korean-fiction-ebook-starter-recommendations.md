@@ -3,6 +3,7 @@ title: 한국 소설, 첫 한 권을 고르는 법
 description: 한국 소설을 오랜만에 읽는 독자를 위해 부담 낮은 작품과 고를 때 볼 점을 정리했습니다.
 category: 책 추천
 category_slug: recommendations
+topic: themes
 date: 2026-05-27
 image: /static/img/blog/recommendations/korean-fiction-starter/hero-cover-set.png
 image_alt: 한국 소설 입문에 맞는 대표 작품 표지 모음

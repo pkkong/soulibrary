@@ -3,6 +3,7 @@ title: 영화 '폭설' 100만 관객, 눈에 갇힌 곳에서 벌어지는 미�
 description: 김윤석·구교환 주연 '폭설'이 개봉 18일째 100만 관객을 넘기며 18일 연속 박스오피스 1위를 지켰습니다. 눈 때문에 아무도 빠져나갈 수 없는 기차와 산장, 눈 속에 위험이 묻힌 스키장을 무대로 한 미스터리 소설 네 권을 골랐습니다.
 category: 책 추천
 category_slug: recommendations
+topic: trending
 date: 2026-12-07
 image: /static/img/blog/recommendations/snowstorm-mystery/hero-cover-set.png
 image_alt: 오리엔트 특급 살인, 하쿠바산장 살인사건, 백은의 잭, 질풍론도 책 표지 세트
