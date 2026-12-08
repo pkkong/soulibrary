@@ -811,6 +811,21 @@ class SearchSpeedTests(unittest.TestCase):
         service._breaker_record("x", True)
         self.assertFalse(service._breaker_skip("x", now + 2))
 
+    def test_detail_copy_keeps_known_gap_classification(self):
+        service = self.service
+        meta = {"partial": True, "failed_libraries": ["songpa_owned", "seongdong"],
+                "unavailable_libraries": ["songpa_owned", "seongdong"], "diagnostics": []}
+        item = {"title": "데미안"}
+        item.update(service.counts_partial_provenance("데미안", item, meta))
+        self.assertEqual(item["unavailable_libraries"], ["songpa_owned", "seongdong"])
+        # Detail routes recompute provenance from the item alone.
+        again = service.counts_partial_provenance("", item)
+        self.assertIn("library_unavailable", again["counts_partial_reasons"])
+        self.assertNotIn("upstream_failure", again["counts_partial_reasons"])
+        from live_search_routes import _copy_live_book
+        copied = _copy_live_book(item, True)
+        self.assertEqual(copied["counts_partial_reasons"], ["library_unavailable"])
+
     def test_mixed_real_failure_stays_upstream_failure(self):
         service = self.service
         meta = {"partial": True, "failed_libraries": ["songpa_owned", "mapo"], "unavailable_libraries": ["songpa_owned"],
