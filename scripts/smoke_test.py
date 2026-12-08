@@ -177,7 +177,9 @@ def assert_blog_images_load(client):
             if key in seen:
                 continue
             seen.add(key)
-            if not src.startswith("/static/") and not re.fullmatch(r"https://i\.ytimg\.com/vi/[A-Za-z0-9_-]{11}/hqdefault\.jpg", src):
+            if re.fullmatch(r"https://i\.ytimg\.com/vi/[A-Za-z0-9_-]{11}/hqdefault\.jpg", src):
+                continue  # official video thumbnail served by YouTube itself; not fetchable from the test client
+            if not src.startswith("/static/"):
                 failures.append(f"{path}: rendered blog image must use /static/, got `{src}`")
                 continue
             response = client.get(src)
