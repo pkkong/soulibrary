@@ -76,7 +76,7 @@
 
     // Fields needed to ask a library for a book's status later. Anything else
     // from the search answer is dropped to keep stored shelves small.
-    const KEEP = ["code", "platform_code", "service_type", "short", "name", "detail_url",
+    const KEEP = ["code", "platform_code", "service_type", "short",
         "brcd", "ctts_dvsn_code", "ctgr_id", "sntn_auth_code", "goods_id", "content_id", "product_cd", "category_id"];
 
     function compact(libraries) {
@@ -87,7 +87,7 @@
             if (!lib || typeof lib !== "object" || out.length >= 40) return;
             const entry = {};
             KEEP.forEach(field => {
-                const value = text(lib[field]).slice(0, 300);
+                const value = text(lib[field]).slice(0, 120);
                 if (value) entry[field] = value;
             });
             if (!entry.code) return;

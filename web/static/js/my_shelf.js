@@ -32,6 +32,9 @@ const libraryStatus = window.SoulibLibraryStatus;
 // library identifiers saved with each book, so it never adds a search.
 const AVAILABILITY_MAX_BOOKS = 60;
 const AVAILABILITY_CONCURRENCY = 3;
+// Upper bound on library requests per button press, so one click stays polite
+// to the libraries even when nothing on a long shelf can be borrowed.
+const AVAILABILITY_MAX_REQUESTS = 150;
 const availabilityByKey = new Map();
 const statusRequests = new Map();
 let availabilityRunning = false;
@@ -159,6 +162,7 @@ function setActiveList(listId) {
     shelfSharePanel.hidden = true;
     shelfShareUrl.value = "";
     shelfShareStatus.textContent = "";
+    if (shelfAvailabilityStatus && !availabilityRunning) shelfAvailabilityStatus.textContent = "";
     setManageOpen(false);
     renderShelf();
 }
@@ -287,16 +291,18 @@ function requestLibraryStatus(url) {
 
 // Libraries are asked one by one and the check stops at the first library
 // that can lend the book now, to keep requests to the libraries low.
-async function checkBookAvailability(book) {
+async function checkBookAvailability(book, budget) {
     const libraries = Array.isArray(book.libraries) ? book.libraries : [];
-    if (!libraries.length) return {state: "unknown", text: "상세에서 대출 상태 확인"};
+    if (!libraries.length) return {state: "unknown", reason: "legacy", text: "상세에서 확인해 주세요"};
     const subscription = libraries.find(lib => libraryStatus.isSubscription(lib));
     if (subscription) return {state: "available", text: `구독형으로 바로 읽기 · ${libraryLabel(subscription)}`};
     const targets = libraries.filter(lib => libraryStatus.supported(lib));
-    if (!targets.length) return {state: "unknown", text: "상세에서 대출 상태 확인"};
+    if (!targets.length) return {state: "unknown", reason: "legacy", text: "상세에서 확인해 주세요"};
     let checked = 0;
     let minWait = null;
     for (const lib of targets) {
+        if (budget.left <= 0) break;
+        budget.left -= 1;
         try {
             const data = await requestLibraryStatus(libraryStatus.url(lib, book.title));
             const result = libraryStatus.availability(data && data.status);
@@ -308,8 +314,26 @@ async function checkBookAvailability(book) {
             // One library failing does not decide the book; keep asking the rest.
         }
     }
-    if (!checked) return {state: "unknown", text: "대출 상태를 확인하지 못했습니다"};
-    return {state: "waiting", text: minWait > 0 ? `모두 대출 중 · 대기 ${minWait}명부터` : "모두 대출 중 · 대기 없음"};
+    if (!checked) return {state: "unknown", reason: "failed", text: "확인 실패 · 상세에서 확인"};
+    // "All loaned" only when every library holding the book answered.
+    const prefix = checked === libraries.length ? "모두 대출 중" : "확인한 곳은 대출 중";
+    return {state: "waiting", text: minWait > 0 ? `${prefix} · 최소 대기 ${minWait}명` : `${prefix} · 대기 없음`};
+}
+
+function availabilitySummary(books, total) {
+    const results = books.map(book => availabilityByKey.get(book.key) || {});
+    const available = results.filter(result => result.state === "available").length;
+    const answered = results.filter(result => result.state === "available" || result.state === "waiting").length;
+    const legacy = results.filter(result => result.reason === "legacy").length;
+    const unknown = books.length - answered;
+    if (!answered) {
+        return legacy === books.length
+            ? "예전에 담은 책은 여기서 바로 확인할 수 없어요. 상세 페이지에서 확인해 주세요."
+            : "대출 상태를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.";
+    }
+    const scope = total > books.length ? `앞의 ${books.length}권 중 ` : "";
+    const head = available ? `${scope}${available}권은 지금 빌릴 수 있습니다.` : `${scope}지금 바로 빌릴 수 있는 책이 없습니다.`;
+    return unknown ? `${head} ${unknown}권은 상세에서 확인해 주세요.` : head;
 }
 
 function applyAvailability() {
@@ -323,29 +347,35 @@ function applyAvailability() {
 
 async function runAvailabilityCheck() {
     if (availabilityRunning || !libraryStatus) return;
-    const books = shelf.booksForList(activeListId).slice(0, AVAILABILITY_MAX_BOOKS);
+    const listId = activeListId;
+    const allBooks = shelf.booksForList(listId);
+    const books = allBooks.slice(0, AVAILABILITY_MAX_BOOKS);
     if (!books.length) return;
+    // Each press asks the libraries again; answers are shared only within one run.
+    statusRequests.clear();
+    const budget = {left: AVAILABILITY_MAX_REQUESTS};
     availabilityRunning = true;
     shelfAvailabilityCheck.disabled = true;
-    shelfAvailabilityStatus.textContent = "대출 상태 확인 중…";
+    let done = 0;
+    const progress = () => {
+        if (activeListId === listId) shelfAvailabilityStatus.textContent = `대출 상태 확인 중… ${done}/${books.length}권`;
+    };
+    progress();
     books.forEach(book => availabilityByKey.set(book.key, {state: "checking", text: "확인 중…"}));
     applyAvailability();
     let next = 0;
     const worker = async () => {
         while (next < books.length) {
             const book = books[next++];
-            availabilityByKey.set(book.key, await checkBookAvailability(book));
+            availabilityByKey.set(book.key, await checkBookAvailability(book, budget));
+            done += 1;
+            progress();
             applyAvailability();
         }
     };
     try {
         await Promise.all(Array.from({length: Math.min(AVAILABILITY_CONCURRENCY, books.length)}, worker));
-        const available = books.filter(book => availabilityByKey.get(book.key)?.state === "available").length;
-        const total = shelf.booksForList(activeListId).length;
-        const scope = total > books.length ? `앞의 ${books.length}권 중 ` : "";
-        shelfAvailabilityStatus.textContent = available
-            ? `${scope}${available}권은 지금 빌릴 수 있습니다.`
-            : `${scope}지금 바로 빌릴 수 있는 책이 없습니다.`;
+        if (activeListId === listId) shelfAvailabilityStatus.textContent = availabilitySummary(books, allBooks.length);
     } finally {
         availabilityRunning = false;
         shelfAvailabilityCheck.disabled = false;

@@ -97,7 +97,10 @@
         };
         const keyMap = new Map();
         Object.entries(raw.books).forEach(([key, book]) => {
-            const item = toShelfBook({ ...book, key });
+            const item = toShelfBook({ ...book, key, libraries: null });
+            // Stored identifiers were compacted when the book was added; keep
+            // them as-is so loading a big shelf stays cheap.
+            item.libraries = storedLibraries(book && book.libraries);
             if (item.title) {
                 state.books[item.key] = item;
                 keyMap.set(cleanText(key), item.key);
@@ -196,6 +199,12 @@
             addUrl(typeof candidate === "string" ? candidate : candidate && (candidate.url || candidate.image_url));
         });
         return urls.slice(0, 8).map(url => ({ url }));
+    }
+
+    function storedLibraries(value) {
+        if (!Array.isArray(value)) return [];
+        return value.filter(lib => lib && typeof lib === "object" && !Array.isArray(lib) && typeof lib.code === "string")
+            .slice(0, 40);
     }
 
     function toShelfBook(book) {
@@ -466,12 +475,28 @@
         return text;
     }
 
+    // Loan-status identifiers stay on this device only; backups never carry
+    // them, so they must not count against the backup size checks either.
+    function withoutLibraries(value) {
+        if (!value || typeof value !== "object" || !value.books || typeof value.books !== "object") return value;
+        const books = {};
+        Object.entries(value.books).forEach(([key, book]) => {
+            if (book && typeof book === "object" && !Array.isArray(book)) {
+                const {libraries, ...rest} = book;
+                books[key] = rest;
+            } else {
+                books[key] = book;
+            }
+        });
+        return {...value, books};
+    }
+
     function stateForRestore() {
         let value;
         try { value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); }
         catch (_) { throw backupError("backup_save_failed"); }
         if (value !== null && !Array.isArray(value)) {
-            try { validateBackup({format: BACKUP_FORMAT, version: 1, state: value}); }
+            try { validateBackup({format: BACKUP_FORMAT, version: 1, state: withoutLibraries(value)}); }
             catch (_) { throw backupError("backup_save_failed"); }
         }
         return normalizeState(value);

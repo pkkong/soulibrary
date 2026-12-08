@@ -266,6 +266,22 @@ async function main() {
     assert.equal(again.libraries.length, 1, 're-adding without libraries keeps the saved ones');
     const backup = JSON.parse(env.shelf.createBackup().content || env.shelf.createBackup());
     assert(!JSON.stringify(backup).includes('B1'), 'backups stay minimal');
+    // Large shelves: identifiers never count toward backup limits.
+    const big = environment();
+    const bigList = big.shelf.listAll()[0].id;
+    const many = Array.from({length: 40}, (_, i) => ({code: `lib${i}`, platform_code: 'YES24', goods_id: `${'9'.repeat(60)}${i}`, short: '도서관'}));
+    for (let i = 0; i < 560; i++) big.shelf.add({title: `대형 서재 ${i}`, author: '저자', publisher: '출판', libraries: many}, bigList);
+    const bigBackup = big.shelf.createBackup();
+    assert(!String(bigBackup.content || bigBackup).includes('goods_id'), 'large backup excludes identifiers');
+    // Stored identifiers survive a page without the status helper.
+    const stored = JSON.parse(big.values.get(STORAGE_KEY));
+    const firstKey = Object.keys(stored.books)[0];
+    assert.equal(stored.books[firstKey].libraries.length, 40);
+    const noHelper = environment();
+    noHelper.values.set(STORAGE_KEY, JSON.stringify(stored));
+    delete noHelper.window.SoulibLibraryStatus;
+    noHelper.shelf.add({title: '새 책', author: '저자', publisher: '출판'}, noHelper.shelf.listAll()[0].id);
+    assert.equal(JSON.parse(noHelper.values.get(STORAGE_KEY)).books[firstKey].libraries.length, 40);
     console.log('shelf library identifiers: ok');
 }
 

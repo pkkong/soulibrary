@@ -2502,7 +2502,7 @@ body.has-topbar .search-top {
 .meta { display:flex; flex-direction:column; gap:3px; margin-top:7px; }
 .meta-author { font-size:14px; color: #3a3a3c; line-height:1.38; font-weight: var(--fw-plain); }
 .meta-publisher { font-size:13px; color: #8e8e93; line-height:1.38; font-weight: var(--fw-copy); }
-.meta-holdings { color: #3a3a3c; white-space: nowrap; }
+.meta-holdings { white-space: nowrap; }
 .result-shelf-btn {
     position: absolute;
     right: 8px;
@@ -5222,8 +5222,14 @@ body.has-topbar .search-top {
     font-size: 12px;
     line-height: 1.35;
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow-wrap: anywhere;
+}
+
+.shelf-book-availability[hidden] {
+    display: none;
 }
 
 .shelf-book-availability[data-state="available"] {

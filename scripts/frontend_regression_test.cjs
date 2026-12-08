@@ -272,7 +272,42 @@ console.log('frontend status-copy regression: ok (complete zero, real failures, 
         ...Array.from({length: 50}, (_, i) => ({code: `x${i}`, goods_id: String(i), platform_code: 'YES24'})),
     ]);
     assert.equal(compacted.length, 40);
-    assert.deepEqual(JSON.parse(JSON.stringify(compacted[0])), {code: 'mapo', platform_code: 'Kyobo_New', name: '마포', brcd: 'B1'});
+    assert.deepEqual(JSON.parse(JSON.stringify(compacted[0])), {code: 'mapo', platform_code: 'Kyobo_New', brcd: 'B1'});
     assert.equal(helper.compact(null).length, 0);
+}
+{
+    const shelfUi = fs.readFileSync(path.join(__dirname, '../web/static/js/my_shelf.js'), 'utf8');
+    const statusSrc = fs.readFileSync(path.join(__dirname, '../web/static/js/library_status.js'), 'utf8');
+    const responses = new Map();
+    const ctx = vm.createContext({window: {}, URLSearchParams, Map, Set, Promise, Error, availabilityByKey: new Map(),
+        cleanText: value => String(value || '').trim(),
+        requestLibraryStatus: async url => { if (!responses.has(url)) throw new Error('down'); return responses.get(url); }});
+    vm.runInContext(statusSrc + '\nconst libraryStatus = window.SoulibLibraryStatus;\n' +
+        ['libraryLabel', 'checkBookAvailability', 'availabilitySummary'].map(name => (name === 'checkBookAvailability' ? 'async ' : '') + copyFunction(shelfUi, name)).join('\n'), ctx);
+    const yes = code => ({code, platform_code: 'YES24', goods_id: code, short: code});
+    const urlFor = code => ctx.window.SoulibLibraryStatus.url(yes(code), 't');
+    const run = (libraries, budget = {left: 150}) => vm.runInContext('checkBookAvailability', ctx)({title: 't', libraries}, budget);
+    (async () => {
+        responses.set(urlFor('a'), {status: {total: 1, loaned: 1, reserved: 4}});
+        responses.set(urlFor('b'), {status: {total: 2, loaned: 2, reserved: 2}});
+        assert.equal((await run([yes('a'), yes('b')])).text, '모두 대출 중 · 최소 대기 2명');
+        assert.equal((await run([yes('a'), yes('down')])).text, '확인한 곳은 대출 중 · 최소 대기 4명');
+        assert.equal((await run([yes('down')])).text, '확인 실패 · 상세에서 확인');
+        assert.equal((await run([])).reason, 'legacy');
+        responses.set(urlFor('c'), {status: {total: 1, loaned: 0, reserved: 0}});
+        assert.equal((await run([yes('a'), yes('c')])).text, '대출 가능 · c');
+        const budget = {left: 1};
+        assert.equal((await run([yes('a'), yes('c')], budget)).text, '확인한 곳은 대출 중 · 최소 대기 4명');
+        assert.equal(budget.left, 0);
+        const summary = vm.runInContext('availabilitySummary', ctx);
+        const byKey = vm.runInContext('availabilityByKey', ctx);
+        byKey.set('x', {state: 'unknown', reason: 'legacy'});
+        assert.equal(summary([{key: 'x'}], 1), '예전에 담은 책은 여기서 바로 확인할 수 없어요. 상세 페이지에서 확인해 주세요.');
+        byKey.set('y', {state: 'available'});
+        assert.equal(summary([{key: 'x'}, {key: 'y'}], 70), '앞의 2권 중 1권은 지금 빌릴 수 있습니다. 1권은 상세에서 확인해 주세요.');
+        byKey.set('z', {state: 'unknown', reason: 'failed'});
+        assert.equal(summary([{key: 'z'}], 1), '대출 상태를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+        console.log('shelf availability wording: ok');
+    })().catch(error => { console.error(error); process.exitCode = 1; });
 }
 console.log('frontend holdings/status/shelf-availability regression: ok');
