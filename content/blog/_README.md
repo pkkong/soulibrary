@@ -126,6 +126,7 @@ date: 2026-05-21
 윤문(AI 티 제거):
 
 - **윤문은 예외 없이 매번 합니다(운영자 지시, 2026-12-08).** 블로그 글은 발행 전에 `humanize-korean` 스킬을 실제로 돌려 윤문합니다(진단 → 겨냥 윤문 → `verify_gates.py`). `blog_humanize_scan.py` 점수가 low여도, 손으로 몇 단어 고쳤어도 건너뛰지 않습니다(그렇게 넘긴 글을 운영자가 "별로"라고 해서 다시 쓴 일이 있습니다). 끝나면 `python3 scripts/record_humanize_run.py --slug <slug> --run-dir _workspace/<run_id> --change-rate <verify_gates 변경률> --verdict <0|1>`로 기록합니다. 기록이 없으면 `blog_quality_check.py --strict`(마지막 검수)가 발행을 막습니다(2026-12-09 이후 날짜 글).
+- 윤문은 Agent 도구를 쓸 수 있는 세션(메인 세션·예약 작업)에서 `humanize-diagnostician`·`humanize-monolith` 에이전트를 실제로 띄워 돌립니다. 서브에이전트 안에서는 에이전트를 다시 띄울 수 없어 진단·윤문을 한 모델이 겸하게 되므로(2026-12-08 재윤문 때 그랬습니다) 가능한 한 피합니다.
 - 윤문 때 함께 보는 읽기 기준: 한 문단 2~3문장(길어도 4), 링크는 한 문단에 1~2개, 굵게는 섹션마다 0~1곳, 친구에게 권하는 서평 말투. 스킬([im-not-ai](https://github.com/epoko77-ai/im-not-ai), `.claude/skills/humanize-korean/`)로 윤문합니다. 사실·수치·고유명사·책 제목·인용은 바꾸지 않고 문체만 고칩니다.
 - 자동 점검: `python scripts/blog_humanize_scan.py content/blog/<slug>.md`. `risk_band`가 `high`면 발행하지 않고 윤문을 다시 합니다. `[어휘 점검]` 항목은 문맥을 보고 판단하며 일괄 치환하지 않습니다.
 - 특히 `첫째/둘째/셋째` 서수 나열, `~를 통해`, `단순한 X를 넘어`, `~하는 편이 좋다` 반복, 같은 길이 문장 반복을 피합니다.
