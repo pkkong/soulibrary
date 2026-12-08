@@ -28,7 +28,7 @@ function environment() {
     const context = vm.createContext({window, localStorage, console, URL, URLSearchParams, TextEncoder, Uint8Array,
         CustomEvent: class {constructor(type, options) {this.type = type; this.detail = options?.detail;}},
         fetch() { io.network++; throw Error('network forbidden'); }, setTimeout});
-    vm.runInContext(preferenceSource + '\n' + shelfSource, context);
+    vm.runInContext(preferenceSource + '\n' + source('static/js/library_status.js') + '\n' + shelfSource, context);
     window.SoulibLibraryPreferences.configure([{code: 'mapo', name: '마포'}, {code: 'songpa_owned', name: '송파'}, {code: 'songpa_subs', name: '송파'}]);
     return {values, io, localStorage, window, context, shelf: window.SoulibShelf, prefs: window.SoulibLibraryPreferences};
 }
@@ -252,6 +252,37 @@ async function main() {
         assert.equal(item.io.network, 0); assert.equal(item.io.analytics, 0);
     }
     console.log('convenience_regression_test: ok (preferences, URL precedence, cancellation, detail ordering, all-shelf backup, strict import, atomic preservation, duplicates, quota, safe links, partial reports, zero network/analytics)');
+}
+
+// 2026-12-08: shelf keeps per-library identifiers for later loan-status checks.
+{
+    const env = environment();
+    const book = {title: '검증 도서', author: '홍길동', publisher: '검증출판',
+        libraries: [{code: 'mapo', platform_code: 'Kyobo_New', brcd: 'B1', ctts_dvsn_code: '001', homepage_url: 'x'}]};
+    const listId = env.shelf.listAll()[0].id;
+    const saved = env.shelf.add(book, listId);
+    assert.deepEqual(plain(saved.libraries), [{code: 'mapo', platform_code: 'Kyobo_New', brcd: 'B1', ctts_dvsn_code: '001'}]);
+    const again = env.shelf.add({title: '검증 도서', author: '홍길동', publisher: '검증출판'}, listId);
+    assert.equal(again.libraries.length, 1, 're-adding without libraries keeps the saved ones');
+    const backup = JSON.parse(env.shelf.createBackup().content || env.shelf.createBackup());
+    assert(!JSON.stringify(backup).includes('B1'), 'backups stay minimal');
+    // Large shelves: identifiers never count toward backup limits.
+    const big = environment();
+    const bigList = big.shelf.listAll()[0].id;
+    const many = Array.from({length: 40}, (_, i) => ({code: `lib${i}`, platform_code: 'YES24', goods_id: `${'9'.repeat(60)}${i}`, short: '도서관'}));
+    for (let i = 0; i < 560; i++) big.shelf.add({title: `대형 서재 ${i}`, author: '저자', publisher: '출판', libraries: many}, bigList);
+    const bigBackup = big.shelf.createBackup();
+    assert(!String(bigBackup.content || bigBackup).includes('goods_id'), 'large backup excludes identifiers');
+    // Stored identifiers survive a page without the status helper.
+    const stored = JSON.parse(big.values.get(STORAGE_KEY));
+    const firstKey = Object.keys(stored.books)[0];
+    assert.equal(stored.books[firstKey].libraries.length, 40);
+    const noHelper = environment();
+    noHelper.values.set(STORAGE_KEY, JSON.stringify(stored));
+    delete noHelper.window.SoulibLibraryStatus;
+    noHelper.shelf.add({title: '새 책', author: '저자', publisher: '출판'}, noHelper.shelf.listAll()[0].id);
+    assert.equal(JSON.parse(noHelper.values.get(STORAGE_KEY)).books[firstKey].libraries.length, 40);
+    console.log('shelf library identifiers: ok');
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; });

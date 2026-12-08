@@ -105,7 +105,8 @@
 {% if book %}
 <script src="{{ url_for('static', filename='js/library_preferences.js', v='20261019a') }}"></script>
 <script>window.SoulibLibraryPreferences.configure({{ library_registry|default([])|tojson|safe }});</script>
-<script src="{{ url_for('static', filename='js/shelf_storage.js', v='20261019a') }}"></script>
+<script src="{{ url_for('static', filename='js/library_status.js', v='20261208b') }}"></script>
+<script src="{{ url_for('static', filename='js/shelf_storage.js', v='20261208b') }}"></script>
 <script src="{{ url_for('static', filename='js/shelf_picker.js', v='20261208a') }}"></script>
 <script>
     (function () {
@@ -113,8 +114,6 @@
         const DETAIL_HYDRATE_URL = {{ (detail_hydrate_url or "")|tojson }};
         const INITIAL_PARTIAL_REASONS = {{ (book.counts_partial_reasons or [])|tojson }};
         const TEXT = {
-            available: "대출가능",
-            reservable: "예약",
             checkLibrary: "도서관에서 확인",
             subscription: "구독형"
         };
@@ -131,9 +130,11 @@
             const total = Number(status.total ?? status.owned ?? 0);
             const reserved = Number(status.reserved || 0);
             if (total > loaned && reserved === 0) {
-                return `${TEXT.available} (${Math.max(total - loaned, 0)}/${total})`;
+                return `대출 가능 ${Math.max(total - loaned, 0)}/${total}권`;
             }
-            return `${TEXT.reservable} ${reserved}`;
+            // Returned copies are held for people already waiting.
+            if (total > loaned) return `예약 대기 ${reserved}명`;
+            return reserved > 0 ? `대출 중 · 대기 ${reserved}명` : "대출 중 · 대기 없음";
         }
 
         function sortGroup(group) {

@@ -97,7 +97,10 @@
         };
         const keyMap = new Map();
         Object.entries(raw.books).forEach(([key, book]) => {
-            const item = toShelfBook({ ...book, key });
+            const item = toShelfBook({ ...book, key, libraries: null });
+            // Stored identifiers were compacted when the book was added; keep
+            // them as-is so loading a big shelf stays cheap.
+            item.libraries = storedLibraries(book && book.libraries);
             if (item.title) {
                 state.books[item.key] = item;
                 keyMap.set(cleanText(key), item.key);
@@ -198,6 +201,12 @@
         return urls.slice(0, 8).map(url => ({ url }));
     }
 
+    function storedLibraries(value) {
+        if (!Array.isArray(value)) return [];
+        return value.filter(lib => lib && typeof lib === "object" && !Array.isArray(lib) && typeof lib.code === "string")
+            .slice(0, 40);
+    }
+
     function toShelfBook(book) {
         const key = keyFor(book || {});
         return {
@@ -211,6 +220,9 @@
             live_detail_url: detailUrl(book || {}),
             book_id: (book && book.book_id) || null,
             counts: (book && book.counts) || {},
+            // Per-library identifiers so My Shelf can ask for loan status
+            // without running a new search (see library_status.js).
+            libraries: window.SoulibLibraryStatus ? window.SoulibLibraryStatus.compact(book && book.libraries) : [],
             added_at: cleanText(book && book.added_at) || nowIso(),
             updated_at: cleanText(book && book.updated_at) || nowIso(),
         };
@@ -294,6 +306,7 @@
                 image_candidates: [...(item.image_candidates || []), ...(existing.image_candidates || [])],
             });
             if (!item.image_url && existing.image_url) item.image_url = existing.image_url;
+            if (!(item.libraries || []).length && (existing.libraries || []).length) item.libraries = existing.libraries;
         }
         const targetId = listId || state.lists[0].id;
         let list = state.lists.find(entry => entry.id === targetId);
@@ -462,12 +475,28 @@
         return text;
     }
 
+    // Loan-status identifiers stay on this device only; backups never carry
+    // them, so they must not count against the backup size checks either.
+    function withoutLibraries(value) {
+        if (!value || typeof value !== "object" || !value.books || typeof value.books !== "object") return value;
+        const books = {};
+        Object.entries(value.books).forEach(([key, book]) => {
+            if (book && typeof book === "object" && !Array.isArray(book)) {
+                const {libraries, ...rest} = book;
+                books[key] = rest;
+            } else {
+                books[key] = book;
+            }
+        });
+        return {...value, books};
+    }
+
     function stateForRestore() {
         let value;
         try { value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); }
         catch (_) { throw backupError("backup_save_failed"); }
         if (value !== null && !Array.isArray(value)) {
-            try { validateBackup({format: BACKUP_FORMAT, version: 1, state: value}); }
+            try { validateBackup({format: BACKUP_FORMAT, version: 1, state: withoutLibraries(value)}); }
             catch (_) { throw backupError("backup_save_failed"); }
         }
         return normalizeState(value);

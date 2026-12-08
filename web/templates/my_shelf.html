@@ -116,6 +116,10 @@
                 </div>
             </div>
         </div>
+        <div class="shelf-availability-bar" id="shelf-availability-bar" hidden>
+            <button class="shelf-text-button" id="shelf-availability-check" type="button">대출 가능 확인</button>
+            <span class="shelf-availability-status" id="shelf-availability-status" role="status" aria-live="polite"></span>
+        </div>
         <div class="shelf-share-panel" id="shelf-share-panel" hidden>
             <label class="sr-only" for="shelf-share-url">공유 링크</label>
             <input id="shelf-share-url" type="url" readonly>
@@ -139,6 +143,7 @@
         <div id="shelf-items" class="shelf-items"></div>
     </section>
 </div>
-<script src="{{ url_for('static', filename='js/shelf_storage.js', v='20261019a') }}"></script>
-<script src="{{ url_for('static', filename='js/my_shelf.js', v='20261208a') }}"></script>
+<script src="{{ url_for('static', filename='js/library_status.js', v='20261208b') }}"></script>
+<script src="{{ url_for('static', filename='js/shelf_storage.js', v='20261208b') }}"></script>
+<script src="{{ url_for('static', filename='js/my_shelf.js', v='20261208d') }}"></script>
 {% endblock %}
