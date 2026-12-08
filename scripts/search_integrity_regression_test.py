@@ -651,6 +651,18 @@ class SearchSpeedTests(unittest.TestCase):
                                          image_url="", detail_url="", service_type="Owned", identifiers={"brcd": code})]
         return Fake(), calls
 
+    def test_known_unavailable_libraries_start_skipped_and_probe_later(self):
+        service = self.service
+        now = 100.0
+        with patch.object(service, "LIVE_SEARCH_KNOWN_UNAVAILABLE", ["songpa_owned", "not_a_library"]):
+            service._seed_known_unavailable(now)
+        self.assertTrue(service._breaker_skip("songpa_owned", now + 1))
+        self.assertNotIn("not_a_library", service._BREAKER)
+        self.assertFalse(service._breaker_skip("songpa_owned", now + service.LIVE_SEARCH_BREAKER_COOLDOWN_SEC + 1),
+                         "a seeded library is probed after the cooldown")
+        service._breaker_record("songpa_owned", True)
+        self.assertFalse(service._breaker_skip("songpa_owned", now + 2), "a successful probe closes it")
+
     def test_bounded_timeout_caps_only_connect_phase(self):
         from live_search.connectors.common import LIVE_SEARCH_CONNECT_TIMEOUT, bounded_timeout
         self.assertEqual(bounded_timeout(4.5), (min(LIVE_SEARCH_CONNECT_TIMEOUT, 4.5), 4.5))

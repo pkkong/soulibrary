@@ -41,6 +41,27 @@ _BREAKER = {}
 _BREAKER_LOCK = threading.Lock()
 
 
+# Breaker state lives in each server instance, and production runs several.
+# Libraries already verified as unreachable from production start "open" on
+# every instance so a fresh instance does not make users wait for them again.
+# They are still probed once per cooldown and close on the first success.
+# Verified 2026-12-08: songpa_owned (TCP connect timeout), seongdong (non-search
+# page from the overseas region). Set LIVE_SEARCH_KNOWN_UNAVAILABLE="" to clear.
+LIVE_SEARCH_KNOWN_UNAVAILABLE = [
+    code.strip() for code in os.environ.get("LIVE_SEARCH_KNOWN_UNAVAILABLE", "songpa_owned,seongdong").split(",")
+    if code.strip()
+]
+
+
+def _seed_known_unavailable(now: float | None = None) -> None:
+    now = time.monotonic() if now is None else now
+    with _BREAKER_LOCK:
+        for code in LIVE_SEARCH_KNOWN_UNAVAILABLE:
+            if code in LIBRARIES and code not in _BREAKER:
+                _BREAKER[code] = {"failures": LIVE_SEARCH_BREAKER_THRESHOLD,
+                                  "open_until": now + LIVE_SEARCH_BREAKER_COOLDOWN_SEC}
+
+
 def _breaker_skip(code: str, now: float | None = None) -> bool:
     """True while the library's breaker is open. After the cooldown one search retries it."""
     now = time.monotonic() if now is None else now
@@ -635,3 +656,6 @@ def live_search(
             if _INFLIGHT.get(flight_key) is future:
                 _INFLIGHT.pop(flight_key, None)
     return _slice_response(payload, refine, limit, offset, False)
+
+
+_seed_known_unavailable()
