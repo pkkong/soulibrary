@@ -288,6 +288,11 @@ BLOG_SEARCH_CARD_COVERS = {
     "인생, 예술": "/static/img/blog/book-covers/life-art-yoon-hyejung.jpg",
     "쓰고 싶다 쓰고 싶지 않다": "/static/img/blog/book-covers/want-to-write-not-to-write.jpg",
     "그 여름의 끝": "/static/img/blog/book-covers/that-summers-end-lee-seongbok.jpg",
+    "사피엔스": "/static/img/blog/book-covers/sapiens-harari.jpg",
+    "노멀 피플": "/static/img/blog/book-covers/normal-people-rooney.jpg",
+    "여자 없는 남자들": "/static/img/blog/book-covers/men-without-women-murakami.jpg",
+    "랩걸": "/static/img/blog/book-covers/lab-girl-jahren.jpg",
+    "H마트에서 울다": "/static/img/blog/book-covers/crying-in-h-mart-zauner.jpg",
 }
 CATEGORY_ALIASES = {
     "이용 안내": "guide",

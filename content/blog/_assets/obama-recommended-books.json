@@ -1,0 +1,57 @@
+{
+  "post": "content/blog/obama-recommended-books.md",
+  "hero": "web/static/img/blog/recommendations/obama-recommended-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "삼체 1부",
+      "file": "web/static/img/blog/book-covers/three-body.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/107477481/XL",
+        "https://image.yes24.com/goods/107477481/L"
+      ]
+    },
+    {
+      "title": "사피엔스",
+      "file": "web/static/img/blog/book-covers/sapiens-harari.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/23030284/XL",
+        "https://image.yes24.com/goods/23030284/L",
+        "https://image.yes24.com/goods/117165912/XL"
+      ]
+    },
+    {
+      "title": "노멀 피플",
+      "file": "web/static/img/blog/book-covers/normal-people-rooney.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/90395665/XL",
+        "https://image.yes24.com/goods/90395665/L"
+      ]
+    },
+    {
+      "title": "여자 없는 남자들",
+      "file": "web/static/img/blog/book-covers/men-without-women-murakami.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/14170073/XL",
+        "https://image.yes24.com/goods/14170073/L",
+        "https://image.yes24.com/goods/89904051/XL"
+      ]
+    },
+    {
+      "title": "랩걸",
+      "file": "web/static/img/blog/book-covers/lab-girl-jahren.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/36390807/XL",
+        "https://image.yes24.com/goods/36390807/L",
+        "https://image.yes24.com/goods/43647555/XL"
+      ]
+    },
+    {
+      "title": "H마트에서 울다",
+      "file": "web/static/img/blog/book-covers/crying-in-h-mart-zauner.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/107663360/XL",
+        "https://image.yes24.com/goods/107663360/L"
+      ]
+    }
+  ]
+}
