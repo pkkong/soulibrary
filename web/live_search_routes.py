@@ -9,6 +9,8 @@ from urllib.parse import quote, urlencode
 
 from flask import Blueprint, jsonify, render_template, request
 
+from config import LIBRARIES, LIBRARY_SHORT
+
 from live_search.normalizer import normalize_author, normalize_text, normalize_title_for_group
 from live_search.service import (
     COUNTS_PARTIAL_REASONS,
@@ -442,6 +444,16 @@ def api_live_book_summary():
         return jsonify({"error": "실시간 요약 조회 중 오류가 발생했습니다."}), 502
 
 
+def _unavailable_library_names(book: dict) -> list[str]:
+    """Short names of libraries skipped as temporarily unreachable for this answer."""
+    if "library_unavailable" not in (book.get("counts_partial_reasons") or []):
+        return []
+    return [
+        LIBRARY_SHORT.get(code) or (LIBRARIES.get(code) or {}).get("library_name") or code
+        for code in book.get("failed_libraries") or [] if isinstance(code, str)
+    ]
+
+
 @live_search_bp.route("/api/live_book_detail")
 def api_live_book_detail():
     cache_key = (request.args.get("key") or "").strip()
@@ -483,6 +495,7 @@ def api_live_book_detail():
                 "counts_partial": decorated.get("counts_partial", False),
                 "counts_partial_reasons": decorated.get("counts_partial_reasons") or [],
                 "failed_libraries": decorated.get("failed_libraries") or [],
+                "unavailable_library_names": _unavailable_library_names(decorated),
                 "live_detail_key": decorated.get("live_detail_key") or cache_key,
             }
         )

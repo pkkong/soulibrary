@@ -131,7 +131,12 @@ function ensureActiveList() {
     const lists = shelf.listAll();
     if (!lists.length) return "";
     if (!activeListId || !lists.some(list => list.id === activeListId)) {
-        activeListId = lists[0].id;
+        // Without a remembered choice, open the most recently changed shelf
+        // that has books instead of an empty default shelf.
+        const withBooks = lists
+            .filter(list => (list.book_keys || []).length)
+            .sort((a, b) => String(b.updated_at || "").localeCompare(String(a.updated_at || "")));
+        activeListId = (withBooks[0] || lists[0]).id;
         localStorage.setItem(ACTIVE_LIST_KEY, activeListId);
     }
     return activeListId;

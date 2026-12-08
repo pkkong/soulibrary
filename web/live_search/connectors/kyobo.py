@@ -4,9 +4,10 @@ from urllib.parse import urlencode, urlparse
 import requests
 from lxml import html as lxml_html
 
+from live_search.connectors.common import make_session, ordered_field_results
 from live_search.models import LiveSearchResult
 from live_search.relay import fetch_page, operation_deadline, relay_enabled, validate_search_document
-from utils.http import DEFAULT_HEADERS, TLSAdapter, _build_ssl_context
+from utils.http import DEFAULT_HEADERS
 
 
 CLICK_PATTERN = re.compile(
@@ -69,10 +70,7 @@ class KyoboNewConnector:
     platform = "Kyobo_New"
 
     def _session(self):
-        session = requests.Session()
-        session.trust_env = False
-        session.mount("https://", TLSAdapter(ssl_context=_build_ssl_context()))
-        return session
+        return make_session()
 
     def search_library(self, lib_code: str, config: dict, query: str, field: str, limit: int, timeout: float):
         base_url, base_path = _base_from_config(config)
@@ -85,23 +83,23 @@ class KyoboNewConnector:
         use_relay = relay_enabled(lib_code)
         deadline = operation_deadline(timeout) if use_relay else None
         search_fields = FIELD_TO_SCH_CLSTS.get(field, FIELD_TO_SCH_CLSTS["title_author"])
-        for sch_clst in search_fields:
-            params = {
-                "schTxt": query,
-                "schClst": sch_clst,
-                "pageIndex": "1",
-                "recordCount": str(max(1, min(int(limit or 20), 50))),
-                "dvsnCheck": "001",
-            }
+        record_count = max(1, min(int(limit or 20), 50))
+        def fetch(sch_clst):
             if use_relay:
                 response = fetch_page(lib_code, "kyobo_search", {
-                    "query": query, "field": sch_clst,
-                    "limit": max(1, min(int(limit or 20), 50)),
+                    "query": query, "field": sch_clst, "limit": record_count,
                 }, deadline)
             else:
+                # One session per request: the field requests may run concurrently.
                 response = self._session().get(
                     url,
-                    params=params,
+                    params={
+                        "schTxt": query,
+                        "schClst": sch_clst,
+                        "pageIndex": "1",
+                        "recordCount": str(record_count),
+                        "dvsnCheck": "001",
+                    },
                     headers=DEFAULT_HEADERS,
                     timeout=timeout,
                     verify=False,
@@ -112,6 +110,10 @@ class KyoboNewConnector:
             )
             if use_relay:
                 validate_search_document(response, lib_code, parsed)
+            return parsed
+
+        # The relay shares one budget across fields, so it stays sequential.
+        for parsed in ordered_field_results(search_fields, fetch, parallel=not use_relay):
             for result in parsed:
                 identifiers = result.identifiers or {}
                 key = identifiers.get("brcd") or f"{result.title}|{result.author}|{result.publisher}"

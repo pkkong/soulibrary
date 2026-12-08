@@ -1,4 +1,6 @@
+import os
 import re
+from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urljoin, urlparse
 
 import requests
@@ -6,11 +8,53 @@ import requests
 from utils.http import DEFAULT_HEADERS, TLSAdapter, _build_ssl_context
 
 
+# A library that does not accept the TCP connection within this window is not
+# going to answer inside the search budget; fail it early instead of holding
+# the whole fan-out until the overall per-library timeout.
+LIVE_SEARCH_CONNECT_TIMEOUT = max(0.1, float(os.environ.get("LIVE_SEARCH_CONNECT_TIMEOUT", "2.0")))
+
+
+def bounded_timeout(timeout):
+    """Return (connect, read) with the connect phase capped; keep tuples as given."""
+    if isinstance(timeout, (int, float)) and not isinstance(timeout, bool) and timeout > 0:
+        return (min(LIVE_SEARCH_CONNECT_TIMEOUT, float(timeout)), float(timeout))
+    return timeout
+
+
+class BoundedConnectSession(requests.Session):
+    def request(self, method, url, **kwargs):
+        if "timeout" in kwargs:
+            kwargs["timeout"] = bounded_timeout(kwargs["timeout"])
+        return super().request(method, url, **kwargs)
+
+
 def make_session() -> requests.Session:
-    session = requests.Session()
+    session = BoundedConnectSession()
     session.trust_env = False
     session.mount("https://", TLSAdapter(ssl_context=_build_ssl_context()))
     return session
+
+
+def ordered_field_results(fields, fetch, parallel=True):
+    """Yield fetch(field) results in the given order.
+
+    When parallel, every field request starts at once so a library that has no
+    title match does not pay a second sequential round trip for the author
+    field. Results are still consumed in order, so callers keep their existing
+    "first non-empty field wins" rule and error behaviour.
+    """
+    fields = list(fields)
+    if not parallel or len(fields) < 2:
+        for field in fields:
+            yield fetch(field)
+        return
+    pool = ThreadPoolExecutor(max_workers=len(fields))
+    try:
+        futures = [pool.submit(fetch, field) for field in fields]
+        for future in futures:
+            yield future.result()
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)
 
 
 def text(value) -> str:

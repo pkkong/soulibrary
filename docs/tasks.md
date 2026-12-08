@@ -113,6 +113,13 @@
 - Bookcube·강남·서울도서관·서울교육청: [공통 상태 검수 계약](service_observability.md#책-식별자수량저자-표시)의 구현·오프라인 QA와 [PR #64](https://github.com/pkkong/soulibrary/pull/64) merge `037b7f8`의 [CI](https://github.com/pkkong/soulibrary/actions/runs/39440728669)·[production 배포/inspect/live smoke](https://github.com/pkkong/soulibrary/actions/runs/39440926850)를 통과했다. 실제 상태 조회는 금천·강남·서울도서관·서울교육청과 기존 관악·동작·도봉에서 정상 확인했다. 성동의 상태 조회는 HTTP 502로 운영 검증에 실패했으나 이전 고정 배포에서도 같은 실패가 재현돼 새 parser 회귀로 단정할 근거는 없다.
 - 강서·송파: [새 `icn1` 비교 진단](https://github.com/pkkong/soulibrary/actions/runs/39440448290)에서 강서는 TLS 뒤 운영 예산을 넘는 HTTP 응답 지연, 송파는 DNS 성공 뒤 TCP 미완료를 확인했다. 진단 성공은 복구가 아니며 두 기관 모두 현재 운영 미복구다. 기존 4.5초 기관/relay·5.8초 검색 예산과 TLS·공개 카탈로그 접근 범위를 유지하고 회원용 API·임의 proxy·새 유료 서비스·TLS 검증 완화를 도입하지 않으며, 실제 cache miss 검색의 책 일치·같은 책 상태·타기관 회귀를 통과한 뒤에만 복구로 기록한다.
 
+### 검색 속도·상세·서재 개선(2026-12-08)
+
+- 점검 근거: production 전체 검색 cache miss 8건 4.8~5.4초·전부 partial(송파 소장 connect timeout 4.5초가 fan-out을 붙잡음, 성동 실패). 두 기관 제외 시 서버 2.7~3.2초. partial은 15초만 cache돼 재검색도 느렸다. 교보·북큐브는 제목 0건이면 저자 검색을 순차로 한 번 더 보냈다.
+- 변경: 검색 connector의 connect 단계 상한 `LIVE_SEARCH_CONNECT_TIMEOUT`(기본 2초, read는 기존 예산), 기관별 circuit breaker(일반 검색의 기관 전체 실패만 연속 `LIVE_SEARCH_BREAKER_THRESHOLD`=2회 집계 시 `LIVE_SEARCH_BREAKER_COOLDOWN_SEC`=300초 건너뜀, 이후 1회 재시도. 세부 계약은 [service_observability.md](service_observability.md)). 건너뛴 기관도 `failed_libraries`에 남기고 `unavailable_libraries`·이름을 함께 보내며, 건너뛴 기관만 빠진 응답은 남은 cooldown 이내로 cache한다. 이런 경우 provenance는 `upstream_failure` 대신 `library_unavailable`이고, 화면은 "현재 연결되지 않는 도서관(…)은 확인하지 못했습니다."를 재시도 버튼 없이 표시한다. 실제 실패가 섞이면 기존 실패 문구·재시도를 유지한다.
+- 교보·북큐브 직접 조회의 제목/저자 요청을 동시에 시작한다(결과 규칙 동일: 제목 결과가 있으면 제목, 없으면 저자). relay 경로는 예산 공유 때문에 순차 유지.
+- 상세: 상태 요청을 URL별로 재사용해 초기·완성 목록 두 번 렌더링에도 기관별 요청은 한 번만 보낸다. 내 서재: 마지막으로 담은 서재(없으면 책이 있는 최근 서재)를 먼저 연다. `/search?query=`도 `q`처럼 받는다.
+
 ### 강서 복구·성동 가짜 0건·송파 재확인(2026-12-02)
 
 - 강서: **production 복구 확인.** 원인은 연결이 아니라 강서 skin이 비로그인 상세의 `return_url`·`goods_id` 입력값을 빈 값으로 출력해 책 식별 검사가 상세를 거부하고, 느린 목록 fallback이 relay 4.5초 예산을 소진한 것이었다(배포 전 같은 책 상태 HTTP 502 반복). [PR #66](https://github.com/pkkong/soulibrary/pull/66)은 `return_url`이 모두 빈 값일 때만 책 영역의 표지 `image.yes24.com/goods/<id>/`와 관심도서 `action_go(...,'zzim','<id>')`가 모두 요청 ID와 일치하고 명시된 `goods_id` 입력과 충돌하지 않을 때 상세 수량을 인정한다. 독립 QA 승인 후 배포했고, 배포 뒤 cache miss 검색 2권과 같은 책 상태 조회(HTTP 200·명시 수량), 관악·영등포·강동 상태, 금천·전체 검색 회귀를 확인했다.

@@ -11,6 +11,13 @@
         bookmarkSaved: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6.75 3h10.5A2.75 2.75 0 0 1 20 5.75v14.1a1.1 1.1 0 0 1-1.67.94L12 16.96l-6.33 3.83A1.1 1.1 0 0 1 4 19.85V5.75A2.75 2.75 0 0 1 6.75 3Z"></path></svg>',
     };
 
+    // Shared with my_shelf.js: the shelf a book was last saved to opens first.
+    const ACTIVE_LIST_KEY = "soulib.myShelf.activeList";
+
+    function rememberList(listId) {
+        try { localStorage.setItem(ACTIVE_LIST_KEY, listId); } catch (err) { /* storage unavailable */ }
+    }
+
     function cleanText(value) {
         return String(value || "").trim();
     }
@@ -54,6 +61,7 @@
             if (!input || !activeBook || !activeKey) return;
             if (input.checked) {
                 const saved = shelf.add(activeBook, input.value);
+                if (saved) rememberList(input.value);
                 if (saved && shelf.has(activeKey, input.value) && window.SoulibAnalytics) {
                     window.SoulibAnalytics.track("shelf_save", {list_count: shelf.listsForBook(activeKey).length});
                 }
@@ -68,6 +76,7 @@
             const list = shelf.createList(input.value);
             if (!list) return;
             const saved = shelf.add(activeBook, list.id);
+            if (saved) rememberList(list.id);
             if (saved && shelf.has(activeKey, list.id) && window.SoulibAnalytics) {
                 window.SoulibAnalytics.track("shelf_save", {list_count: shelf.listsForBook(activeKey).length});
             }

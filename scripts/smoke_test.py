@@ -779,7 +779,7 @@ def main():
         raise AssertionError("search page title should keep the service name")
     if "책 제목이나 저자를 검색하세요." not in search_body:
         raise AssertionError("search page should keep the concise empty state")
-    if "search.js?v=live20261019a" not in search_body:
+    if "search.js?v=live20261208a" not in search_body:
         raise AssertionError("search page should use the current search asset")
 
     blog = assert_response(client, "/blog")
