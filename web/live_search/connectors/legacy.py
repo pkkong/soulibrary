@@ -3,7 +3,9 @@ from urllib.parse import parse_qs, urlencode, urlparse
 
 from lxml import html as lxml_html
 
-from live_search.connectors.common import absolute_url, make_session, origin_from_url, request_headers, text
+from live_search.connectors.common import (
+    absolute_url, make_session, ordered_field_results, origin_from_url, request_headers, text,
+)
 from live_search.models import LiveSearchResult
 from utils.http import DOBONG_HEADERS
 
@@ -86,17 +88,20 @@ class GangnamConnector:
         if not base_url:
             return []
 
-        session = make_session()
         results = []
         seen = set()
         search_fields = self.FIELD_TO_SEARCH.get(field, self.FIELD_TO_SEARCH["title_author"])
-        for search_type in search_fields:
+
+        def fetch(search_type):
+            # One session per request: the field requests may run concurrently.
             query_string = urlencode({"search": search_type, "strSearch": query}, encoding="euc-kr")
             url = f"{base_url}/elibbook/book_info.asp?{query_string}"
-            response = session.get(url, headers=request_headers(base_url), timeout=timeout, verify=False)
+            response = make_session().get(url, headers=request_headers(base_url), timeout=timeout, verify=False)
             response.raise_for_status()
-            decoded = response.content.decode("euc-kr", "replace")
-            for result in self._parse_results(decoded, base_url, lib_code, config):
+            return self._parse_results(response.content.decode("euc-kr", "replace"), base_url, lib_code, config)
+
+        for parsed in ordered_field_results(search_fields, fetch):
+            for result in parsed:
                 content_id = (result.identifiers or {}).get("content_id") or ""
                 key = content_id or f"{result.title}|{result.author}|{result.publisher}"
                 if key in seen:

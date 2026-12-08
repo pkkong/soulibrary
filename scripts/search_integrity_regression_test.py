@@ -749,6 +749,32 @@ class SearchSpeedTests(unittest.TestCase):
             titles = [r.title for r in BookcubeConnector().search_library("seongdong", config, "검증", "title_author", 20, 4.5)]
             self.assertEqual(titles, ["저자 일치"])
 
+    def test_gangnam_title_first_with_concurrent_author_request(self):
+        from live_search.connectors.legacy import GangnamConnector
+
+        def page(book_num, title):
+            return (f'<html><body><div class="book"><div class="book_title"><a href="book_detail.asp?book_num={book_num}">'
+                    f'{title}</a></div><div class="writer">저자</div></div></body></html>').encode("euc-kr")
+        pages = {"title": page("T1", "제목 일치"), "author": page("A1", "저자 일치")}
+        seen = []
+
+        class Session:
+            def get(_self, url, **kwargs):
+                kind = "title" if "search=title" in url else "author"
+                seen.append(kind)
+                value = requests.Response()
+                value.status_code = 200
+                value._content = pages[kind]
+                return value
+        config = {"homepage_url": "https://ebook.example.test/", "name": "강남"}
+        with patch("live_search.connectors.legacy.make_session", return_value=Session()):
+            titles = [r.title for r in GangnamConnector().search_library("gangnam", config, "검증", "title_author", 10, 4.5)]
+            self.assertEqual(titles, ["제목 일치"])
+            self.assertEqual(sorted(seen), ["author", "title"])
+            pages["title"] = b"<html><body></body></html>"
+            titles = [r.title for r in GangnamConnector().search_library("gangnam", config, "검증", "title_author", 10, 4.5)]
+            self.assertEqual(titles, ["저자 일치"])
+
     def test_breaker_skips_repeatedly_failing_library_and_reports_it(self):
         service = self.service
         fake, calls = self.fake_connector(failing={"songpa_owned"})
