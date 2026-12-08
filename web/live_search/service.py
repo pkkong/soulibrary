@@ -7,15 +7,18 @@ import time
 from concurrent.futures import Future, ThreadPoolExecutor, TimeoutError, as_completed
 from urllib.parse import urlencode
 
+import requests
+
 from config import LIBRARIES, LIBRARY_SHORT
 from live_search.cache import TTLMemoryCache
 from live_search.connectors.bookers import BookersConnector
-from live_search.connectors.bookcube import BookcubeConnector
+from live_search.connectors.bookcube import BookcubeConnector, BookcubeSearchDocumentError
 from live_search.connectors.kyobo import KyoboNewConnector
 from live_search.connectors.legacy import DobongKyoboConnector, EunpyeongConnector, GangnamConnector
 from live_search.connectors.public_api import SenConnector, SeoulLibraryConnector
 from live_search.connectors.yes24 import Yes24Connector
 from live_search.normalizer import merge_live_results, normalize_text
+from live_search.relay import RelayError
 
 
 LIVE_SEARCH_TTL_SEC = int(os.environ.get("LIVE_SEARCH_TTL_SEC", "600"))
@@ -64,11 +67,42 @@ def _breaker_record(code: str, ok: bool, now: float | None = None) -> None:
             state["open_until"] = now + LIVE_SEARCH_BREAKER_COOLDOWN_SEC
 
 
+# Relay outcomes that describe the library's reachability rather than a
+# single query or a short caller budget.
+_LIBRARY_WIDE_RELAY_CODES = {"transport_error", "upstream_http", "redirect", "invalid_document"}
+
+
+def _library_wide_failure(exc: BaseException) -> bool:
+    """Count only failures that would recur for any query.
+
+    Connection/transport errors and "this is not a search page" answers mean
+    the library is not serving us. An HTTP error or a parse problem can be
+    specific to one query or field, so it never opens the breaker.
+    """
+    if isinstance(exc, RelayError):
+        return exc.code in _LIBRARY_WIDE_RELAY_CODES
+    if isinstance(exc, requests.HTTPError):
+        return False
+    if isinstance(exc, (requests.ConnectionError, requests.Timeout)):
+        return True
+    return isinstance(exc, BookcubeSearchDocumentError)
+
+
+def _breaker_remaining(codes, now: float | None = None) -> float:
+    """Seconds until the earliest of these open breakers lets a probe through."""
+    now = time.monotonic() if now is None else now
+    with _BREAKER_LOCK:
+        remaining = [state["open_until"] - now for code in codes
+                     if (state := _BREAKER.get(code)) and state["failures"] >= LIVE_SEARCH_BREAKER_THRESHOLD]
+    return max(0.0, min(remaining)) if remaining else 0.0
+
+
 def _unavailable_codes(diagnostics) -> list[str]:
-    return _failure_codes(
-        error.get("library_code") for diagnostic in diagnostics or []
-        for error in diagnostic.get("errors") or [] if error.get("error") == LIBRARY_UNAVAILABLE_ERROR
-    )
+    return _failure_codes([
+        *(code for diagnostic in diagnostics or [] for code in diagnostic.get("unavailable_libraries") or []),
+        *(error.get("library_code") for diagnostic in diagnostics or []
+          for error in diagnostic.get("errors") or [] if error.get("error") == LIBRARY_UNAVAILABLE_ERROR),
+    ])
 _DETAIL_CACHE = TTLMemoryCache(ttl_seconds=LIVE_SEARCH_TTL_SEC, max_items=LIVE_DETAIL_CACHE_SIZE)
 _INFLIGHT = {}
 _INFLIGHT_LOCK = threading.Lock()
@@ -412,7 +446,10 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
         try:
             library_results = future.result()
         except Exception as exc:
-            _breaker_record(code, False)
+            # A short caller budget (detail lookups) can time out a healthy
+            # library; only full-budget searches may open the breaker.
+            if deadline is None and _library_wide_failure(exc):
+                _breaker_record(code, False)
             errors.append({"library_code": code, "platform": platform, "error": str(exc)})
             return
         _breaker_record(code, True)
@@ -452,14 +489,16 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
                 collect(future)
             else:
                 future.cancel()
-                _breaker_record(code, False)
                 errors.append({"library_code": code, "platform": platform, "error": "search_timeout"})
     finally:
         executor.shutdown(wait=False, cancel_futures=True)
 
     elapsed_ms = int((time.monotonic() - started) * 1000)
     platforms = sorted({cfg.get("platform") or "Unknown" for _code, cfg, _connector in tasks})
+    unavailable = _failure_codes(
+        error["library_code"] for error in errors if error.get("error") == LIBRARY_UNAVAILABLE_ERROR)
     return results, [{"platform": "all", "platforms": platforms, "elapsed_ms": elapsed_ms, "errors": errors[:10],
+                     "unavailable_libraries": unavailable,
                      "error_count": len(errors), "failed_libraries": [error["library_code"] for error in errors],
                      "searched_libraries": len(tasks), "successful_libraries": len(tasks) - len(errors)}]
 
@@ -568,7 +607,9 @@ def live_search(
         if not meta["partial"] or (only_known_gaps and deadline is None):
             # Skipped libraries stay skipped for the breaker cooldown, so the
             # rest of the answer is as complete as a fresh search would be.
-            _CACHE.set(cache_key, payload, ttl_seconds=min(LIVE_SEARCH_TTL_SEC, LIVE_SEARCH_BREAKER_COOLDOWN_SEC)
+            # Keep a known-gap answer only while those libraries stay skipped.
+            _CACHE.set(cache_key, payload, ttl_seconds=max(1.0, min(
+                LIVE_SEARCH_TTL_SEC, _breaker_remaining(meta["unavailable_libraries"])))
                        if only_known_gaps else None)
         elif payload["items"] and deadline is None:
             _CACHE.set(cache_key, payload, ttl_seconds=LIVE_SEARCH_PARTIAL_TTL_SEC)

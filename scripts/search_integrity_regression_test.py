@@ -645,7 +645,7 @@ class SearchSpeedTests(unittest.TestCase):
             def search_library(_self, code, cfg, query, field, limit, timeout):
                 calls.append(code)
                 if code in failing:
-                    raise ConnectionError("connect timeout")
+                    raise failing[code] if isinstance(failing, dict) else requests.ConnectTimeout("connect timeout")
                 return [LiveSearchResult(title="검증 도서", author="홍길동", publisher="검증출판", library_code=code,
                                          library_name=code, library_short=code, platform="Kyobo_New", provider="교보",
                                          image_url="", detail_url="", service_type="Owned", identifiers={"brcd": code})]
@@ -715,6 +715,28 @@ class SearchSpeedTests(unittest.TestCase):
             titles = [r.title for r in connector.search_library("mapo", cfg, "검증", "title_author", 10, 4.5)]
             self.assertEqual(titles, ["저자 일치"])
 
+    def test_bookcube_title_first_with_concurrent_author_request(self):
+        from live_search.connectors.bookcube import BookcubeConnector
+        title_item = BOOKCUBE_ITEM
+        author_item = BOOKCUBE_ITEM.replace("A123", "B456").replace("검증 도서", "저자 일치")
+        pages = {"1": bookcube_page(title_item), "2": bookcube_page(author_item)}
+        seen = []
+
+        class Session:
+            def get(_self, url, **kwargs):
+                key = "1" if "keyoption2=1" in url else "2"
+                seen.append(key)
+                return response(pages[key])
+        config = {"name": "성동구 (북큐브)", "homepage_url": "https://ebook.example.test/",
+                  "total_count_url": "https://ebook.example.test/FxLibrary/product/list/?itemdv=1&page=1"}
+        with patch("live_search.connectors.bookcube.make_session", return_value=Session()):
+            titles = [r.title for r in BookcubeConnector().search_library("seongdong", config, "검증", "title_author", 20, 4.5)]
+            self.assertEqual(titles, ["검증 도서"])
+            self.assertEqual(sorted(seen), ["1", "2"])
+            pages["1"] = bookcube_page(notice="[검증]에 대한 검색결과가 없습니다.")
+            titles = [r.title for r in BookcubeConnector().search_library("seongdong", config, "검증", "title_author", 20, 4.5)]
+            self.assertEqual(titles, ["저자 일치"])
+
     def test_breaker_skips_repeatedly_failing_library_and_reports_it(self):
         service = self.service
         fake, calls = self.fake_connector(failing={"songpa_owned"})
@@ -764,7 +786,60 @@ class SearchSpeedTests(unittest.TestCase):
                 service.live_search("캐시 검증", "title_author", libraries_raw="mapo,songpa_owned")
             service.live_search("캐시 검증", "title_author", libraries_raw="mapo,songpa_owned")
         self.assertEqual(stored[0], service.LIVE_SEARCH_PARTIAL_TTL_SEC, "a fresh real failure keeps the short TTL")
-        self.assertEqual(stored[-1], min(service.LIVE_SEARCH_TTL_SEC, service.LIVE_SEARCH_BREAKER_COOLDOWN_SEC))
+        self.assertGreaterEqual(stored[-1], 1)
+        self.assertLessEqual(stored[-1], service.LIVE_SEARCH_BREAKER_COOLDOWN_SEC,
+                             "a known-gap answer must expire no later than the breaker probe")
+
+    def test_known_gap_cache_ttl_follows_remaining_cooldown(self):
+        service = self.service
+        now = 5000.0
+        for _ in range(service.LIVE_SEARCH_BREAKER_THRESHOLD):
+            service._breaker_record("songpa_owned", False, now)
+        remaining = service._breaker_remaining(["songpa_owned"], now + service.LIVE_SEARCH_BREAKER_COOLDOWN_SEC - 30)
+        self.assertAlmostEqual(remaining, 30, delta=0.01)
+        self.assertEqual(service._breaker_remaining(["mapo"], now), 0.0)
+
+    def test_budgeted_searches_never_open_the_breaker(self):
+        service = self.service
+        fake, calls = self.fake_connector(failing={"mapo": requests.ReadTimeout("read timeout")})
+        import time as _time
+        with patch.object(service, "_connector_for_library", return_value=fake), \
+                patch.object(service, "_result_matches_query", return_value=True):
+            for _ in range(service.LIVE_SEARCH_BREAKER_THRESHOLD + 1):
+                service._search_libraries("검증", "title_author", ["mapo"], [], deadline=_time.monotonic() + 5)
+        self.assertNotIn("mapo", service._BREAKER)
+        self.assertFalse(service._breaker_skip("mapo"))
+
+    def test_only_library_wide_failures_count(self):
+        service = self.service
+        from live_search.connectors.bookcube import BookcubeSearchDocumentError
+        from live_search.relay import RelayError
+        http_error = requests.HTTPError("500 Server Error")
+        self.assertFalse(service._library_wide_failure(http_error))
+        self.assertFalse(service._library_wide_failure(ValueError("parse")))
+        self.assertFalse(service._library_wide_failure(RelayError("budget_exhausted")))
+        self.assertTrue(service._library_wide_failure(requests.ConnectTimeout()))
+        self.assertTrue(service._library_wide_failure(requests.ReadTimeout()))
+        self.assertTrue(service._library_wide_failure(BookcubeSearchDocumentError("bookcube_invalid_search_document")))
+        self.assertTrue(service._library_wide_failure(RelayError("transport_error")))
+        fake, calls = self.fake_connector(failing={"mapo": http_error})
+        with patch.object(service, "_connector_for_library", return_value=fake), \
+                patch.object(service, "_result_matches_query", return_value=True):
+            for _ in range(service.LIVE_SEARCH_BREAKER_THRESHOLD + 1):
+                service._search_libraries("검증", "title_author", ["mapo"], [])
+        self.assertEqual(calls.count("mapo"), service.LIVE_SEARCH_BREAKER_THRESHOLD + 1, "query-specific errors never skip")
+
+    def test_unavailable_libraries_survive_error_truncation(self):
+        service = self.service
+        codes = [code for code in service.LIBRARIES][:12]
+        for code in codes:
+            for _ in range(service.LIVE_SEARCH_BREAKER_THRESHOLD):
+                service._breaker_record(code, False)
+        fake, _calls = self.fake_connector()
+        with patch.object(service, "_connector_for_library", return_value=fake):
+            _results, diagnostics = service._search_libraries("검증", "title_author", codes, [])
+        self.assertEqual(len(diagnostics[0]["errors"]), 10)
+        self.assertEqual(sorted(service._unavailable_codes(diagnostics)), sorted(codes))
 
 
 if __name__ == "__main__":
