@@ -116,7 +116,7 @@
 ### 검색 속도·상세·서재 개선(2026-12-08)
 
 - 점검 근거: production 전체 검색 cache miss 8건 4.8~5.4초·전부 partial(송파 소장 connect timeout 4.5초가 fan-out을 붙잡음, 성동 실패). 두 기관 제외 시 서버 2.7~3.2초. partial은 15초만 cache돼 재검색도 느렸다. 교보·북큐브는 제목 0건이면 저자 검색을 순차로 한 번 더 보냈다.
-- 변경: 검색 connector의 connect 단계 상한 `LIVE_SEARCH_CONNECT_TIMEOUT`(기본 2초, read는 기존 예산), 기관별 circuit breaker(일반 검색의 기관 전체 실패만 연속 `LIVE_SEARCH_BREAKER_THRESHOLD`=2회 집계 시 `LIVE_SEARCH_BREAKER_COOLDOWN_SEC`=300초 건너뜀, 이후 1회 재시도. 세부 계약은 [service_observability.md](service_observability.md)). 건너뛴 기관도 `failed_libraries`에 남기고 `unavailable_libraries`·이름을 함께 보내며, 건너뛴 기관만 빠진 응답은 남은 cooldown 이내로 cache한다. 이런 경우 provenance는 `upstream_failure` 대신 `library_unavailable`이고, 화면은 "현재 연결되지 않는 도서관(…)은 확인하지 못했습니다."를 재시도 버튼 없이 표시한다. 실제 실패가 섞이면 기존 실패 문구·재시도를 유지한다.
+- 변경: 검색 connector의 connect 단계 상한 `LIVE_SEARCH_CONNECT_TIMEOUT`(기본 3.5초, read는 기존 예산), 기관별 circuit breaker(일반 검색의 기관 전체 실패만 연속 `LIVE_SEARCH_BREAKER_THRESHOLD`=2회 집계 시 `LIVE_SEARCH_BREAKER_COOLDOWN_SEC`=300초 건너뜀, 이후 1회 재시도. 세부 계약은 [service_observability.md](service_observability.md)). 건너뛴 기관도 `failed_libraries`에 남기고 `unavailable_libraries`·이름을 함께 보내며, 건너뛴 기관만 빠진 응답은 남은 cooldown 이내로 cache한다. 이런 경우 provenance는 `upstream_failure` 대신 `library_unavailable`이고, 화면은 "현재 연결되지 않는 도서관(…)은 확인하지 못했습니다."를 재시도 버튼 없이 표시한다. 실제 실패가 섞이면 기존 실패 문구·재시도를 유지한다.
 - 교보·북큐브 직접 조회의 제목/저자 요청을 동시에 시작한다(결과 규칙 동일: 제목 결과가 있으면 제목, 없으면 저자). relay 경로는 예산 공유 때문에 순차 유지.
 - 상세: 상태 요청을 URL별로 재사용해 초기·완성 목록 두 번 렌더링에도 기관별 요청은 한 번만 보낸다. 내 서재: 마지막으로 담은 서재(없으면 책이 있는 최근 서재)를 먼저 연다. `/search?query=`도 `q`처럼 받는다.
 

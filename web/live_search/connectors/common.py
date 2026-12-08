@@ -11,7 +11,9 @@ from utils.http import DEFAULT_HEADERS, TLSAdapter, _build_ssl_context
 # A library that does not accept the TCP connection within this window is not
 # going to answer inside the search budget; fail it early instead of holding
 # the whole fan-out until the overall per-library timeout.
-LIVE_SEARCH_CONNECT_TIMEOUT = max(0.1, float(os.environ.get("LIVE_SEARCH_CONNECT_TIMEOUT", "2.0")))
+# urllib3 also bounds the TLS handshake with the connect timeout, and some
+# library handshakes from the US region take >2s, so keep headroom (2026-12-08).
+LIVE_SEARCH_CONNECT_TIMEOUT = max(0.1, float(os.environ.get("LIVE_SEARCH_CONNECT_TIMEOUT", "3.5")))
 
 
 def bounded_timeout(timeout):
