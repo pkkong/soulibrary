@@ -467,6 +467,7 @@ function renderMore() {
         const publisher = String(book.publisher || "");
         const ariaLabel = `${title || "도서"} 상세로 이동`;
         const imgHtml = coverImageHtml(book);
+        const holdingsHtml = holdingCountHtml(book);
 
     const html = `
         <div class="card js-book-card" role="link" tabindex="0" aria-label="${escapeAttr(ariaLabel)}" ${bookId ? `data-book-id="${bookId}"` : ""} ${liveDetailUrl ? `data-live-detail-url="${escapeAttr(liveDetailUrl)}"` : ""} ${book.summary_url ? `data-summary-url="${escapeAttr(book.summary_url)}"` : ""}>
@@ -477,7 +478,7 @@ function renderMore() {
                 <h3 class="title" title="${escapeAttr(title)}">${escapeHtml(title)}</h3>
                 <div class="meta">
                     <div class="meta-author">${escapeHtml(author)}</div>
-                    ${publisher ? `<div class="meta-publisher">${escapeHtml(publisher)}</div>` : ""}
+                    ${publisher || holdingsHtml ? `<div class="meta-publisher">${escapeHtml(publisher)}${publisher && holdingsHtml ? '<span class="meta-sep" aria-hidden="true"> · </span>' : ""}${holdingsHtml}</div>` : ""}
                 </div>
             </div>
             ${shelfButtonHtml(book)}
@@ -493,6 +494,21 @@ function renderMore() {
     const canLoadMore = totalCount === 0 ? renderIndex < filteredResults.length : loaded < totalCount;
     loadMoreBtn.style.display = canLoadMore ? "block" : "none";
     if (!canLoadMore) setLoadMoreLoading(false);
+}
+
+// Number of libraries in this answer that hold the book. It comes with the
+// search response, so showing it costs no extra request.
+function holdingLibraryCount(book) {
+    const libraries = Array.isArray(book && book.libraries) ? book.libraries : [];
+    const codes = new Set(libraries.map(lib => lib && (lib.code || lib.library_code)).filter(Boolean));
+    if (codes.size) return codes.size;
+    const total = Number(book && book.counts && book.counts.total);
+    return Number.isFinite(total) && total > 0 ? Math.floor(total) : 0;
+}
+
+function holdingCountHtml(book) {
+    const count = holdingLibraryCount(book);
+    return count ? `<span class="meta-holdings">도서관 ${count}곳</span>` : "";
 }
 
 function hydrateSearchCardSummaries() {

@@ -211,6 +211,9 @@
             live_detail_url: detailUrl(book || {}),
             book_id: (book && book.book_id) || null,
             counts: (book && book.counts) || {},
+            // Per-library identifiers so My Shelf can ask for loan status
+            // without running a new search (see library_status.js).
+            libraries: window.SoulibLibraryStatus ? window.SoulibLibraryStatus.compact(book && book.libraries) : [],
             added_at: cleanText(book && book.added_at) || nowIso(),
             updated_at: cleanText(book && book.updated_at) || nowIso(),
         };
@@ -294,6 +297,7 @@
                 image_candidates: [...(item.image_candidates || []), ...(existing.image_candidates || [])],
             });
             if (!item.image_url && existing.image_url) item.image_url = existing.image_url;
+            if (!(item.libraries || []).length && (existing.libraries || []).length) item.libraries = existing.libraries;
         }
         const targetId = listId || state.lists[0].id;
         let list = state.lists.find(entry => entry.id === targetId);

@@ -217,3 +217,62 @@ for (const [reasons, names, text] of [
     assert.equal(note.textContent, text);
 }
 console.log('frontend status-copy regression: ok (complete zero, real failures, diagnostic compatibility, scope/pending, detail provenance, known unavailable libraries)');
+
+
+// 2026-12-08: holdings count, status copy, shelf availability helper.
+{
+    const searchSource = fs.readFileSync(path.join(__dirname, '../web/static/js/search.js'), 'utf8');
+    const ctx = vm.createContext({});
+    vm.runInContext(['holdingLibraryCount', 'holdingCountHtml'].map(name => copyFunction(searchSource, name)).join('\n'), ctx);
+    assert.equal(ctx.holdingLibraryCount({libraries: [{code: 'gwanak'}, {code: 'mapo'}, {code: 'gwanak'}]}), 2);
+    assert.equal(ctx.holdingLibraryCount({libraries: [], counts: {total: 3}}), 3);
+    assert.equal(ctx.holdingLibraryCount({}), 0);
+    assert.equal(ctx.holdingCountHtml({}), '');
+    assert.equal(ctx.holdingCountHtml({libraries: [{code: 'a'}]}), '<span class="meta-holdings">도서관 1곳</span>');
+
+    const detailSource = fs.readFileSync(path.join(__dirname, '../web/templates/live_book.html'), 'utf8');
+    const fmt = vm.createContext({});
+    vm.runInContext(copyFunction(detailSource, 'formatAvailability'), fmt);
+    assert.equal(fmt.formatAvailability({total: 2, loaned: 1, reserved: 0}), '대출 가능 1/2권');
+    assert.equal(fmt.formatAvailability({total: 2, loaned: 2, reserved: 0}), '대출 중 · 대기 없음');
+    assert.equal(fmt.formatAvailability({total: 2, loaned: 2, reserved: 19}), '대출 중 · 대기 19명');
+    assert.equal(fmt.formatAvailability({total: 2, loaned: 1, reserved: 3}), '예약 대기 3명');
+
+    // The shelf helper must build the same status URL as the detail page.
+    const statusContext = vm.createContext({window: {}, URLSearchParams});
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '../web/static/js/library_status.js'), 'utf8'), statusContext);
+    const helper = statusContext.window.SoulibLibraryStatus;
+    const detailUrl = vm.createContext({URLSearchParams, BOOK_TITLE: '검증 도서'});
+    vm.runInContext(copyFunction(detailSource, 'statusUrl'), detailUrl);
+    const samples = [
+        ['kyobo', {code: 'mapo', platform_code: 'Kyobo_New', brcd: 'B1', ctts_dvsn_code: '001', ctgr_id: 'C', sntn_auth_code: 'S'}],
+        ['dobong', {code: 'dobong', platform_code: 'Kyobo', brcd: 'B2', product_cd: 'P', category_id: 'K'}],
+        ['yes24', {code: 'gwanak', platform_code: 'YES24', goods_id: '123'}],
+        ['bookcube', {code: 'geumcheon', platform_code: 'Bookcube', content_id: 'A1'}],
+        ['gangnam', {code: 'gangnam', platform_code: 'Gangnam', content_id: 'G1'}],
+        ['eunpyeong', {code: 'eunpyeong', platform_code: 'Eunpyeong', content_id: 'E1'}],
+        ['seoul', {code: 'seoul', platform_code: 'SeoulLibrary', content_id: 'S1'}],
+        ['sen', {code: 'sen_owned', platform_code: 'SeoulEducation', content_id: 'N1'}],
+    ];
+    for (const [kind, lib] of samples) {
+        const card = {dataset: {serviceType: '', statusKind: kind, libraryCode: lib.code, brcd: lib.brcd || '',
+            goodsId: lib.goods_id || '', contentId: lib.content_id || '', ctts: lib.ctts_dvsn_code || '',
+            ctgr: lib.ctgr_id || '', sntn: lib.sntn_auth_code || '', productCd: lib.product_cd || '', categoryId: lib.category_id || ''}};
+        assert.equal(helper.kind(lib), kind);
+        assert.equal(helper.url(lib, '검증 도서'), detailUrl.statusUrl(card), kind);
+    }
+    assert.equal(helper.supported({code: 'mapo', platform_code: 'Kyobo_New'}), false, 'missing brcd');
+    assert.equal(helper.supported({code: 'songpa_subs', platform_code: 'Kyobo_New', brcd: 'B', service_type: 'Subscription'}), false);
+    assert.deepEqual(JSON.parse(JSON.stringify(helper.availability({total: 1, loaned: 0, reserved: 0}))), {available: true, free: 1, total: 1, reserved: 0});
+    assert.equal(helper.availability({total: 0}), null);
+    const compacted = helper.compact([
+        {code: 'mapo', platform_code: 'Kyobo_New', brcd: 'B1', name: '마포', homepage_url: 'drop', provider: 'drop'},
+        {code: 'mapo', platform_code: 'Kyobo_New', brcd: 'B1'},
+        {platform_code: 'YES24'},
+        ...Array.from({length: 50}, (_, i) => ({code: `x${i}`, goods_id: String(i), platform_code: 'YES24'})),
+    ]);
+    assert.equal(compacted.length, 40);
+    assert.deepEqual(JSON.parse(JSON.stringify(compacted[0])), {code: 'mapo', platform_code: 'Kyobo_New', name: '마포', brcd: 'B1'});
+    assert.equal(helper.compact(null).length, 0);
+}
+console.log('frontend holdings/status/shelf-availability regression: ok');
