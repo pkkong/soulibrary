@@ -299,10 +299,12 @@ async function checkBookAvailability(book, budget) {
     const targets = libraries.filter(lib => libraryStatus.supported(lib));
     if (!targets.length) return {state: "unknown", reason: "legacy", text: "상세에서 확인해 주세요"};
     let checked = 0;
+    let asked = 0;
     let minWait = null;
     for (const lib of targets) {
         if (budget.left <= 0) break;
         budget.left -= 1;
+        asked += 1;
         try {
             const data = await requestLibraryStatus(libraryStatus.url(lib, book.title));
             const result = libraryStatus.availability(data && data.status);
@@ -314,6 +316,7 @@ async function checkBookAvailability(book, budget) {
             // One library failing does not decide the book; keep asking the rest.
         }
     }
+    if (!asked) return {state: "unknown", reason: "budget", text: "아직 확인 못 함 · 다시 눌러 확인"};
     if (!checked) return {state: "unknown", reason: "failed", text: "확인 실패 · 상세에서 확인"};
     // "All loaned" only when every library holding the book answered.
     const prefix = checked === libraries.length ? "모두 대출 중" : "확인한 곳은 대출 중";
@@ -379,6 +382,7 @@ async function runAvailabilityCheck() {
     } finally {
         availabilityRunning = false;
         shelfAvailabilityCheck.disabled = false;
+        if (activeListId !== listId) shelfAvailabilityStatus.textContent = "";
     }
 }
 

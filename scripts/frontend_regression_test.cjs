@@ -299,6 +299,7 @@ console.log('frontend status-copy regression: ok (complete zero, real failures, 
         const budget = {left: 1};
         assert.equal((await run([yes('a'), yes('c')], budget)).text, '확인한 곳은 대출 중 · 최소 대기 4명');
         assert.equal(budget.left, 0);
+        assert.equal((await run([yes('a')], {left: 0})).reason, 'budget');
         const summary = vm.runInContext('availabilitySummary', ctx);
         const byKey = vm.runInContext('availabilityByKey', ctx);
         byKey.set('x', {state: 'unknown', reason: 'legacy'});
