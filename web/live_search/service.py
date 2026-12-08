@@ -83,7 +83,13 @@ def _library_wide_failure(exc: BaseException) -> bool:
         return exc.code in _LIBRARY_WIDE_RELAY_CODES
     if isinstance(exc, requests.HTTPError):
         return False
-    if isinstance(exc, (requests.ConnectionError, requests.Timeout)):
+    # Only a connection that never opens counts. A read/handshake timeout means
+    # the library answered slowly once, which must not skip it for everyone.
+    if isinstance(exc, requests.ConnectTimeout):
+        return True
+    if isinstance(exc, requests.Timeout):
+        return False
+    if isinstance(exc, requests.ConnectionError):
         return True
     return isinstance(exc, BookcubeSearchDocumentError)
 
@@ -440,9 +446,12 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
     futures = {}
     handled = set()
 
+    timings = {}
+
     def collect(future):
         code, platform = futures[future]
         handled.add(future)
+        timings[code] = int((time.monotonic() - started) * 1000)
         try:
             library_results = future.result()
         except Exception as exc:
@@ -499,6 +508,10 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
         error["library_code"] for error in errors if error.get("error") == LIBRARY_UNAVAILABLE_ERROR)
     return results, [{"platform": "all", "platforms": platforms, "elapsed_ms": elapsed_ms, "errors": errors[:10],
                      "unavailable_libraries": unavailable,
+                     # Slowest finished libraries, to locate fan-out bottlenecks.
+                     "slowest_libraries": [
+                         {"library_code": code, "elapsed_ms": ms}
+                         for code, ms in sorted(timings.items(), key=lambda item: item[1], reverse=True)[:3]],
                      "error_count": len(errors), "failed_libraries": [error["library_code"] for error in errors],
                      "searched_libraries": len(tasks), "successful_libraries": len(tasks) - len(errors)}]
 

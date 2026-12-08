@@ -819,7 +819,8 @@ class SearchSpeedTests(unittest.TestCase):
         self.assertFalse(service._library_wide_failure(ValueError("parse")))
         self.assertFalse(service._library_wide_failure(RelayError("budget_exhausted")))
         self.assertTrue(service._library_wide_failure(requests.ConnectTimeout()))
-        self.assertTrue(service._library_wide_failure(requests.ReadTimeout()))
+        self.assertFalse(service._library_wide_failure(requests.ReadTimeout()), "slow answers never skip a library")
+        self.assertTrue(service._library_wide_failure(requests.ConnectionError()))
         self.assertTrue(service._library_wide_failure(BookcubeSearchDocumentError("bookcube_invalid_search_document")))
         self.assertTrue(service._library_wide_failure(RelayError("transport_error")))
         fake, calls = self.fake_connector(failing={"mapo": http_error})
@@ -839,6 +840,7 @@ class SearchSpeedTests(unittest.TestCase):
         with patch.object(service, "_connector_for_library", return_value=fake):
             _results, diagnostics = service._search_libraries("검증", "title_author", codes, [])
         self.assertEqual(len(diagnostics[0]["errors"]), 10)
+        self.assertEqual(diagnostics[0]["slowest_libraries"], [])
         self.assertEqual(sorted(service._unavailable_codes(diagnostics)), sorted(codes))
 
 
