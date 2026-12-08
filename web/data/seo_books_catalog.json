@@ -111416,6 +111416,41 @@
    "checked_at": "2026-12-03"
   },
   {
+   "title": "삼체 1부",
+   "author": "류츠신",
+   "publisher": "자음과모음",
+   "matched_title": "삼체 1부",
+   "image_url": "https://image.yes24.com/goods/116421936/M",
+   "library_count": 3,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 1,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangseo",
+     "short": "강서",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "geumcheon",
+     "short": "금천",
+     "service_type": "Owned",
+     "provider": "북큐브"
+    },
+    {
+     "code": "sen_owned",
+     "short": "서울교육청",
+     "service_type": "Owned",
+     "provider": "YES24"
+    }
+   ],
+   "score": 92,
+   "checked_at": "2026-12-09"
+  },
+  {
    "title": "상냥한 폭력의 시대",
    "author": "정이현",
    "publisher": "문학과지성사",
@@ -120731,5 +120766,5 @@
    "rule": 2
   }
  ],
- "generated_at": "2026-12-07"
+ "generated_at": "2026-12-09"
 }
