@@ -27,7 +27,48 @@ LIVE_SEARCH_PER_LIBRARY_LIMIT = int(os.environ.get("LIVE_SEARCH_PER_LIBRARY_LIMI
 LIVE_DETAIL_CACHE_SIZE = int(os.environ.get("LIVE_DETAIL_CACHE_SIZE", "1024"))
 LIVE_SEARCH_PARTIAL_TTL_SEC = max(1, min(float(os.environ.get("LIVE_SEARCH_PARTIAL_TTL_SEC", "15")), LIVE_SEARCH_TTL_SEC))
 
+# A library that keeps failing is skipped for a cooldown instead of holding
+# every search until its timeout. Skips are still reported as failures.
+LIVE_SEARCH_BREAKER_THRESHOLD = max(1, int(os.environ.get("LIVE_SEARCH_BREAKER_THRESHOLD", "2")))
+LIVE_SEARCH_BREAKER_COOLDOWN_SEC = max(1.0, float(os.environ.get("LIVE_SEARCH_BREAKER_COOLDOWN_SEC", "300")))
+LIBRARY_UNAVAILABLE_ERROR = "library_temporarily_unavailable"
+
 _CACHE = TTLMemoryCache(ttl_seconds=LIVE_SEARCH_TTL_SEC, max_items=LIVE_SEARCH_CACHE_SIZE)
+_BREAKER = {}
+_BREAKER_LOCK = threading.Lock()
+
+
+def _breaker_skip(code: str, now: float | None = None) -> bool:
+    """True while the library's breaker is open. After the cooldown one search retries it."""
+    now = time.monotonic() if now is None else now
+    with _BREAKER_LOCK:
+        state = _BREAKER.get(code)
+        if not state or state["failures"] < LIVE_SEARCH_BREAKER_THRESHOLD:
+            return False
+        if now < state["open_until"]:
+            return True
+        # Half-open: let this search probe the library; a failure reopens it.
+        state["open_until"] = now + LIVE_SEARCH_BREAKER_COOLDOWN_SEC
+        return False
+
+
+def _breaker_record(code: str, ok: bool, now: float | None = None) -> None:
+    now = time.monotonic() if now is None else now
+    with _BREAKER_LOCK:
+        if ok:
+            _BREAKER.pop(code, None)
+            return
+        state = _BREAKER.setdefault(code, {"failures": 0, "open_until": 0.0})
+        state["failures"] += 1
+        if state["failures"] >= LIVE_SEARCH_BREAKER_THRESHOLD:
+            state["open_until"] = now + LIVE_SEARCH_BREAKER_COOLDOWN_SEC
+
+
+def _unavailable_codes(diagnostics) -> list[str]:
+    return _failure_codes(
+        error.get("library_code") for diagnostic in diagnostics or []
+        for error in diagnostic.get("errors") or [] if error.get("error") == LIBRARY_UNAVAILABLE_ERROR
+    )
 _DETAIL_CACHE = TTLMemoryCache(ttl_seconds=LIVE_SEARCH_TTL_SEC, max_items=LIVE_DETAIL_CACHE_SIZE)
 _INFLIGHT = {}
 _INFLIGHT_LOCK = threading.Lock()
@@ -70,7 +111,7 @@ PROVIDER_FILTER_ORDER = {
 }
 
 
-COUNTS_PARTIAL_REASONS = ("upstream_failure", "scope_limited", "query_scope", "deadline")
+COUNTS_PARTIAL_REASONS = ("upstream_failure", "scope_limited", "query_scope", "deadline", "library_unavailable")
 
 
 def _failure_codes(values) -> list[str]:
@@ -87,10 +128,15 @@ def counts_partial_provenance(query: str, item: dict, meta: dict | None = None) 
         *(error.get("library_code") for diagnostic in diagnostics for error in diagnostic.get("errors") or []),
     ])
     reasons = {reason for reason in item.get("counts_partial_reasons") or [] if reason in COUNTS_PARTIAL_REASONS}
+    unavailable = set(_failure_codes([*(meta.get("unavailable_libraries") or []), *_unavailable_codes(diagnostics)]))
     if failed_libraries or meta.get("partial") or any(
         diagnostic.get("error_count") or diagnostic.get("errors") for diagnostic in diagnostics
     ):
-        reasons.add("upstream_failure")
+        # Libraries skipped by the breaker are a known, separately labelled gap.
+        if failed_libraries and set(failed_libraries) <= unavailable:
+            reasons.add("library_unavailable")
+        else:
+            reasons.add("upstream_failure")
     if meta.get("scope_limited"):
         reasons.add("scope_limited")
     query_key, title_key = normalize_text(query), normalize_text(item.get("title"))
@@ -364,14 +410,22 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
         code, platform = futures[future]
         handled.add(future)
         try:
-            for result in future.result():
-                if _provider_allows_result(provider_labels, result) and _result_matches_query(query, field, result):
-                    results.append(result)
+            library_results = future.result()
         except Exception as exc:
+            _breaker_record(code, False)
             errors.append({"library_code": code, "platform": platform, "error": str(exc)})
+            return
+        _breaker_record(code, True)
+        for result in library_results:
+            if _provider_allows_result(provider_labels, result) and _result_matches_query(query, field, result):
+                results.append(result)
 
     try:
         for code, cfg, connector in tasks:
+            if _breaker_skip(code):
+                errors.append({"library_code": code, "platform": cfg.get("platform") or "",
+                               "error": LIBRARY_UNAVAILABLE_ERROR})
+                continue
             remaining = fanout_deadline - time.monotonic()
             if remaining <= 0:
                 errors.append({"library_code": code, "platform": cfg.get("platform") or "",
@@ -398,6 +452,7 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
                 collect(future)
             else:
                 future.cancel()
+                _breaker_record(code, False)
                 errors.append({"library_code": code, "platform": platform, "error": "search_timeout"})
     finally:
         executor.shutdown(wait=False, cancel_futures=True)
@@ -428,8 +483,13 @@ def _search_payload(query: str, field: str, providers: list[str], libraries: lis
         "searched_libraries": sum(diagnostic.get("searched_libraries", len(library_codes)) for diagnostic in diagnostics),
         "successful_libraries": sum(diagnostic.get("successful_libraries", 0) for diagnostic in diagnostics),
         "failed_libraries": _failure_codes(code for diagnostic in diagnostics for code in diagnostic.get("failed_libraries", [])),
+        "unavailable_libraries": _unavailable_codes(diagnostics),
         "diagnostics": diagnostics,
     }
+    meta["unavailable_library_names"] = [
+        LIBRARY_SHORT.get(code) or (LIBRARIES.get(code) or {}).get("library_name") or code
+        for code in meta["unavailable_libraries"]
+    ]
     for item in merged_items:
         item.update(counts_partial_provenance(query, item, meta))
     return {
@@ -502,8 +562,14 @@ def live_search(
             payload = _search_payload(query, field, providers, libraries)
         else:
             payload = _search_payload(query, field, providers, libraries, deadline=deadline)
-        if not payload["meta"]["partial"]:
-            _CACHE.set(cache_key, payload)
+        meta = payload["meta"]
+        only_known_gaps = bool(meta["failed_libraries"]) and set(meta["failed_libraries"]) <= set(
+            meta.get("unavailable_libraries") or [])
+        if not meta["partial"] or (only_known_gaps and deadline is None):
+            # Skipped libraries stay skipped for the breaker cooldown, so the
+            # rest of the answer is as complete as a fresh search would be.
+            _CACHE.set(cache_key, payload, ttl_seconds=min(LIVE_SEARCH_TTL_SEC, LIVE_SEARCH_BREAKER_COOLDOWN_SEC)
+                       if only_known_gaps else None)
         elif payload["items"] and deadline is None:
             _CACHE.set(cache_key, payload, ttl_seconds=LIVE_SEARCH_PARTIAL_TTL_SEC)
         future.set_result(payload)

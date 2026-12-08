@@ -3,7 +3,9 @@ from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 
 from lxml import html as lxml_html
 
-from live_search.connectors.common import absolute_url, make_session, origin_from_url, request_headers, text
+from live_search.connectors.common import (
+    absolute_url, make_session, ordered_field_results, origin_from_url, request_headers, text,
+)
 from live_search.models import LiveSearchResult
 
 
@@ -70,16 +72,20 @@ class BookcubeConnector:
         if not list_url or not base_url:
             return []
 
-        session = make_session()
         results = []
         seen = set()
         search_fields = FIELD_TO_KEYOPTION2.get(field, FIELD_TO_KEYOPTION2["title_author"])
-        for keyoption2 in search_fields:
+
+        def fetch(keyoption2):
+            # One session per request: the field requests may run concurrently.
             url = _search_url(list_url, query, keyoption2, limit)
-            response = session.get(url, headers=request_headers(base_url), timeout=timeout, verify=False)
+            response = make_session().get(url, headers=request_headers(base_url), timeout=timeout, verify=False)
             response.raise_for_status()
             parsed = self._parse_results(response.text, base_url, lib_code, config)
             _validate_search_document(response.text, bool(parsed))
+            return parsed
+
+        for parsed in ordered_field_results(search_fields, fetch):
             for result in parsed:
                 content_id = (result.identifiers or {}).get("content_id") or ""
                 key = content_id or f"{result.title}|{result.author}|{result.publisher}"

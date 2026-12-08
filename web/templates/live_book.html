@@ -106,7 +106,7 @@
 <script src="{{ url_for('static', filename='js/library_preferences.js', v='20261019a') }}"></script>
 <script>window.SoulibLibraryPreferences.configure({{ library_registry|default([])|tojson|safe }});</script>
 <script src="{{ url_for('static', filename='js/shelf_storage.js', v='20261019a') }}"></script>
-<script src="{{ url_for('static', filename='js/shelf_picker.js', v='20261012a') }}"></script>
+<script src="{{ url_for('static', filename='js/shelf_picker.js', v='20261208a') }}"></script>
 <script>
     (function () {
         const BOOK_TITLE = {{ book.title|tojson }};
@@ -226,6 +226,24 @@
             return "";
         }
 
+        // The detail page renders holdings twice (initial list, then the
+        // complete list). Reuse each status request so the second render shows
+        // answers already received instead of asking every library again.
+        const STATUS_REQUESTS = new Map();
+
+        function requestStatus(url) {
+            if (!STATUS_REQUESTS.has(url)) {
+                const pending = fetch(url).then((res) => {
+                    if (!res.ok) throw new Error("status_fetch_failed");
+                    return res.json();
+                });
+                // A failed answer may be retried by a later render.
+                pending.catch(() => STATUS_REQUESTS.delete(url));
+                STATUS_REQUESTS.set(url, pending);
+            }
+            return STATUS_REQUESTS.get(url);
+        }
+
         async function fetchStatus(card) {
             const holder = card.querySelector("[data-status-text]");
             if (card.dataset.serviceType === "Subscription") {
@@ -238,9 +256,7 @@
             try {
                 const url = statusUrl(card);
                 if (!url) throw new Error("unsupported_status");
-                const res = await fetch(url);
-                if (!res.ok) throw new Error("status_fetch_failed");
-                const data = await res.json();
+                const data = await requestStatus(url);
                 const status = data.status || {};
                 const total = Number(status.total ?? status.owned ?? 0);
                 const loaned = Number(status.loaned || 0);
@@ -339,12 +355,22 @@
             }
         }
 
-        function updateDetailFailureNote(reasons) {
+        function updateDetailFailureNote(reasons, unavailableNames) {
             const note = document.querySelector("[data-detail-status-note]");
             if (!note) return;
-            const failed = Array.isArray(reasons) && reasons.some(reason => reason === "upstream_failure" || reason === "deadline");
-            note.hidden = !failed;
-            note.textContent = failed ? "일부 도서관의 소장 정보를 불러오지 못했습니다." : "";
+            const list = Array.isArray(reasons) ? reasons : [];
+            const failed = list.some(reason => reason === "upstream_failure" || reason === "deadline");
+            const names = Array.isArray(unavailableNames) ? unavailableNames.filter(Boolean) : [];
+            let text = "";
+            if (failed) {
+                text = "일부 도서관의 소장 정보를 불러오지 못했습니다.";
+            } else if (list.includes("library_unavailable")) {
+                text = names.length
+                    ? `현재 연결되지 않는 도서관(${names.join("·")})의 소장 여부는 확인하지 못했습니다.`
+                    : "현재 연결되지 않는 일부 도서관의 소장 여부는 확인하지 못했습니다.";
+            }
+            note.hidden = !text;
+            note.textContent = text;
         }
 
         async function hydrateFullDetail() {
@@ -362,7 +388,7 @@
                 window.dispatchEvent(new CustomEvent("soulib:live-book-hydrated", {detail: data.book || {}}));
                 const reasons = [data.counts_partial_reasons, data.book && data.book.counts_partial_reasons]
                     .flatMap(value => Array.isArray(value) ? value : []);
-                updateDetailFailureNote(reasons);
+                updateDetailFailureNote(reasons, data.unavailable_library_names);
                 return true;
             } catch (err) {
                 const placeholder = document.querySelector("[data-library-placeholder]");

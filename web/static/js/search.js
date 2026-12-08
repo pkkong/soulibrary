@@ -79,10 +79,29 @@ function failedSearchLibraryCount() {
     }, 0);
 }
 
+function unavailableLibraryNote() {
+    // Libraries the server is temporarily skipping after repeated failures.
+    // They are reported by name without a retry button, because retrying now
+    // cannot reach them.
+    const failed = Array.isArray(currentMeta.failed_libraries) ? currentMeta.failed_libraries : [];
+    const unavailable = new Set(Array.isArray(currentMeta.unavailable_libraries) ? currentMeta.unavailable_libraries : []);
+    if (!failed.length || !failed.every((code) => unavailable.has(code))) return "";
+    const names = Array.isArray(currentMeta.unavailable_library_names) ? currentMeta.unavailable_library_names.filter(Boolean) : [];
+    const label = names.length ? names.join("·") : `${unavailable.size}곳`;
+    return `현재 연결되지 않는 도서관(${label})은 확인하지 못했습니다.`;
+}
+
 function showSearchOutcome() {
     const failedCount = failedSearchLibraryCount();
     const allFailed = currentMeta.partial && currentMeta.successful_libraries === 0 && Number(currentMeta.searched_libraries) > 0;
-    if (currentMeta.partial && (failedCount > 0 || allFailed)) {
+    const knownGapNote = allFailed ? "" : unavailableLibraryNote();
+    if (currentMeta.partial && knownGapNote) {
+        if (!currentResults.length) {
+            showSearchFeedback(`검색 결과가 없습니다. ${knownGapNote}`, {reset: hasSearchFilters()});
+        } else {
+            showSearchFeedback(knownGapNote);
+        }
+    } else if (currentMeta.partial && (failedCount > 0 || allFailed)) {
         if (!currentResults.length) document.getElementById("status").textContent = "";
         const message = allFailed || !failedCount ? "검색 결과를 불러오지 못했습니다." : `${failedCount}곳의 검색 결과를 불러오지 못했습니다.`;
         showSearchFeedback(message, {retry: true});
@@ -596,7 +615,7 @@ window.addEventListener("soulib:shelf-changed", syncShelfButtons);
 
 document.addEventListener("DOMContentLoaded", () => {
     const params = new URLSearchParams(window.location.search);
-    const q = (params.get("q") || "").trim();
+    const q = (params.get("q") || params.get("query") || "").trim();
     selectedProviders = new Set((params.get("providers") || "").split(",").filter(Boolean));
     selectedLibraries = new Set(libraryPreferences ? libraryPreferences.selection(params) : (params.get("libraries") || "").split(",").filter(Boolean));
     const field = (params.get("field") || "").trim();
