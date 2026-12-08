@@ -277,6 +277,17 @@ BLOG_SEARCH_CARD_COVERS = {
     "나를 찾아줘": "/static/img/blog/book-covers/gone-girl-gillian-flynn.jpg",
     "고령화 가족": "/static/img/blog/book-covers/aging-family-cheon-myeonggwan.jpg",
     "평범한 결혼생활": "/static/img/blog/book-covers/ordinary-married-life-lim-kyungsun.jpg",
+    "어번던스": "/static/img/blog/book-covers/abundance-klein-thompson.jpg",
+    "더 커밍 웨이브": "/static/img/blog/book-covers/coming-wave-suleyman.jpg",
+    "세포의 노래": "/static/img/blog/book-covers/song-of-the-cell-mukherjee.jpg",
+    "코드 브레이커": "/static/img/blog/book-covers/code-breaker-isaacson.jpg",
+    "프로젝트 헤일메리": "/static/img/blog/book-covers/project-hail-mary.jpg",
+    "우리는 왜 잠을 자야 할까": "/static/img/blog/book-covers/why-we-sleep-walker.jpg",
+    "배움의 발견": "/static/img/blog/book-covers/educated-westover.jpg",
+    "요절": "/static/img/blog/book-covers/yojeol-cho-yonghun.jpg",
+    "인생, 예술": "/static/img/blog/book-covers/life-art-yoon-hyejung.jpg",
+    "쓰고 싶다 쓰고 싶지 않다": "/static/img/blog/book-covers/want-to-write-not-to-write.jpg",
+    "그 여름의 끝": "/static/img/blog/book-covers/that-summers-end-lee-seongbok.jpg",
 }
 CATEGORY_ALIASES = {
     "이용 안내": "guide",

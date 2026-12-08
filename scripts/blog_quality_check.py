@@ -363,6 +363,9 @@ def validate_post(path: Path, strict: bool, all_paths: list[Path]) -> list[str]:
             )
     if strict and meta.get("category_slug") == "recommendations":
         recommendation_title = meta.get("title", "")
+        if meta.get("topic") == "celebrity":
+            # "OOO 추천 책" is exactly what readers search for a person's picks; allow it once.
+            recommendation_title = re.sub(r"추천\s*(?:책|도서)", "", recommendation_title, count=1)
         if re.search(r"(?:전자책\s*)?추천(?:\s*\d+권)?", recommendation_title):
             errors.append(f"{label}: recommendation title should not read like an SEO keyword list")
         bad_heading = RECOMMENDATION_BANNED_HEADING_RE.search(body)

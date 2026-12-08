@@ -1,0 +1,68 @@
+{
+  "post": "content/blog/rm-bts-recommended-books.md",
+  "hero": "web/static/img/blog/recommendations/rm-bts-recommended-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "데미안",
+      "file": "web/static/img/blog/book-covers/demian-hesse.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/176787/XL",
+        "https://image.yes24.com/goods/176787/L",
+        "https://elib.seoul.go.kr/Resources/images/ECO/Msize/PRD000152389M.JPG"
+      ]
+    },
+    {
+      "title": "아몬드",
+      "file": "web/static/img/blog/book-covers/almond.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/119700269/XL",
+        "https://image.yes24.com/goods/119700269/L",
+        "https://image.yes24.com/goods/122944607/XL"
+      ]
+    },
+    {
+      "title": "미드나잇 라이브러리",
+      "file": "web/static/img/blog/book-covers/midnight-library.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/99534783/XL",
+        "https://image.yes24.com/goods/99534783/L",
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/557/4801191056557/L4801191056557.jpg"
+      ]
+    },
+    {
+      "title": "요절",
+      "file": "web/static/img/blog/book-covers/yojeol-cho-yonghun.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/103855368/XL",
+        "https://image.yes24.com/goods/103855368/L",
+        "https://elib.seoul.go.kr/Resources/images/ECO/Msize/PRD000141836M.jpg"
+      ]
+    },
+    {
+      "title": "인생, 예술",
+      "file": "web/static/img/blog/book-covers/life-art-yoon-hyejung.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/110813126/XL",
+        "https://image.yes24.com/goods/110813126/L",
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/748/4808932474748/L4808932474748.jpg"
+      ]
+    },
+    {
+      "title": "쓰고 싶다 쓰고 싶지 않다",
+      "file": "web/static/img/blog/book-covers/want-to-write-not-to-write.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/110393033/XL",
+        "https://image.yes24.com/goods/110393033/L"
+      ]
+    },
+    {
+      "title": "그 여름의 끝",
+      "file": "web/static/img/blog/book-covers/that-summers-end-lee-seongbok.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/116751944/XL",
+        "https://image.yes24.com/goods/116751944/L",
+        "https://elib.seoul.go.kr/Resources/images/ECO/Msize/PRD000150549M.jpg"
+      ]
+    }
+  ]
+}
