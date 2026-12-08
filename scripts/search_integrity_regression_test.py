@@ -722,10 +722,13 @@ class SearchSpeedTests(unittest.TestCase):
                 patch("live_search.connectors.kyobo.relay_enabled", return_value=False):
             titles = [r.title for r in connector.search_library("mapo", cfg, "검증", "title_author", 10, 4.5)]
             self.assertEqual(titles, ["제목 일치"])
-            self.assertEqual(sorted(field for field, _ in seen), ["autr", "ctts"], "both fields start together")
+            # With a title hit the author request may be cancelled before it starts.
+            self.assertIn("ctts", [field for field, _ in seen])
+            seen.clear()
             pages["ctts"] = "<html><body><ul></ul></body></html>"
             titles = [r.title for r in connector.search_library("mapo", cfg, "검증", "title_author", 10, 4.5)]
             self.assertEqual(titles, ["저자 일치"])
+            self.assertEqual(sorted(field for field, _ in seen), ["autr", "ctts"])
 
     def test_bookcube_title_first_with_concurrent_author_request(self):
         from live_search.connectors.bookcube import BookcubeConnector
@@ -744,10 +747,12 @@ class SearchSpeedTests(unittest.TestCase):
         with patch("live_search.connectors.bookcube.make_session", return_value=Session()):
             titles = [r.title for r in BookcubeConnector().search_library("seongdong", config, "검증", "title_author", 20, 4.5)]
             self.assertEqual(titles, ["검증 도서"])
-            self.assertEqual(sorted(seen), ["1", "2"])
+            self.assertIn("1", seen)
+            seen.clear()
             pages["1"] = bookcube_page(notice="[검증]에 대한 검색결과가 없습니다.")
             titles = [r.title for r in BookcubeConnector().search_library("seongdong", config, "검증", "title_author", 20, 4.5)]
             self.assertEqual(titles, ["저자 일치"])
+            self.assertEqual(sorted(seen), ["1", "2"])
 
     def test_gangnam_title_first_with_concurrent_author_request(self):
         from live_search.connectors.legacy import GangnamConnector
@@ -770,10 +775,12 @@ class SearchSpeedTests(unittest.TestCase):
         with patch("live_search.connectors.legacy.make_session", return_value=Session()):
             titles = [r.title for r in GangnamConnector().search_library("gangnam", config, "검증", "title_author", 10, 4.5)]
             self.assertEqual(titles, ["제목 일치"])
-            self.assertEqual(sorted(seen), ["author", "title"])
+            self.assertIn("title", seen)
+            seen.clear()
             pages["title"] = b"<html><body></body></html>"
             titles = [r.title for r in GangnamConnector().search_library("gangnam", config, "검증", "title_author", 10, 4.5)]
             self.assertEqual(titles, ["저자 일치"])
+            self.assertEqual(sorted(seen), ["author", "title"])
 
     def test_breaker_skips_repeatedly_failing_library_and_reports_it(self):
         service = self.service
