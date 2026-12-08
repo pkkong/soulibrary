@@ -11,15 +11,6 @@
       ]
     },
     {
-      "title": "사피엔스",
-      "file": "web/static/img/blog/book-covers/sapiens-harari.jpg",
-      "urls": [
-        "https://image.yes24.com/goods/23030284/XL",
-        "https://image.yes24.com/goods/23030284/L",
-        "https://image.yes24.com/goods/117165912/XL"
-      ]
-    },
-    {
       "title": "노멀 피플",
       "file": "web/static/img/blog/book-covers/normal-people-rooney.jpg",
       "urls": [
@@ -34,6 +25,14 @@
         "https://image.yes24.com/goods/14170073/XL",
         "https://image.yes24.com/goods/14170073/L",
         "https://image.yes24.com/goods/89904051/XL"
+      ]
+    },
+    {
+      "title": "숨",
+      "file": "web/static/img/blog/book-covers/exhalation.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/72349693/XL",
+        "https://image.yes24.com/goods/72349693/L"
       ]
     },
     {
