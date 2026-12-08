@@ -177,7 +177,7 @@ def assert_blog_images_load(client):
             if key in seen:
                 continue
             seen.add(key)
-            if not src.startswith("/static/"):
+            if not src.startswith("/static/") and not re.fullmatch(r"https://i\.ytimg\.com/vi/[A-Za-z0-9_-]{11}/hqdefault\.jpg", src):
                 failures.append(f"{path}: rendered blog image must use /static/, got `{src}`")
                 continue
             response = client.get(src)
@@ -836,8 +836,8 @@ def main():
     assert_response(client, "/blog/category/not-a-topic", expected_status=404)
     from blog_posts import _render_chart, _render_video
     video = _render_video("[[youtube:dQw4w9WgXcQ|공식 예고편]]") or ""
-    if 'data-youtube-id="dQw4w9WgXcQ"' not in video or "<iframe" in video or "<img" in video:
-        raise AssertionError("youtube token should render a tap-to-play card without loading the player or a remote thumbnail")
+    if 'data-youtube-id="dQw4w9WgXcQ"' not in video or "<iframe" in video or 'src="https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg"' not in video:
+        raise AssertionError("youtube token should render a tap-to-play card with the YouTube thumbnail, without loading the player")
     if _render_video("[[youtube:bad id|x]]") is not None:
         raise AssertionError("invalid youtube ids must not render")
     chart = _render_chart("[[chart:시청률|%|1회=10.1;6회=14.6|닐슨코리아|https://example.com/a]]") or ""

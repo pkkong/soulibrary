@@ -15,6 +15,16 @@ BLOG_DIR = ROOT_DIR / "content" / "blog"
 WEB_DIR = ROOT_DIR / "web"
 ALLOWED_CATEGORY_SLUGS = {"guide", "recommendations"}
 ALLOWED_BOOK_TOPICS = {"trending", "awards", "celebrity", "themes"}
+# Operator rule (2026-12-08): every post must go through the humanize-korean skill.
+# scripts/record_humanize_run.py writes the proof row; strict mode requires it.
+HUMANIZE_LOG = BLOG_DIR / "_humanized.tsv"
+HUMANIZE_REQUIRED_FROM = "2026-12-09"  # posts before this were published before the gate existed
+
+
+def humanized_slugs() -> set[str]:
+    if not HUMANIZE_LOG.exists():
+        return set()
+    return {line.split("\t", 1)[0] for line in HUMANIZE_LOG.read_text(encoding="utf-8").splitlines()[1:] if line.strip()}
 REQUIRED_FRONTMATTER = ("title", "description", "category", "category_slug", "date")
 SUPPORTED_BODY_LINK_SCHEMES = ("http://", "https://")
 STRICT_MIN_BODY_CHARS = 2500
@@ -361,6 +371,11 @@ def validate_post(path: Path, strict: bool, all_paths: list[Path]) -> list[str]:
                 f"{label}: Soulib search card `{parts[0]}` must use a title-only fallback query, "
                 "not a title+author query"
             )
+    if strict and str(meta.get("date") or "") >= HUMANIZE_REQUIRED_FROM and path.stem not in humanized_slugs():
+        errors.append(
+            f"{label}: run the humanize-korean skill (diagnose → rewrite → verify_gates) and record it with "
+            "`python3 scripts/record_humanize_run.py --slug <slug> --run-dir _workspace/<run_id> --change-rate <x> --verdict <0|1>` before publishing"
+        )
     if strict and meta.get("category_slug") == "recommendations":
         recommendation_title = meta.get("title", "")
         if meta.get("topic") == "celebrity":

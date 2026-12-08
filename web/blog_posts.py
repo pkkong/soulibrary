@@ -446,8 +446,9 @@ _CHART_LINE = re.compile(r"\[\[chart:([^|\]]{1,80})\|([^|\]]{0,12})\|([^|\]]{3,6
 def _render_video(line):
     """Official trailer/clip: `[[youtube:VIDEO_ID|캡션]]`.
 
-    Renders a plain play card; the YouTube player (privacy-enhanced domain) loads
-    only when the reader taps it, so the page stays fast and nothing is copied here.
+    Renders a play card with the video's own YouTube thumbnail (served by YouTube,
+    lazy-loaded); the player (privacy-enhanced domain) loads only when the reader
+    taps it, so the page stays fast and nothing is copied onto our server.
     """
     match = _YOUTUBE_LINE.fullmatch(line)
     if not match:
@@ -457,6 +458,7 @@ def _render_video(line):
     return (
         f'<figure class="blog-video"><button type="button" class="blog-video-play" '
         f'data-youtube-id="{video_id}" aria-label="영상 재생: {html.escape(caption, quote=True)}">'
+        f'<img class="blog-video-thumb" src="https://i.ytimg.com/vi/{video_id}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">'
         f'<span class="blog-video-icon" aria-hidden="true"></span><span class="blog-video-label">{safe_caption}</span>'
         f'<span class="blog-video-note">누르면 YouTube 영상이 재생돼요</span></button>'
         f'<figcaption>{safe_caption} · <a href="https://www.youtube.com/watch?v={video_id}" target="_blank" rel="noopener">YouTube에서 보기</a></figcaption></figure>'

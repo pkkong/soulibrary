@@ -349,7 +349,8 @@ Backend Worker로 진행.
 
 1. Content Writer가 주제 후보와 초안을 만든다.
 2. Editor/Fact Checker가 문체, 사실관계, 책/카드/이미지 연결을 검수한다.
-3. 책 추천 글은 `PYTHONPATH=web python scripts/blog_live_search_audit.py content/blog/<slug>.md`를 통과한다.
+3. `humanize-korean` 스킬을 실제로 돌려 윤문하고 `python scripts/record_humanize_run.py`로 기록한다. 스캔 점수가 낮아도, 수동으로 고쳤어도 생략하지 않는다(2026-12-08 운영자 지시: "윤문 스킬은 항상 돌려라"). 기록이 없으면 4번 strict 검사가 실패한다.
+3-1. 책 추천 글은 `PYTHONPATH=web python scripts/blog_live_search_audit.py content/blog/<slug>.md`를 통과한다.
 4. `python scripts/blog_quality_check.py --strict content/blog/<slug>.md`를 통과한다.
 5. `python scripts/smoke_test.py`와 `git diff --check`를 통과한다.
 6. 메인 채팅방이 diff를 검토한 뒤 커밋, 푸시, 배포 확인을 수행한다.

@@ -11,8 +11,8 @@ Reads one or more manifests at content/blog/_assets/<slug>.json:
     }
 
 "photos" (optional) are free-licence pictures for the post body, only from PHOTO_HOSTS
-(public-domain NASA, Wikimedia Commons, 대한민국 정책브리핑 공공누리). No people,
-posters or film stills. Each is recorded in web/static/img/blog/photos/SOURCES.md.
+(public-domain NASA, Wikimedia Commons, 대한민국 정책브리핑 공공누리, Unsplash, Pexels).
+No identifiable people, posters or film stills. Each is recorded in web/static/img/blog/photos/SOURCES.md.
 
 Existing cover files are kept. Each newly downloaded cover is recorded in
 web/static/img/blog/book-covers/SOURCES.md. The hero image is rebuilt only
@@ -35,7 +35,12 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 PHOTO_SOURCES_MD = ROOT / "web/static/img/blog/photos/SOURCES.md"
-PHOTO_HOSTS = ("images-assets.nasa.gov", "images.nasa.gov", "www.nasa.gov", "upload.wikimedia.org", "www.korea.kr", "korea.kr")
+PHOTO_HOSTS = (
+    "images-assets.nasa.gov", "images.nasa.gov", "www.nasa.gov",  # public domain
+    "upload.wikimedia.org",  # Wikimedia Commons (CC licences; credit required)
+    "www.korea.kr", "korea.kr",  # 공공누리 1유형
+    "images.unsplash.com", "images.pexels.com",  # Unsplash/Pexels licence: free incl. commercial
+)
 PHOTO_MAX_WIDTH = 1200
 SOURCES_MD = ROOT / "web/static/img/blog/book-covers/SOURCES.md"
 COVER_HEIGHT = 400

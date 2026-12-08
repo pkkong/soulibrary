@@ -17,7 +17,7 @@
 
 - 공식 포스터, 드라마·영화 스틸컷, 인물 사진, 기사 사진은 넣지 않습니다(저작권·초상권). 화제작 글에는 대신 방송사·배급사 **공식 YouTube 채널**의 예고편을 `[[youtube:영상ID|캡션]]` 한 줄로 넣습니다. 처음엔 재생 버튼만 보이고 누를 때 플레이어가 뜹니다. 공식 채널 영상인지 채널명을 확인하고, 팬 업로드·재업로드는 쓰지 않습니다.
 - 기사에 나온 숫자(시청률, 관객 수, 가격, 금리 등)는 `[[chart:제목|단위|라벨=값;라벨=값|출처 이름|출처 URL]]`로 간단한 막대그래프를 그릴 수 있습니다. 값은 링크한 출처에 있는 숫자만 씁니다(2~12개).
-- 자연·우주·계절 글의 사진은 자유 이용 사진만: NASA(퍼블릭 도메인), Wikimedia Commons(라이선스 확인), 대한민국 정책브리핑(공공누리 1유형). 매니페스트 `photos`에 `file`(web/static/img/blog/photos/…), `url`(위 사이트의 원본 이미지 주소), `credit`, `license`, `page`를 적으면 Blog Assets 워크플로가 받아 `photos/SOURCES.md`에 기록합니다. 본문에는 `![설명 — 사진: NASA](/static/img/blog/photos/파일.jpg)`처럼 캡션에 출처를 씁니다. 사람이 알아볼 수 있게 찍힌 사진은 쓰지 않습니다.
+- 사진은 자유 이용 사진만: NASA(퍼블릭 도메인), Wikimedia Commons(CC 라이선스 확인·출처 표기), 대한민국 정책브리핑(공공누리 1유형), Unsplash·Pexels(상업 이용 가능 라이선스). 눈 오는 거리, 책 읽는 공간, 겨울 풍경처럼 분위기 사진으로 글마다 1~2장 넣어도 됩니다. 나무위키 이미지는 쓰지 않습니다(대부분 보도사진·포스터를 공정이용 주장으로 올린 것이라 재사용 허락이 없고, 나무위키 글 자체도 비영리 조건 라이선스). 매니페스트 `photos`에 `file`(web/static/img/blog/photos/…), `url`(위 사이트의 원본 이미지 주소), `credit`, `license`, `page`를 적으면 Blog Assets 워크플로가 받아 `photos/SOURCES.md`에 기록합니다. 본문에는 `![설명 — 사진: NASA](/static/img/blog/photos/파일.jpg)`처럼 캡션에 출처를 씁니다. 사람이 알아볼 수 있게 찍힌 사진은 쓰지 않습니다.
 
 예시:
 
@@ -125,7 +125,8 @@ date: 2026-05-21
 
 윤문(AI 티 제거):
 
-- 블로그 글은 발행 전에 `humanize-korean` 스킬을 실제로 돌려 윤문합니다(진단 → 겨냥 윤문 → `verify_gates.py`). 점검 스크립트 점수만 보고 넘기지 않습니다. 스킬([im-not-ai](https://github.com/epoko77-ai/im-not-ai), `.claude/skills/humanize-korean/`)로 윤문합니다. 사실·수치·고유명사·책 제목·인용은 바꾸지 않고 문체만 고칩니다.
+- **윤문은 예외 없이 매번 합니다(운영자 지시, 2026-12-08).** 블로그 글은 발행 전에 `humanize-korean` 스킬을 실제로 돌려 윤문합니다(진단 → 겨냥 윤문 → `verify_gates.py`). `blog_humanize_scan.py` 점수가 low여도, 손으로 몇 단어 고쳤어도 건너뛰지 않습니다(그렇게 넘긴 글을 운영자가 "별로"라고 해서 다시 쓴 일이 있습니다). 끝나면 `python3 scripts/record_humanize_run.py --slug <slug> --run-dir _workspace/<run_id> --change-rate <verify_gates 변경률> --verdict <0|1>`로 기록합니다. 기록이 없으면 `blog_quality_check.py --strict`(마지막 검수)가 발행을 막습니다(2026-12-09 이후 날짜 글).
+- 윤문 때 함께 보는 읽기 기준: 한 문단 2~3문장(길어도 4), 링크는 한 문단에 1~2개, 굵게는 섹션마다 0~1곳, 친구에게 권하는 서평 말투. 스킬([im-not-ai](https://github.com/epoko77-ai/im-not-ai), `.claude/skills/humanize-korean/`)로 윤문합니다. 사실·수치·고유명사·책 제목·인용은 바꾸지 않고 문체만 고칩니다.
 - 자동 점검: `python scripts/blog_humanize_scan.py content/blog/<slug>.md`. `risk_band`가 `high`면 발행하지 않고 윤문을 다시 합니다. `[어휘 점검]` 항목은 문맥을 보고 판단하며 일괄 치환하지 않습니다.
 - 특히 `첫째/둘째/셋째` 서수 나열, `~를 통해`, `단순한 X를 넘어`, `~하는 편이 좋다` 반복, 같은 길이 문장 반복을 피합니다.
 

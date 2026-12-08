@@ -6673,3 +6673,7 @@ body.page-blog {
 .blog-chart-value { font-variant-numeric: tabular-nums; color: #1d1d1f; white-space: nowrap; }
 figure.blog-chart ol li, figure.blog-chart .blog-chart-source { font-size: 13px; line-height: 1.4; margin: 0; padding: 0; }
 figure.blog-chart ol li::before { content: none; }
+.blog-video-play { overflow: hidden; }
+.blog-video-thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
+.blog-video-play > span { position: relative; z-index: 1; }
+.blog-video-label { text-shadow: 0 1px 6px rgba(0,0,0,.5); }
