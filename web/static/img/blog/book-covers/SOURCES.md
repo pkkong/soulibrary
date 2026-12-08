@@ -227,3 +227,8 @@ Local files in this directory are used to compose Soulib blog recommendation her
 | `life-art-yoon-hyejung.jpg` | `https://image.yes24.com/goods/110813126/XL` |
 | `want-to-write-not-to-write.jpg` | `https://image.yes24.com/goods/110393033/XL` |
 | `that-summers-end-lee-seongbok.jpg` | `https://image.yes24.com/goods/116751944/XL` |
+| `sapiens-harari.jpg` | `https://image.yes24.com/goods/23030284/XL` |
+| `normal-people-rooney.jpg` | `https://image.yes24.com/goods/90395665/XL` |
+| `men-without-women-murakami.jpg` | `https://image.yes24.com/goods/14170073/XL` |
+| `lab-girl-jahren.jpg` | `https://image.yes24.com/goods/36390807/XL` |
+| `crying-in-h-mart-zauner.jpg` | `https://image.yes24.com/goods/107663360/XL` |
