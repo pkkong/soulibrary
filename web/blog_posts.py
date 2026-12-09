@@ -293,6 +293,11 @@ BLOG_SEARCH_CARD_COVERS = {
     "여자 없는 남자들": "/static/img/blog/book-covers/men-without-women-murakami.jpg",
     "랩걸": "/static/img/blog/book-covers/lab-girl-jahren.jpg",
     "H마트에서 울다": "/static/img/blog/book-covers/crying-in-h-mart-zauner.jpg",
+    "우주 전쟁": "/static/img/blog/book-covers/war-of-the-worlds-wells.jpg",
+    "당신 인생의 이야기": "/static/img/blog/book-covers/story-of-your-life-chiang.jpg",
+    "파견자들": "/static/img/blog/book-covers/dispatchers-kim-choyeop.jpg",
+    "어떤 물질의 사랑": "/static/img/blog/book-covers/some-matter-love-cheon-seonran.jpg",
+    "지구에서 한아뿐": "/static/img/blog/book-covers/only-hana-on-earth-chung-serang.jpg",
 }
 CATEGORY_ALIASES = {
     "이용 안내": "guide",

@@ -1,0 +1,48 @@
+{
+  "post": "content/blog/hope-netflix-alien-contact-books.md",
+  "hero": "web/static/img/blog/recommendations/hope-netflix-alien-contact-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "우주 전쟁",
+      "file": "web/static/img/blog/book-covers/war-of-the-worlds-wells.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/167631908/XL",
+        "https://image.yes24.com/goods/167631908/L",
+        "https://image.yes24.com/goods/117613680/XL"
+      ]
+    },
+    {
+      "title": "당신 인생의 이야기",
+      "file": "web/static/img/blog/book-covers/story-of-your-life-chiang.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/33175244/XL",
+        "https://image.yes24.com/goods/33175244/L"
+      ]
+    },
+    {
+      "title": "파견자들",
+      "file": "web/static/img/blog/book-covers/dispatchers-kim-choyeop.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/122771074/XL",
+        "https://image.yes24.com/goods/122771074/L"
+      ]
+    },
+    {
+      "title": "어떤 물질의 사랑",
+      "file": "web/static/img/blog/book-covers/some-matter-love-cheon-seonran.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/91766625/XL",
+        "https://image.yes24.com/goods/91766625/L",
+        "https://image.yes24.com/goods/91159773/XL"
+      ]
+    },
+    {
+      "title": "지구에서 한아뿐",
+      "file": "web/static/img/blog/book-covers/only-hana-on-earth-chung-serang.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/77223021/XL",
+        "https://image.yes24.com/goods/77223021/L"
+      ]
+    }
+  ]
+}
