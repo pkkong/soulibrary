@@ -40,7 +40,7 @@ image_alt: 삼체 1부, 노멀 피플, 여자 없는 남자들, 숨, 랩걸, H�
 
 ## 여자 없는 남자들
 
-무라카미 하루키의 이 단편집은 2019년 8월 14일 오바마가 소셜미디어에 올린 여름 독서 목록에 있었습니다. 오바마는 이 책에 마음을 흔들고 헷갈리게도 할 거라는 짧은 평 [“it'll move you and confuse you”](https://www.cbsnews.com/news/obama-reading-list-2019-toni-morrison-book-beloved-lab-girl-men-without-women/)을 붙였습니다. 답보다 질문을 더 많이 남길 때도 있다는 말이 뒤에 이어졌습니다.
+무라카미 하루키의 이 단편집은 2019년 8월 14일 오바마가 소셜미디어에 올린 여름 독서 목록에 있었습니다. 오바마는 이 책에 마음을 흔들고 헷갈리게도 할 거라는 짧은 평 [“it’ll move you and confuse you”](https://www.cbsnews.com/news/obama-reading-list-2019-toni-morrison-book-beloved-lab-girl-men-without-women/)을 붙였습니다. 답보다 질문을 더 많이 남길 때도 있다는 말이 뒤에 이어졌습니다.
 
 책에 실린 단편들은 여자를 잃었거나 떠나보낸 남자들의 이야기입니다. 이별의 이유를 끝까지 설명해 주지 않고 남은 사람이 그 빈자리를 어떻게 견디는지에 머무릅니다. 연인 사이의 가장 내밀한 대목을 [불편할 만큼 해부하듯 들여다본다](https://www.irishtimes.com/culture/books/men-without-women-by-haruki-murakami-1.3126899)는 평을 들었습니다. 같은 서평은 「독립기관」에 이르면 여자에게 거짓말하는 특별한 능력이 있다는, 여자를 향한 가장 가혹한 판단까지 나온다고 짚었습니다.
 
