@@ -232,3 +232,8 @@ Local files in this directory are used to compose Soulib blog recommendation her
 | `men-without-women-murakami.jpg` | `https://image.yes24.com/goods/14170073/XL` |
 | `lab-girl-jahren.jpg` | `https://image.yes24.com/goods/36390807/XL` |
 | `crying-in-h-mart-zauner.jpg` | `https://image.yes24.com/goods/107663360/XL` |
+| `war-of-the-worlds-wells.jpg` | `https://image.yes24.com/goods/167631908/XL` |
+| `story-of-your-life-chiang.jpg` | `https://image.yes24.com/goods/33175244/XL` |
+| `dispatchers-kim-choyeop.jpg` | `https://image.yes24.com/goods/122771074/XL` |
+| `some-matter-love-cheon-seonran.jpg` | `https://image.yes24.com/goods/91766625/XL` |
+| `only-hana-on-earth-chung-serang.jpg` | `https://image.yes24.com/goods/77223021/XL` |
