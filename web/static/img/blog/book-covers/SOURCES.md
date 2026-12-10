@@ -237,3 +237,9 @@ Local files in this directory are used to compose Soulib blog recommendation her
 | `dispatchers-kim-choyeop.jpg` | `https://image.yes24.com/goods/122771074/XL` |
 | `some-matter-love-cheon-seonran.jpg` | `https://image.yes24.com/goods/91766625/XL` |
 | `only-hana-on-earth-chung-serang.jpg` | `https://image.yes24.com/goods/77223021/XL` |
+| `autobiography-of-red-carson.jpg` | `https://image.yes24.com/goods/140411523/XL` |
+| `red-doc-carson.jpg` | `https://image.yes24.com/goods/113475707/XL` |
+| `beauty-of-the-husband-carson.jpg` | `https://image.yes24.com/goods/140411524/XL` |
+| `eros-the-bittersweet-carson.jpg` | `https://image.yes24.com/goods/145277643/XL` |
+| `glass-irony-and-god-carson.jpg` | `https://image.yes24.com/goods/155266079/XL` |
+| `short-talks-carson.jpg` | `https://image.yes24.com/goods/155265162/XL` |
