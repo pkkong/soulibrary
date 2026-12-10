@@ -298,6 +298,12 @@ BLOG_SEARCH_CARD_COVERS = {
     "파견자들": "/static/img/blog/book-covers/dispatchers-kim-choyeop.jpg",
     "어떤 물질의 사랑": "/static/img/blog/book-covers/some-matter-love-cheon-seonran.jpg",
     "지구에서 한아뿐": "/static/img/blog/book-covers/only-hana-on-earth-chung-serang.jpg",
+    "빨강의 자서전": "/static/img/blog/book-covers/autobiography-of-red-carson.jpg",
+    "레드 닥": "/static/img/blog/book-covers/red-doc-carson.jpg",
+    "남편의 아름다움": "/static/img/blog/book-covers/beauty-of-the-husband-carson.jpg",
+    "에로스, 달콤씁쓸한": "/static/img/blog/book-covers/eros-the-bittersweet-carson.jpg",
+    "유리, 아이러니 그리고 신": "/static/img/blog/book-covers/glass-irony-and-god-carson.jpg",
+    "짧은 이야기들": "/static/img/blog/book-covers/short-talks-carson.jpg",
 }
 CATEGORY_ALIASES = {
     "이용 안내": "guide",

@@ -1,0 +1,64 @@
+{
+  "post": "content/blog/anne-carson-nobel-ceremony-books.md",
+  "hero": "web/static/img/blog/recommendations/anne-carson-nobel-ceremony-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "빨강의 자서전",
+      "file": "web/static/img/blog/book-covers/autobiography-of-red-carson.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/140411523/XL",
+        "https://image.yes24.com/goods/140411523/L",
+        "https://image.yes24.com/goods/139807878/XL",
+        "https://image.yes24.com/goods/139807878/L"
+      ]
+    },
+    {
+      "title": "레드 닥",
+      "file": "web/static/img/blog/book-covers/red-doc-carson.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/113475707/XL",
+        "https://image.yes24.com/goods/113475707/L",
+        "https://image.yes24.com/goods/85108088/XL",
+        "https://image.yes24.com/goods/85108088/L"
+      ]
+    },
+    {
+      "title": "남편의 아름다움",
+      "file": "web/static/img/blog/book-covers/beauty-of-the-husband-carson.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/140411524/XL",
+        "https://image.yes24.com/goods/140411524/L",
+        "https://image.yes24.com/goods/139855099/XL",
+        "https://image.yes24.com/goods/139855099/L"
+      ]
+    },
+    {
+      "title": "에로스, 달콤씁쓸한",
+      "file": "web/static/img/blog/book-covers/eros-the-bittersweet-carson.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/145277643/XL",
+        "https://image.yes24.com/goods/145277643/L",
+        "https://image.yes24.com/goods/144255288/XL",
+        "https://image.yes24.com/goods/144255288/L"
+      ]
+    },
+    {
+      "title": "유리, 아이러니 그리고 신",
+      "file": "web/static/img/blog/book-covers/glass-irony-and-god-carson.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/155266079/XL",
+        "https://image.yes24.com/goods/155266079/L"
+      ]
+    },
+    {
+      "title": "짧은 이야기들",
+      "file": "web/static/img/blog/book-covers/short-talks-carson.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/163025485/XL",
+        "https://image.yes24.com/goods/163025485/L",
+        "https://image.yes24.com/goods/155265162/XL",
+        "https://image.yes24.com/goods/155265162/L"
+      ]
+    }
+  ]
+}
