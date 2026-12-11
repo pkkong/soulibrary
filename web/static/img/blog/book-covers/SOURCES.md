@@ -243,3 +243,8 @@ Local files in this directory are used to compose Soulib blog recommendation her
 | `eros-the-bittersweet-carson.jpg` | `https://image.yes24.com/goods/145277643/XL` |
 | `glass-irony-and-god-carson.jpg` | `https://image.yes24.com/goods/155266079/XL` |
 | `short-talks-carson.jpg` | `https://image.yes24.com/goods/155265162/XL` |
+| `right-to-destroy-myself-kim-youngha.jpg` | `https://image.yes24.com/goods/4135522/XL` |
+| `honmono-seong-haena.jpg` | `https://image.yes24.com/goods/176969550/XL` |
+| `summer-left-behind-seong-haena.jpg` | `https://image.yes24.com/goods/176969364/XL` |
+| `to-bokja-kim-keumhee.jpg` | `https://image.yes24.com/goods/93603732/XL` |
+| `kang-minho-lee-kiho.jpg` | `https://image.yes24.com/goods/61197460/XL` |
