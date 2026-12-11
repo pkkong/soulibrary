@@ -304,6 +304,11 @@ BLOG_SEARCH_CARD_COVERS = {
     "에로스, 달콤씁쓸한": "/static/img/blog/book-covers/eros-the-bittersweet-carson.jpg",
     "유리, 아이러니 그리고 신": "/static/img/blog/book-covers/glass-irony-and-god-carson.jpg",
     "짧은 이야기들": "/static/img/blog/book-covers/short-talks-carson.jpg",
+    "나는 나를 파괴할 권리가 있다": "/static/img/blog/book-covers/right-to-destroy-myself-kim-youngha.jpg",
+    "혼모노": "/static/img/blog/book-covers/honmono-seong-haena.jpg",
+    "두고 온 여름": "/static/img/blog/book-covers/summer-left-behind-seong-haena.jpg",
+    "복자에게": "/static/img/blog/book-covers/to-bokja-kim-keumhee.jpg",
+    "누구에게나 친절한 교회 오빠 강민호": "/static/img/blog/book-covers/kang-minho-lee-kiho.jpg",
 }
 CATEGORY_ALIASES = {
     "이용 안내": "guide",

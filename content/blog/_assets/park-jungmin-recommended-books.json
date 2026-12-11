@@ -1,0 +1,54 @@
+{
+  "post": "content/blog/park-jungmin-recommended-books.md",
+  "hero": "web/static/img/blog/recommendations/park-jungmin-recommended-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "죽은 왕녀를 위한 파반느",
+      "file": "web/static/img/blog/book-covers/pavane-dead-princess.jpg",
+      "urls": [
+        "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/504/4801171715504/L4801171715504.jpg",
+        "https://elib.seoul.go.kr/Resources/images/YES24/Msize/3808823M.jpg"
+      ]
+    },
+    {
+      "title": "나는 나를 파괴할 권리가 있다",
+      "file": "web/static/img/blog/book-covers/right-to-destroy-myself-kim-youngha.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/4135522/XL",
+        "https://image.yes24.com/goods/4135522/L"
+      ]
+    },
+    {
+      "title": "혼모노",
+      "file": "web/static/img/blog/book-covers/honmono-seong-haena.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/176969550/XL",
+        "https://image.yes24.com/goods/176969550/L"
+      ]
+    },
+    {
+      "title": "두고 온 여름",
+      "file": "web/static/img/blog/book-covers/summer-left-behind-seong-haena.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/176969364/XL",
+        "https://image.yes24.com/goods/176969364/L"
+      ]
+    },
+    {
+      "title": "복자에게",
+      "file": "web/static/img/blog/book-covers/to-bokja-kim-keumhee.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/93603732/XL",
+        "https://image.yes24.com/goods/93603732/L"
+      ]
+    },
+    {
+      "title": "누구에게나 친절한 교회 오빠 강민호",
+      "file": "web/static/img/blog/book-covers/kang-minho-lee-kiho.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/61197460/XL",
+        "https://image.yes24.com/goods/61197460/L"
+      ]
+    }
+  ]
+}
