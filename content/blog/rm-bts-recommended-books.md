@@ -4,6 +4,8 @@ description: 인터뷰에서 직접 꼽은 데미안부터 예능 「인더숲�
 category: 책 추천
 category_slug: recommendations
 topic: celebrity
+portrait_title: RM이 다시 읽은 『데미안』
+portrait_book: 데미안
 date: 2026-12-08
 image: /static/img/blog/recommendations/rm-bts-recommended-books/hero-cover-set.png
 image_alt: 데미안, 아몬드, 미드나잇 라이브러리, 요절, 인생, 예술, 쓰고 싶다 쓰고 싶지 않다, 그 여름의 끝 책 표지 세트

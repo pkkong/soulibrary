@@ -4,6 +4,8 @@ description: 스무 살에 읽은 박민규와 김영하부터 추천사를 쓴 
 category: 책 추천
 category_slug: recommendations
 topic: celebrity
+portrait_title: 박정민이 꼽은 『죽은 왕녀를 위한 파반느』
+portrait_book: 죽은 왕녀를 위한 파반느
 date: 2026-12-12
 image: /static/img/blog/recommendations/park-jungmin-recommended-books/hero-cover-set.png
 image_alt: 죽은 왕녀를 위한 파반느, 나는 나를 파괴할 권리가 있다, 혼모노, 두고 온 여름, 복자에게, 누구에게나 친절한 교회 오빠 강민호 책 표지 세트
