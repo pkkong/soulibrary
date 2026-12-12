@@ -48,15 +48,15 @@ jobs:
           umask 077
           work="$RUNNER_TEMP/private-report"
           mkdir -p "$work" out
+          trap 'shred -u "$work"/report.json "$work"/data.key 2>/dev/null || true' EXIT
           printf '%s' "$RECIPIENT_PUBLIC_KEY" | base64 -d > "$work/recipient.pem"
           openssl pkey -pubin -in "$work/recipient.pem" -noout
           python scripts/private_traffic_report.py --out "$work/report.json"
-          openssl rand -out "$work/data.key" 32
+          openssl rand -hex 32 > "$work/data.key"
           openssl enc -aes-256-cbc -pbkdf2 -salt -in "$work/report.json" -out out/report.json.enc -pass "file:$work/data.key"
           openssl pkeyutl -encrypt -pubin -inkey "$work/recipient.pem" \
             -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 \
             -in "$work/data.key" -out out/data.key.enc
-          shred -u "$work/report.json" "$work/data.key"
 
       - name: Upload encrypted report
         uses: actions/upload-artifact@v4

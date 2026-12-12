@@ -54,7 +54,7 @@ def gsc_query(session, site, start, end, dimensions, limit=25000):
     return res.json().get("rows", [])
 
 
-def ga_report(session, prop, start, end, dimensions, metrics, limit=10000):
+def ga_report(session, prop, start, end, dimensions, metrics, limit=100000):
     url = f"https://analyticsdata.googleapis.com/v1beta/properties/{prop}:runReport"
     body = {"dateRanges": [{"startDate": start.isoformat(), "endDate": end.isoformat()}],
             "dimensions": [{"name": d} for d in dimensions],
@@ -114,11 +114,11 @@ def gsc_report(session, site, today):
 
 
 def ga_landing(rows):
-    out = defaultdict(lambda: {"sessions": 0, "users": 0})
+    out = defaultdict(lambda: {"sessions": 0, "users_summed": 0})
     for dims, mets in rows:
         key = section(dims[0].split("?")[0])
         out[key]["sessions"] += mets[0]
-        out[key]["users"] += mets[1]
+        out[key]["users_summed"] += mets[1]
     return dict(out)
 
 
@@ -148,7 +148,7 @@ def ga4_report(session, prop, today):
         "top_blog_landing": [{"path": p, "sessions": s} for p, s in blog_landing],
         "blog_landing_sources": dict(sorted(blog_sources.items(), key=lambda x: -x[1])[:10]),
         "pageviews_by_section": {k: v["views"] for k, v in _views(pages).items()},
-        "weekly": weekly((dt.datetime.strptime(d[0], "%Y%m%d").date(), {"sessions": m[0], "users": m[1]}) for d, m in daily),
+        "weekly": weekly((dt.datetime.strptime(d[0], "%Y%m%d").date(), {"sessions": m[0], "users_summed": m[1]}) for d, m in daily),
     }
 
 
