@@ -1,9 +1,10 @@
 {
-  "_note": "Featured photos for a post's card, list row and top. A post opts in with frontmatter `photo: <file>`. Every field is required; checked by scripts/blog_quality_check.py. Rules: content/blog/_README.md.",
+  "_note": "Featured photos for a post's card, list row and top. `file_thumb` is a ~640px 4:5 crop for person cards (a landscape group photo may reuse `file_small`). A post opts in with frontmatter `photo: <file>`. Every field is required; checked by scripts/blog_quality_check.py. Rules: content/blog/_README.md.",
   "photos": [
     {
       "file": "/static/img/blog/photos/featured/park-jeong-min-tiff-2025.jpg",
       "file_small": "/static/img/blog/photos/featured/park-jeong-min-tiff-2025-640.jpg",
+      "file_thumb": "/static/img/blog/photos/featured/park-jeong-min-tiff-2025-thumb.jpg",
       "alt": "2025 토론토국제영화제 행사장에서 정면을 바라보는 배우 박정민",
       "people": "박정민",
       "event": "2025 토론토국제영화제(2025-09-10)",
@@ -20,6 +21,7 @@
     {
       "file": "/static/img/blog/photos/featured/hope-cannes-2026-photocall.jpg",
       "file_small": "/static/img/blog/photos/featured/hope-cannes-2026-photocall-640.jpg",
+      "file_thumb": "/static/img/blog/photos/featured/hope-cannes-2026-photocall-640.jpg",
       "alt": "2026 칸영화제 영화 「호프」 포토콜에 함께 선 나홍진 감독, 배우 정호연, 조인성",
       "people": "나홍진, 정호연, 조인성",
       "event": "2026 칸영화제 「호프」 포토콜(2026-05-18)",
@@ -31,6 +33,57 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "changes": "크기 조정",
       "focus": "50% 8%",
+      "verified": "2026-12-12"
+    },
+    {
+      "file": "/static/img/blog/photos/featured/obama-official-portrait-2009.jpg",
+      "file_small": "/static/img/blog/photos/featured/obama-official-portrait-2009-640.jpg",
+      "file_thumb": "/static/img/blog/photos/featured/obama-official-portrait-2009-640.jpg",
+      "alt": "2009년 1월 공식 초상 사진 속 버락 오바마",
+      "people": "버락 오바마",
+      "event": "공식 초상 사진 촬영(2009-01-13)",
+      "credit": "Pete Souza (Obama-Biden Transition Project)",
+      "source_name": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Barack_Obama.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Official_portrait_of_Barack_Obama.jpg",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "크기·구도 조정",
+      "focus": "50% 20%",
+      "verified": "2026-12-12"
+    },
+    {
+      "file": "/static/img/blog/photos/featured/bill-gates-goalkeepers-2024.jpg",
+      "file_small": "/static/img/blog/photos/featured/bill-gates-goalkeepers-2024-640.jpg",
+      "file_thumb": "/static/img/blog/photos/featured/bill-gates-goalkeepers-2024-640.jpg",
+      "alt": "2024년 9월 뉴욕 골키퍼스 시상식 행사장의 빌 게이츠",
+      "people": "빌 게이츠",
+      "event": "골키퍼스 시상식, 뉴욕(2024-09-23)",
+      "credit": "Ricardo Stuckert / PR",
+      "source_name": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:23.09.2024_-_Premia%C3%A7%C3%A3o_anual_da_iniciativa_Goalkeepers,_organizada_pela_Funda%C3%A7%C3%A3o_Bill_e_Melinda_Gates_(54017569829).jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/27/23.09.2024_-_Premia%C3%A7%C3%A3o_anual_da_iniciativa_Goalkeepers%2C_organizada_pela_Funda%C3%A7%C3%A3o_Bill_e_Melinda_Gates_%2854017569829%29.jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "changes": "원본에서 잘라 크기·구도 조정",
+      "focus": "50% 20%",
+      "verified": "2026-12-12"
+    },
+    {
+      "file": "/static/img/blog/photos/featured/rm-w-korea-love-your-w-2023.jpg",
+      "file_small": "/static/img/blog/photos/featured/rm-w-korea-love-your-w-2023-640.jpg",
+      "file_thumb": "/static/img/blog/photos/featured/rm-w-korea-love-your-w-2023-640.jpg",
+      "alt": "2023년 11월 W Korea 「Love Your W」 행사장의 방탄소년단 RM",
+      "people": "RM",
+      "event": "W Korea 「Love Your W」(2023-11-24)",
+      "credit": "K-POPIT 케이팝잇 (YouTube)",
+      "source_name": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:RM_at_W_Korea_Love_Your_W,_November_2023.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/56/RM_at_W_Korea_Love_Your_W%2C_November_2023.jpg",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "크기·구도 조정",
+      "focus": "50% 15%",
       "verified": "2026-12-12"
     }
   ]

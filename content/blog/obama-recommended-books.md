@@ -1,6 +1,6 @@
 ---
 title: 오바마 추천 책, 여름과 연말 목록에서 고른 여섯 권
-description: 오바마 추천 책 가운데 한국어판으로 읽을 수 있는 여섯 권. 퇴임 직전 인터뷰에서 꺼낸 SF부터 해마다 공개한 여름·연말 목록의 소설과 회고록까지 모았습니다.
+description: 퇴임 직전 인터뷰에서 꺼낸 SF부터 해마다 공개한 여름·연말 목록의 소설과 회고록까지 모았습니다.
 category: 책 추천
 category_slug: recommendations
 topic: celebrity
@@ -10,6 +10,7 @@ image_alt: 삼체 1부, 노멀 피플, 여자 없는 남자들, 숨, 랩걸, H�
 person: 버락 오바마
 person_role: 전 미국 대통령
 pick_source: 인터뷰와 해마다 공개한 독서 목록
+photo: /static/img/blog/photos/featured/obama-official-portrait-2009.jpg
 ---
 ## 오바마가 꼽은 책 가운데 한국어판 여섯 권
 
