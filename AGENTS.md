@@ -357,7 +357,9 @@ Backend Worker로 진행.
 
 Content Writer 단독 발행은 금지한다. 자동화도 동일하다.
 
-주제(이슈·셀럽 추천·랭킹·테마·이용 안내)마다 도입부 정보 순서, frontmatter, 순위 규칙이 다르다. 초안과 검수 모두 [content/blog/_README.md의 "주제별 글 형식"](content/blog/_README.md)을 따른다.
+주제(이슈·셀럽 추천·랭킹·테마·이용 안내)마다 도입부 정보 순서, frontmatter, 순위 규칙이 다르다. 초안과 검수 모두 [content/blog/_README.md의 "주제별 글 형식"](content/blog/_README.md)을 따른다. kicker·인물·출처 필드는 선택이고, 한 화면에서 같은 사실은 한 번만 보인다.
+
+블로그 화면(목록·카드·글 상단)을 바꾸거나 글을 발행하기 전, UX/UI Designer가 렌더링된 화면 문구를 제목→보조 줄 순서로 읽고 되풀이된 사실과 라벨 나열 줄을 목록으로 남기며, Editor/Fact Checker가 최종 렌더링 화면과 글 본문을 따로 대조한다. 금지어 목록이나 자동 문구 필터를 통과 조건으로 삼지 않고, 자동 검사 통과는 발행 승인이 아니다.
 
 블로그 품질 문제나 발행 게이트 누락이 새로 드러나면 Content Writer 또는 Editor/Fact Checker 작업과 별도로 Instruction Steward Worker가 `content/blog/_README.md`, `AGENTS.md`, `README_DEV.md`, `docs/tasks.md` 등 관련 가이드 갱신 필요성을 검토한다.
 

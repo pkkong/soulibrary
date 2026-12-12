@@ -29,7 +29,7 @@ def humanized_slugs() -> set[str]:
     return {line.split("\t", 1)[0] for line in HUMANIZE_LOG.read_text(encoding="utf-8").splitlines()[1:] if line.strip()}
 REQUIRED_FRONTMATTER = ("title", "description", "category", "category_slug", "date")
 SUPPORTED_BODY_LINK_SCHEMES = ("http://", "https://")
-STRICT_MIN_BODY_CHARS = 2500
+STRICT_MIN_BODY_CHARS = 1800  # thinness guard, not a target to pad to (see content/blog/_README.md)
 BASELINE_MIN_BODY_CHARS = 800
 SOULIB_SEARCH_BLOCK_RE = re.compile(r"^\[\[soulib-search:([^\]]+)\]\]$", flags=re.MULTILINE)
 try:
@@ -328,8 +328,8 @@ def topic_format_errors(label: object, meta: dict[str, str], search_entries: lis
             errors.append(f"{label}: `{field}:` is only for topic `{allowed_topic}` posts (this post is `{topic or 'none'}`)")
         if len(value) > FORMAT_FIELD_MAX_CHARS:
             errors.append(f"{label}: `{field}:` must be {FORMAT_FIELD_MAX_CHARS} characters or fewer, got {len(value)}")
-    if meta.get("person") and not meta.get("pick_source"):
-        errors.append(f"{label}: `person:` needs `pick_source:` (where the picks were stated)")
+    # Format fields are optional; the source itself must be linked in the body,
+    # so `pick_source:` is not forced (avoids repeating the same fact on screen).
 
     key = meta.get("ranking", "")
     if not key:

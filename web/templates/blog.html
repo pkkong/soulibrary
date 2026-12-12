@@ -47,7 +47,6 @@
                                 {% if loop.first %}<span>{{ post.category }}</span>{% endif %}
                             </span>
                             {% if post.photo %}
-                            <span class="blog-photo-credit">사진 {{ post.photo.credit }} · {{ post.photo.source_name }} · {{ post.photo.license }} · {{ post.photo.changes }}</span>
                             {% elif covers %}
                             <span class="blog-feature-media is-covers" data-count="{{ [covers|length, 3]|min }}">
                                 {% for book in covers[:3] %}<img src="{{ book.cover }}" alt="" decoding="async"{% if not loop.first %} loading="lazy"{% endif %}>{% endfor %}
@@ -59,6 +58,7 @@
                             {% endif %}
                         </span>
                     </a>
+                    {% if post.photo %}<a class="blog-photo-source" href="/blog/{{ post.slug }}#photo-credit">사진 출처</a>{% endif %}
                 </li>
                 {% endfor %}
             </ul>
@@ -88,6 +88,7 @@
         {# Issue corner: the newest issue reads like a headline, with its picture and one line of context first. #}
         {% set lead = list_posts[0] %}
         {% set lead_covers = lead.books|selectattr("cover")|list %}
+        <div class="blog-lead-wrap">
         <a class="blog-lead" href="/blog/{{ lead.slug }}">
             <span class="blog-lead-media{% if not lead.photo %} is-covers{% endif %}">
                 {% if lead.photo %}
@@ -100,10 +101,11 @@
                 <span class="blog-lead-kicker">{{ lead.context or lead.date_label }}</span>
                 <strong class="blog-lead-title">{{ lead.title }}</strong>
                 {% if lead.description %}<span class="blog-lead-desc">{{ lead.description }}</span>{% endif %}
-                <span class="blog-row-meta">{% if lead.context and lead.date_label %}<time datetime="{{ lead.date }}">{{ lead.date_label }}</time>{% endif %}<span>책 {{ lead.books|length }}권</span></span>
-                {% if lead.photo %}<span class="blog-photo-credit">사진 {{ lead.photo.credit }} · {{ lead.photo.source_name }} · {{ lead.photo.license }} · {{ lead.photo.changes }}</span>{% endif %}
+                {% if lead.context and lead.date_label %}<span class="blog-row-meta"><time datetime="{{ lead.date }}">{{ lead.date_label }}</time></span>{% endif %}
             </span>
         </a>
+        {% if lead.photo %}<a class="blog-photo-source" href="/blog/{{ lead.slug }}#photo-credit">사진 출처</a>{% endif %}
+        </div>
         {% set list_posts = list_posts[1:] %}
         {% if list_posts %}<h2 class="blog-list-heading">지난 이슈</h2>{% endif %}
         {% elif topic == "celebrity" and list_posts %}
@@ -121,14 +123,11 @@
                         {% endif %}
                     </span>
                     <span class="blog-person-copy">
-                        <strong class="blog-person-name">{{ post.person or post.title }}</strong>
-                        {% if post.person %}<span class="blog-person-role">{{ post.person_role }}</span>{% endif %}
-                        {% if post.pick_source %}<span class="blog-person-source">{{ post.pick_source }}</span>{% endif %}
-                        <span class="blog-row-meta"><span>책 {{ post.books|length }}권</span>{% if post.date_label %}<time datetime="{{ post.date }}">{{ post.date_label }}</time>{% endif %}</span>
-                        {% if post.person %}<span class="sr-only">{{ post.title }}</span>{% endif %}
-                        {% if post.photo %}<span class="blog-photo-credit">사진 {{ post.photo.credit }} · {{ post.photo.source_name }} · {{ post.photo.license }} · {{ post.photo.changes }}</span>{% endif %}
+                        <strong class="blog-person-title">{{ post.title }}</strong>
+                        {% if post.date_label %}<span class="blog-row-meta"><time datetime="{{ post.date }}">{{ post.date_label }}</time></span>{% endif %}
                     </span>
                 </a>
+                {% if post.photo %}<a class="blog-photo-source" href="/blog/{{ post.slug }}#photo-credit">사진 출처</a>{% endif %}
             </li>
             {% endfor %}
         </ul>
@@ -146,16 +145,12 @@
             <li>
                 <a class="blog-row" href="/blog/{{ post.slug }}">
                     <span class="blog-row-copy">
-                        {% if post.ranking %}<span class="blog-row-kicker">{{ post.ranking.source_name }} {{ post.ranking.name }} 1~{{ post.ranking["items"]|length }}위</span>
-                        {% elif post.person %}<span class="blog-row-kicker">{{ post.person }} · {{ post.pick_source or post.person_role }}</span>
-                        {% elif post.context %}<span class="blog-row-kicker">{{ post.context }}</span>{% endif %}
                         <strong class="blog-row-title">{{ post.title }}</strong>
                         <span class="blog-row-meta">
                             {% if post.date_label %}<time datetime="{{ post.date }}">{{ post.date_label }}</time>{% endif %}
                             {% if not active_category_info %}<span>{{ post.category }}</span>{% endif %}
                         </span>
                         {% if post.description %}<span class="blog-row-desc">{{ post.description }}</span>{% endif %}
-                        {% if post.photo %}<span class="blog-photo-credit">사진 {{ post.photo.credit }} · {{ post.photo.source_name }} · {{ post.photo.license }} · {{ post.photo.changes }}</span>{% endif %}
                     </span>
                     {% if post.photo %}
                     <span class="blog-row-media is-photo">
@@ -171,6 +166,7 @@
                     </span>
                     {% endif %}
                 </a>
+                {% if post.photo %}<a class="blog-photo-source" href="/blog/{{ post.slug }}#photo-credit">사진 출처</a>{% endif %}
             </li>
             {% endfor %}
         </ul>
