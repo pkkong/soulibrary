@@ -1394,6 +1394,60 @@ def main():
             raise AssertionError(f"library guide page missing {marker}")
     assert_response(client, "/libraries/not-a-district", expected_status=404)
 
+    # Search snippets: no internal platform labels, specific copy for 은평·교육청,
+    # and pages that already name a real supplier keep the generic copy.
+    def _guide_meta(path):
+        html = assert_response(client, path).get_data(as_text=True)
+        title = re.search(r"<title>(.*?)</title>", html, re.S)
+        desc = re.search(r'<meta name="description" content="([^"]*)"', html)
+        if not title or not desc:
+            raise AssertionError(f"{path} missing <title> or meta description")
+        return title.group(1).strip(), desc.group(1)
+
+    guide_research = {
+        row["key"]: row
+        for row in json.loads((ROOT_DIR / "web" / "data" / "library_guides_research.json").read_text(encoding="utf-8"))["libraries"]
+    }
+    for key in ("eunpyeong", "sen", "gangnam", "seoul", "yeongdeungpo"):
+        title, desc = _guide_meta(f"/libraries/{key}")
+        for label in ("자체 플랫폼", "여러 공급사"):
+            if label in title or label in desc:
+                raise AssertionError(f"/libraries/{key} meta leaked internal label {label}")
+    expected_meta = {
+        "eunpyeong": (("리브로피아", "10권·7일", "| 솔잎"), ("리브로피아", "10권·7일", "PC에서 은평구립전자도서관에 로그인")),
+        "sen": (("정회원", "부커스 구독형", "| 솔잎"), ("서울에 살거나 서울 소재 직장·학교에 다니는", "정회원 등록", "소장형", "부커스 앱 구독형", "따로")),
+    }
+    for key, (title_markers, desc_markers) in expected_meta.items():
+        title, desc = _guide_meta(f"/libraries/{key}")
+        if "지금 빌릴 수 있는" in desc:
+            raise AssertionError(f"/libraries/{key} description should not promise current availability")
+        for marker in title_markers:
+            if marker not in title:
+                raise AssertionError(f"/libraries/{key} title missing {marker}: {title}")
+        for marker in desc_markers:
+            if marker not in desc:
+                raise AssertionError(f"/libraries/{key} description missing {marker}: {desc}")
+    sen_title, sen_desc = _guide_meta("/libraries/sen")
+    if re.search(r"\d", sen_title + sen_desc):
+        raise AssertionError("SEN meta should not carry loan numbers (owned vs subscription is ambiguous)")
+    # Hand-written facts must still match the research file.
+    eunpyeong_row, sen_row = guide_research["eunpyeong"], guide_research["sen"]
+    if (
+        "리브로피아" not in eunpyeong_row["apps"]
+        or "10권, 7일" not in (eunpyeong_row["loan_limit"] or "")
+        or "PC에서 은평구립전자도서관에 로그인" not in (eunpyeong_row["signup"] or "")
+    ):
+        raise AssertionError("eunpyeong meta override no longer matches library_guides_research.json")
+    if (
+        "부커스" not in sen_row["apps"]
+        or "구독형" not in (sen_row["subscription"] or "")
+        or "서울 소재 직장·학교" not in (sen_row["eligibility"] or "")
+    ):
+        raise AssertionError("sen meta override no longer matches library_guides_research.json")
+    ydp_title, ydp_desc = _guide_meta("/libraries/yeongdeungpo")
+    if "| Soulib" not in ydp_title or "YES24 전자책 앱" not in ydp_desc:
+        raise AssertionError(f"yeongdeungpo generic meta changed unexpectedly: {ydp_title} / {ydp_desc}")
+
     # Search detail pages for books that have a /books page point search engines there,
     # and must still render normally if that lookup fails.
     detail_with_page = assert_response(client, "/live_book?title=" + quote("프로젝트 헤일메리") + "&author=" + quote("앤디 위어")).get_data(as_text=True)

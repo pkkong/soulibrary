@@ -1515,6 +1515,27 @@ def library_guides_index():
     )
 
 
+_GUIDE_INTERNAL_PLATFORM_LABELS = {"자체 플랫폼", "여러 공급사", ""}
+
+# Hand-written search snippets for guides whose generic text was vague.
+# Facts come from web/data/library_guides_research.json (checked 2026-12-03);
+# smoke_test checks they still match that file.
+_GUIDE_META_OVERRIDES = {
+    "eunpyeong": (
+        "은평구 전자도서관 이용방법 - 리브로피아 앱, 대출 10권·7일 | 솔잎",
+        "은평구 공공도서관 도서대출 회원이면 이용할 수 있습니다. 리브로피아 앱은 처음 한 번 PC에서 은평구립전자도서관에 로그인하면 자동 인증되고,"
+        " 대출은 통합 1인 10권·7일이고 예약·연장은 PC에서만 됩니다."
+        " 솔잎에서 은평구 전자도서관 책을 검색해 보세요.",
+    ),
+    "sen": (
+        "서울시교육청 전자도서관 이용방법 - 정회원 자격, 부커스 구독형 | 솔잎",
+        "서울에 살거나 서울 소재 직장·학교에 다니는 사람의 정회원 등록 방법을 정리했습니다."
+        " 소장형 전자책과 부커스 앱 구독형 전자책·오디오북은 따로 운영됩니다."
+        " 솔잎에서 교육청 전자도서관 책을 검색해 보세요.",
+    ),
+}
+
+
 @app.route("/libraries/<key>")
 def library_guide_page(key):
     guide = get_library_guide(key)
@@ -1525,13 +1546,23 @@ def library_guide_page(key):
     loan_limit = (guide.get("loan_limit") or "").strip()
     loan_label = "대출 권수" if loan_limit else "대출 안내"
     meta_title = f"{guide['title_name']} 이용방법 - 회원가입, {loan_label}, 전자책 앱 | Soulib"
-    platforms = "·".join(guide["platforms"]) or "전자책"
+    # "자체 플랫폼"/"여러 공급사" are internal config labels, not names people search for.
+    named_platforms = [p for p in guide["platforms"] if p not in _GUIDE_INTERNAL_PLATFORM_LABELS]
+    if named_platforms:
+        app_phrase = f"{'·'.join(named_platforms)} 전자책 앱"
+    elif guide["apps"]:
+        app_phrase = f"{'·'.join(guide['apps'][:2])} 앱"
+    else:
+        app_phrase = "전자책 이용 방법"
     loan_first = loan_limit.split(".")[0].strip()
     loan_phrase = f" 대출은 {loan_first}." if loan_first else ""
     meta_description = (
-        f"{guide['title_name']}({guide['name']}) 회원가입과 이용 자격, {platforms} 전자책 앱을 정리했습니다."
+        f"{guide['title_name']}({guide['name']}) 회원가입과 이용 자격, {app_phrase}을 정리했습니다."
         f"{loan_phrase} 지금 빌릴 수 있는 인기 전자책도 함께 확인하세요."
     )
+    override = _GUIDE_META_OVERRIDES.get(key)
+    if override:
+        meta_title, meta_description = override
     structured = {
         "@context": "https://schema.org",
         "@graph": [
