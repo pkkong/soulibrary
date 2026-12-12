@@ -1,0 +1,50 @@
+{
+  "post": "content/blog/avengers-doomsday-heroes-other-worlds-books.md",
+  "hero": "web/static/img/blog/recommendations/avengers-doomsday-heroes-other-worlds-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "지구영웅전설",
+      "file": "web/static/img/blog/book-covers/earth-hero-legend-park-minkyu.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/371866/XL",
+        "https://image.yes24.com/goods/371866/L",
+        "https://image.yes24.com/goods/4261501/XL"
+      ]
+    },
+    {
+      "title": "지킬 박사와 하이드",
+      "file": "web/static/img/blog/book-covers/jekyll-and-hyde-stevenson.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/2961769/XL",
+        "https://image.yes24.com/goods/2961769/L",
+        "https://image.yes24.com/goods/13493880/XL"
+      ]
+    },
+    {
+      "title": "은하수를 여행하는 히치하이커를 위한 안내서",
+      "file": "web/static/img/blog/book-covers/hitchhikers-guide-adams.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/30120421/XL",
+        "https://image.yes24.com/goods/30120421/L",
+        "https://image.yes24.com/goods/1819520/XL"
+      ]
+    },
+    {
+      "title": "반지의 제왕",
+      "file": "web/static/img/blog/book-covers/lord-of-the-rings-1-tolkien.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/2598825/XL",
+        "https://image.yes24.com/goods/2598825/L",
+        "https://image.yes24.com/goods/4597144/XL"
+      ]
+    },
+    {
+      "title": "나니아 연대기",
+      "file": "web/static/img/blog/book-covers/chronicles-of-narnia-lewis.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/1942709/XL",
+        "https://image.yes24.com/goods/1942709/L"
+      ]
+    }
+  ]
+}

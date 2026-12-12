@@ -323,6 +323,11 @@ BLOG_SEARCH_CARD_COVERS = {
     "두고 온 여름": "/static/img/blog/book-covers/summer-left-behind-seong-haena.jpg",
     "복자에게": "/static/img/blog/book-covers/to-bokja-kim-keumhee.jpg",
     "누구에게나 친절한 교회 오빠 강민호": "/static/img/blog/book-covers/kang-minho-lee-kiho.jpg",
+    "지구영웅전설": "/static/img/blog/book-covers/earth-hero-legend-park-minkyu.jpg",
+    "지킬 박사와 하이드": "/static/img/blog/book-covers/jekyll-and-hyde-stevenson.jpg",
+    "은하수를 여행하는 히치하이커를 위한 안내서": "/static/img/blog/book-covers/hitchhikers-guide-adams.jpg",
+    "반지의 제왕": "/static/img/blog/book-covers/lord-of-the-rings-1-tolkien.jpg",
+    "나니아 연대기": "/static/img/blog/book-covers/chronicles-of-narnia-lewis.jpg",
 }
 CATEGORY_ALIASES = {
     "이용 안내": "guide",
