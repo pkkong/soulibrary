@@ -192,14 +192,21 @@ def assert_blog_topic_formats(client, posts):
         raise AssertionError("trending should show one headline issue, then earlier issues as a list")
     if trending and trending[0].get("context") and trending[0]["context"] not in body.split('class="blog-lead"', 1)[1][:1500]:
         raise AssertionError("trending headline should show its context line")
+    if trending and re.search(r"책 \d+권", body.split('class="blog-lead"', 1)[1].split("</a>", 1)[0]):
+        raise AssertionError("trending headline should not repeat the book count its title already gives")
 
     celebrity = [post for post in posts if post.get("topic") == "celebrity"]
     body = assert_response(client, "/blog/category/celebrity").get_data(as_text=True)
     if body.count('class="blog-person-card"') != len(celebrity) or 'class="blog-row"' in body:
         raise AssertionError("celebrity should list every post as a person card, not as rows")
     for post in celebrity:
-        if post.get("person") and f'<strong class="blog-person-name">{post["person"]}</strong>' not in body:
-            raise AssertionError(f"celebrity card for {post['slug']} should lead with the person's name")
+        card = body.split(f'<a class="blog-person-card" href="/blog/{post["slug"]}">', 1)
+        if len(card) != 2 or 'class="blog-person-title"' not in card[1].split("</a>", 1)[0]:
+            raise AssertionError(f"celebrity card for {post['slug']} should link its post and show the post title")
+    if any(token in body for token in ("blog-person-role", "blog-person-source", "blog-person-name", "blog-row-kicker")):
+        raise AssertionError("person cards should show the post title and date, not role, pick source or name labels")
+    if re.search(r"blog-person-copy(?:(?!</a>).)*책 \d+권", body, re.S):
+        raise AssertionError("person cards should not repeat the book count")
     if re.search(r"blog-person-media[^>]*>\s*</span>", body):
         raise AssertionError("person cards without a photo should fall back to the real book covers")
 
@@ -213,8 +220,12 @@ def assert_blog_topic_formats(client, posts):
         numbers = [int(n) for n in re.findall(r'<span class="blog-rank-num" aria-hidden="true">(\d+)</span>', board_html)]
         if numbers != list(range(1, len(board["items"]) + 1)):
             raise AssertionError(f"ranking board {board['key']} should keep the source order 1..N, got {numbers}")
-        if board["source_url"] not in board_html or f'href="/blog/{post["slug"]}"' not in board_html:
-            raise AssertionError("ranking board should cite its source and link its post")
+        if board["source_url"] not in board_html or f'<a class="blog-rankboard-post" href="/blog/{post["slug"]}">{board["name"]}</a></h2>' not in board_html:
+            raise AssertionError("ranking board should cite its source and link its post from the board title")
+        if any(text in board_html for text in ("글에서 소개", "아래 소개", "이 순위로 쓴 글 읽기")):
+            raise AssertionError("ranking board should not label covered books or add a read-the-post line")
+        if "soulib 검색 기준" not in board_html:
+            raise AssertionError("ranking board should tie the e-book state to its dated soulib check")
         if len(board["items"]) > 6 and "<details" not in board_html:
             raise AssertionError("long ranking boards should fold below the top five on the topic page")
         for item in board["items"]:
@@ -223,8 +234,13 @@ def assert_blog_topic_formats(client, posts):
         if "전자책 못 찾음" not in board_html and not all(item["ebook"] for item in board["items"]):
             raise AssertionError("books without an e-book keep their rank and say so")
         post_body = assert_response(client, f"/blog/{post['slug']}").get_data(as_text=True)
-        if post_body.count('class="blog-rankboard"') != 1 or "<details" in post_body.split('class="blog-rankboard"', 1)[1].split("</section>", 1)[0]:
+        post_board = post_body.split('class="blog-rankboard"', 1)[1].split("</section>", 1)[0] if 'class="blog-rankboard"' in post_body else ""
+        if post_body.count('class="blog-rankboard"') != 1 or "<details" in post_board:
             raise AssertionError("ranked post should show its whole board above the body")
+        if f'<h2 class="sr-only" id="rank-{board["key"]}">' not in post_board or "blog-rankboard-kicker" in post_board or "blog-rankboard-post" in post_board:
+            raise AssertionError("ranked post board should not repeat the post title above it")
+        if "blog-verified-note" in post_body or "blog-post-kicker" in post_body:
+            raise AssertionError("ranked post should leave the dated scope to the board foot and skip the title kicker")
         for item in board["items"]:
             if item["anchor"] and f'href="#{item["anchor"]}"' not in post_body:
                 raise AssertionError(f"ranked post board should jump to the {item['title']} section")
@@ -232,11 +248,10 @@ def assert_blog_topic_formats(client, posts):
     if 'class="blog-rank-num"' in unranked:
         raise AssertionError("posts outside a real ranking must not get rank numbers")
 
-    for post in posts:
-        if post.get("person"):
-            post_body = assert_response(client, f"/blog/{post['slug']}").get_data(as_text=True)
-            if f'<p class="blog-post-kicker is-person"><strong>{post["person"]}</strong>' not in post_body:
-                raise AssertionError(f"{post['slug']} should name the person above the title")
+    for post in celebrity:
+        post_body = assert_response(client, f"/blog/{post['slug']}").get_data(as_text=True)
+        if "blog-post-kicker is-person" in post_body or "소개한 책" in post_body.split("</header>", 1)[0]:
+            raise AssertionError(f"{post['slug']} should not repeat the person or book count above the title")
     search_body = assert_response(client, f"/blog?blog_q={quote('추천')}").get_data(as_text=True)
     if any(token in search_body for token in ('class="blog-lead"', 'class="blog-person-card"', 'class="blog-rankboard"', 'class="blog-month"')):
         raise AssertionError("blog search results should keep the plain list")
@@ -265,11 +280,14 @@ def assert_blog_featured_photos(client, posts):
             raise AssertionError(f"{post['slug']} photo caption should link the source and state the changes")
         if photo["file"] not in post_body or "blog-cover-fan" not in post_body:
             raise AssertionError(f"{post['slug']} should keep the book cover fan next to the photo")
-        if post["slug"] in feature_slugs and credit not in blog_body:
-            raise AssertionError(f"/blog card for {post['slug']} should show the photo credit")
+        if 'id="photo-credit"' not in post_body or credit.split(" · ", 1)[0] not in post_body:
+            raise AssertionError(f"{post['slug']} should keep the full photo credit at #photo-credit")
+        source_link = f'<a class="blog-photo-source" href="/blog/{post["slug"]}#photo-credit">사진 출처</a>'
+        if post["slug"] in feature_slugs and source_link not in blog_body:
+            raise AssertionError(f"/blog card for {post['slug']} should link its photo source")
         topic_body = assert_response(client, f"/blog/category/{post['topic']}").get_data(as_text=True)
-        if credit not in topic_body or photo["file_small"] not in topic_body:
-            raise AssertionError(f"{post['topic']} list row for {post['slug']} should show the photo and its credit")
+        if source_link not in topic_body or photo["file_small"] not in topic_body:
+            raise AssertionError(f"{post['topic']} list row for {post['slug']} should show the photo and link its source")
         for path in (photo["file"], photo["file_small"]):
             if assert_response(client, path).status_code != 200:
                 raise AssertionError(f"featured photo {path} should load")

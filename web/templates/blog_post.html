@@ -15,20 +15,16 @@
                 {% if post.date_label %}<time datetime="{{ post.date }}">{{ post.date_label }}</time>{% endif %}
                 <span>{{ post.reading_minutes }}분 읽기</span>
             </p>
-            {% if post.person %}
-            <p class="blog-post-kicker is-person"><strong>{{ post.person }}</strong>{% if post.person_role %}<span>{{ post.person_role }}</span>{% endif %}{% if post.pick_source %}<em>{{ post.pick_source }}</em>{% endif %}</p>
-            {% elif post.ranking %}
-            <p class="blog-post-kicker"><strong>{{ post.ranking.source_name }} {{ post.ranking.name }}</strong><span>{{ post.ranking.announced_label }} 발표</span></p>
-            {% elif post.context %}
+            {% if post.context %}
             <p class="blog-post-kicker"><strong>{{ post.context }}</strong></p>
             {% endif %}
             <h1>{{ post.title }}</h1>
             {% if post.description %}<p class="blog-post-dek">{{ post.description }}</p>{% endif %}
         </div>
         {% if post.photo %}
-        <figure class="blog-post-photo">
+        <figure class="blog-post-photo" id="photo-credit">
             <img src="{{ post.photo.file }}" srcset="{{ post.photo.file_small }} 640w, {{ post.photo.file }} 1280w" sizes="(min-width: 760px) 720px, 100vw" alt="{{ post.photo.alt }}" width="1280" height="853" style="object-position: {{ post.photo.focus }}" loading="eager" decoding="async">
-            <figcaption>사진 <a href="{{ post.photo.source_url }}" rel="noopener">{{ post.photo.credit }}</a> · {{ post.photo.source_name }} · <a href="{{ post.photo.license_url }}" rel="license noopener">{{ post.photo.license }}</a> · {{ post.photo.changes }}</figcaption>
+            <figcaption>사진 {{ post.photo.credit }} · <a href="{{ post.photo.source_url }}" rel="noopener">{{ post.photo.source_name }} 원본</a> · <a href="{{ post.photo.license_url }}" rel="license noopener">{{ post.photo.license }}</a> · {{ post.photo.changes }}</figcaption>
         </figure>
         {% endif %}
         {% set covers = post.books|selectattr("cover")|list %}
@@ -38,7 +34,7 @@
             <a href="#{{ book.anchor }}" title="{{ book.title }}"><img src="{{ book.cover }}" alt="{{ book.title }}" loading="eager"{% if loop.first %} data-tint-src{% endif %}></a>
             {% endfor %}
         </nav>
-        <p class="blog-verified-note">소개한 책 {{ post.books|length }}권, 서울 공공 전자도서관 보유 확인{% if post.date_label %} · {{ post.date_label }} 기준{% endif %}</p>
+        {% if not post.ranking %}<p class="blog-verified-note">서울 공공 전자도서관 보유 확인{% if post.date_label %} · {{ post.date_label }} 기준{% endif %}</p>{% endif %}
         {% if post.image %}
         <figure class="blog-post-cover is-cover-set is-replaced" hidden>
             <img src="{{ post.image }}?v=20260527c" alt="{{ post.image_alt }}" loading="lazy">
