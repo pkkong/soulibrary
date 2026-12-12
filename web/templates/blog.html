@@ -18,14 +18,40 @@
         <a href="/blog"{% if not active_category_info and not blog_query %} class="is-active" aria-current="page"{% endif %}>전체</a>
         {% for category in categories %}
         {% set current = active_category_info and active_category_info.slug == category.slug %}
-        <a href="/blog/category/{{ category.slug }}"{% if current %} class="is-active" aria-current="page"{% endif %}{% if category.title == "수상작·베스트셀러" %} aria-label="{{ category.title }}"{% endif %}>{% if category.title == "수상작·베스트셀러" %}수상작·베스트<span class="blog-topic-tail">셀러</span>{% else %}{{ category.title }}{% endif %}</a>
+        <a href="/blog/category/{{ category.slug }}"{% if current %} class="is-active" aria-current="page"{% endif %}>{{ category.title }}</a>
         {% endfor %}
     </nav>
 
     <section class="blog-primary-list" aria-label="{% if blog_query %}검색 결과{% elif active_category_info %}{{ active_category_info.title }} 글{% else %}최근 글{% endif %}">
-        {% if posts %}
+        {% set show_latest = posts and not active_category_info and not blog_query %}
+        {% if show_latest %}
+        {% set latest = posts[0] %}
+        {% set latest_covers = latest.books|selectattr("cover")|list %}
+        <a class="blog-latest" href="/blog/{{ latest.slug }}">
+            <span class="blog-latest-copy">
+                <span class="blog-latest-label">최신 글</span>
+                <strong class="blog-latest-title">{{ latest.title }}</strong>
+                <span class="blog-row-meta">
+                    {% if latest.date_label %}<time datetime="{{ latest.date }}">{{ latest.date_label }}</time>{% endif %}
+                    <span>{{ latest.category }}</span>
+                </span>
+                {% if latest.description %}<span class="blog-latest-desc">{{ latest.description }}</span>{% endif %}
+            </span>
+            {% if latest_covers %}
+            <span class="blog-latest-media is-covers" data-count="{{ [latest_covers|length, 3]|min }}">
+                {% for book in latest_covers[:3] %}<img src="{{ book.cover }}" alt="" decoding="async">{% endfor %}
+            </span>
+            {% elif latest.image %}
+            <span class="blog-latest-media is-shot">
+                <img src="{{ latest.image }}{% if not latest.image_is_external %}?v=20260527c{% endif %}" alt="" decoding="async">
+            </span>
+            {% endif %}
+        </a>
+        {% endif %}
+        {% set list_posts = posts[1:] if show_latest else posts %}
+        {% if list_posts %}
         <ul class="blog-rows">
-            {% for post in posts %}
+            {% for post in list_posts %}
             {% set covers = post.books|selectattr("cover")|list %}
             <li>
                 <a class="blog-row" href="/blog/{{ post.slug }}">
@@ -50,9 +76,34 @@
             </li>
             {% endfor %}
         </ul>
-        {% elif not blog_query %}
+        {% elif not blog_query and not show_latest %}
         <p class="blog-empty">{% if active_category_info and active_category_info.slug == "recommendations" %}책 추천 글을 준비 중이에요.{% else %}이 주제의 글을 준비 중이에요.{% endif %}</p>
         {% endif %}
     </section>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Sideways topic row: keep a later current topic (e.g. 이용 안내) in view and fade the right
+// edge while more topics remain. Only the row's scrollLeft changes; page scroll and history stay.
+(function () {
+    var row = document.querySelector(".blog-topics");
+    if (!row) return;
+    var current = row.querySelector('[aria-current="page"]');
+    if (current && row.scrollWidth > row.clientWidth) {
+        var rowBox = row.getBoundingClientRect();
+        var box = current.getBoundingClientRect();
+        if (box.left < rowBox.left || box.right > rowBox.right) {
+            row.scrollLeft += box.left - rowBox.left - (rowBox.width - box.width) / 2;
+        }
+    }
+    function markMore() {
+        row.classList.toggle("has-more", row.scrollLeft + row.clientWidth < row.scrollWidth - 2);
+    }
+    markMore();
+    row.addEventListener("scroll", markMore, { passive: true });
+    window.addEventListener("resize", markMore);
+})();
+</script>
 {% endblock %}
