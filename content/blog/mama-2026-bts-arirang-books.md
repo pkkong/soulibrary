@@ -7,6 +7,7 @@ topic: trending
 date: 2026-11-22
 image: /static/img/blog/recommendations/bts-arirang-books/hero-cover-set.png
 image_alt: BTS THE REVIEW 방탄소년단을 리뷰하다, BTS 예술혁명, 조정래 아리랑 1, 뮤지코필리아 책 표지 세트
+photo: /static/img/blog/photos/featured/bts-arirang-tour-paris-2026.jpg
 ---
 ## 오사카에서 나온 다섯 개의 트로피
 

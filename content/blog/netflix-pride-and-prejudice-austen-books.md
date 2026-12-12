@@ -7,6 +7,7 @@ topic: trending
 date: 2026-12-03
 image: /static/img/blog/recommendations/austen-books/hero-cover-set.png
 image_alt: 오만과 편견, 이성과 감성, 엠마, 설득, 제인 오스틴의 책장 책 표지 세트
+photo: /static/img/blog/photos/featured/jane-austens-house-chawton.jpg
 ---
 ## 다시 돌아온 베넷가의 다섯 자매
 

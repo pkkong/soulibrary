@@ -46,9 +46,24 @@ FEATURED_PHOTO_REQUIRED_FIELDS = (
 # CC BY 3.0 and CC BY-SA 2.0 were added on 2026-12-12 for licence chains verified and cross-reviewed
 # file by file: obama-official-portrait-2009 and rm-w-korea-love-your-w-2023 (CC BY 3.0),
 # bill-gates-goalkeepers-2024 (CC BY-SA 2.0). See featured/SOURCES.md.
-FEATURED_PHOTO_LICENSES = {"CC BY 4.0", "CC BY-SA 4.0", "CC BY 3.0", "CC BY-SA 2.0", "CC0 1.0", "Public domain"}
+# CC BY 2.0 and CC BY-SA 3.0 were added on 2026-12-13 for place/object photos on issue posts. Every
+# allowed licence is tied to its one canonical deed URL (optionally `deed.xx` or `legalcode`), so a
+# licence name can no longer sit next to another licence's link. `people` stays optional: an issue
+# photo may show a place or an object with nobody in it.
+FEATURED_PHOTO_LICENSE_URLS = {
+    "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
+    "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
+    "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+    "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "CC0 1.0": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "Public domain": "https://creativecommons.org/publicdomain/mark/1.0/",
+}
+FEATURED_PHOTO_LICENSES = set(FEATURED_PHOTO_LICENSE_URLS)
 FEATURED_PHOTO_SOURCE_PREFIX = "https://commons.wikimedia.org/wiki/File:"
 FEATURED_PHOTO_LICENSE_URL_PREFIX = "https://creativecommons.org/"
+FEATURED_PHOTO_LICENSE_URL_SUFFIX = re.compile(r"(?:deed\.[A-Za-z-]+|legalcode(?:\.[A-Za-z-]+)?)?")
 # Topic format fields (2026-12-12~). Rules: content/blog/_README.md "주제별 글 형식".
 BLOG_RANKINGS_JSON = BLOG_DIR / "_rankings.json"
 RANKING_REQUIRED_FIELDS = ("name", "source_name", "basis", "announced", "source_url", "source_label", "checked")
@@ -249,6 +264,11 @@ def featured_photo_errors(label: object, photo_url: str) -> list[str]:
     license_url = str(entry.get("license_url") or "").strip()
     if license_url and not license_url.startswith(FEATURED_PHOTO_LICENSE_URL_PREFIX):
         errors.append(f"{label}: featured photo license_url must start with `{FEATURED_PHOTO_LICENSE_URL_PREFIX}`, got `{license_url}`")
+    elif license_url and license_name in FEATURED_PHOTO_LICENSE_URLS:
+        canonical = FEATURED_PHOTO_LICENSE_URLS[license_name]
+        rest = license_url[len(canonical):] if license_url.startswith(canonical) else None
+        if rest is None or not FEATURED_PHOTO_LICENSE_URL_SUFFIX.fullmatch(rest):
+            errors.append(f"{label}: featured photo license_url for `{license_name}` must be `{canonical}`, got `{license_url}`")
     source_url = str(entry.get("source_url") or "").strip()
     if source_url and not source_url.startswith(FEATURED_PHOTO_SOURCE_PREFIX):
         errors.append(f"{label}: featured photo source_url must be a Wikimedia Commons file page `{FEATURED_PHOTO_SOURCE_PREFIX}…`, got `{source_url}`")

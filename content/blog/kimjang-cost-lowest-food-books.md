@@ -7,6 +7,7 @@ topic: trending
 date: 2026-11-16
 image: /static/img/blog/recommendations/kimjang-cost-books/hero-cover-set.png
 image_alt: 사계절 김치 레시피, 우리 음식의 언어, 식탁 위의 한국사, 내가 백년식당에서 배운 것들, 오늘 뭐 먹지? 책 표지 세트
+photo: /static/img/blog/photos/featured/kimjang-making-kimchi.jpg
 ---
 ## 배추 스무 포기에 8만 원
 

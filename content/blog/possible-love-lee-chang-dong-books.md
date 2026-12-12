@@ -7,6 +7,7 @@ topic: trending
 date: 2026-11-06
 image: /static/img/blog/recommendations/possible-love-books/hero-cover-set.png
 image_alt: 의자놀이, 전태일 평전, 쇳밥일지, 벌레 이야기 책 표지 세트
+photo: /static/img/blog/photos/featured/possible-love-nyff-2026.jpg
 ---
 ## 극장 2주, 그리고 넷플릭스
 

@@ -7,6 +7,7 @@ topic: trending
 date: 2026-12-06
 image: /static/img/blog/recommendations/lee-ho-jae-stage/hero-cover-set.png
 image_alt: 생쥐와 인간, 리어왕, 고도를 기다리며, 민중의 적, 최척전, 안티고네 책 표지 세트
+photo: /static/img/blog/photos/featured/myeongdong-theater.jpg
 ---
 ## 4일 밤의 테이레시아스
 

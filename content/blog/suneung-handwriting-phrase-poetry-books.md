@@ -7,6 +7,7 @@ topic: trending
 date: 2026-11-19
 image: /static/img/blog/recommendations/suneung-handwriting-poetry/hero-cover-set.png
 image_alt: 그대가 곁에 없어 바람에 꽃이 집니다, 너에게 해 주고 싶은 말, 하늘과 바람과 별과 시, 정지용 시집 표지 세트
+photo: /static/img/blog/photos/featured/suneung-exam-room-2018.jpg
 ---
 ## 시험지 위에 옮겨 적은 한 줄
 

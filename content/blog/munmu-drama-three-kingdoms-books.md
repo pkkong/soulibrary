@@ -7,6 +7,7 @@ topic: trending
 date: 2026-11-14
 image: /static/img/blog/recommendations/munmu-drama-books/hero-cover-set.png
 image_alt: 삼국사기, 삼국유사, 조선상고사, 안시성, 한국사 편지 책 표지 세트
+photo: /static/img/blog/photos/featured/munmu-daewangneung.jpg
 ---
 ## 2년 8개월 만에 돌아온 KBS 대하사극
 

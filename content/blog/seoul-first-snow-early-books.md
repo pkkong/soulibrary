@@ -7,6 +7,7 @@ topic: trending
 date: 2026-11-08
 image: /static/img/blog/recommendations/seoul-first-snow-books/hero-cover-set.png
 image_alt: 흰, 백석 전 시집, 눈의 여왕, 눈보라 체이스 책 표지 세트
+photo: /static/img/blog/photos/featured/seoul-tapgol-park-snow-2010.jpg
 ---
 ## 종로 관측소가 기록한 첫눈
 

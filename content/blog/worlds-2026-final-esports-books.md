@@ -7,6 +7,7 @@ topic: trending
 date: 2026-11-15
 image: /static/img/blog/recommendations/worlds-2026-esports-books/hero-cover-set.png
 image_alt: 호모 루덴스, 누구나 게임을 한다, 1만 시간의 재발견, 최고의 팀은 무엇이 다른가 책 표지 세트
+photo: /static/img/blog/photos/featured/barclays-center-brooklyn-2024.jpg
 ---
 ## 1세트를 먼저 따고도
 

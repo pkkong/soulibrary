@@ -7,6 +7,7 @@ topic: trending
 date: 2026-11-25
 image: /static/img/blog/recommendations/blue-dragon-film-awards-books/hero-cover-set.png
 image_alt: 죽은 왕녀를 위한 파반느, 삼미 슈퍼스타즈의 마지막 팬클럽, 카스테라, 단종애사, 박시백의 조선왕조실록 5 책 표지 세트
+photo: /static/img/blog/photos/featured/kbs-hall-yeouido.jpg
 ---
 
 ## 시상식이 끝나고 남은 이야기들

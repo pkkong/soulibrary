@@ -7,6 +7,7 @@ topic: trending
 date: 2026-11-12
 image: /static/img/blog/recommendations/jensen-huang-nvidia-books/hero-cover-set.png
 image_alt: 엔비디아 젠슨 황 생각하는 기계, 엔비디아 웨이, 칩 워, 반도체 삼국지, 혁신기업의 딜레마 책 표지 세트
+photo: /static/img/blog/photos/featured/jensen-huang-stanford-2026.jpg
 ---
 ## 창업자 없는 엔비디아
 

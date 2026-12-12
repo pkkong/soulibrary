@@ -111,7 +111,7 @@ class BlogPrimaryListParser(HTMLParser):
             return
 
         starts_card = tag == "a" and bool(
-            classes & {"blog-row", "blog-card", "blog-feature-card", "blog-lead", "blog-news-row", "blog-person-card", "blog-award-card"}
+            classes & {"blog-row", "blog-card", "blog-feature-card", "blog-issue-card", "blog-person-card", "blog-award-card"}
         )
         if starts_card:
             self._in_card = True
@@ -188,34 +188,43 @@ def assert_blog_topic_formats(client, posts):
     trending = [post for post in posts if post.get("topic") == "trending"]
     body = assert_response(client, "/blog/category/trending").get_data(as_text=True)
     if trending:
-        newest = max(trending, key=lambda post: (post.get("date") or "", post.get("title") or ""))
-        lead_open = f'<a class="blog-lead" href="/blog/{newest["slug"]}"'
-        if lead_open not in body or body.count('class="blog-lead"') != 1:
-            raise AssertionError("trending should open with its newest issue (by date) as the one cover lead")
-        lead_html = body.split(lead_open, 1)[1].split("</a>", 1)[0]
-        if "blog-lead-media" not in lead_html or "blog-lead-title" not in lead_html:
-            raise AssertionError("trending lead should show its photo or real covers, then its title")
-        if lead_html.index("blog-lead-media") > lead_html.index("blog-lead-title"):
-            raise AssertionError("trending lead title should sit under the picture, not on it")
-        if any(token in lead_html for token in ("blog-lead-kicker", "blog-feature-label", "최신 글")) or re.search(r"책 \d+권", lead_html):
-            raise AssertionError("trending lead should not add badges, kickers or the book count")
-        if newest.get("photo"):
-            if newest["photo"]["file_small"] not in lead_html:
-                raise AssertionError("trending lead with a photo should show it")
-        rest = [post for post in trending if post["slug"] != newest["slug"]]
-        rows = re.findall(r'<a class="blog-news-row" href="/blog/([^"]+)"', body)
-        if rows != [post["slug"] for post in rest]:
-            raise AssertionError(f"trending should follow the lead with every other issue as equal rows, newest first, got {rows[:4]}")
-        news_html = body.split('<ul class="blog-news"', 1)[1].split("</ul>", 1)[0] if rest else ""
-        if rest and (news_html.count('class="blog-news-thumb') != len(rest) or "blog-row-desc" in news_html or "blog-news-desc" in news_html):
-            raise AssertionError("trending rows should each have one same-size thumbnail, a title and a date, without a dek")
-        for post in rest:
-            row = news_html.split(f'href="/blog/{post["slug"]}"', 1)[1].split("</a>", 1)[0]
-            covers = [book["cover"] for book in post.get("books") or [] if book.get("cover")]
-            if covers and covers[0] not in row:
-                raise AssertionError(f"trending row for {post['slug']} should use one of the post's own book covers")
-            if post.get("date") and f'datetime="{post["date"]}"' not in row:
-                raise AssertionError(f"trending row for {post['slug']} should show its date")
+        expected = [post["slug"] for post in sorted(trending, key=lambda post: post.get("date") or "", reverse=True)]
+        slugs = re.findall(r'<a class="blog-issue-card" href="/blog/([^"]+)"', body)
+        if slugs != expected:
+            raise AssertionError(f"trending should show every issue as one card, newest first ({len(expected)}), got {len(slugs)}: {slugs[:4]}")
+        if body.count('class="blog-issue-card"') != len(trending) or body.count('class="blog-issue-media ') != len(trending):
+            raise AssertionError("each trending card should have exactly one picture frame")
+        cards = body.split('<a class="blog-issue-card" href="/blog/')[1:]
+        for index, (post, chunk) in enumerate(zip(sorted(trending, key=lambda post: post.get("date") or "", reverse=True), cards)):
+            card = chunk.split("</a>", 1)[0]
+            if "<a " in card:
+                raise AssertionError(f"trending card for {post['slug']} should be one link with nothing linked inside")
+            if card.index("blog-issue-media") > card.index("blog-issue-title"):
+                raise AssertionError(f"trending card for {post['slug']} should put the picture above the title")
+            imgs = re.findall(r"<img [^>]*>", card)
+            if len(imgs) != 1 or ' width="' not in imgs[0] or ' height="' not in imgs[0]:
+                raise AssertionError(f"trending card for {post['slug']} should have one sized picture")
+            if index == 0:
+                if 'fetchpriority="high"' not in imgs[0] or 'loading="lazy"' in imgs[0]:
+                    raise AssertionError("the first trending card picture should load eagerly with high priority")
+            elif 'loading="lazy"' not in imgs[0] or 'decoding="async"' not in imgs[0] or "fetchpriority" in imgs[0]:
+                raise AssertionError(f"trending card for {post['slug']} should load its picture lazily")
+            photo = post.get("photo")
+            if photo:
+                if f'src="{photo["file_small"]}"' not in imgs[0] or f'object-position: {photo["focus"]}' not in imgs[0]:
+                    raise AssertionError(f"trending card for {post['slug']} should show its small photo at the photo's focus")
+                if photo["file"] in card.split("<img", 1)[1] or 'media="(min-width: 640px)"' not in card:
+                    raise AssertionError(f"trending card for {post['slug']} should keep the full photo out of the mobile image")
+            elif post.get("image") and f'src="{post["image"]}' not in imgs[0]:
+                raise AssertionError(f"trending card for {post['slug']} without a photo should fall back to its cover set")
+            if "blog-issue-title" not in card or (post.get("date") and f'datetime="{post["date"]}"' not in card):
+                raise AssertionError(f"trending card for {post['slug']} should show its title and date")
+            if post.get("description") and "blog-issue-desc" not in card:
+                raise AssertionError(f"trending card for {post['slug']} should show its short description")
+            if any(token in card for token in ("사진 출처", "photo-credit", "이용 조건", "blog-feature-label", "최신 글")) or re.search(r"책 \d+권", card):
+                raise AssertionError(f"trending card for {post['slug']} should not show photo credits, badges or the book count")
+    if any(token in body for token in ('class="blog-lead', 'class="blog-news', "사진 출처")):
+        raise AssertionError("trending should drop the old lead and rows and keep photo credits on the posts only")
     if "지난 이슈" in body or 'class="blog-list-heading"' in body or 'class="blog-row"' in body:
         raise AssertionError("trending should not label the rows with a vague heading or fall back to the plain list")
 
@@ -317,7 +326,7 @@ def assert_blog_topic_formats(client, posts):
         if "blog-post-kicker is-person" in post_body or "소개한 책" in post_body.split("</header>", 1)[0]:
             raise AssertionError(f"{post['slug']} should not repeat the person or book count above the title")
     search_body = assert_response(client, f"/blog?blog_q={quote('추천')}").get_data(as_text=True)
-    if any(token in search_body for token in ('class="blog-lead"', 'blog-person-card', 'class="blog-award-card"', 'class="blog-rankboard"', 'class="blog-month"')):
+    if any(token in search_body for token in ('class="blog-issue-card"', 'blog-person-card', 'class="blog-award-card"', 'class="blog-rankboard"', 'class="blog-month"')):
         raise AssertionError("blog search results should keep the plain list")
     all_body = assert_response(client, "/blog").get_data(as_text=True)
     if 'class="blog-month"' not in all_body or 'class="blog-rankboard"' in all_body:

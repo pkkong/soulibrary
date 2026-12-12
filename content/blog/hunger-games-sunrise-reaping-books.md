@@ -7,6 +7,7 @@ topic: trending
 date: 2026-11-18
 image: /static/img/blog/recommendations/hunger-games-books/hero-cover-set.png
 image_alt: 헝거 게임, 캣칭 파이어, 모킹제이, 파리대왕 책 표지 세트
+photo: /static/img/blog/photos/featured/joseph-zada-premiere-2026.jpg
 ---
 ## 헤이미치가 열여섯 살이던 해
 
