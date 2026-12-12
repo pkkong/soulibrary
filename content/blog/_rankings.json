@@ -1,0 +1,26 @@
+{
+  "_note": "Real rankings only, each in its source's own order (2026-12-12~). One entry per chart/poll and period; never merge periods or rank books a source did not rank. votes only where reported. ebook = found by a soulib search on `checked` (title search; some libraries may not have answered). Re-verified by Editor/Fact Checker against fnnews, slist and readersnews reports of the Kyobo announcement.",
+  "rankings": {
+    "kyobo-books-of-the-year-2026": {
+      "name": "2026 올해의 책 독자 투표",
+      "source_name": "교보문고",
+      "basis": "2025년 10월~2026년 9월 '오늘의 선택' 도서 중 후보 24종, 매장·온라인 합계 101,172표",
+      "announced": "2026-12-01",
+      "source_url": "https://www.fnnews.com/news/202612010948321178",
+      "source_label": "파이낸셜뉴스 보도",
+      "checked": "2026-12-12",
+      "items": [
+        {"rank": 1, "title": "구멍청", "author": "백희나", "votes": 9691, "ebook": false},
+        {"rank": 2, "title": "오뒷세이아", "author": "호메로스, 김헌 옮김", "votes": 8814, "ebook": true},
+        {"rank": 3, "title": "도스토옙스키 번역 일기", "author": "김정아", "votes": 8618, "ebook": true},
+        {"rank": 4, "title": "그랬다고 적었다", "author": "김애란", "ebook": false},
+        {"rank": 5, "title": "부처님 말씀대로 살아보니", "author": "토니 페르난도", "ebook": false},
+        {"rank": 6, "title": "세상이 그대를 속일지라도", "author": "김상욱", "ebook": true},
+        {"rank": 7, "title": "자유민주주의에 무슨 일이 일어났는가?", "author": "대런 아세모글루", "ebook": false},
+        {"rank": 8, "title": "예술은 무엇을 하는가", "author": "브라이언 이노 외", "ebook": true},
+        {"rank": 9, "title": "나나 올리브에게", "author": "루리", "ebook": true},
+        {"rank": 10, "title": "딸기 이론", "author": "김숨", "ebook": false}
+      ]
+    }
+  }
+}

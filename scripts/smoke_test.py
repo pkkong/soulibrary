@@ -109,7 +109,9 @@ class BlogPrimaryListParser(HTMLParser):
         if not self._in_primary:
             return
 
-        starts_card = tag == "a" and ("blog-row" in classes or "blog-card" in classes or "blog-feature-card" in classes)
+        starts_card = tag == "a" and bool(
+            classes & {"blog-row", "blog-card", "blog-feature-card", "blog-lead", "blog-person-card", "blog-rankboard-post"}
+        )
         if starts_card:
             self._in_card = True
             self._card_depth = 1
@@ -178,6 +180,69 @@ def blog_primary_cards(html):
     parser = BlogPrimaryListParser()
     parser.feed(html)
     return parser.cards
+
+
+def assert_blog_topic_formats(client, posts):
+    """Each topic leads with its own information: issue headline, people, real ranking boards."""
+    trending = [post for post in posts if post.get("topic") == "trending"]
+    body = assert_response(client, "/blog/category/trending").get_data(as_text=True)
+    if trending and f'<a class="blog-lead" href="/blog/{trending[0]["slug"]}">' not in body:
+        raise AssertionError("trending should open with its newest issue as the headline corner")
+    if body.count('class="blog-lead"') != 1 or ("지난 이슈" not in body) != (len(trending) < 2):
+        raise AssertionError("trending should show one headline issue, then earlier issues as a list")
+    if trending and trending[0].get("context") and trending[0]["context"] not in body.split('class="blog-lead"', 1)[1][:1500]:
+        raise AssertionError("trending headline should show its context line")
+
+    celebrity = [post for post in posts if post.get("topic") == "celebrity"]
+    body = assert_response(client, "/blog/category/celebrity").get_data(as_text=True)
+    if body.count('class="blog-person-card"') != len(celebrity) or 'class="blog-row"' in body:
+        raise AssertionError("celebrity should list every post as a person card, not as rows")
+    for post in celebrity:
+        if post.get("person") and f'<strong class="blog-person-name">{post["person"]}</strong>' not in body:
+            raise AssertionError(f"celebrity card for {post['slug']} should lead with the person's name")
+    if re.search(r"blog-person-media[^>]*>\s*</span>", body):
+        raise AssertionError("person cards without a photo should fall back to the real book covers")
+
+    body = assert_response(client, "/blog/category/awards").get_data(as_text=True)
+    ranked = [post for post in posts if post.get("topic") == "awards" and post.get("ranking")]
+    if body.count('class="blog-rankboard"') != len(ranked):
+        raise AssertionError("awards should show one ranking board per registered ranking")
+    for post in ranked:
+        board = post["ranking"]
+        board_html = body.split(f'id="rank-{board["key"]}"', 1)[1].split("</section>", 1)[0]
+        numbers = [int(n) for n in re.findall(r'<span class="blog-rank-num" aria-hidden="true">(\d+)</span>', board_html)]
+        if numbers != list(range(1, len(board["items"]) + 1)):
+            raise AssertionError(f"ranking board {board['key']} should keep the source order 1..N, got {numbers}")
+        if board["source_url"] not in board_html or f'href="/blog/{post["slug"]}"' not in board_html:
+            raise AssertionError("ranking board should cite its source and link its post")
+        if len(board["items"]) > 6 and "<details" not in board_html:
+            raise AssertionError("long ranking boards should fold below the top five on the topic page")
+        for item in board["items"]:
+            if not item["ebook"] and (f'>{item["title"]}</a>' in board_html):
+                raise AssertionError(f"{item['title']} has no e-book and should not be a link")
+        if "전자책 못 찾음" not in board_html and not all(item["ebook"] for item in board["items"]):
+            raise AssertionError("books without an e-book keep their rank and say so")
+        post_body = assert_response(client, f"/blog/{post['slug']}").get_data(as_text=True)
+        if post_body.count('class="blog-rankboard"') != 1 or "<details" in post_body.split('class="blog-rankboard"', 1)[1].split("</section>", 1)[0]:
+            raise AssertionError("ranked post should show its whole board above the body")
+        for item in board["items"]:
+            if item["anchor"] and f'href="#{item["anchor"]}"' not in post_body:
+                raise AssertionError(f"ranked post board should jump to the {item['title']} section")
+    unranked = body.split('class="blog-rankboard"')[-1].split("</section>", 1)[-1] if ranked else body
+    if 'class="blog-rank-num"' in unranked:
+        raise AssertionError("posts outside a real ranking must not get rank numbers")
+
+    for post in posts:
+        if post.get("person"):
+            post_body = assert_response(client, f"/blog/{post['slug']}").get_data(as_text=True)
+            if f'<p class="blog-post-kicker is-person"><strong>{post["person"]}</strong>' not in post_body:
+                raise AssertionError(f"{post['slug']} should name the person above the title")
+    search_body = assert_response(client, f"/blog?blog_q={quote('추천')}").get_data(as_text=True)
+    if any(token in search_body for token in ('class="blog-lead"', 'class="blog-person-card"', 'class="blog-rankboard"', 'class="blog-month"')):
+        raise AssertionError("blog search results should keep the plain list")
+    all_body = assert_response(client, "/blog").get_data(as_text=True)
+    if 'class="blog-month"' not in all_body or 'class="blog-rankboard"' in all_body:
+        raise AssertionError("the all-posts list should group rows by month and keep boards on the awards page")
 
 
 def assert_blog_featured_photos(client, posts):
@@ -886,6 +951,7 @@ def main():
         )
     assert_blog_images_load(client)
     assert_blog_featured_photos(client, posts)
+    assert_blog_topic_formats(client, posts)
     guide_blog = assert_response(client, "/blog/category/guide")
     guide_blog_body = guide_blog.get_data(as_text=True)
     if "blog-primary-list" not in guide_blog_body or "서울 전자도서관을 처음 이용할 때 준비할 것" not in guide_blog_body:
@@ -895,7 +961,11 @@ def main():
         topic_body = assert_response(client, topic_path).get_data(as_text=True)
         assert_blog_topic_links(topic_body, topic_path, blog_categories)
         topic_cards = blog_primary_cards(topic_body)
-        expected_topic = [f"/blog/{post['slug']}" for post in posts if post.get("topic") == category["slug"]]
+        own_posts = [post for post in posts if post.get("topic") == category["slug"]]
+        if category["slug"] == "awards":
+            # Real ranking boards come first (their post is linked from the board), then the rest by date.
+            own_posts = [post for post in own_posts if post.get("ranking")] + [post for post in own_posts if not post.get("ranking")]
+        expected_topic = [f"/blog/{post['slug']}" for post in own_posts]
         if [card["href"] for card in topic_cards] != expected_topic:
             raise AssertionError(f"{topic_path} should list exactly its own posts in date order")
         if 'class="blog-row-meta"' in topic_body and f"<span>{category['title']}</span>" in topic_body.split("blog-primary-list", 1)[1]:

@@ -1,0 +1,41 @@
+{# A real ranking in the source's own order. Expects `board`, `board_post` (the post written from it)
+   and `on_post` (true inside that post). Each title links once: to its section in the post, or to a
+   soulib search when an e-book was found but the post does not cover it; otherwise it is plain text. #}
+{% set board_id = "rank-" ~ board.key %}
+<section class="blog-rankboard" aria-labelledby="{{ board_id }}">
+    <header class="blog-rankboard-head">
+        <p class="blog-rankboard-kicker">{{ board.source_name }} · {{ board.announced_label }} 발표</p>
+        <h2 id="{{ board_id }}">{{ board.name }}</h2>
+        <p class="blog-rankboard-basis">{{ board.basis }}</p>
+    </header>
+    {% set collapse = 5 if not on_post and board["items"]|length > 6 else 0 %}
+    {% macro rank_row(item, on_post) %}
+    <li class="blog-rank-row">
+        <span class="blog-rank-num" aria-hidden="true">{{ item.rank }}</span>
+        <span class="blog-rank-copy">
+            <span class="sr-only">{{ item.rank }}위 </span>
+            {% if item.post_href %}<a class="blog-rank-title" href="{{ ('#' ~ item.anchor) if on_post else item.post_href }}">{{ item.title }}</a>
+            {% elif item.search_href %}<a class="blog-rank-title" href="{{ item.search_href }}">{{ item.title }}</a>
+            {% else %}<strong class="blog-rank-title">{{ item.title }}</strong>{% endif %}
+            <span class="blog-rank-meta">{% if item.author %}<span>{{ item.author }}</span>{% endif %}{% if item.votes %}<span>{{ item.votes }}</span>{% endif %}</span>
+        </span>
+        <span class="blog-rank-state{% if not item.ebook %} is-none{% endif %}">{% if item.post_href %}{% if on_post %}아래 소개{% else %}글에서 소개{% endif %}{% elif item.ebook %}전자책 있음{% else %}전자책 못 찾음{% endif %}</span>
+    </li>
+    {% endmacro %}
+    <ol class="blog-rank-list">
+        {% for item in (board["items"][:collapse] if collapse else board["items"]) %}{{ rank_row(item, on_post) }}{% endfor %}
+    </ol>
+    {% if collapse %}
+    <details class="blog-rank-more">
+        <summary>{{ collapse + 1 }}~{{ board["items"]|length }}위 보기</summary>
+        <ol class="blog-rank-list" start="{{ collapse + 1 }}">
+            {% for item in board["items"][collapse:] %}{{ rank_row(item, on_post) }}{% endfor %}
+        </ol>
+    </details>
+    {% endif %}
+    <p class="blog-rankboard-foot">
+        <span>출처 <a href="{{ board.source_url }}" rel="noopener">{{ board.source_label }}</a></span>
+        <span>전자책 여부는 {{ board.checked_label }} soulib 검색 기준</span>
+        {% if not on_post and board_post %}<a class="blog-rankboard-post" href="/blog/{{ board_post.slug }}">이 순위로 쓴 글 읽기</a>{% endif %}
+    </p>
+</section>

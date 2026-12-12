@@ -22,6 +22,13 @@ FEATURED_PHOTOS_JSON = os.path.join(ROOT_DIR, "web", "static", "img", "blog", "p
 FEATURED_PHOTO_FIELDS = (
     "file", "file_small", "alt", "credit", "source_name", "source_url", "license", "license_url", "changes", "focus",
 )
+# Real rankings (a published chart or reader vote, in its own order) are opt-in too: a post names one in
+# frontmatter `ranking:` and the board is shown only for a complete entry. Never rank books that the
+# source did not rank, and keep each chart or period as its own board.
+BLOG_RANKINGS_JSON = os.path.join(BLOG_DIR, "_rankings.json")
+BLOG_RANKING_FIELDS = ("name", "source_name", "basis", "announced", "source_url", "source_label", "checked")
+# Short, sourced front matter lines that put each post type's own information first (2026-12-12).
+BLOG_FORMAT_FIELDS = ("person", "person_role", "pick_source", "context")
 BLOG_CATEGORIES = [
     {
         "slug": "guide",
@@ -392,6 +399,71 @@ def _featured_photos():
 
 def _featured_photo(meta):
     return _featured_photos().get(_clean(meta.get("photo"))) if _clean(meta.get("photo")) else None
+
+
+def _rankings():
+    try:
+        with open(BLOG_RANKINGS_JSON, "r", encoding="utf-8") as f:
+            entries = json.load(f).get("rankings") or {}
+    except (OSError, ValueError, AttributeError):
+        return {}
+    rankings = {}
+    for key, entry in entries.items() if isinstance(entries, dict) else []:
+        if not isinstance(entry, dict):
+            continue
+        board = {field: _clean(entry.get(field)) for field in BLOG_RANKING_FIELDS}
+        if not all(board.values()) or not board["source_url"].startswith("https://"):
+            continue
+        items = []
+        for item in entry.get("items") or []:
+            if not isinstance(item, dict):
+                continue
+            try:
+                rank = int(item.get("rank"))
+            except (TypeError, ValueError):
+                continue
+            title = _clean(item.get("title"))
+            if not title:
+                continue
+            votes = item.get("votes")
+            items.append(
+                {
+                    "rank": rank,
+                    "title": title,
+                    "author": _clean(item.get("author")),
+                    "votes": f"{int(votes):,}표" if isinstance(votes, int) else "",
+                    "ebook": item.get("ebook") is True,
+                }
+            )
+        ranks = [item["rank"] for item in items]
+        # A board must be the source's own consecutive order from 1, with no gaps or repeats.
+        if not items or ranks != list(range(1, len(items) + 1)):
+            continue
+        board["items"] = items
+        board["announced_label"] = _display_date(board["announced"])
+        board["checked_label"] = _display_date(board["checked"])
+        rankings[key] = board
+    return rankings
+
+
+def _post_ranking(meta, books, slug):
+    key = re.sub(r"[^0-9A-Za-z_-]", "", _clean(meta.get("ranking")))
+    board = _rankings().get(key) if key else None
+    if not board:
+        return None
+    anchors = {book["title"]: book["anchor"] for book in books}
+    items = []
+    for item in board["items"]:
+        anchor = anchors.get(item["title"], "")
+        items.append(
+            {
+                **item,
+                "post_href": f"/blog/{slug}#{anchor}" if anchor else "",
+                "anchor": anchor,
+                "search_href": f"/search?q={quote(item['title'])}" if item["ebook"] and not anchor else "",
+            }
+        )
+    return {**board, "key": key, "items": items}
 
 
 def _parse_frontmatter(text):
@@ -816,6 +888,7 @@ def _load_post(path):
     topic = _topic_for(meta, category_slug)
     topic_title = next((item["title"] for item in BLOG_TOPICS if item["slug"] == topic), category_title)
     image = _safe_image(meta.get("image"))
+    body_books = _post_books(body)
     return {
         "slug": slug,
         "title": title,
@@ -830,7 +903,9 @@ def _load_post(path):
         "date": _clean(meta.get("date")),
         "date_label": _display_date(meta.get("date")),
         "html": _render_body(body),
-        "books": _post_books(body),
+        "books": body_books,
+        "ranking": _post_ranking(meta, body_books, slug),
+        **{field: _clean(meta.get(field))[:60] for field in BLOG_FORMAT_FIELDS},
         "reading_minutes": _reading_minutes(body),
     }
 

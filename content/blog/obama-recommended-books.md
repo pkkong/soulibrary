@@ -7,6 +7,9 @@ topic: celebrity
 date: 2026-12-09
 image: /static/img/blog/recommendations/obama-recommended-books/hero-cover-set.png
 image_alt: 삼체 1부, 노멀 피플, 여자 없는 남자들, 숨, 랩걸, H마트에서 울다 책 표지 세트
+person: 버락 오바마
+person_role: 전 미국 대통령
+pick_source: 인터뷰와 해마다 공개한 독서 목록
 ---
 ## 오바마가 꼽은 책 가운데 한국어판 여섯 권
 

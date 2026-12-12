@@ -15,6 +15,13 @@
                 {% if post.date_label %}<time datetime="{{ post.date }}">{{ post.date_label }}</time>{% endif %}
                 <span>{{ post.reading_minutes }}분 읽기</span>
             </p>
+            {% if post.person %}
+            <p class="blog-post-kicker is-person"><strong>{{ post.person }}</strong>{% if post.person_role %}<span>{{ post.person_role }}</span>{% endif %}{% if post.pick_source %}<em>{{ post.pick_source }}</em>{% endif %}</p>
+            {% elif post.ranking %}
+            <p class="blog-post-kicker"><strong>{{ post.ranking.source_name }} {{ post.ranking.name }}</strong><span>{{ post.ranking.announced_label }} 발표</span></p>
+            {% elif post.context %}
+            <p class="blog-post-kicker"><strong>{{ post.context }}</strong></p>
+            {% endif %}
             <h1>{{ post.title }}</h1>
             {% if post.description %}<p class="blog-post-dek">{{ post.description }}</p>{% endif %}
         </div>
@@ -44,6 +51,10 @@
         {% endif %}
     </header>
 
+
+    {% if post.ranking %}
+    {% with board=post.ranking, on_post=true, board_post=post %}{% include "partials/blog_rankboard.html" %}{% endwith %}
+    {% endif %}
 
     <div class="blog-body">
         {{ post.html|safe }}

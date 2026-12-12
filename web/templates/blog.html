@@ -75,14 +75,80 @@
             {% endif %}
         </div>
         {% endif %}
+        {% set topic = active_category_info.slug if active_category_info and not blog_query else "" %}
         {% set list_posts = posts[feature_count:] %}
-        {% if list_posts %}
-        <ul class="blog-rows">
+        {% if topic == "awards" %}
+        {# Real rankings first, each as its own board in the source's order; their posts are linked from the board. #}
+        {% set board_posts = list_posts|selectattr("ranking")|list %}
+        {% for board_post in board_posts %}
+        {% with board=board_post.ranking, on_post=false, board_post=board_post %}{% include "partials/blog_rankboard.html" %}{% endwith %}
+        {% endfor %}
+        {% if board_posts %}{% set list_posts = list_posts|rejectattr("ranking")|list %}<h2 class="blog-list-heading">수상·선정 소식</h2>{% endif %}
+        {% elif topic == "trending" and list_posts %}
+        {# Issue corner: the newest issue reads like a headline, with its picture and one line of context first. #}
+        {% set lead = list_posts[0] %}
+        {% set lead_covers = lead.books|selectattr("cover")|list %}
+        <a class="blog-lead" href="/blog/{{ lead.slug }}">
+            <span class="blog-lead-media{% if not lead.photo %} is-covers{% endif %}">
+                {% if lead.photo %}
+                <img src="{{ lead.photo.file_small }}" srcset="{{ lead.photo.file_small }} 640w, {{ lead.photo.file }} 1280w" sizes="(min-width: 760px) 720px, 100vw" alt="" style="object-position: {{ lead.photo.focus }}" decoding="async">
+                {% elif lead.image %}
+                <img src="{{ lead.image }}?v=20260527c" alt="" decoding="async">
+                {% endif %}
+            </span>
+            <span class="blog-lead-copy">
+                <span class="blog-lead-kicker">{{ lead.context or lead.date_label }}</span>
+                <strong class="blog-lead-title">{{ lead.title }}</strong>
+                {% if lead.description %}<span class="blog-lead-desc">{{ lead.description }}</span>{% endif %}
+                <span class="blog-row-meta">{% if lead.context and lead.date_label %}<time datetime="{{ lead.date }}">{{ lead.date_label }}</time>{% endif %}<span>책 {{ lead.books|length }}권</span></span>
+                {% if lead.photo %}<span class="blog-photo-credit">사진 {{ lead.photo.credit }} · {{ lead.photo.source_name }} · {{ lead.photo.license }} · {{ lead.photo.changes }}</span>{% endif %}
+            </span>
+        </a>
+        {% set list_posts = list_posts[1:] %}
+        {% if list_posts %}<h2 class="blog-list-heading">지난 이슈</h2>{% endif %}
+        {% elif topic == "celebrity" and list_posts %}
+        {# People first: a thumbnail card per person, with the verified photo or the real covers of the books. #}
+        <ul class="blog-people" aria-label="추천한 사람별 글">
             {% for post in list_posts %}
             {% set covers = post.books|selectattr("cover")|list %}
             <li>
+                <a class="blog-person-card" href="/blog/{{ post.slug }}">
+                    <span class="blog-person-media{% if not post.photo %} is-covers{% endif %}" data-count="{{ [covers|length, 3]|min }}">
+                        {% if post.photo %}
+                        <img src="{{ post.photo.file_small }}" alt="" style="object-position: {{ post.photo.focus }}" loading="lazy" decoding="async">
+                        {% else %}
+                        {% for book in covers[:3] %}<img src="{{ book.cover }}" alt="" loading="lazy" decoding="async">{% endfor %}
+                        {% endif %}
+                    </span>
+                    <span class="blog-person-copy">
+                        <strong class="blog-person-name">{{ post.person or post.title }}</strong>
+                        {% if post.person %}<span class="blog-person-role">{{ post.person_role }}</span>{% endif %}
+                        {% if post.pick_source %}<span class="blog-person-source">{{ post.pick_source }}</span>{% endif %}
+                        <span class="blog-row-meta"><span>책 {{ post.books|length }}권</span>{% if post.date_label %}<time datetime="{{ post.date }}">{{ post.date_label }}</time>{% endif %}</span>
+                        {% if post.person %}<span class="sr-only">{{ post.title }}</span>{% endif %}
+                        {% if post.photo %}<span class="blog-photo-credit">사진 {{ post.photo.credit }} · {{ post.photo.source_name }} · {{ post.photo.license }} · {{ post.photo.changes }}</span>{% endif %}
+                    </span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% set list_posts = [] %}
+        {% endif %}
+        {% if list_posts %}
+        {% set group_months = not active_category_info and not blog_query %}
+        <ul class="blog-rows{% if topic == 'trending' %} is-news{% endif %}">
+            {% for post in list_posts %}
+            {% set covers = post.books|selectattr("cover")|list %}
+            {% set month = (post.date or "")[:7] %}
+            {% if group_months and month and (loop.first or month != (loop.previtem.date or "")[:7]) %}
+            <li class="blog-month" aria-hidden="true">{{ month[:4] }}년 {{ month[5:7]|int }}월</li>
+            {% endif %}
+            <li>
                 <a class="blog-row" href="/blog/{{ post.slug }}">
                     <span class="blog-row-copy">
+                        {% if post.ranking %}<span class="blog-row-kicker">{{ post.ranking.source_name }} {{ post.ranking.name }} 1~{{ post.ranking["items"]|length }}위</span>
+                        {% elif post.person %}<span class="blog-row-kicker">{{ post.person }} · {{ post.pick_source or post.person_role }}</span>
+                        {% elif post.context %}<span class="blog-row-kicker">{{ post.context }}</span>{% endif %}
                         <strong class="blog-row-title">{{ post.title }}</strong>
                         <span class="blog-row-meta">
                             {% if post.date_label %}<time datetime="{{ post.date }}">{{ post.date_label }}</time>{% endif %}
@@ -108,8 +174,8 @@
             </li>
             {% endfor %}
         </ul>
-        {% elif not blog_query and not show_latest %}
-        <p class="blog-empty">{% if active_category_info and active_category_info.slug == "recommendations" %}책 추천 글을 준비 중이에요.{% else %}이 주제의 글을 준비 중이에요.{% endif %}</p>
+        {% elif not blog_query and not show_latest and not (topic in ("celebrity", "trending") and posts) and not (topic == "awards" and posts) %}
+        <p class="blog-empty">이 주제의 글을 준비 중이에요.</p>
         {% endif %}
     </section>
 </div>
