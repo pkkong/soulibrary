@@ -17,7 +17,7 @@
                         </svg>
                     </span>
                     <label class="sr-only" for="query">검색어</label>
-                    <input type="search" id="query" class="search-top-input" placeholder="검색어를 입력하세요" autocomplete="off" enterkeyhint="search" />
+                    <input type="search" id="query" class="search-top-input" placeholder="책 제목이나 저자" autocomplete="off" enterkeyhint="search" />
                 </form>
                 <button type="button" class="app-icon-button filter-summary" id="filter-summary" onclick="openFilterSheet()" aria-label="필터" aria-haspopup="dialog" aria-controls="filter-sheet" aria-expanded="false">
                     <span class="filter-icon" aria-hidden="true">
@@ -47,15 +47,8 @@
 
         <div class="content">
             <div class="loader" id="loading-spinner"></div>
-            <div class="search-empty-state" id="search-empty-state" aria-live="polite">
-                <div class="search-empty-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="11" cy="11" r="7"></circle>
-                        <path d="M21 21l-4.3-4.3"></path>
-                    </svg>
-                </div>
-                <p>책 제목이나 저자를 검색하세요.</p>
-                <a class="search-empty-guide-link" href="/digital-library-search">전자도서관 검색이 처음이면</a>
+            <div class="search-empty-state" id="search-empty-state">
+                <a class="search-empty-guide-link" href="/digital-library-search">처음이라면 검색 방법 보기</a>
             </div>
             <div id="results" class="grid"></div>
             <button id="load-more" onclick="renderMore()">더 보기</button>
@@ -102,7 +95,7 @@
 <script src="{{ url_for('static', filename='js/library_status.js', v='20261208b') }}"></script>
 <script src="{{ url_for('static', filename='js/shelf_storage.js', v='20261208b') }}"></script>
 <script src="{{ url_for('static', filename='js/shelf_picker.js', v='20261208a') }}"></script>
-<script src="{{ url_for('static', filename='js/search.js', v='live20261208b') }}"></script>
+<script src="{{ url_for('static', filename='js/search.js', v='live20261212a') }}"></script>
 {% endblock %}
 
 {% block scripts %}

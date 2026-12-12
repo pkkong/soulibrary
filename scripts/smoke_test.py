@@ -766,6 +766,12 @@ def main():
         raise AssertionError("landing page title should lead with the service name, then the search keyword")
     if "서울 전자도서관 통합검색" not in landing_body:
         raise AssertionError("landing page should keep the original visible headline")
+    for marker in ('class="landing-brand">솔잎<', 'placeholder="책 제목이나 저자"', 'href="/digital-library-search">검색 방법<',
+                   'href="/books">인기 전자책<', 'href="/libraries">도서관 가입<'):
+        if marker not in landing_body:
+            raise AssertionError(f"landing page missing {marker}")
+    if "landing-search-brand" in landing_body or "landing-sub" in landing_body:
+        raise AssertionError("landing page should not repeat the intro copy or decorate the search field")
     if "Soulib - 전자도서관 검색" in landing_body:
         raise AssertionError("landing page should not replace the service name with SEO keywords")
     if "landing-seo-summary" in landing_body:
@@ -779,9 +785,11 @@ def main():
         raise AssertionError("search page did not render expected markup")
     if "<title>검색 - 서울시 전자도서 통합검색</title>" not in search_body:
         raise AssertionError("search page title should keep the service name")
-    if "책 제목이나 저자를 검색하세요." not in search_body:
-        raise AssertionError("search page should keep the concise empty state")
-    if "search.js?v=live20261208b" not in search_body:
+    if 'placeholder="책 제목이나 저자"' not in search_body or "처음이라면 검색 방법 보기" not in search_body:
+        raise AssertionError("search page should keep the concise placeholder and a single help link")
+    if "search-empty-icon" in search_body or "책 제목이나 저자를 검색하세요." in search_body:
+        raise AssertionError("search empty state should not repeat the placeholder instruction")
+    if "search.js?v=live20261212a" not in search_body:
         raise AssertionError("search page should use the current search asset")
 
     blog = assert_response(client, "/blog")
