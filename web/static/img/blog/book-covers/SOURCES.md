@@ -248,3 +248,8 @@ Local files in this directory are used to compose Soulib blog recommendation her
 | `summer-left-behind-seong-haena.jpg` | `https://image.yes24.com/goods/176969364/XL` |
 | `to-bokja-kim-keumhee.jpg` | `https://image.yes24.com/goods/93603732/XL` |
 | `kang-minho-lee-kiho.jpg` | `https://image.yes24.com/goods/61197460/XL` |
+| `earth-hero-legend-park-minkyu.jpg` | `https://image.yes24.com/goods/371866/XL` |
+| `jekyll-and-hyde-stevenson.jpg` | `https://image.yes24.com/goods/2961769/XL` |
+| `hitchhikers-guide-adams.jpg` | `https://image.yes24.com/goods/30120421/XL` |
+| `lord-of-the-rings-1-tolkien.jpg` | `https://image.yes24.com/goods/2598825/XL` |
+| `chronicles-of-narnia-lewis.jpg` | `https://image.yes24.com/goods/1942709/XL` |
