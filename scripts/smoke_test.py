@@ -184,7 +184,7 @@ def blog_primary_cards(html):
 
 
 def assert_blog_topic_formats(client, posts):
-    """Each topic leads with its own information: issue headline, people, real ranking boards."""
+    """Check the issue cards, portrait cards and awards cover strips."""
     trending = [post for post in posts if post.get("topic") == "trending"]
     body = assert_response(client, "/blog/category/trending").get_data(as_text=True)
     if trending:
@@ -230,39 +230,25 @@ def assert_blog_topic_formats(client, posts):
 
     celebrity = [post for post in posts if post.get("topic") == "celebrity"]
     body = assert_response(client, "/blog/category/celebrity").get_data(as_text=True)
-    if len(re.findall(r'<a class="blog-person-card(?: is-cover-only)?"', body)) != len(celebrity) or 'class="blog-row"' in body:
+    if len(re.findall(r'<a class="blog-person-card(?: has-portrait)?"', body)) != len(celebrity) or 'class="blog-row"' in body:
         raise AssertionError("celebrity should list every post as one person card, not as rows")
+    if any(token in body for token in ("blog-person-book", "blog-person-name", "blog-photo-credit", "blog-photo-source", "사진 출처")):
+        raise AssertionError("celebrity listing should not show book covers, separate names or photo credits")
     for post in celebrity:
-        card_class = "blog-person-card" if post.get("photo") else "blog-person-card is-cover-only"
+        photo = post.get("photo")
+        card_class = "blog-person-card has-portrait" if photo else "blog-person-card"
         card = body.split(f'<a class="{card_class}" href="/blog/{post["slug"]}"', 1)
         if len(card) != 2:
             raise AssertionError(f"celebrity card for {post['slug']} should be one link to its post")
         card_html = card[1].split("</a>", 1)[0]
-        if "<a " in card_html:
-            raise AssertionError(f"celebrity card for {post['slug']} should not nest links")
-        title = post.get("portrait_title") or post["title"]
-        if f'<strong class="blog-person-title">{escape(title)}</strong>' not in card_html:
-            raise AssertionError(f"celebrity card for {post['slug']} should show its short title")
-        photo = post.get("photo")
-        if photo and (f'src="{photo["file_thumb"]}"' not in card_html or 'class="blog-person-media is-photo"' not in card_html or 'class="blog-person-portrait"' not in card_html):
-            raise AssertionError(f"celebrity card for {post['slug']} should show its real photo")
-        book = post.get("portrait_book")
-        covered = [item for item in post.get("books") or [] if item.get("cover")]
-        if covered and (not book or book not in covered):
-            raise AssertionError(f"celebrity post {post['slug']} should pick one of its own covered books for the card")
-        if book and (card_html.count('class="blog-person-book"') != 1 or f'src="{book["cover"]}"' not in card_html):
-            raise AssertionError(f"celebrity card for {post['slug']} should show exactly one real book cover from the post")
-        if photo and book:
-            media_html = card_html.split('<span class="blog-person-media is-photo">', 1)[1].split("</span>", 1)[0]
-            if "blog-person-book" in media_html or card_html.index("blog-person-book") < card_html.index("blog-person-media"):
-                raise AssertionError(f"celebrity card for {post['slug']} should place the cover beside the photo, not over it")
-        if not photo and book and '<span class="blog-person-media is-cover">' not in card_html:
-            raise AssertionError(f"celebrity card for {post['slug']} without a photo should show its cover in the photo area")
-        if any(token in card_html for token in ("blog-person-name", "blog-photo-credit", "blog-photo-source", "<time", "사진 출처")) or re.search(r"책 \d+권", card_html):
-            raise AssertionError(f"celebrity card for {post['slug']} should hold only the photo, one cover and the title")
-    for photo_post in (post for post in celebrity if post.get("photo")):
-        if assert_response(client, photo_post["photo"]["file_thumb"]).status_code != 200:
-            raise AssertionError(f"{photo_post['slug']} card thumbnail should load")
+        if f'<strong class="blog-person-title">{escape(post["title"])}</strong>' not in card_html or "<time" in card_html:
+            raise AssertionError(f"celebrity card for {post['slug']} should show its exact article title without a date")
+        if image_sources(card_html) != ([photo["file_thumb"]] if photo else []):
+            raise AssertionError(f"celebrity card for {post['slug']} should show only its portrait, or text when there is no portrait")
+        if photo:
+            if 'class="blog-person-portrait"' not in card_html or f'object-position: {photo["focus"]}' not in card_html:
+                raise AssertionError(f"celebrity card for {post['slug']} should use the portrait's registered focus")
+            assert_response(client, photo["file_thumb"])
     css = (WEB_DIR / "static" / "css" / "search.css").read_text(encoding="utf-8")
     people_rules = re.findall(r"\.blog-people\s*\{([^}]*)\}", css)
     columns = [value.strip() for rule in people_rules for value in re.findall(r"grid-template-columns\s*:\s*([^;]+)", rule)]
@@ -275,23 +261,36 @@ def assert_blog_topic_formats(client, posts):
 
     body = assert_response(client, "/blog/category/awards").get_data(as_text=True)
     awards = [post for post in posts if post.get("topic") == "awards"]
-    if any(token in body for token in ("blog-rankboard", "blog-rank-num", "blog-rank-list", "blog-list-heading")):
-        raise AssertionError("awards list should not show ranking boards; rankings live inside their posts")
+    if any(token in body for token in ("blog-award-subtitle", "blog-rankboard", "blog-rank-num", "blog-rank-list", "blog-list-heading")):
+        raise AssertionError("awards list should skip subtitles and ranking boards")
     if re.findall(r'<a class="blog-award-card" href="/blog/([^"]+)"', body) != [post["slug"] for post in awards]:
         raise AssertionError("awards should list every awards post (rankings included) once, newest first")
     for post in awards:
-        item = body.split(f'<a class="blog-award-card" href="/blog/{post["slug"]}"', 1)[1].split("</a>", 1)[0]
-        if f'<strong class="blog-award-title">{escape(post["title"])}</strong>' not in item:
-            raise AssertionError(f"awards item for {post['slug']} should show its title")
-        if post.get("description") and f'<span class="blog-award-subtitle">{escape(post["description"])}</span>' not in item:
-            raise AssertionError(f"awards item for {post['slug']} should show its short subtitle")
-        if post.get("date") and f'<time datetime="{post["date"]}">' not in item:
-            raise AssertionError(f"awards item for {post['slug']} should show its date")
-        covers = [book["cover"] for book in post.get("books") or [] if book.get("cover")][:3]
-        if covers and (image_sources(item) != covers or 'class="blog-award-covers"' not in item):
-            raise AssertionError(f"awards item for {post['slug']} should show one row of its own real covers")
-        if item.index("blog-award-title") > item.find("<time") > -1:
-            raise AssertionError(f"awards item for {post['slug']} should read title, subtitle, date, covers")
+        slug = post["slug"]
+        title_id = f"award-{slug}"
+        heading = f'<h2 class="blog-award-title" id="{title_id}"><a class="blog-award-card" href="/blog/{slug}">{escape(post["title"])}</a></h2>'
+        if heading not in body:
+            raise AssertionError(f"awards item for {slug} should link to its post from the exact article title")
+        item = body.split(heading, 1)[1].split('class="blog-award-title"', 1)[0].lstrip()
+        if post.get("date_label") and not item.startswith(f'<time datetime="{post["date"]}">{escape(post["date_label"])}</time>'):
+            raise AssertionError(f"awards item for {slug} should show the exact date immediately after the title")
+        books = post.get("books") or []
+        region = f'<div class="blog-award-strip" role="region" aria-labelledby="{title_id}" tabindex="0">'
+        if not books:
+            if region in item:
+                raise AssertionError(f"awards item for {slug} should omit an empty book strip")
+            continue
+        if region not in item:
+            raise AssertionError(f"awards item for {slug} should put its tiles in a named keyboard-focusable region")
+        strip = item.split(region, 1)[1].split("</div>", 1)[0]
+        tiles = re.findall(r'<li class="blog-award-book">(.*?)</li>', strip, re.S)
+        if len(tiles) != len(books) or re.search(r"<a\b|tabindex", strip):
+            raise AssertionError(f"awards item for {slug} should show every book and use one tab stop for the strip")
+        for book, tile in zip(books, tiles):
+            title = f'<strong class="blog-award-book-title">{escape(book["title"])}</strong>'
+            author = f'<span class="blog-award-book-author">{escape(book["author"])}</span>'
+            if title not in tile or author not in tile or image_sources(tile) != ([book["cover"]] if book.get("cover") else []):
+                raise AssertionError(f"awards item for {slug} should preserve the cover, exact title and author for {book['title']}")
     with open(ROOT_DIR / "content" / "blog" / "_rankings.json", encoding="utf-8") as f:
         registered = json.load(f).get("rankings") or {}
     for post in (post for post in awards if post.get("ranking")):
@@ -330,7 +329,7 @@ def assert_blog_topic_formats(client, posts):
         raise AssertionError("blog search results should keep the plain list")
     all_body = assert_response(client, "/blog").get_data(as_text=True)
     if 'class="blog-month"' not in all_body or 'class="blog-rankboard"' in all_body:
-        raise AssertionError("the all-posts list should group rows by month and keep boards on the awards page")
+        raise AssertionError("the all-posts list should group rows by month and keep boards inside their posts")
 
 
 def assert_blog_featured_photos(client, posts):

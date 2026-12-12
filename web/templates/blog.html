@@ -79,18 +79,24 @@
         {% if topic == "awards" and list_posts %}
         <ul class="blog-awards" aria-label="수상작·베스트셀러 글">
             {% for post in list_posts %}
-            {% set covers = post.books|selectattr("cover")|list %}
             <li>
-                <a class="blog-award-card" href="/blog/{{ post.slug }}">
-                    <strong class="blog-award-title">{{ post.title }}</strong>
-                    {% if post.description %}<span class="blog-award-subtitle">{{ post.description }}</span>{% endif %}
-                    {% if post.date_label %}<time datetime="{{ post.date }}">{{ post.date_label }}</time>{% endif %}
-                    {% if covers %}
-                    <span class="blog-award-covers">
-                        {% for book in covers[:3] %}<img src="{{ book.cover }}" alt="" width="96" height="144" loading="lazy" decoding="async">{% endfor %}
-                    </span>
-                    {% endif %}
-                </a>
+                <h2 class="blog-award-title" id="award-{{ post.slug }}"><a class="blog-award-card" href="/blog/{{ post.slug }}">{{ post.title }}</a></h2>
+                {% if post.date_label %}<time datetime="{{ post.date }}">{{ post.date_label }}</time>{% endif %}
+                {% if post.books %}
+                <div class="blog-award-strip" role="region" aria-labelledby="award-{{ post.slug }}" tabindex="0">
+                    <ul class="blog-award-covers" role="list">
+                        {% for book in post.books %}
+                        <li class="blog-award-book">
+                            <span class="blog-award-cover">
+                                {% if book.cover %}<img src="{{ book.cover }}" alt="" width="112" height="168" loading="lazy" decoding="async">{% endif %}
+                            </span>
+                            <strong class="blog-award-book-title">{{ book.title }}</strong>
+                            <span class="blog-award-book-author">{{ book.author }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
             </li>
             {% endfor %}
         </ul>
@@ -130,19 +136,11 @@
         <ul class="blog-people" aria-label="인물별 글">
             {% for post in list_posts %}
             <li>
-                {# Photo and cover side by side (never overlapping), title below; without a photo the cover fills the photo area. #}
-                <a class="blog-person-card{% if not post.photo %} is-cover-only{% endif %}" href="/blog/{{ post.slug }}" data-slug="{{ post.slug }}">
+                <a class="blog-person-card{% if post.photo %} has-portrait{% endif %}" href="/blog/{{ post.slug }}" data-slug="{{ post.slug }}">
                     {% if post.photo %}
-                    <span class="blog-person-media is-photo">
-                        <img class="blog-person-portrait" src="{{ post.photo.file_thumb }}" alt="" width="640" height="800" style="object-position: {{ post.photo.focus }}"{% if loop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
-                    </span>
-                    {% if post.portrait_book %}<img class="blog-person-book" src="{{ post.portrait_book.cover }}" alt="" width="96" height="144" loading="lazy" decoding="async">{% endif %}
-                    {% elif post.portrait_book %}
-                    <span class="blog-person-media is-cover">
-                        <img class="blog-person-book" src="{{ post.portrait_book.cover }}" alt="" width="96" height="144" loading="lazy" decoding="async">
-                    </span>
+                    <img class="blog-person-portrait" src="{{ post.photo.file_thumb }}" alt="" width="640" height="800" style="object-position: {{ post.photo.focus }}"{% if loop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
                     {% endif %}
-                    <strong class="blog-person-title">{{ post.portrait_title or post.title }}</strong>
+                    <strong class="blog-person-title">{{ post.title }}</strong>
                 </a>
             </li>
             {% endfor %}
