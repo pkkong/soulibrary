@@ -109,7 +109,7 @@ class BlogPrimaryListParser(HTMLParser):
         if not self._in_primary:
             return
 
-        starts_card = tag == "a" and ("blog-row" in classes or "blog-card" in classes or "blog-latest" in classes)
+        starts_card = tag == "a" and ("blog-row" in classes or "blog-card" in classes or "blog-feature-card" in classes)
         if starts_card:
             self._in_card = True
             self._card_depth = 1
@@ -815,11 +815,15 @@ def main():
     # Topics are one row of full names; the front page highlights only the newest post, once.
     if ">수상작·베스트셀러</a>" not in blog_body or "blog-topic-tail" in blog_body:
         raise AssertionError("blog topic tabs should show full topic names in one row")
-    if blog_body.count('class="blog-latest"') != 1 or "최신 글" not in blog_body:
-        raise AssertionError("blog front page should highlight exactly one latest post")
-    latest_href = f'href="/blog/{posts[0]["slug"]}"'
-    if blog_body.split("blog-primary-list", 1)[1].count(latest_href) != 1:
-        raise AssertionError("blog front page should not list the highlighted latest post twice")
+    feature_count = min(3, len(posts))
+    if blog_body.count('class="blog-feature-card"') != feature_count or "최신 글" not in blog_body:
+        raise AssertionError(f"blog front page should show the newest {feature_count} posts as editorial cards")
+    if ('class="blog-feature-controls"' in blog_body) != (feature_count > 1) or (feature_count > 1 and 'aria-label="다음 카드"' not in blog_body):
+        raise AssertionError("blog editorial cards should have named previous/next controls only when there is more than one card")
+    primary_html = blog_body.split("blog-primary-list", 1)[1]
+    for post in posts[: feature_count + 1]:
+        if primary_html.count(f'href="/blog/{post["slug"]}"') != 1:
+            raise AssertionError(f"blog front page should link {post['slug']} exactly once")
     for removed in ('blog-topic-panel', "blog-category-section", "blog-starter", "is-feature", "data-tint-src", "blog_tint.js", "blog-filter-head"):
         if removed in blog_body:
             raise AssertionError(f"blog list should not render duplicate or decorative block {removed}")
@@ -857,7 +861,7 @@ def main():
             raise AssertionError(f"{topic_path} should list exactly its own posts in date order")
         if 'class="blog-row-meta"' in topic_body and f"<span>{category['title']}</span>" in topic_body.split("blog-primary-list", 1)[1]:
             raise AssertionError(f"{topic_path} should not repeat its own topic label on every row")
-        if "blog-latest" in topic_body:
+        if 'class="blog-feature' in topic_body:
             raise AssertionError(f"{topic_path} should not highlight a latest post")
         if f'<title>{category["meta_title"]} - Soulib 블로그</title>' not in topic_body:
             raise AssertionError(f"{topic_path} lost its search title")
@@ -897,7 +901,7 @@ def main():
         raise AssertionError("blog search should show its result count once near the search field")
     if '<details class="blog-nav-disclosure blog-search-panel" open>' not in searched_blog_body or 'value="서울온"' not in searched_blog_body or "autofocus" in searched_blog_body:
         raise AssertionError("blog search results should show the query without forcing focus")
-    if "blog-latest" in searched_blog_body:
+    if 'class="blog-feature' in searched_blog_body:
         raise AssertionError("blog search results should not highlight a latest post")
     if 'aria-current="page"' in searched_blog_body.split("blog-primary-list", 1)[0]:
         raise AssertionError("blog search results should not mark a topic as the current page")
