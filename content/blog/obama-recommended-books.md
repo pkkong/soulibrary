@@ -4,6 +4,8 @@ description: 퇴임 직전 인터뷰에서 꺼낸 SF부터 해마다 공개한 �
 category: 책 추천
 category_slug: recommendations
 topic: celebrity
+portrait_title: 오바마가 퇴임 전 꺼낸 『삼체』
+portrait_book: 삼체 1부
 date: 2026-12-09
 image: /static/img/blog/recommendations/obama-recommended-books/hero-cover-set.png
 image_alt: 삼체 1부, 노멀 피플, 여자 없는 남자들, 숨, 랩걸, H마트에서 울다 책 표지 세트

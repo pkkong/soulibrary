@@ -24,7 +24,13 @@
         {% if post.photo %}
         <figure class="blog-post-photo{% if post.photo.is_portrait %} is-portrait{% endif %}" id="photo-credit">
             <img src="{{ post.photo.file }}" srcset="{{ post.photo.file_small }} 640w, {{ post.photo.file }} {{ post.photo.width }}w" sizes="{% if post.photo.is_portrait %}(min-width: 760px) 360px, 80vw{% else %}(min-width: 760px) 720px, 100vw{% endif %}" alt="{{ post.photo.alt }}" width="{{ post.photo.width }}" height="{{ post.photo.height }}" style="object-position: {{ post.photo.focus }}" loading="eager" decoding="async">
-            <figcaption>사진 {{ post.photo.credit }} · <a href="{{ post.photo.source_url }}" rel="noopener">{{ post.photo.source_name }} 원본</a> · <a href="{{ post.photo.license_url }}" rel="license noopener">{{ post.photo.license }}</a> · {{ post.photo.changes }}</figcaption>
+            <figcaption>
+                <a href="{{ post.photo.source_url }}" rel="noopener">사진 {{ post.photo.credit }}</a>
+                <details class="blog-photo-terms">
+                    <summary>이용 조건</summary>
+                    <div><a href="{{ post.photo.license_url }}" rel="license noopener">{{ post.photo.license }}</a> · {{ post.photo.changes }}</div>
+                </details>
+            </figcaption>
         </figure>
         {% endif %}
         {% set covers = post.books|selectattr("cover")|list %}

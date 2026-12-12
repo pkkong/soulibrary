@@ -927,6 +927,16 @@ def _load_post(path):
     topic_title = next((item["title"] for item in BLOG_TOPICS if item["slug"] == topic), category_title)
     image = _safe_image(meta.get("image"))
     body_books = _post_books(body)
+    portrait_book = None
+    portrait_title = ""
+    if topic == "celebrity":
+        covered_books = [book for book in body_books if book["cover"]]
+        selected_title = _clean(meta.get("portrait_book"))
+        portrait_book = next((book for book in covered_books if book["title"] == selected_title), None)
+        if portrait_book:
+            portrait_title = _clean(meta.get("portrait_title"))
+        elif covered_books:
+            portrait_book = covered_books[0]
     return {
         "slug": slug,
         "title": title,
@@ -942,6 +952,8 @@ def _load_post(path):
         "date_label": _display_date(meta.get("date")),
         "html": _render_body(body),
         "books": body_books,
+        "portrait_book": portrait_book,
+        "portrait_title": portrait_title,
         "ranking": _post_ranking(meta, body_books, slug),
         **{field: _clean(meta.get(field))[:60] for field in BLOG_FORMAT_FIELDS},
         "reading_minutes": _reading_minutes(body),
