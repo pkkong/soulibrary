@@ -5,129 +5,54 @@
 
 {% block content %}
 <div class="app-shell blog-shell blog-home">
-    {% include "partials/blog_nav.html" %}
-    <h1 class="sr-only">블로그</h1>
+    {% with blog_list_page=true %}{% include "partials/blog_nav.html" %}{% endwith %}
+    <h1 class="sr-only">{% if blog_query %}블로그 검색 결과{% elif active_category_info %}{{ active_category_info.title }}{% else %}블로그{% endif %}</h1>
 
-    <nav class="blog-tabs" aria-label="블로그 주제">
-        <a href="/blog" class="{% if not active_category_info and not blog_query %}is-active{% endif %}">전체</a>
+    {% if blog_query %}
+    <p class="blog-search-status" role="status">
+        {% if posts %}<q>{{ blog_query }}</q> 검색 결과 {{ posts|length }}편{% else %}<q>{{ blog_query }}</q>에 맞는 글이 없어요. 더 짧은 단어로 다시 검색해 보세요.{% endif %}
+    </p>
+    {% endif %}
+
+    <nav class="blog-topics" aria-label="블로그 주제">
+        <a href="/blog"{% if not active_category_info and not blog_query %} class="is-active" aria-current="page"{% endif %}>전체</a>
         {% for category in categories %}
-        <a href="/blog/category/{{ category.slug }}" class="{% if active_category_info and active_category_info.slug == category.slug %}is-active{% endif %}">{{ category.title }}</a>
+        {% set current = active_category_info and active_category_info.slug == category.slug %}
+        <a href="/blog/category/{{ category.slug }}"{% if current %} class="is-active" aria-current="page"{% endif %}{% if category.title == "수상작·베스트셀러" %} aria-label="{{ category.title }}"{% endif %}>{% if category.title == "수상작·베스트셀러" %}수상작·베스트<span class="blog-topic-tail">셀러</span>{% else %}{{ category.title }}{% endif %}</a>
         {% endfor %}
     </nav>
 
-
-    {% if active_category_info or blog_query %}
-    <header class="app-section blog-filter-head" aria-labelledby="blog-filter-title">
-        <div>
-            <p class="blog-kicker">{% if blog_query %}검색{% else %}주제{% endif %}</p>
-            <h2 id="blog-filter-title">
-                {% if blog_query %}"{{ blog_query }}" 검색 결과{% else %}{{ active_category_info.title }}{% endif %}
-            </h2>
-            {% if active_category_info %}
-            <p>{{ active_category_info.count }}편</p>
-            {% endif %}
-        </div>
-        <a href="/blog">전체 글</a>
-    </header>
-    {% endif %}
-
-    <section class="blog-more blog-primary-list" aria-labelledby="blog-more-title">
-        <div class="app-section-head blog-section-head{% if not active_category_info and not blog_query %} sr-only{% endif %}">
-            {% if active_category_info or blog_query %}
-            <h2 id="blog-more-title">
-                {% if blog_query %}검색 결과{% else %}{{ active_category_title }} 글{% endif %}
-            </h2>
-            {% else %}
-            <h2 id="blog-more-title">최근 글</h2>
-            {% endif %}
-        </div>
-
-        <div class="blog-list blog-grid" aria-label="블로그 글 목록">
+    <section class="blog-primary-list" aria-label="{% if blog_query %}검색 결과{% elif active_category_info %}{{ active_category_info.title }} 글{% else %}최근 글{% endif %}">
+        {% if posts %}
+        <ul class="blog-rows">
             {% for post in posts %}
-            {% set featured = loop.first and not active_category_info and not blog_query %}
             {% set covers = post.books|selectattr("cover")|list %}
-            {% set use_covers = covers|length >= 2 %}
-            <a class="blog-card{% if featured %} is-feature{% endif %}{% if use_covers %} has-covers{% elif post.image %} has-thumb{% endif %}{% if post.category_slug != 'recommendations' %} is-guide{% endif %}" href="/blog/{{ post.slug }}"{% if featured %} data-tint-target{% endif %}>
-                {% if use_covers %}
-                <span class="blog-card-thumb blog-cover-stack" data-count="{{ [covers|length, 5 if featured else 3]|min }}">
-                    {% for book in covers[:(5 if featured else 3)] %}
-                    <img src="{{ book.cover }}" alt="" loading="{% if loop.index0 < 3 and featured %}eager{% else %}lazy{% endif %}"{% if featured and loop.first %} data-tint-src{% endif %}>
-                    {% endfor %}
-                </span>
-                {% elif post.image %}
-                <span class="blog-card-thumb">
-                    <img src="{{ post.image }}{% if not post.image_is_external %}?v=20260527c{% endif %}" alt="" loading="lazy">
-                </span>
-                {% endif %}
-                <span class="blog-card-copy">
-                    <span class="blog-card-meta">
-                        <span class="blog-card-category">{{ post.category }}</span>
-                        {% if post.date_label %}<time datetime="{{ post.date }}">{{ post.date_label }}</time>{% endif %}
-                        {% if post.books %}<span>책 {{ post.books|length }}권</span>{% endif %}
+            <li>
+                <a class="blog-row" href="/blog/{{ post.slug }}">
+                    <span class="blog-row-copy">
+                        <strong class="blog-row-title">{{ post.title }}</strong>
+                        <span class="blog-row-meta">
+                            {% if post.date_label %}<time datetime="{{ post.date }}">{{ post.date_label }}</time>{% endif %}
+                            {% if not active_category_info %}<span>{{ post.category }}</span>{% endif %}
+                        </span>
+                        {% if post.description %}<span class="blog-row-desc">{{ post.description }}</span>{% endif %}
                     </span>
-                    <strong>{{ post.title }}</strong>
-                    {% if post.description %}<small>{{ post.description }}</small>{% endif %}
-                </span>
-            </a>
-            {% else %}
-            <div class="blog-empty">
-                {% if active_category_info and active_category_info.slug == "recommendations" %}
-                책 추천 글을 준비 중입니다.
-                {% elif blog_query %}
-                아직 맞는 글이 없습니다. 더 짧은 단어로 다시 검색해보세요.
-                {% else %}
-                조건에 맞는 글이 없습니다.
-                {% endif %}
-            </div>
+                    {% if covers %}
+                    <span class="blog-row-media is-covers" data-count="{{ [covers|length, 2]|min }}">
+                        {% for book in covers[:2] %}<img src="{{ book.cover }}" alt="" loading="lazy" decoding="async">{% endfor %}
+                    </span>
+                    {% elif post.image %}
+                    <span class="blog-row-media is-shot">
+                        <img src="{{ post.image }}{% if not post.image_is_external %}?v=20260527c{% endif %}" alt="" loading="lazy" decoding="async">
+                    </span>
+                    {% endif %}
+                </a>
+            </li>
             {% endfor %}
-        </div>
-    </section>
-
-    {% if starter_posts and not active_category_info and not blog_query %}
-    <section class="blog-starter" aria-labelledby="blog-starter-title">
-        <div class="app-section-head blog-section-head">
-            <h2 id="blog-starter-title">처음 읽을 글</h2>
-        </div>
-        <div class="blog-starter-list">
-            {% for item in starter_posts %}
-            <a class="blog-starter-item" href="/blog/{{ item.slug }}">
-                {% if item.image %}
-                <span class="blog-starter-thumb">
-                    <img src="{{ item.image }}{% if not item.image_is_external %}?v=20260527c{% endif %}" alt="" loading="lazy">
-                </span>
-                {% else %}
-                <span class="blog-starter-number">{{ loop.index }}</span>
-                {% endif %}
-                <div>
-                    <span class="blog-starter-order">{{ loop.index }}</span>
-                    <strong>{{ item.title }}</strong>
-                    {% if item.description %}<small>{{ item.description }}</small>{% endif %}
-                </div>
-            </a>
-            {% endfor %}
-        </div>
-    </section>
-    {% endif %}
-
-    <section class="blog-category-section" aria-labelledby="blog-category-title">
-        <div class="app-section-head blog-section-head">
-            <h2 id="blog-category-title">{% if active_category_info or blog_query %}다른 주제 보기{% else %}주제별 보기{% endif %}</h2>
-        </div>
-        <div class="blog-category-grid">
-            {% for category in categories %}
-            <a class="blog-category-card{% if category.count == 0 %} is-empty{% endif %}" id="category-{{ category.slug }}" href="/blog/category/{{ category.slug }}">
-                <div>
-                    <strong>{{ category.title }}</strong>
-                    <small>{{ category.description }}</small>
-                </div>
-                <span>{% if category.count %}{{ category.count }}편{% else %}준비 중{% endif %}</span>
-            </a>
-            {% endfor %}
-        </div>
+        </ul>
+        {% elif not blog_query %}
+        <p class="blog-empty">{% if active_category_info and active_category_info.slug == "recommendations" %}책 추천 글을 준비 중이에요.{% else %}이 주제의 글을 준비 중이에요.{% endif %}</p>
+        {% endif %}
     </section>
 </div>
-{% endblock %}
-
-{% block scripts %}
-<script src="{{ url_for('static', filename='js/blog_tint.js', v='20261203a') }}"></script>
 {% endblock %}

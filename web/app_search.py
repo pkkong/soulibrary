@@ -1117,16 +1117,6 @@ def blog_page(path_topic=""):
         if legacy_category in {item["slug"] for item in get_blog_categories([])}:
             return redirect(f"/blog/category/{legacy_category}", code=301)
     all_posts = get_blog_posts()
-    guide_post = get_blog_post("soulib-guide")
-    starter_posts = [
-        post
-        for post in [
-            get_blog_post("seoul-on-library-guide"),
-            get_blog_post("soulib-guide"),
-            get_blog_post("ebook-library-status-guide"),
-        ]
-        if post
-    ]
     categories = get_blog_categories(all_posts)
     category_slugs = {category["slug"] for category in categories}
     active_category = path_topic
@@ -1134,7 +1124,6 @@ def blog_page(path_topic=""):
     if active_category not in category_slugs:
         active_category = ""
     active_category_info = next((category for category in categories if category["slug"] == active_category), None)
-    active_category_title = active_category_info["title"] if active_category_info else ""
     blog_query = " ".join((request.args.get("blog_q") or "").split())[:80]
     query_norm = blog_query.casefold()
     posts = []
@@ -1156,15 +1145,10 @@ def blog_page(path_topic=""):
         posts.append(post)
     return render_template(
         "blog.html",
-        guide_post=guide_post,
-        starter_posts=starter_posts,
         posts=posts,
         categories=categories,
         blog_query=blog_query,
-        active_blog_category=active_category,
-        active_category_title=active_category_title,
         active_category_info=active_category_info,
-        all_posts_count=len(all_posts),
         show_topbar=False,
         topbar_desc="",
         active_tab="blog",

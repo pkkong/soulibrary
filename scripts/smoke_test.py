@@ -42,7 +42,7 @@ from live_search.connectors.bookers import BookersConnector  # noqa: E402
 from live_search.models import LiveSearchResult  # noqa: E402
 from live_search.normalizer import merge_live_results, normalize_author, normalize_title_for_group  # noqa: E402
 from live_search.service import _result_matches_query  # noqa: E402
-from blog_posts import get_blog_posts  # noqa: E402
+from blog_posts import get_blog_categories, get_blog_posts  # noqa: E402
 
 
 def assert_response(client, path, expected_status=200):
@@ -109,7 +109,7 @@ class BlogPrimaryListParser(HTMLParser):
         if not self._in_primary:
             return
 
-        starts_card = tag == "a" and "blog-card" in classes
+        starts_card = tag == "a" and ("blog-row" in classes or "blog-card" in classes)
         if starts_card:
             self._in_card = True
             self._card_depth = 1
@@ -156,6 +156,22 @@ def image_sources(html):
     parser = ImgSrcParser()
     parser.feed(html)
     return parser.srcs
+
+
+def assert_blog_topic_links(body, path, categories):
+    """List pages show every topic once, up top, with the current one marked."""
+    topics = re.search(r'<nav class="blog-topics"[^>]*>(.*?)</nav>', body, re.S)
+    if not topics:
+        raise AssertionError(f"{path} should render topic links")
+    hrefs = re.findall(r'href="([^"]+)"', topics.group(1))
+    expected = ["/blog"] + [f"/blog/category/{category['slug']}" for category in categories]
+    if hrefs != expected:
+        raise AssertionError(f"{path} topic links should be {expected}, got {hrefs}")
+    current = re.findall(r'href="([^"]+)" class="is-active" aria-current="page"', topics.group(1))
+    if current != [path]:
+        raise AssertionError(f"{path} should mark only itself as the current topic, got {current}")
+    if body.count('class="blog-topics"') != 1:
+        raise AssertionError(f"{path} should show topic links in one place")
 
 
 def blog_primary_cards(html):
@@ -789,21 +805,20 @@ def main():
     posts = get_blog_posts()
     if not posts:
         raise AssertionError("blog smoke test requires at least one published post")
-    if "blog-home" not in blog_body or "주제별 보기" not in blog_body or "책 추천" not in blog_body:
-        raise AssertionError("blog page did not render expected markup")
-    if "blog-local-nav" not in blog_body or "blog-local-search" not in blog_body or "blog-menu-dropdown" not in blog_body:
-        raise AssertionError("blog page did not render local navigation and search")
-    if "최근 글" not in blog_body or "blog-primary-list" not in blog_body or "blog-card-thumb" not in blog_body:
+    if "blog-home" not in blog_body or "blog-local-nav" not in blog_body or '<details class="blog-nav-disclosure blog-search-panel">' not in blog_body:
+        raise AssertionError("blog page did not render the blog header and search")
+    if 'name="blog_q"' not in blog_body or 'action="/blog"' not in blog_body:
+        raise AssertionError("blog search should keep GET /blog?blog_q=")
+    blog_categories = get_blog_categories(posts)
+    assert_blog_topic_links(blog_body, "/blog", blog_categories)
+    # Topics appear once on list pages: no hamburger menu, no bottom topic cards, no starter block or dark feature.
+    if 'aria-label="수상작·베스트셀러">수상작·베스트<span class="blog-topic-tail">셀러</span>' not in blog_body:
+        raise AssertionError("shortened awards topic should keep 수상작·베스트셀러 as its accessible name")
+    for removed in ('blog-topic-panel', "blog-category-section", "blog-starter", "is-feature", "data-tint-src", "blog_tint.js", "blog-filter-head"):
+        if removed in blog_body:
+            raise AssertionError(f"blog list should not render duplicate or decorative block {removed}")
+    if "blog-primary-list" not in blog_body:
         raise AssertionError("blog page did not render the latest-post-first article list")
-    if "blog-home-hero" in blog_body or "blog-visual-strip" in blog_body or "이 순서로 시작하세요" in blog_body:
-        raise AssertionError("blog page should not render the old hero, visual strip, or starter-first copy")
-    primary_list_index = blog_body.find("blog-primary-list")
-    starter_index = blog_body.find("blog-starter")
-    category_index = blog_body.find("blog-category-section")
-    if primary_list_index < 0 or (starter_index >= 0 and primary_list_index > starter_index):
-        raise AssertionError("blog article list should render before starter links")
-    if primary_list_index < 0 or (category_index >= 0 and primary_list_index > category_index):
-        raise AssertionError("blog article list should render before topic cards")
     rendered_blog_cards = blog_primary_cards(blog_body)
     if not rendered_blog_cards:
         raise AssertionError("blog page did not render blog post cards")
@@ -824,13 +839,20 @@ def main():
     assert_blog_images_load(client)
     guide_blog = assert_response(client, "/blog/category/guide")
     guide_blog_body = guide_blog.get_data(as_text=True)
-    if (
-        "blog-filter-head" not in guide_blog_body
-        or "blog-primary-list" not in guide_blog_body
-        or "서울 전자도서관을 처음 이용할 때 준비할 것" not in guide_blog_body
-        or "이용 안내" not in guide_blog_body
-    ):
+    if "blog-primary-list" not in guide_blog_body or "서울 전자도서관을 처음 이용할 때 준비할 것" not in guide_blog_body:
         raise AssertionError("blog category filter did not render guide posts")
+    for category in blog_categories:
+        topic_path = f"/blog/category/{category['slug']}"
+        topic_body = assert_response(client, topic_path).get_data(as_text=True)
+        assert_blog_topic_links(topic_body, topic_path, blog_categories)
+        topic_cards = blog_primary_cards(topic_body)
+        expected_topic = [f"/blog/{post['slug']}" for post in posts if post.get("topic") == category["slug"]]
+        if [card["href"] for card in topic_cards] != expected_topic:
+            raise AssertionError(f"{topic_path} should list exactly its own posts in date order")
+        if 'class="blog-row-meta"' in topic_body and f"<span>{category['title']}</span>" in topic_body.split("blog-primary-list", 1)[1]:
+            raise AssertionError(f"{topic_path} should not repeat its own topic label on every row")
+        if f'<title>{category["meta_title"]} - Soulib 블로그</title>' not in topic_body:
+            raise AssertionError(f"{topic_path} lost its search title")
     for legacy_path, target in (("/blog?category=library", "/blog/category/guide"), ("/blog?category=guide", "/blog/category/guide"), ("/blog?category=themes", "/blog/category/themes")):
         legacy = client.get(legacy_path)
         if legacy.status_code != 301 or not legacy.headers.get("Location", "").endswith(target):
@@ -860,13 +882,23 @@ def main():
             raise AssertionError(f"book post {post['slug']} has no reader-facing topic")
     searched_blog = assert_response(client, f"/blog?blog_q={quote('서울온')}")
     searched_blog_body = searched_blog.get_data(as_text=True)
-    if (
-        "blog-filter-head" not in searched_blog_body
-        or "blog-primary-list" not in searched_blog_body
-        or "검색 결과" not in searched_blog_body
-        or "서울 전자도서관을 처음 이용할 때 준비할 것" not in searched_blog_body
-    ):
+    if "blog-primary-list" not in searched_blog_body or "서울 전자도서관을 처음 이용할 때 준비할 것" not in searched_blog_body:
         raise AssertionError("blog search did not render matching posts")
+    searched_cards = blog_primary_cards(searched_blog_body)
+    if searched_blog_body.count('class="blog-search-status"') != 1 or f"검색 결과 {len(searched_cards)}편" not in searched_blog_body:
+        raise AssertionError("blog search should show its result count once near the search field")
+    if '<details class="blog-nav-disclosure blog-search-panel" open>' not in searched_blog_body or 'value="서울온"' not in searched_blog_body or "autofocus" in searched_blog_body:
+        raise AssertionError("blog search results should show the query without forcing focus")
+    if 'aria-current="page"' in searched_blog_body.split("blog-primary-list", 1)[0]:
+        raise AssertionError("blog search results should not mark a topic as the current page")
+    empty_search = assert_response(client, f"/blog?blog_q={quote('없는검색어' * 20)}").get_data(as_text=True)
+    if empty_search.count('class="blog-search-status"') != 1 or "에 맞는 글이 없어요" not in empty_search or blog_primary_cards(empty_search):
+        raise AssertionError("blog search with no match should say so once and list nothing")
+    if 'value="' + ("없는검색어" * 20)[:80] + '"' not in empty_search:
+        raise AssertionError("blog search should keep the (trimmed) query in the field")
+    blank_search = assert_response(client, "/blog?blog_q=+").get_data(as_text=True)
+    if "blog-search-status" in blank_search or len(blog_primary_cards(blank_search)) != len(posts):
+        raise AssertionError("blank blog search should show the full list without a status line")
     if "/static/img/blog/seoul-on/seoul-on-google-play.png" not in searched_blog_body:
         raise AssertionError("SeoulOn search result did not render SeoulOn-specific visual")
     ebook_search_blog = assert_response(client, "/blog/ebook-search-guide")
@@ -879,6 +911,11 @@ def main():
         raise AssertionError("ebook search guide did not render search screenshot")
     sf_rec_blog = assert_response(client, "/blog/sf-ebook-starter-recommendations")
     sf_rec_body = sf_rec_blog.get_data(as_text=True)
+    post_nav = sf_rec_body.split('class="blog-post-head', 1)[0]
+    if "blog-topic-panel" not in post_nav or "blog-search-panel" not in post_nav or "<summary" not in post_nav:
+        raise AssertionError("blog post header should keep the search and topic buttons")
+    if 'aria-current="page"' in post_nav or "is-active" in post_nav or 'class="blog-topics"' in post_nav:
+        raise AssertionError("blog post header should not mark 전체 or a topic as the current page")
     if "blog-search-card" not in sf_rec_body:
         raise AssertionError("SF recommendation post did not render Soulib search cards")
     if "blog-search-card-kicker" in sf_rec_body or ">Soulib 검색<" in sf_rec_body:
