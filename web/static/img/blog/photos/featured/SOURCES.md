@@ -1,10 +1,14 @@
 # Featured photo sources
 
-Derivatives (resized, cropped) of the originals below. Each file here stays under the same licence as its original (CC BY-SA 4.0).
-They illustrate an independent editorial post; the people shown, their agencies and distributors do not endorse Soulib.
-Full metadata: `photos.json` in this folder.
+Derivatives (resized, cropped) of the originals below. Each row lists its own licence. Files made from a CC BY-SA original stay under that same BY-SA licence (share-alike); files from a CC BY original keep the attribution shown.
+They illustrate an independent editorial post; the people shown, their agencies and distributors do not endorse soulib or the books in the post.
+Full metadata: `photos.json` in this folder. Licence chains were verified on 2026-12-12 (Commons wikitext, plus the Flickr and YouTube source pages where the file came from there).
 
 | file | original | credit | licence | changes |
 |---|---|---|---|---|
 | `park-jeong-min-tiff-2025.jpg`, `park-jeong-min-tiff-2025-640.jpg` | https://commons.wikimedia.org/wiki/File:Park_Jeong-min_at_2025_Toronto_International_Film_Festival.jpg | John Sears / WikiPortraits | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 3:2 crop around the face (y 170–1023 of the 1280px version), resized to 1280 and 640px |
+| `park-jeong-min-tiff-2025-thumb.jpg` | same as above | John Sears / WikiPortraits | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 4:5 crop of the full original (x 960, y 358, 2615 × 3269), resized to 640px |
 | `hope-cannes-2026-photocall.jpg`, `hope-cannes-2026-photocall-640.jpg` | https://commons.wikimedia.org/wiki/File:Na_Hong-Jin,_Hoyeon_Jung_and_Zo_In-Sung_at_the_2026_Cannes_Film_Festival.jpg | Gabriel Hutchinson / WikiPortraits | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | resized to 1280 and 640px; cropped on screen to fit the card |
+| `obama-official-portrait-2009.jpg`, `obama-official-portrait-2009-640.jpg` | https://commons.wikimedia.org/wiki/File:Official_portrait_of_Barack_Obama.jpg | Pete Souza (Obama-Biden Transition Project) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | 4:5 crop (x 255, y 85, 1661 × 2076), resized to 1280 and 640px |
+| `bill-gates-goalkeepers-2024.jpg`, `bill-gates-goalkeepers-2024-640.jpg` | https://commons.wikimedia.org/wiki/File:23.09.2024_-_Premia%C3%A7%C3%A3o_anual_da_iniciativa_Goalkeepers,_organizada_pela_Funda%C3%A7%C3%A3o_Bill_e_Melinda_Gates_(54017569829).jpg (from Flickr "Lula Oficial", photo 54017569829) | Ricardo Stuckert / PR | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | 4:5 crop of the full original around Bill Gates (x 1200, y 423, 690 × 862), kept at 690px and resized to 640px; shared under CC BY-SA 2.0 |
+| `rm-w-korea-love-your-w-2023.jpg`, `rm-w-korea-love-your-w-2023-640.jpg` | https://commons.wikimedia.org/wiki/File:RM_at_W_Korea_Love_Your_W,_November_2023.jpg (still from https://www.youtube.com/watch?v=RnNVjcFaZzw) | K-POPIT 케이팝잇 (YouTube) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | 4:5 crop (x 173, y 0, 953 × 1191), kept at 953px and resized to 640px |

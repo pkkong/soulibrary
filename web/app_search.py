@@ -645,7 +645,6 @@ SEO_LANDING_RELATED_LINKS = (
     ("구별 전자도서관 가입·이용 방법", "/libraries"),
     ("서울 전자도서관에서 책 찾는 법", "/blog/seoul-ebook-library-search-guide"),
     ("전자도서관 검색 결과가 안 나올 때 확인할 것", "/blog/ebook-library-no-results-check"),
-    ("전자도서관 검색과 전자책 통합검색을 빠르게 하는 방법", "/blog/ebook-search-guide"),
     ("서울 전자도서관을 처음 이용할 때 준비할 것", "/blog/seoul-on-library-guide"),
 )
 
@@ -1223,8 +1222,18 @@ def _blog_post_response(post, comment_error="", saved_comment=None, status_code=
     ), status_code
 
 
+# Deleted posts whose question another post answers with the same books or steps (2026-12-12).
+# Only these move with a 301; other deleted posts return a plain 404 (no soft-404 redirects).
+BLOG_SLUG_REDIRECTS = {
+    "rainy-weekend-page-turner-ebook-recommendations": "commute-mystery-ebook-recommendations",
+    "ebook-search-guide": "seoul-ebook-library-search-guide",
+}
+
+
 @app.route("/blog/<slug>", methods=["GET", "POST"])
 def blog_post_page(slug):
+    if slug in BLOG_SLUG_REDIRECTS:
+        return redirect(f"/blog/{BLOG_SLUG_REDIRECTS[slug]}", code=301)
     post = get_blog_post(slug)
     if not post:
         abort(404)

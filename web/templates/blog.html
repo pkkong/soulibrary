@@ -34,7 +34,7 @@
                 <li class="blog-feature-slide">
                     <a class="blog-feature-card{% if post.photo %} has-photo{% endif %}" href="/blog/{{ post.slug }}" data-index="{{ loop.index0 }}">
                         {% if post.photo %}
-                        <span class="blog-feature-photo"><img src="{{ post.photo.file_small }}" srcset="{{ post.photo.file_small }} 640w, {{ post.photo.file }} 1280w" sizes="(min-width: 640px) 600px, 92vw" alt="" style="object-position: {{ post.photo.focus }}" decoding="async"{% if not loop.first %} loading="lazy"{% endif %}></span>
+                        <span class="blog-feature-photo"><img src="{{ post.photo.file_small }}" srcset="{{ post.photo.file_small }} 640w, {{ post.photo.file }} {{ post.photo.width }}w" sizes="(min-width: 640px) 600px, 92vw" alt="" style="object-position: {{ post.photo.focus }}" decoding="async"{% if not loop.first %} loading="lazy"{% endif %}></span>
                         {% endif %}
                         <span class="blog-feature-copy">
                             <span class="blog-feature-label">{% if loop.first %}최신 글{% else %}{{ post.category }}{% endif %}</span>
@@ -85,46 +85,73 @@
         {% endfor %}
         {% if board_posts %}{% set list_posts = list_posts|rejectattr("ranking")|list %}<h2 class="blog-list-heading">수상·선정 소식</h2>{% endif %}
         {% elif topic == "trending" and list_posts %}
-        {# Issue corner: the newest issue reads like a headline, with its picture and one line of context first. #}
+        {# Issue corner: the newest issue as a cover (its photo, or its own book covers), title right under it. #}
         {% set lead = list_posts[0] %}
         {% set lead_covers = lead.books|selectattr("cover")|list %}
         <div class="blog-lead-wrap">
-        <a class="blog-lead" href="/blog/{{ lead.slug }}">
-            <span class="blog-lead-media{% if not lead.photo %} is-covers{% endif %}">
-                {% if lead.photo %}
-                <img src="{{ lead.photo.file_small }}" srcset="{{ lead.photo.file_small }} 640w, {{ lead.photo.file }} 1280w" sizes="(min-width: 760px) 720px, 100vw" alt="" style="object-position: {{ lead.photo.focus }}" decoding="async">
-                {% elif lead.image %}
-                <img src="{{ lead.image }}?v=20260527c" alt="" decoding="async">
-                {% endif %}
+        <a class="blog-lead" href="/blog/{{ lead.slug }}" data-slug="{{ lead.slug }}">
+            {% if lead.photo %}
+            <span class="blog-lead-media is-photo">
+                <img src="{{ lead.photo.file_small }}" srcset="{{ lead.photo.file_small }} 640w, {{ lead.photo.file }} {{ lead.photo.width }}w" sizes="(min-width: 760px) 400px, 100vw" alt="" style="object-position: {{ lead.photo.focus }}" decoding="async" fetchpriority="high">
             </span>
+            {% elif lead_covers %}
+            <span class="blog-lead-media is-covers" data-count="{{ [lead_covers|length, 3]|min }}">
+                {% for book in lead_covers[:3] %}<img src="{{ book.cover }}" alt="" decoding="async">{% endfor %}
+            </span>
+            {% elif lead.image %}
+            <span class="blog-lead-media is-shot">
+                <img src="{{ lead.image }}{% if not lead.image_is_external %}?v=20260527c{% endif %}" alt="" decoding="async">
+            </span>
+            {% endif %}
             <span class="blog-lead-copy">
-                <span class="blog-lead-kicker">{{ lead.context or lead.date_label }}</span>
                 <strong class="blog-lead-title">{{ lead.title }}</strong>
                 {% if lead.description %}<span class="blog-lead-desc">{{ lead.description }}</span>{% endif %}
-                {% if lead.context and lead.date_label %}<span class="blog-row-meta"><time datetime="{{ lead.date }}">{{ lead.date_label }}</time></span>{% endif %}
+                {% if lead.date_label %}<span class="blog-row-meta"><time datetime="{{ lead.date }}">{{ lead.date_label }}</time></span>{% endif %}
             </span>
         </a>
         {% if lead.photo %}<a class="blog-photo-source" href="/blog/{{ lead.slug }}#photo-credit">사진 출처</a>{% endif %}
         </div>
-        {% set list_posts = list_posts[1:] %}
-        {% if list_posts %}<h2 class="blog-list-heading">지난 이슈</h2>{% endif %}
+        {# Then every other issue, newest first, as equal rows: one book cover from the post, title, date. #}
+        {% if list_posts|length > 1 %}
+        <ul class="blog-news" aria-label="다른 화제 글">
+            {% for post in list_posts[1:] %}
+            {% set covers = post.books|selectattr("cover")|list %}
+            <li>
+                <a class="blog-news-row" href="/blog/{{ post.slug }}" data-slug="{{ post.slug }}">
+                    <span class="blog-news-thumb{% if not covers and post.photo %} is-photo{% endif %}">
+                        {% if covers %}<img src="{{ covers[0].cover }}" alt="" loading="lazy" decoding="async">
+                        {% elif post.photo %}<img src="{{ post.photo.file_thumb }}" alt="" style="object-position: {{ post.photo.focus }}" loading="lazy" decoding="async">{% endif %}
+                    </span>
+                    <span class="blog-news-copy">
+                        <strong class="blog-news-title">{{ post.title }}</strong>
+                        {% if post.date_label %}<time datetime="{{ post.date }}">{{ post.date_label }}</time>{% endif %}
+                    </span>
+                </a>
+                {% if not covers and post.photo %}<a class="blog-photo-source" href="/blog/{{ post.slug }}#photo-credit">사진 출처</a>{% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% set list_posts = [] %}
         {% elif topic == "celebrity" and list_posts %}
-        {# People first: a thumbnail card per person, with the verified photo or the real covers of the books. #}
-        <ul class="blog-people" aria-label="추천한 사람별 글">
+        {# People: the same 4:5 thumbnail for every card (verified photo, or the post's own covers in the same frame), the name, the title. #}
+        <ul class="blog-people" aria-label="인물별 글">
             {% for post in list_posts %}
             {% set covers = post.books|selectattr("cover")|list %}
             <li>
-                <a class="blog-person-card" href="/blog/{{ post.slug }}">
-                    <span class="blog-person-media{% if not post.photo %} is-covers{% endif %}" data-count="{{ [covers|length, 3]|min }}">
+                <a class="blog-person-card" href="/blog/{{ post.slug }}" data-slug="{{ post.slug }}">
+                    <span class="blog-person-media{% if post.photo %} is-photo{% else %} is-covers{% endif %}" data-count="{{ [covers|length, 3]|min }}">
                         {% if post.photo %}
-                        <img src="{{ post.photo.file_small }}" alt="" style="object-position: {{ post.photo.focus }}" loading="lazy" decoding="async">
+                        <img src="{{ post.photo.file_thumb }}" alt="" width="640" height="800" style="object-position: {{ post.photo.focus }}" loading="lazy" decoding="async">
                         {% else %}
                         {% for book in covers[:3] %}<img src="{{ book.cover }}" alt="" loading="lazy" decoding="async">{% endfor %}
                         {% endif %}
                     </span>
                     <span class="blog-person-copy">
-                        <strong class="blog-person-title">{{ post.title }}</strong>
-                        {% if post.date_label %}<span class="blog-row-meta"><time datetime="{{ post.date }}">{{ post.date_label }}</time></span>{% endif %}
+                        {# Name line only when the title doesn't already name the person (no duplicate name above the title). #}
+                        {% set name_parts = (post.photo.people.split(" ") if post.photo and post.photo.people else [])|select("ne", "")|list %}
+                        {% if name_parts and not (name_parts|select("in", post.title)|list) %}<strong class="blog-person-name">{{ post.photo.people }}</strong>{% endif %}
+                        <span class="blog-person-title">{{ post.title }}</span>
                     </span>
                 </a>
                 {% if post.photo %}<a class="blog-photo-source" href="/blog/{{ post.slug }}#photo-credit">사진 출처</a>{% endif %}
@@ -135,7 +162,7 @@
         {% endif %}
         {% if list_posts %}
         {% set group_months = not active_category_info and not blog_query %}
-        <ul class="blog-rows{% if topic == 'trending' %} is-news{% endif %}">
+        <ul class="blog-rows">
             {% for post in list_posts %}
             {% set covers = post.books|selectattr("cover")|list %}
             {% set month = (post.date or "")[:7] %}

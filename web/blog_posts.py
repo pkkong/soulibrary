@@ -393,6 +393,14 @@ def _featured_photos():
             continue
         if not photo["source_url"].startswith("https://") or not photo["license_url"].startswith("https://"):
             continue
+        # Optional extras: `file_thumb` is the 4:5 crop for person cards (falls back to file_small),
+        # `people` names who is in the photo. Width/height let the post figure keep the photo's shape.
+        thumb = _clean(entry.get("file_thumb"))
+        photo["file_thumb"] = thumb if thumb and _static_file_exists(thumb) else photo["file_small"]
+        photo["people"] = _clean(entry.get("people"))
+        width, height = _image_size(photo["file"])
+        photo["width"], photo["height"] = (width, height) if width and height else (1280, 853)
+        photo["is_portrait"] = photo["height"] > photo["width"]
         photos[photo["file"]] = photo
     return photos
 
@@ -501,6 +509,32 @@ def _inline(text):
 
 
 @lru_cache(maxsize=64)
+def _jpeg_size(path):
+    """Width and height from a JPEG's SOF marker, so sizes work without Pillow (e.g. on Vercel)."""
+    try:
+        with open(path, "rb") as f:
+            if f.read(2) != b"\xff\xd8":
+                return None
+            while True:
+                byte = f.read(1)
+                while byte and byte != b"\xff":
+                    byte = f.read(1)
+                while byte == b"\xff":
+                    byte = f.read(1)
+                if not byte:
+                    return None
+                marker = byte[0]
+                if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD7:
+                    continue
+                length = int.from_bytes(f.read(2), "big")
+                if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                    data = f.read(5)
+                    return int.from_bytes(data[3:5], "big"), int.from_bytes(data[1:3], "big")
+                f.seek(length - 2, 1)
+    except (OSError, ValueError):
+        return None
+
+
 def _image_size(url):
     if not url.startswith("/static/"):
         return None, None
@@ -522,6 +556,10 @@ def _image_size(url):
             if len(parts) == 4 and parts[2] > 0 and parts[3] > 0:
                 return int(parts[2]), int(parts[3])
         return None, None
+    if Path(path).suffix.lower() in (".jpg", ".jpeg"):
+        size = _jpeg_size(path)
+        if size:
+            return size
     if Path(path).suffix.lower() == ".png":
         try:
             with open(path, "rb") as image_file:

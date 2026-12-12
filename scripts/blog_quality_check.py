@@ -43,7 +43,10 @@ FEATURED_PHOTO_PREFIX = "/static/img/blog/photos/featured/"
 FEATURED_PHOTO_REQUIRED_FIELDS = (
     "file", "file_small", "alt", "credit", "source_name", "source_url", "license", "license_url", "changes", "focus",
 )
-FEATURED_PHOTO_LICENSES = {"CC BY 4.0", "CC BY-SA 4.0", "CC0 1.0", "Public domain"}
+# CC BY 3.0 and CC BY-SA 2.0 were added on 2026-12-12 for licence chains verified and cross-reviewed
+# file by file: obama-official-portrait-2009 and rm-w-korea-love-your-w-2023 (CC BY 3.0),
+# bill-gates-goalkeepers-2024 (CC BY-SA 2.0). See featured/SOURCES.md.
+FEATURED_PHOTO_LICENSES = {"CC BY 4.0", "CC BY-SA 4.0", "CC BY 3.0", "CC BY-SA 2.0", "CC0 1.0", "Public domain"}
 FEATURED_PHOTO_SOURCE_PREFIX = "https://commons.wikimedia.org/wiki/File:"
 FEATURED_PHOTO_LICENSE_URL_PREFIX = "https://creativecommons.org/"
 # Topic format fields (2026-12-12~). Rules: content/blog/_README.md "주제별 글 형식".

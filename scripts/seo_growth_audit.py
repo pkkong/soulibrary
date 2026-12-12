@@ -21,7 +21,6 @@ DEFAULT_TARGET_PATHS = (
     "/seoul-ebook-library-search",
     "/blog/seoul-ebook-library-search-guide",
     "/blog/ebook-library-no-results-check",
-    "/blog/ebook-search-guide",
     "/blog/seoul-on-library-guide",
 )
 DEFAULT_TARGET_KEYWORDS = (
