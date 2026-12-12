@@ -24,31 +24,53 @@
 
     <section class="blog-primary-list" aria-label="{% if blog_query %}검색 결과{% elif active_category_info %}{{ active_category_info.title }} 글{% else %}최근 글{% endif %}">
         {% set show_latest = posts and not active_category_info and not blog_query %}
+        {% set feature_count = [posts|length, 3]|min if show_latest else 0 %}
         {% if show_latest %}
-        {% set latest = posts[0] %}
-        {% set latest_covers = latest.books|selectattr("cover")|list %}
-        <a class="blog-latest" href="/blog/{{ latest.slug }}">
-            <span class="blog-latest-copy">
-                <span class="blog-latest-label">최신 글</span>
-                <strong class="blog-latest-title">{{ latest.title }}</strong>
-                <span class="blog-row-meta">
-                    {% if latest.date_label %}<time datetime="{{ latest.date }}">{{ latest.date_label }}</time>{% endif %}
-                    <span>{{ latest.category }}</span>
-                </span>
-                {% if latest.description %}<span class="blog-latest-desc">{{ latest.description }}</span>{% endif %}
-            </span>
-            {% if latest_covers %}
-            <span class="blog-latest-media is-covers" data-count="{{ [latest_covers|length, 3]|min }}">
-                {% for book in latest_covers[:3] %}<img src="{{ book.cover }}" alt="" decoding="async">{% endfor %}
-            </span>
-            {% elif latest.image %}
-            <span class="blog-latest-media is-shot">
-                <img src="{{ latest.image }}{% if not latest.image_is_external %}?v=20260527c{% endif %}" alt="" decoding="async">
-            </span>
+        {# Newest posts as sideways editorial cards; each post is linked once on the page (the list below starts after them). #}
+        <div class="blog-editorial" data-count="{{ feature_count }}">
+            <ul class="blog-feature-track" id="blog-feature-track" aria-label="최근 글 {{ feature_count }}편">
+                {% for post in posts[:feature_count] %}
+                {% set covers = post.books|selectattr("cover")|list %}
+                <li class="blog-feature-slide">
+                    <a class="blog-feature-card" href="/blog/{{ post.slug }}" data-index="{{ loop.index0 }}">
+                        <span class="blog-feature-copy">
+                            <span class="blog-feature-label">{% if loop.first %}최신 글{% else %}{{ post.category }}{% endif %}</span>
+                            <strong class="blog-feature-title">{{ post.title }}</strong>
+                            {% if post.description %}<span class="blog-feature-desc">{{ post.description }}</span>{% endif %}
+                        </span>
+                        <span class="blog-feature-foot">
+                            <span class="blog-row-meta">
+                                {% if post.date_label %}<time datetime="{{ post.date }}">{{ post.date_label }}</time>{% endif %}
+                                {% if loop.first %}<span>{{ post.category }}</span>{% endif %}
+                            </span>
+                            {% if covers %}
+                            <span class="blog-feature-media is-covers" data-count="{{ [covers|length, 3]|min }}">
+                                {% for book in covers[:3] %}<img src="{{ book.cover }}" alt="" decoding="async"{% if not loop.first %} loading="lazy"{% endif %}>{% endfor %}
+                            </span>
+                            {% elif post.image %}
+                            <span class="blog-feature-media is-shot">
+                                <img src="{{ post.image }}{% if not post.image_is_external %}?v=20260527c{% endif %}" alt="" decoding="async">
+                            </span>
+                            {% endif %}
+                        </span>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+            {% if feature_count > 1 %}
+            <div class="blog-feature-controls" hidden>
+                <button type="button" class="blog-feature-btn" data-dir="-1" aria-controls="blog-feature-track" aria-label="이전 카드">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <span class="blog-feature-pos" aria-hidden="true"><b>1</b> / {{ feature_count }}</span>
+                <button type="button" class="blog-feature-btn" data-dir="1" aria-controls="blog-feature-track" aria-label="다음 카드">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
             {% endif %}
-        </a>
+        </div>
         {% endif %}
-        {% set list_posts = posts[1:] if show_latest else posts %}
+        {% set list_posts = posts[feature_count:] %}
         {% if list_posts %}
         <ul class="blog-rows">
             {% for post in list_posts %}
@@ -104,6 +126,78 @@
     markMore();
     row.addEventListener("scroll", markMore, { passive: true });
     window.addEventListener("resize", markMore);
+})();
+
+// Editorial cards: native scroll-snap does the swiping; this only adds the 1 / N position,
+// named previous/next buttons (disabled at either end) and arrow keys between card links.
+(function () {
+    var feature = document.querySelector(".blog-editorial");
+    var controls = feature && feature.querySelector(".blog-feature-controls");
+    if (!controls) return;
+    var track = feature.querySelector(".blog-feature-track");
+    var slides = Array.prototype.slice.call(track.children);
+    var cards = slides.map(function (slide) { return slide.querySelector("a"); });
+    var prev = controls.querySelector('[data-dir="-1"]');
+    var next = controls.querySelector('[data-dir="1"]');
+    var pos = controls.querySelector(".blog-feature-pos b");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var current = 0;
+
+    function nearest() {
+        var start = track.getBoundingClientRect().left + parseFloat(getComputedStyle(track).scrollPaddingLeft || 0);
+        var best = 0, bestGap = Infinity;
+        slides.forEach(function (slide, i) {
+            var gap = Math.abs(slide.getBoundingClientRect().left - start);
+            if (gap < bestGap) { bestGap = gap; best = i; }
+        });
+        // At the scroll end the last card may not reach the snap line; count it as reached.
+        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) best = slides.length - 1;
+        return best;
+    }
+    function update() {
+        current = nearest();
+        pos.textContent = String(current + 1);
+        var focused = document.activeElement;
+        prev.disabled = current === 0;
+        next.disabled = current === slides.length - 1;
+        // A button that just reached its end keeps keyboard focus on the other one instead of dropping to the page.
+        if (focused && focused.disabled) (focused === prev ? next : prev).focus();
+    }
+    function go(index) {
+        index = Math.max(0, Math.min(slides.length - 1, index));
+        var delta = slides[index].getBoundingClientRect().left - slides[current].getBoundingClientRect().left;
+        track.scrollBy({ left: delta, behavior: reduce ? "auto" : "smooth" });
+    }
+    controls.hidden = false;
+    controls.addEventListener("click", function (event) {
+        var button = event.target.closest(".blog-feature-btn");
+        if (!button || button.disabled) return;
+        go(current + Number(button.getAttribute("data-dir")));
+    });
+    track.addEventListener("keydown", function (event) {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        var from = cards.indexOf(document.activeElement);
+        if (from < 0) return;
+        var to = from + (event.key === "ArrowRight" ? 1 : -1);
+        if (to < 0 || to >= cards.length) return;
+        event.preventDefault();
+        cards[to].focus({ preventScroll: true }); // the focusin handler below scrolls it into view
+    });
+    // Tabbing onto a card that is only peeking brings the whole card into view.
+    track.addEventListener("focusin", function (event) {
+        var index = cards.indexOf(event.target);
+        if (index < 0) return;
+        var box = slides[index].getBoundingClientRect();
+        var view = track.getBoundingClientRect();
+        if (box.left < view.left || box.right > view.right) { current = nearest(); go(index); }
+    });
+    var timer;
+    track.addEventListener("scroll", function () {
+        clearTimeout(timer);
+        timer = setTimeout(update, 60);
+    }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
 })();
 </script>
 {% endblock %}
