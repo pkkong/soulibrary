@@ -1,6 +1,7 @@
 const PAGE_SIZE = 20;
 const SEARCH_PARAMS = new URLSearchParams(window.location.search);
 const SEARCH_API_ENDPOINT = "/api/live_search";
+const SEARCH_PLACEHOLDER = "책 제목이나 저자";
 const libraryPreferences = window.SoulibLibraryPreferences;
 const PROVIDER_LABELS = {
     "교보": "교보",
@@ -87,26 +88,35 @@ function unavailableLibraryNote() {
     const unavailable = new Set(Array.isArray(currentMeta.unavailable_libraries) ? currentMeta.unavailable_libraries : []);
     if (!failed.length || !failed.every((code) => unavailable.has(code))) return "";
     const names = Array.isArray(currentMeta.unavailable_library_names) ? currentMeta.unavailable_library_names.filter(Boolean) : [];
-    const label = names.length ? names.join("·") : `${unavailable.size}곳`;
-    return `현재 연결되지 않는 도서관(${label})은 확인하지 못했습니다.`;
+    return names.length ? `${names.join("·")} 도서관은 검색하지 못했어요.` : `도서관 ${unavailable.size}곳은 검색하지 못했어요.`;
 }
 
+// One message per outcome. Zero results only claim "not found" for the
+// libraries that actually answered; failures keep their count and retry.
 function showSearchOutcome() {
     const failedCount = failedSearchLibraryCount();
     const allFailed = currentMeta.partial && currentMeta.successful_libraries === 0 && Number(currentMeta.searched_libraries) > 0;
+    const someAnswered = Number(currentMeta.successful_libraries) > 0;
     const knownGapNote = allFailed ? "" : unavailableLibraryNote();
+    const notFound = "확인한 도서관에서는 책을 찾지 못했어요.";
+    // The feedback line says it once; a "0권" count above it would repeat it.
+    if (!currentResults.length) document.getElementById("status").textContent = "";
     if (currentMeta.partial && knownGapNote) {
         if (!currentResults.length) {
-            showSearchFeedback(`검색 결과가 없습니다. ${knownGapNote}`, {reset: hasSearchFilters()});
+            showSearchFeedback(`${notFound} ${knownGapNote}`, {reset: hasSearchFilters()});
         } else {
             showSearchFeedback(knownGapNote);
         }
     } else if (currentMeta.partial && (failedCount > 0 || allFailed)) {
-        if (!currentResults.length) document.getElementById("status").textContent = "";
-        const message = allFailed || !failedCount ? "검색 결과를 불러오지 못했습니다." : `${failedCount}곳의 검색 결과를 불러오지 못했습니다.`;
+        let message = "검색 결과를 불러오지 못했어요.";
+        if (!allFailed && failedCount) {
+            message = !currentResults.length && someAnswered
+                ? `${notFound} 도서관 ${failedCount}곳은 결과를 불러오지 못했어요.`
+                : `도서관 ${failedCount}곳의 결과를 불러오지 못했어요.`;
+        }
         showSearchFeedback(message, {retry: true});
     } else if (!currentResults.length) {
-        showSearchFeedback("검색 결과가 없습니다. 제목을 줄이거나 저자로 검색해보세요.", {reset: hasSearchFilters()});
+        showSearchFeedback(`${notFound} 제목을 줄이거나 저자로 검색해 보세요.`, {reset: hasSearchFilters()});
     } else {
         showSearchFeedback("");
     }
@@ -307,7 +317,7 @@ function resetFilters() {
     if (refineToggle) refineToggle.checked = false;
     if (searchTopInput) {
         searchTopInput.value = currentQueryText;
-        searchTopInput.placeholder = "검색어를 입력하세요";
+        searchTopInput.placeholder = SEARCH_PLACEHOLDER;
     }
     updateFilterSummary();
     updateLibraryScope();
@@ -324,10 +334,8 @@ function applyFilters(reset = true) {
         document.getElementById('results').innerHTML = "";
     }
     const countText = totalCount ? totalCount.toLocaleString() : filteredResults.length.toLocaleString();
-    const prefix = currentQueryText ? `'${currentQueryText}'` : "";
-    const refineLabel = refineQueryText ? ` + '${refineQueryText}'` : "";
-    const label = prefix ? `${prefix}${refineLabel} ` : "";
-    document.getElementById('status').innerText = `${label}검색 결과 ${countText}권`;
+    // The query is already visible in the search field, so the count stands alone.
+    document.getElementById('status').innerText = `${refineQueryText ? "결과 내 재검색 " : "검색 결과 "}${countText}권`;
     updateFilterSummary();
 
     const loadMoreBtn = document.getElementById('load-more');
@@ -404,7 +412,7 @@ async function fetchSearch(query, refine) {
             return;
         }
         statusDiv.textContent = "";
-        showSearchFeedback("검색 결과를 불러오지 못했습니다.", {retry: true});
+        showSearchFeedback("검색 결과를 불러오지 못했어요.", {retry: true});
         const errorType = error.name === "TypeError" ? "network" : error.name === "SyntaxError" ? "invalid_response" : error.message;
         trackSearch("search_error", {...searchMetrics, duration_ms: performance.now() - started, error_type: errorType});
     } finally {
@@ -583,7 +591,7 @@ async function loadMoreFromServer() {
         showSearchOutcome();
     } catch (error) {
         if (error.name === "AbortError" || generation !== searchGeneration) return;
-        showSearchFeedback("나머지 검색 결과를 불러오지 못했습니다. 더 보기를 다시 눌러주세요.");
+        showSearchFeedback("나머지 결과를 불러오지 못했어요. 더 보기를 다시 눌러 주세요.");
     } finally {
         if (generation === searchGeneration) {
             setLoadMoreLoading(false);
@@ -665,7 +673,7 @@ function syncRefineUI() {
         }
         searchTopInput.focus();
     } else {
-        searchTopInput.placeholder = "검색어를 입력하세요";
+        searchTopInput.placeholder = SEARCH_PLACEHOLDER;
         if (searchTopBtn) searchTopBtn.textContent = "검색";
         if (currentQueryText) searchTopInput.value = currentQueryText;
         if (currentQueryText && refineQueryText) {
@@ -762,7 +770,7 @@ function applySheet() {
     if (tempLibrariesDirty && libraryPreferences && !libraryPreferences.save(selectedLibraries, tempRememberLibraries)) {
         const notice = document.getElementById("library-preference-status");
         notice.hidden = false;
-        notice.textContent = "이 브라우저에서는 도서관 선택을 기억할 수 없습니다.";
+        notice.textContent = "이 브라우저에서는 도서관 선택을 기억할 수 없어요.";
     } else {
         document.getElementById("library-preference-status").hidden = true;
     }

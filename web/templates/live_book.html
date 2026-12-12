@@ -18,22 +18,16 @@
         <div class="card result-message error" style="margin-top: 12px;">{{ error }}</div>
     </div>
 {% else %}
-    <div class="detail-hero">
-        {% if book.image_url %}
-            <div class="detail-bg" data-detail-bg style="background-image: url('{{ book.image_url }}');"></div>
-        {% else %}
-            <div class="detail-bg detail-bg-fallback" data-detail-bg></div>
-        {% endif %}
-
+    <div class="detail-hero detail-hero-compact">
         <div class="detail-topbar">
             <button class="detail-icon-btn" type="button" aria-label="검색 결과로 돌아가기" onclick="history.length > 1 ? history.back() : (location.href='/search')">✕</button>
             <button class="detail-icon-btn detail-shelf-btn" type="button" data-detail-shelf aria-label="내 서재에 담기"></button>
         </div>
 
-        <div class="detail-cover-wrap">
+        <div class="detail-head">
             <div class="detail-cover" data-detail-cover>
                 {% if book.image_url %}
-                    <img src="{{ book.image_url }}" loading="lazy" alt="커버">
+                    <img src="{{ book.image_url }}" alt="커버">
                 {% elif detail_hydrate_url %}
                     <div class="detail-cover-loading" aria-label="표지 조회 중">
                         <span class="detail-inline-spinner" aria-hidden="true"></span>
@@ -42,30 +36,7 @@
                     <div class="no-img">이미지 없음</div>
                 {% endif %}
             </div>
-        </div>
-
-        <div class="detail-desktop-summary" aria-hidden="true">
-            <h1 class="detail-title">{{ book.title }}</h1>
-            <div class="detail-meta">
-                {% if book.author %}
-                <a class="detail-meta-row detail-meta-link" href="/search?q={{ book.author|urlencode }}&field=author">
-                    <span class="detail-meta-k">저자</span>
-                    <span class="detail-meta-v detail-meta-v-link">
-                        <span class="detail-meta-text">{{ book.author }}</span>
-                        <span class="detail-meta-chevron">›</span>
-                    </span>
-                </a>
-                {% endif %}
-                {% if book.publisher %}
-                    <div class="detail-meta-row"><span class="detail-meta-k">출판</span><span class="detail-meta-v">{{ book.publisher }}</span></div>
-                {% endif %}
-            </div>
-        </div>
-    </div>
-
-    <div class="detail-sheet">
-        <section class="detail-panel detail-info">
-            <div class="detail-inner">
+            <div class="detail-head-text">
                 <h1 class="detail-title">{{ book.title }}</h1>
                 <div class="detail-meta">
                     {% if book.author %}
@@ -82,8 +53,10 @@
                     {% endif %}
                 </div>
             </div>
-        </section>
+        </div>
+    </div>
 
+    <div class="detail-sheet">
         <section class="detail-panel detail-libs">
             <div class="detail-inner">
                 <div class="detail-section-head">
@@ -321,6 +294,27 @@
             next();
         }
 
+        // A broken cover URL must leave the "이미지 없음" box, not a broken-image icon.
+        function showCoverFallback(cover) {
+            if (!cover || cover.querySelector(".no-img")) return;
+            const fallback = document.createElement("div");
+            fallback.className = "no-img";
+            fallback.textContent = "이미지 없음";
+            cover.appendChild(fallback);
+        }
+
+        function guardCoverImage(img, cover) {
+            const fail = () => {
+                img.remove();
+                showCoverFallback(cover);
+            };
+            if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) {
+                fail();
+                return;
+            }
+            img.addEventListener("error", fail, {once: true});
+        }
+
         function applyHydratedBook(book, hydrated) {
             const imageUrl = (book && book.image_url || "").trim();
             const cover = document.querySelector("[data-detail-cover]");
@@ -343,16 +337,8 @@
                 img.src = imageUrl;
                 img.loading = "lazy";
                 img.alt = "커버";
-                img.onerror = () => {
-                    img.remove();
-                    if (!cover.querySelector(".no-img")) {
-                        const fallback = document.createElement("div");
-                        fallback.className = "no-img";
-                        fallback.textContent = "이미지 없음";
-                        cover.appendChild(fallback);
-                    }
-                };
                 cover.replaceChildren(img);
+                guardCoverImage(img, cover);
             }
         }
 
@@ -410,6 +396,10 @@
                 return false;
             }
         }
+
+        const serverCover = document.querySelector("[data-detail-cover]");
+        const serverCoverImg = serverCover && serverCover.querySelector("img");
+        if (serverCoverImg) guardCoverImage(serverCoverImg, serverCover);
 
         if (DETAIL_HYDRATE_URL) {
             initStatuses(document);
