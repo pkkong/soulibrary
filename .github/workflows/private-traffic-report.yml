@@ -1,0 +1,66 @@
+name: Private traffic report
+
+# Manual-only. Pulls Search Console and GA4 numbers with the keyless Google
+# login and uploads them ONLY as a file encrypted for the requester's public
+# key. Logs of this public repository must never show traffic numbers.
+on:
+  workflow_dispatch:
+    inputs:
+      recipient_public_key:
+        description: "Base64 of a PEM RSA public key (4096-bit). Only its private key can read the report."
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install --quiet google-auth requests
+
+      - name: Authenticate to Google without a stored key
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/8174482050/locations/global/workloadIdentityPools/github/providers/github-pkkong
+          service_account: soulib-analytics@project-49fcfd63-fb99-4416-94f.iam.gserviceaccount.com
+          create_credentials_file: true
+          export_environment_variables: true
+
+      - name: Build and encrypt report
+        env:
+          RECIPIENT_PUBLIC_KEY: ${{ inputs.recipient_public_key }}
+        run: |
+          set -euo pipefail
+          umask 077
+          work="$RUNNER_TEMP/private-report"
+          mkdir -p "$work" out
+          trap 'shred -u "$work"/report.json "$work"/data.key 2>/dev/null || true' EXIT
+          printf '%s' "$RECIPIENT_PUBLIC_KEY" | base64 -d > "$work/recipient.pem"
+          openssl pkey -pubin -in "$work/recipient.pem" -noout
+          python scripts/private_traffic_report.py --out "$work/report.json"
+          openssl rand -hex 32 > "$work/data.key"
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in "$work/report.json" -out out/report.json.enc -pass "file:$work/data.key"
+          openssl pkeyutl -encrypt -pubin -inkey "$work/recipient.pem" \
+            -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 \
+            -in "$work/data.key" -out out/data.key.enc
+
+      - name: Upload encrypted report
+        uses: actions/upload-artifact@v4
+        with:
+          name: private-traffic-report
+          path: out/
+          retention-days: 1
