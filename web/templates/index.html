@@ -8,13 +8,19 @@
     <div class="landing-phone">
         <div class="landing-center">
             <div class="landing-copy">
-                <p class="landing-brand">솔잎</p>
                 <h1 class="landing-title">서울 전자도서관 통합검색</h1>
+                <p class="landing-sub">
+                    서울의 전자도서관을 한 번에 검색합니다.<br>
+                    책이 있는 곳과 대출 가능 여부를 함께 확인하세요.
+                </p>
             </div>
 
             <form class="landing-search" action="/search" method="get">
                 <label class="sr-only" for="landing-query">검색어</label>
-                <input id="landing-query" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="책 제목이나 저자">
+                <span class="landing-search-brand" aria-hidden="true">
+                    <img src="{{ url_for('static', filename='img/icon.png') }}" alt="">
+                </span>
+                <input id="landing-query" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="책 제목, 저자 검색">
                 <button type="submit" aria-label="검색">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="11" cy="11" r="7"></circle>
@@ -23,11 +29,13 @@
                 </button>
             </form>
 
-            <nav class="landing-links" aria-label="안내">
-                <a href="/digital-library-search">검색 방법</a>
-                <a href="/books">인기 전자책</a>
-                <a href="/libraries">도서관 가입</a>
-            </nav>
+            <p class="landing-guide-link">
+                <a href="/digital-library-search">전자도서관 검색이 처음이면</a>
+            </p>
+            <p class="landing-guide-link landing-explore-links">
+                <a href="/books">인기 전자책 둘러보기</a>
+                <a href="/libraries">우리 구 전자도서관 가입 방법</a>
+            </p>
         </div>
     </div>
 </section>
