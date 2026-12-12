@@ -114,17 +114,12 @@ def get_library_guides():
         row = research.get(key) or {}
         name = (row.get("name") or "").strip() or collections[0]["name"]
         title_name = f"{area} 전자도서관"
-        named = [p for p in sorted({row["platform"] for row in collections}) if p not in {"자체 플랫폼", "여러 공급사", ""}]
-        platform_phrase = f"{'·'.join(named)} 전자책을" if named else "전자책을"
-        if any(row["platform"] == "여러 공급사" for row in collections):
-            platform_phrase = "여러 공급사의 전자책을"
         guides.append(
             {
                 "key": key,
                 "area": area,
                 "name": name,
                 "title_name": title_name,
-                "platform_phrase": platform_phrase,
                 "collections": collections,
                 "codes": [row["code"] for row in collections],
                 "homepage_url": collections[0]["homepage_url"],
@@ -179,15 +174,17 @@ def loan_summary(text):
 
 
 def guides_by_app(guides):
-    """Which districts use which reader app (from each guide's researched app list)."""
+    """Which districts use which reader app (from each guide's researched app list).
+
+    Only apps confirmed in the official notice count; the supplier in config is not
+    a reader app, so a guide without researched apps is left out.
+    """
     groups = []
     for label, needles in _APP_GROUPS:
         members = []
         for guide in guides:
             names = " ".join(guide.get("apps") or []).lower()
-            if not names:
-                names = " ".join(guide.get("platforms") or []).lower()
-            if any(needle in names for needle in needles):
+            if names and any(needle in names for needle in needles):
                 members.append(guide)
         if members:
             groups.append({"label": label, "guides": members})

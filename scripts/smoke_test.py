@@ -1394,6 +1394,71 @@ def main():
             raise AssertionError(f"library guide page missing {marker}")
     assert_response(client, "/libraries/not-a-district", expected_status=404)
 
+    # Guide pages read in one column: who can use it, open/search, then rules.
+    # Internal config labels and boilerplate never reach readers.
+    import library_guides as guides_module
+    all_guides = guides_module.get_library_guides()
+    if len(all_guides) != 27:
+        raise AssertionError(f"expected 27 library guides, got {len(all_guides)}")
+    for item in all_guides:
+        body = assert_response(client, f"/libraries/{item['key']}").get_data(as_text=True)
+        visible = re.sub(r"<script.*?</script>|<head>.*?</head>", "", body, flags=re.S)
+        for leaked in ("자체 플랫폼", "여러 공급사", "정리했어요", "보통 도서관 홈페이지 회원으로"):
+            if leaked in visible:
+                raise AssertionError(f"/libraries/{item['key']} shows internal or boilerplate text {leaked!r}")
+        if visible.count("<h1") != 1 or f'<h1 id="guide-title">{item["title_name"]}</h1>' not in visible:
+            raise AssertionError(f"/libraries/{item['key']} should have exactly one h1 naming the e-library")
+        apps_block = re.search(r'id="guide-apps-title">읽는 앱</h2>\s*<p>(.*?)</p>', visible, re.S)
+        if item["apps"] and (not apps_block or apps_block.group(1).strip() != ", ".join(item["apps"])):
+            raise AssertionError(f"/libraries/{item['key']} reader apps should list app names only")
+        for marker in ('action="/search"', f'name="libraries" value="{",".join(item["codes"])}"', 'name="q"', 'placeholder="책 제목이나 저자"'):
+            if marker not in body:
+                raise AssertionError(f"/libraries/{item['key']} search form missing {marker}")
+        for row in item["collections"]:
+            if f'href="{row["homepage_url"]}"' not in body:
+                raise AssertionError(f"/libraries/{item['key']} lost official link {row['homepage_url']}")
+        open_labels = ["소장형 전자책", "구독형 전자책"] if len(item["collections"]) > 1 else ["전자도서관 열기"]
+        for label in open_labels:
+            if label not in body:
+                raise AssertionError(f"/libraries/{item['key']} missing open link label {label}")
+        order = [body.find("이용 대상"), body.find('class="guide-open-links"'), body.find('class="guide-search"')]
+        if item["signup"]:
+            order.append(body.find('id="guide-signup-title"'))
+        if -1 in order or order != sorted(order):
+            raise AssertionError(f"/libraries/{item['key']} should show who, links, search, then sign-up in that order: {order}")
+        if not item["eligibility"] and "이용 조건은" not in body:
+            raise AssertionError(f"/libraries/{item['key']} without research should point to the official site")
+        for app_group in guides_module.guides_by_app([item]):
+            if not item["apps"]:
+                raise AssertionError(f"{item['key']} joined app group {app_group['label']} without a confirmed app")
+    for key, facts in {
+        "eunpyeong": ("도서대출 회원", "PC에서 은평구립전자도서관에 로그인", "10권, 7일", "PC에서만", "리브로피아"),
+        "sen": ("정회원", "재외동포", "외국인등록자", "서울 주민등록자만", "처음 한 번 로그인", "소장형 전자책은 1인 10권, 7일", "월 5권, 14일", "부커스"),
+    }.items():
+        body = assert_response(client, f"/libraries/{key}").get_data(as_text=True)
+        for fact in facts:
+            if fact not in body:
+                raise AssertionError(f"/libraries/{key} lost researched fact {fact!r}")
+    for key in ("seongdong", "geumcheon"):
+        body = assert_response(client, f"/libraries/{key}").get_data(as_text=True)
+        if 'id="guide-signup-title"' in body or 'id="guide-loan-title"' in body:
+            raise AssertionError(f"/libraries/{key} has no research and should not render empty rule sections")
+    index_visible = re.sub(r"<script.*?</script>|<head>.*?</head>", "", guides_index, flags=re.S)
+    for leaked in ("자체 플랫폼", "여러 공급사"):
+        if leaked in index_visible:
+            raise AssertionError(f"/libraries shows internal label {leaked!r}")
+    if not (0 <= guides_index.find('id="guide-list-title"') < guides_index.find('id="guide-compare-title"') < guides_index.find('id="guide-apps-title">앱별로 보기')):
+        raise AssertionError("/libraries should show the region list before the comparison table and app groups")
+    region_list = guides_index[guides_index.find('id="guide-list-title"'):guides_index.find('id="guide-compare-title"')]
+    if "서울시 전체" not in region_list or "자치구" not in region_list or "소장형" in region_list or "구독형" in region_list:
+        raise AssertionError("/libraries region list should group citywide and district guides without type tags")
+    if region_list.find('href="/libraries/sen"') > region_list.find("자치구"):
+        raise AssertionError("/libraries should list Seoul Library and SEN under 서울시 전체")
+    if len(set(re.findall(r'href="/libraries/([a-z]+)"', guides_index))) != 27:
+        raise AssertionError("/libraries should link all 27 guides")
+    if 'class="guide-compare-wrap" role="region"' not in guides_index or 'tabindex="0"' not in guides_index:
+        raise AssertionError("/libraries comparison table should scroll inside a focusable region")
+
     # Search snippets: no internal platform labels, specific copy for 은평·교육청,
     # and pages that already name a real supplier keep the generic copy.
     def _guide_meta(path):
