@@ -1,5 +1,6 @@
 import hashlib
 import html
+import json
 import os
 import re
 from datetime import datetime
@@ -15,6 +16,12 @@ except Exception:
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG_DIR = os.path.join(ROOT_DIR, "content", "blog")
+# Featured photos (people/premiere photos for a post's card and top) are opt-in: a post names one in
+# frontmatter `photo:` and it is shown only when this registry has a complete, checked entry for it.
+FEATURED_PHOTOS_JSON = os.path.join(ROOT_DIR, "web", "static", "img", "blog", "photos", "featured", "photos.json")
+FEATURED_PHOTO_FIELDS = (
+    "file", "file_small", "alt", "credit", "source_name", "source_url", "license", "license_url", "changes", "focus",
+)
 BLOG_CATEGORIES = [
     {
         "slug": "guide",
@@ -360,6 +367,31 @@ def _search_card_cover_url(title):
     if url and _static_file_exists(url):
         return url
     return ""
+
+
+def _featured_photos():
+    try:
+        with open(FEATURED_PHOTOS_JSON, "r", encoding="utf-8") as f:
+            entries = json.load(f).get("photos") or []
+    except (OSError, ValueError, AttributeError):
+        return {}
+    photos = {}
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        photo = {key: _clean(entry.get(key)) for key in FEATURED_PHOTO_FIELDS}
+        if not all(photo.values()):
+            continue
+        if not (_static_file_exists(photo["file"]) and _static_file_exists(photo["file_small"])):
+            continue
+        if not photo["source_url"].startswith("https://") or not photo["license_url"].startswith("https://"):
+            continue
+        photos[photo["file"]] = photo
+    return photos
+
+
+def _featured_photo(meta):
+    return _featured_photos().get(_clean(meta.get("photo"))) if _clean(meta.get("photo")) else None
 
 
 def _parse_frontmatter(text):
@@ -791,6 +823,7 @@ def _load_post(path):
         "image": image,
         "image_is_external": image.startswith("http://") or image.startswith("https://"),
         "image_alt": _clean(meta.get("image_alt")) or title,
+        "photo": _featured_photo(meta),
         "category": topic_title,
         "category_slug": category_slug,
         "topic": topic,

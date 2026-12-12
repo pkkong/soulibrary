@@ -180,6 +180,44 @@ def blog_primary_cards(html):
     return parser.cards
 
 
+def assert_blog_featured_photos(client, posts):
+    """Opt-in featured photos: shown with a visible credit wherever they appear; other posts keep their covers."""
+    photo_posts = [post for post in posts if post.get("photo")]
+    expected = {"park-jungmin-recommended-books", "hope-netflix-alien-contact-books"}
+    if not expected.issubset({post["slug"] for post in photo_posts}):
+        raise AssertionError("featured photos should load for the opted-in posts")
+    blog_body = assert_response(client, "/blog").get_data(as_text=True)
+    feature_slugs = [post["slug"] for post in posts[: min(3, len(posts))]]
+    for post in posts:
+        photo = post.get("photo")
+        if not photo:
+            continue
+        credit = f"사진 {photo['credit']} · {photo['source_name']} · {photo['license']} · {photo['changes']}"
+        post_body = assert_response(client, f"/blog/{post['slug']}").get_data(as_text=True)
+        if 'class="blog-post-photo"' not in post_body or f'href="{photo["license_url"]}"' not in post_body:
+            raise AssertionError(f"{post['slug']} should show its featured photo with a licence link")
+        if f'href="{photo["source_url"]}"' not in post_body or photo["changes"] not in post_body:
+            raise AssertionError(f"{post['slug']} photo caption should link the source and state the changes")
+        if photo["file"] not in post_body or "blog-cover-fan" not in post_body:
+            raise AssertionError(f"{post['slug']} should keep the book cover fan next to the photo")
+        if post["slug"] in feature_slugs and credit not in blog_body:
+            raise AssertionError(f"/blog card for {post['slug']} should show the photo credit")
+        topic_body = assert_response(client, f"/blog/category/{post['topic']}").get_data(as_text=True)
+        if credit not in topic_body or photo["file_small"] not in topic_body:
+            raise AssertionError(f"{post['topic']} list row for {post['slug']} should show the photo and its credit")
+        for path in (photo["file"], photo["file_small"]):
+            if assert_response(client, path).status_code != 200:
+                raise AssertionError(f"featured photo {path} should load")
+    if blog_body.count("has-photo") != sum(1 for post in posts[:3] if post.get("photo")):
+        raise AssertionError("/blog should mark only cards of opted-in posts as photo cards")
+    plain = next(post for post in posts if not post.get("photo") and post.get("books"))
+    plain_body = assert_response(client, f"/blog/{plain['slug']}").get_data(as_text=True)
+    if "blog-post-photo" in plain_body or "blog-photo-credit" in plain_body:
+        raise AssertionError("posts without an opt-in photo should keep the cover-only top")
+    if re.search(r"<a\b[^>]*>(?:(?!</a>).)*<a\b", blog_body, re.S):
+        raise AssertionError("/blog should not nest links inside cards")
+
+
 def assert_blog_images_load(client):
     posts = get_blog_posts()
     paths = ["/blog", "/blog?category=recommendations"] + [f"/blog/category/{topic}" for topic in ("trending", "awards", "celebrity", "themes", "guide")]
@@ -816,7 +854,7 @@ def main():
     if ">수상작·베스트셀러</a>" not in blog_body or "blog-topic-tail" in blog_body:
         raise AssertionError("blog topic tabs should show full topic names in one row")
     feature_count = min(3, len(posts))
-    if blog_body.count('class="blog-feature-card"') != feature_count or "최신 글" not in blog_body:
+    if blog_body.count('class="blog-feature-card') != feature_count or "최신 글" not in blog_body:
         raise AssertionError(f"blog front page should show the newest {feature_count} posts as editorial cards")
     if ('class="blog-feature-controls"' in blog_body) != (feature_count > 1) or (feature_count > 1 and 'aria-label="다음 카드"' not in blog_body):
         raise AssertionError("blog editorial cards should have named previous/next controls only when there is more than one card")
@@ -847,6 +885,7 @@ def main():
             f"expected {newest_date}, got {rendered_blog_cards[0].get('date')}"
         )
     assert_blog_images_load(client)
+    assert_blog_featured_photos(client, posts)
     guide_blog = assert_response(client, "/blog/category/guide")
     guide_blog_body = guide_blog.get_data(as_text=True)
     if "blog-primary-list" not in guide_blog_body or "서울 전자도서관을 처음 이용할 때 준비할 것" not in guide_blog_body:

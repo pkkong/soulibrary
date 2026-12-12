@@ -32,7 +32,10 @@
                 {% for post in posts[:feature_count] %}
                 {% set covers = post.books|selectattr("cover")|list %}
                 <li class="blog-feature-slide">
-                    <a class="blog-feature-card" href="/blog/{{ post.slug }}" data-index="{{ loop.index0 }}">
+                    <a class="blog-feature-card{% if post.photo %} has-photo{% endif %}" href="/blog/{{ post.slug }}" data-index="{{ loop.index0 }}">
+                        {% if post.photo %}
+                        <span class="blog-feature-photo"><img src="{{ post.photo.file_small }}" srcset="{{ post.photo.file_small }} 640w, {{ post.photo.file }} 1280w" sizes="(min-width: 640px) 600px, 92vw" alt="" style="object-position: {{ post.photo.focus }}" decoding="async"{% if not loop.first %} loading="lazy"{% endif %}></span>
+                        {% endif %}
                         <span class="blog-feature-copy">
                             <span class="blog-feature-label">{% if loop.first %}최신 글{% else %}{{ post.category }}{% endif %}</span>
                             <strong class="blog-feature-title">{{ post.title }}</strong>
@@ -43,7 +46,9 @@
                                 {% if post.date_label %}<time datetime="{{ post.date }}">{{ post.date_label }}</time>{% endif %}
                                 {% if loop.first %}<span>{{ post.category }}</span>{% endif %}
                             </span>
-                            {% if covers %}
+                            {% if post.photo %}
+                            <span class="blog-photo-credit">사진 {{ post.photo.credit }} · {{ post.photo.source_name }} · {{ post.photo.license }} · {{ post.photo.changes }}</span>
+                            {% elif covers %}
                             <span class="blog-feature-media is-covers" data-count="{{ [covers|length, 3]|min }}">
                                 {% for book in covers[:3] %}<img src="{{ book.cover }}" alt="" decoding="async"{% if not loop.first %} loading="lazy"{% endif %}>{% endfor %}
                             </span>
@@ -84,8 +89,13 @@
                             {% if not active_category_info %}<span>{{ post.category }}</span>{% endif %}
                         </span>
                         {% if post.description %}<span class="blog-row-desc">{{ post.description }}</span>{% endif %}
+                        {% if post.photo %}<span class="blog-photo-credit">사진 {{ post.photo.credit }} · {{ post.photo.source_name }} · {{ post.photo.license }} · {{ post.photo.changes }}</span>{% endif %}
                     </span>
-                    {% if covers %}
+                    {% if post.photo %}
+                    <span class="blog-row-media is-photo">
+                        <img src="{{ post.photo.file_small }}" alt="" style="object-position: {{ post.photo.focus }}" loading="lazy" decoding="async">
+                    </span>
+                    {% elif covers %}
                     <span class="blog-row-media is-covers" data-count="{{ [covers|length, 2]|min }}">
                         {% for book in covers[:2] %}<img src="{{ book.cover }}" alt="" loading="lazy" decoding="async">{% endfor %}
                     </span>

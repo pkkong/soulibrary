@@ -7,6 +7,7 @@ topic: trending
 date: 2026-12-10
 image: /static/img/blog/recommendations/hope-netflix-alien-contact-books/hero-cover-set.png
 image_alt: 우주 전쟁, 당신 인생의 이야기, 파견자들, 어떤 물질의 사랑, 지구에서 한아뿐 책 표지 세트
+photo: /static/img/blog/photos/featured/hope-cannes-2026-photocall.jpg
 ---
 ## 극장에서 다섯 달, 이제 집에서 보는 '호프'
 

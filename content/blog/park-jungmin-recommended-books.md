@@ -7,6 +7,7 @@ topic: celebrity
 date: 2026-12-12
 image: /static/img/blog/recommendations/park-jungmin-recommended-books/hero-cover-set.png
 image_alt: 죽은 왕녀를 위한 파반느, 나는 나를 파괴할 권리가 있다, 혼모노, 두고 온 여름, 복자에게, 누구에게나 친절한 교회 오빠 강민호 책 표지 세트
+photo: /static/img/blog/photos/featured/park-jeong-min-tiff-2025.jpg
 ---
 ## 배우 박정민이 직접 꼽은 소설들
 

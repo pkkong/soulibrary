@@ -1,0 +1,37 @@
+{
+  "_note": "Featured photos for a post's card, list row and top. A post opts in with frontmatter `photo: <file>`. Every field is required; checked by scripts/blog_quality_check.py. Rules: content/blog/_README.md.",
+  "photos": [
+    {
+      "file": "/static/img/blog/photos/featured/park-jeong-min-tiff-2025.jpg",
+      "file_small": "/static/img/blog/photos/featured/park-jeong-min-tiff-2025-640.jpg",
+      "alt": "2025 토론토국제영화제 행사장에서 정면을 바라보는 배우 박정민",
+      "people": "박정민",
+      "event": "2025 토론토국제영화제(2025-09-10)",
+      "credit": "John Sears / WikiPortraits",
+      "source_name": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Park_Jeong-min_at_2025_Toronto_International_Film_Festival.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Park_Jeong-min_at_2025_Toronto_International_Film_Festival.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "잘라내고 크기 줄임",
+      "focus": "50% 12%",
+      "verified": "2026-12-12"
+    },
+    {
+      "file": "/static/img/blog/photos/featured/hope-cannes-2026-photocall.jpg",
+      "file_small": "/static/img/blog/photos/featured/hope-cannes-2026-photocall-640.jpg",
+      "alt": "2026 칸영화제 영화 「호프」 포토콜에 함께 선 나홍진 감독, 배우 정호연, 조인성",
+      "people": "나홍진, 정호연, 조인성",
+      "event": "2026 칸영화제 「호프」 포토콜(2026-05-18)",
+      "credit": "Gabriel Hutchinson / WikiPortraits",
+      "source_name": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Na_Hong-Jin,_Hoyeon_Jung_and_Zo_In-Sung_at_the_2026_Cannes_Film_Festival.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Na_Hong-Jin%2C_Hoyeon_Jung_and_Zo_In-Sung_at_the_2026_Cannes_Film_Festival.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "크기 줄이고 잘라 씀",
+      "focus": "50% 8%",
+      "verified": "2026-12-12"
+    }
+  ]
+}
