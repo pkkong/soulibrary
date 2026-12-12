@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from datetime import datetime
@@ -35,6 +36,15 @@ try:
     from blog_posts import BLOG_SEARCH_CARD_COVERS
 except Exception:
     BLOG_SEARCH_CARD_COVERS = {}
+# Opt-in featured photo (`photo:` frontmatter). Rules: content/blog/_README.md.
+FEATURED_PHOTO_DIR = WEB_DIR / "static" / "img" / "blog" / "photos" / "featured"
+FEATURED_PHOTO_PREFIX = "/static/img/blog/photos/featured/"
+FEATURED_PHOTO_REQUIRED_FIELDS = (
+    "file", "file_small", "alt", "credit", "source_name", "source_url", "license", "license_url", "changes", "focus",
+)
+FEATURED_PHOTO_LICENSES = {"CC BY 4.0", "CC BY-SA 4.0", "CC0 1.0", "Public domain"}
+FEATURED_PHOTO_SOURCE_PREFIX = "https://commons.wikimedia.org/wiki/File:"
+FEATURED_PHOTO_LICENSE_URL_PREFIX = "https://creativecommons.org/"
 
 GLOBAL_BANNED_PHRASES = (
     "Soulib에서는 제목 전체와 저자명",
@@ -202,6 +212,44 @@ def frontmatter_image_allowed(url: str) -> bool:
     return static_path_exists(url)
 
 
+def featured_photo_entries() -> dict[str, dict]:
+    try:
+        entries = json.loads((FEATURED_PHOTO_DIR / "photos.json").read_text(encoding="utf-8")).get("photos") or []
+    except (OSError, ValueError, AttributeError):
+        return {}
+    return {str(entry.get("file") or "").strip(): entry for entry in entries if isinstance(entry, dict)}
+
+
+def featured_photo_errors(label: object, photo_url: str) -> list[str]:
+    errors: list[str] = []
+    if not photo_url.startswith(FEATURED_PHOTO_PREFIX):
+        return [f"{label}: frontmatter `photo` must be under `{FEATURED_PHOTO_PREFIX}`, got `{photo_url}`"]
+    entry = featured_photo_entries().get(photo_url)
+    if entry is None:
+        return [f"{label}: frontmatter `photo` `{photo_url}` has no entry in featured/photos.json"]
+    for key in FEATURED_PHOTO_REQUIRED_FIELDS:
+        if not str(entry.get(key) or "").strip():
+            errors.append(f"{label}: featured photo `{photo_url}` is missing `{key}` in photos.json")
+    for key in ("file", "file_small"):
+        value = str(entry.get(key) or "").strip()
+        if value and not (value.startswith(FEATURED_PHOTO_PREFIX) and static_path_exists(value)):
+            errors.append(f"{label}: featured photo `{key}` must be an existing file under `{FEATURED_PHOTO_PREFIX}`, got `{value}`")
+    license_name = str(entry.get("license") or "").strip()
+    if license_name and license_name not in FEATURED_PHOTO_LICENSES:
+        errors.append(f"{label}: featured photo license must be one of {sorted(FEATURED_PHOTO_LICENSES)}, got `{license_name}`")
+    license_url = str(entry.get("license_url") or "").strip()
+    if license_url and not license_url.startswith(FEATURED_PHOTO_LICENSE_URL_PREFIX):
+        errors.append(f"{label}: featured photo license_url must start with `{FEATURED_PHOTO_LICENSE_URL_PREFIX}`, got `{license_url}`")
+    source_url = str(entry.get("source_url") or "").strip()
+    if source_url and not source_url.startswith(FEATURED_PHOTO_SOURCE_PREFIX):
+        errors.append(f"{label}: featured photo source_url must be a Wikimedia Commons file page `{FEATURED_PHOTO_SOURCE_PREFIX}…`, got `{source_url}`")
+    sources_md = FEATURED_PHOTO_DIR / "SOURCES.md"
+    sources_text = sources_md.read_text(encoding="utf-8") if sources_md.is_file() else ""
+    if Path(photo_url).name not in sources_text:
+        errors.append(f"{label}: featured photo `{Path(photo_url).name}` needs a row in featured/SOURCES.md")
+    return errors
+
+
 def tokens(text: str) -> set[str]:
     return {
         token
@@ -339,6 +387,10 @@ def validate_post(path: Path, strict: bool, all_paths: list[Path]) -> list[str]:
             errors.append(f"{label}: frontmatter image must be an existing /static/ asset, got `{image_url}`")
         if strict and len(meta.get("image_alt", "")) < 12:
             errors.append(f"{label}: strict posts need specific image_alt text")
+
+    photo_url = meta.get("photo", "")
+    if photo_url:
+        errors.extend(featured_photo_errors(label, photo_url))
 
     images = markdown_images(body)
     for alt, url in images:
