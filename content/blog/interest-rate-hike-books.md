@@ -7,6 +7,7 @@ topic: trending
 date: 2026-11-26
 image: /static/img/blog/recommendations/interest-rate-hike-books/hero-cover-set.png
 image_alt: 금리의 역습, 빚으로 지은 집, 돈의 심리학, 경제학 콘서트 책 표지 세트
+photo: /static/img/blog/photos/featured/bank-of-korea-2007.jpg
 ---
 
 ## 0.25%포인트가 가계부에 닿기까지

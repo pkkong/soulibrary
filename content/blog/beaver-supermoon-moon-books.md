@@ -7,6 +7,7 @@ topic: trending
 date: 2026-11-24
 image: /static/img/blog/recommendations/supermoon-moon-books/hero-cover-set.png
 image_alt: 천문학자는 별을 보지 않는다, 위험한 과학책, 별의 계승자, 달의 궁전 책 표지 세트
+photo: /static/img/blog/photos/featured/full-moon-detmold-2026-11-24.jpg
 ---
 ## 동쪽 하늘에 뜬 큰 달
 

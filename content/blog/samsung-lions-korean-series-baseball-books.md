@@ -7,6 +7,7 @@ topic: trending
 date: 2026-11-09
 image: /static/img/blog/recommendations/korean-series-baseball-books/hero-cover-set.png
 image_alt: 야구 교과서, 스마트 베이스볼, 야구X수학, 인생은 순간이다 책 표지 세트
+photo: /static/img/blog/photos/featured/samsung-lions-park-daegu.jpg
 ---
 ## 대구에서 끝난 한국시리즈
 

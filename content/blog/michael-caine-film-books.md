@@ -7,6 +7,7 @@ topic: trending
 date: 2026-12-04
 image: /static/img/blog/recommendations/michael-caine-books/hero-cover-set.png
 image_alt: 왕이 되려던 사나이, 독수리는 날개치며 내렸다, 사람의 아이들, 인터스텔라의 과학 책 표지 세트
+photo: /static/img/blog/photos/featured/michael-caine-viennale-2012.jpg
 ---
 ## 일흔 해 동안 스크린에 있던 배우
 

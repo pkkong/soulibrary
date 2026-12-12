@@ -7,6 +7,7 @@ topic: trending
 date: 2026-11-23
 image: /static/img/blog/recommendations/gstar-game-maker-books/hero-cover-set.png
 image_alt: 내일 또 내일 또 내일, 이와타씨에게 묻다, 게임 기획자의 일, 닌텐도 이야기 책 표지 세트
+photo: /static/img/blog/photos/featured/gstar-2013-bexco.jpg
 ---
 ## 위기론 속에서 막을 내린 나흘
 

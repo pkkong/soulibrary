@@ -7,6 +7,7 @@ topic: trending
 date: 2026-11-17
 image: /static/img/blog/recommendations/bitcoin-bubble-books/hero-cover-set.png
 image_alt: 대중의 미망과 광기, 금융투기의 역사, 버블 부의 대전환, 달러는 왜 비트코인을 싫어하는가 책 표지 세트
+photo: /static/img/blog/photos/featured/casascius-bitcoin-coin.jpg
 ---
 ## 공포탐욕지수 12가 찍힌 아침
 

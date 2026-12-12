@@ -7,6 +7,7 @@ topic: trending
 date: 2026-11-30
 image: /static/img/blog/recommendations/sebit-rocket-books/hero-cover-set.png
 image_alt: 리프트오프, 변두리 로켓, 퍼스트맨 책 표지 세트
+photo: /static/img/blog/photos/featured/alcantara-launch-center-2021.jpg
 ---
 
 ## 브라질 알칸타라에서 다시 날아오른 세빛

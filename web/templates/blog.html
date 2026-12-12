@@ -96,51 +96,35 @@
         </ul>
         {% set list_posts = [] %}
         {% elif topic == "trending" and list_posts %}
-        {# Issue corner: the newest issue as a cover (its photo, or its own book covers), title right under it. #}
-        {% set lead = list_posts[0] %}
-        {% set lead_covers = lead.books|selectattr("cover")|list %}
-        <div class="blog-lead-wrap">
-        <a class="blog-lead" href="/blog/{{ lead.slug }}" data-slug="{{ lead.slug }}">
-            {% if lead.photo %}
-            <span class="blog-lead-media is-photo">
-                <img src="{{ lead.photo.file_small }}" srcset="{{ lead.photo.file_small }} 640w, {{ lead.photo.file }} {{ lead.photo.width }}w" sizes="(min-width: 760px) 400px, 100vw" alt="" style="object-position: {{ lead.photo.focus }}" decoding="async" fetchpriority="high">
-            </span>
-            {% elif lead_covers %}
-            <span class="blog-lead-media is-covers" data-count="{{ [lead_covers|length, 3]|min }}">
-                {% for book in lead_covers[:3] %}<img src="{{ book.cover }}" alt="" decoding="async">{% endfor %}
-            </span>
-            {% elif lead.image %}
-            <span class="blog-lead-media is-shot">
-                <img src="{{ lead.image }}{% if not lead.image_is_external %}?v=20260527c{% endif %}" alt="" decoding="async">
-            </span>
-            {% endif %}
-            <span class="blog-lead-copy">
-                <strong class="blog-lead-title">{{ lead.title }}</strong>
-                {% if lead.description %}<span class="blog-lead-desc">{{ lead.description }}</span>{% endif %}
-                {% if lead.date_label %}<span class="blog-row-meta"><time datetime="{{ lead.date }}">{{ lead.date_label }}</time></span>{% endif %}
-            </span>
-        </a>
-        </div>
-        {# Then every other issue, newest first, as equal rows: one book cover from the post, title, date. #}
-        {% if list_posts|length > 1 %}
-        <ul class="blog-news" aria-label="다른 화제 글">
-            {% for post in list_posts[1:] %}
-            {% set covers = post.books|selectattr("cover")|list %}
+        {# Issue corner (2026-12-13): every issue, newest first, as the same card: a landscape picture
+           (the post's checked photo, or its own cover set until one is added), then title, a 2-line dek
+           and the date. The whole card is one link; photo credits stay under the photo in each post. #}
+        <ul class="blog-issues" aria-label="화제 글">
+            {% for post in list_posts %}
             <li>
-                <a class="blog-news-row" href="/blog/{{ post.slug }}" data-slug="{{ post.slug }}">
-                    <span class="blog-news-thumb{% if not covers and post.photo %} is-photo{% endif %}">
-                        {% if covers %}<img src="{{ covers[0].cover }}" alt="" loading="lazy" decoding="async">
-                        {% elif post.photo %}<img src="{{ post.photo.file_thumb }}" alt="" style="object-position: {{ post.photo.focus }}" loading="lazy" decoding="async">{% endif %}
+                <a class="blog-issue-card" href="/blog/{{ post.slug }}" data-slug="{{ post.slug }}">
+                    {% set img_load %}{% if loop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async"{% endset %}
+                    {% if post.photo %}
+                    <span class="blog-issue-media is-photo">
+                        <picture>
+                            <source media="(min-width: 640px)" srcset="{{ post.photo.file_small }} 640w, {{ post.photo.file }} {{ post.photo.width }}w" sizes="400px">
+                            <img src="{{ post.photo.file_small }}" alt="" width="640" height="{{ (640 * post.photo.height / post.photo.width)|round|int }}" style="object-position: {{ post.photo.focus }}"{{ img_load }}>
+                        </picture>
                     </span>
-                    <span class="blog-news-copy">
-                        <strong class="blog-news-title">{{ post.title }}</strong>
-                        {% if post.date_label %}<time datetime="{{ post.date }}">{{ post.date_label }}</time>{% endif %}
+                    {% elif post.image %}
+                    <span class="blog-issue-media is-shot">
+                        <img src="{{ post.image }}{% if not post.image_is_external %}?v=20260527c{% endif %}" alt="" width="1200" height="760"{{ img_load }}>
+                    </span>
+                    {% endif %}
+                    <span class="blog-issue-copy">
+                        <strong class="blog-issue-title">{{ post.title }}</strong>
+                        {% if post.description %}<span class="blog-issue-desc">{{ post.description }}</span>{% endif %}
+                        {% if post.date_label %}<time class="blog-issue-date" datetime="{{ post.date }}">{{ post.date_label }}</time>{% endif %}
                     </span>
                 </a>
             </li>
             {% endfor %}
         </ul>
-        {% endif %}
         {% set list_posts = [] %}
         {% elif topic == "celebrity" and list_posts %}
         <ul class="blog-people" aria-label="인물별 글">

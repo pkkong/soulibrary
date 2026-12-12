@@ -7,6 +7,7 @@ topic: trending
 date: 2026-12-08
 image: /static/img/blog/recommendations/good-partner-2-books/hero-cover-set.png
 image_alt: 미스 함무라비, 인형의 집, 나를 찾아줘, 고령화 가족, 평범한 결혼생활 책 표지 세트
+photo: /static/img/blog/photos/featured/jang-na-ra-good-partner-2024.jpg
 ---
 ## 전남편의 사과 영상까지 화제가 된 주말
 

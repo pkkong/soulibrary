@@ -7,6 +7,7 @@ topic: trending
 date: 2026-12-02
 image: /static/img/blog/recommendations/warren-buffett-books/hero-cover-set.png
 image_alt: 워런 버핏의 주주 서한, 워런 버핏 바이블, 현명한 투자자, 워런 버핏 라이브, 워런 버핏과의 점심식사 책 표지 세트
+photo: /static/img/blog/photos/featured/warren-buffett-selectusa-2015.jpg
 ---
 
 ## 버크셔 해서웨이가 알린 별세 소식

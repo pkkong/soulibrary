@@ -7,6 +7,7 @@ topic: trending
 date: 2026-11-05
 image: /static/img/blog/recommendations/remarried-empress-books/hero-cover-set.png
 image_alt: 레베카, 제인 에어, 안나 카레니나, 마리 앙투아네트 책 표지 세트
+photo: /static/img/blog/photos/featured/remarried-empress-biff-2026.jpg
 ---
 ## 황후가 먼저 재혼을 꺼내는 이야기
 

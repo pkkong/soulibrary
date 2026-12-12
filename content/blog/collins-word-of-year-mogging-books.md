@@ -7,6 +7,7 @@ topic: trending
 date: 2026-11-04
 image: /static/img/blog/recommendations/mogging-status-books/hero-cover-set.png
 image_alt: 지위 게임, 불안 세대, 인스타 브레인, 피로사회, 도둑맞은 집중력 책 표지 세트
+photo: /static/img/blog/photos/featured/collins-dictionaries-shelf.jpg
 ---
 ## 모깅이 뭐길래 올해의 단어가 됐나
 

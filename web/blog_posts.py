@@ -16,7 +16,7 @@ except Exception:
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG_DIR = os.path.join(ROOT_DIR, "content", "blog")
-# Featured photos (people/premiere photos for a post's card and top) are opt-in: a post names one in
+# Featured photos (people, premiere, place or object photos for a post's card and top) are opt-in: a post names one in
 # frontmatter `photo:` and it is shown only when this registry has a complete, checked entry for it.
 FEATURED_PHOTOS_JSON = os.path.join(ROOT_DIR, "web", "static", "img", "blog", "photos", "featured", "photos.json")
 FEATURED_PHOTO_FIELDS = (
@@ -394,7 +394,7 @@ def _featured_photos():
         if not photo["source_url"].startswith("https://") or not photo["license_url"].startswith("https://"):
             continue
         # Optional extras: `file_thumb` is the 4:5 crop for person cards (falls back to file_small),
-        # `people` names who is in the photo. Width/height let the post figure keep the photo's shape.
+        # `people` names who is in the photo and may be empty (a place or object photo). Width/height let the post figure keep the photo's shape.
         thumb = _clean(entry.get("file_thumb"))
         photo["file_thumb"] = thumb if thumb and _static_file_exists(thumb) else photo["file_small"]
         photo["people"] = _clean(entry.get("people"))
