@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import re
 import sys
@@ -45,6 +46,11 @@ FEATURED_PHOTO_REQUIRED_FIELDS = (
 FEATURED_PHOTO_LICENSES = {"CC BY 4.0", "CC BY-SA 4.0", "CC0 1.0", "Public domain"}
 FEATURED_PHOTO_SOURCE_PREFIX = "https://commons.wikimedia.org/wiki/File:"
 FEATURED_PHOTO_LICENSE_URL_PREFIX = "https://creativecommons.org/"
+# Topic format fields (2026-12-12~). Rules: content/blog/_README.md "주제별 글 형식".
+BLOG_RANKINGS_JSON = BLOG_DIR / "_rankings.json"
+RANKING_REQUIRED_FIELDS = ("name", "source_name", "basis", "announced", "source_url", "source_label", "checked")
+FORMAT_FIELD_MAX_CHARS = 40
+FORMAT_FIELD_TOPICS = {"person": "celebrity", "person_role": "celebrity", "pick_source": "celebrity", "context": "trending"}
 
 GLOBAL_BANNED_PHRASES = (
     "Soulib에서는 제목 전체와 저자명",
@@ -250,6 +256,110 @@ def featured_photo_errors(label: object, photo_url: str) -> list[str]:
     return errors
 
 
+def ranking_entries(registry: Path | None = None) -> dict | None:
+    try:
+        data = json.loads((registry or BLOG_RANKINGS_JSON).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    entries = data.get("rankings") if isinstance(data, dict) else None
+    return entries if isinstance(entries, dict) else None
+
+
+def ranking_entry_errors(label: object, key: str, entry: object) -> list[str]:
+    where = f"{label}: ranking `{key}` in content/blog/_rankings.json"
+    if not isinstance(entry, dict):
+        return [f"{where} must be an object"]
+    errors = [
+        f"{where} is missing `{field}`"
+        for field in RANKING_REQUIRED_FIELDS
+        if not str(entry.get(field) or "").strip()
+    ]
+    source_url = str(entry.get("source_url") or "").strip()
+    if source_url and not source_url.startswith("https://"):
+        errors.append(f"{where} needs an https `source_url`, got `{source_url}`")
+    for field in ("announced", "checked"):
+        value = str(entry.get(field) or "").strip()
+        if value:
+            try:
+                datetime.strptime(value, "%Y-%m-%d")
+            except ValueError:
+                errors.append(f"{where} `{field}` must be YYYY-MM-DD, got `{value}`")
+    items = entry.get("items")
+    if not isinstance(items, list) or not items:
+        return errors + [f"{where} needs a non-empty `items` list"]
+    ranks = []
+    for index, item in enumerate(items, start=1):
+        if not isinstance(item, dict):
+            errors.append(f"{where} item {index} must be an object")
+            continue
+        rank = item.get("rank")
+        ranks.append(rank if isinstance(rank, int) and not isinstance(rank, bool) else None)
+        if not str(item.get("title") or "").strip():
+            errors.append(f"{where} item {index} needs a non-empty `title`")
+        if not isinstance(item.get("ebook"), bool):
+            errors.append(f"{where} item {index} needs a boolean `ebook` (soulib search result on `checked`)")
+        votes = item.get("votes")
+        if votes is not None and (not isinstance(votes, int) or isinstance(votes, bool) or votes < 0):
+            errors.append(f"{where} item {index} `votes` must be a reported whole number or omitted")
+    if ranks != list(range(1, len(items) + 1)):
+        errors.append(f"{where} ranks must run exactly 1..{len(items)} in source order, got {ranks}")
+    return errors
+
+
+def titles_close(left: str, right: str) -> bool:
+    a, b = compact_text(left), compact_text(right)
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    if min(len(a), len(b)) >= 2 and (a in b or b in a):
+        return True
+    return difflib.SequenceMatcher(None, a, b).ratio() >= 0.8
+
+
+def topic_format_errors(label: object, meta: dict[str, str], search_entries: list[dict], registry: Path | None = None) -> list[str]:
+    errors: list[str] = []
+    topic = meta.get("topic", "")
+    for field, allowed_topic in FORMAT_FIELD_TOPICS.items():
+        value = meta.get(field, "")
+        if not value:
+            continue
+        if topic != allowed_topic:
+            errors.append(f"{label}: `{field}:` is only for topic `{allowed_topic}` posts (this post is `{topic or 'none'}`)")
+        if len(value) > FORMAT_FIELD_MAX_CHARS:
+            errors.append(f"{label}: `{field}:` must be {FORMAT_FIELD_MAX_CHARS} characters or fewer, got {len(value)}")
+    if meta.get("person") and not meta.get("pick_source"):
+        errors.append(f"{label}: `person:` needs `pick_source:` (where the picks were stated)")
+
+    key = meta.get("ranking", "")
+    if not key:
+        return errors
+    entries = ranking_entries(registry)
+    if entries is None:
+        return errors + [f"{label}: `ranking: {key}` needs a readable content/blog/_rankings.json with a `rankings` object"]
+    if key not in entries:
+        return errors + [f"{label}: `ranking: {key}` is not a key in content/blog/_rankings.json"]
+    entry = entries[key]
+    errors.extend(ranking_entry_errors(label, key, entry))
+    items = entry.get("items") if isinstance(entry, dict) else None
+    ranked_titles = [
+        str(item.get("title") or "").strip()
+        for item in items or []
+        if isinstance(item, dict) and str(item.get("title") or "").strip()
+    ]
+    card_titles = {entry_["parts"][0] for entry_ in search_entries if entry_["parts"] and entry_["parts"][0]}
+    for title in ranked_titles:
+        if title in card_titles:
+            continue
+        near = sorted(card for card in card_titles if titles_close(title, card) and card not in ranked_titles)
+        if near:
+            errors.append(
+                f"{label}: ranking `{key}` title `{title}` and search card `{near[0]}` must match exactly "
+                "(use the source's title in both places)"
+            )
+    return errors
+
+
 def tokens(text: str) -> set[str]:
     return {
         token
@@ -423,6 +533,7 @@ def validate_post(path: Path, strict: bool, all_paths: list[Path]) -> list[str]:
                 f"{label}: Soulib search card `{parts[0]}` must use a title-only fallback query, "
                 "not a title+author query"
             )
+    errors.extend(topic_format_errors(label, meta, search_entries))
     if strict and str(meta.get("date") or "") >= HUMANIZE_REQUIRED_FROM and path.stem not in humanized_slugs():
         errors.append(
             f"{label}: run the humanize-korean skill (diagnose → rewrite → verify_gates) and record it with "

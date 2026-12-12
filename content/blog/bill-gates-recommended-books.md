@@ -7,6 +7,9 @@ topic: celebrity
 date: 2026-12-08
 image: /static/img/blog/recommendations/bill-gates-recommended-books/hero-cover-set.png
 image_alt: 어번던스, 더 커밍 웨이브, 세포의 노래, 코드 브레이커, 프로젝트 헤일메리, 우리는 왜 잠을 자야 할까, 배움의 발견 책 표지 세트
+person: 빌 게이츠
+person_role: 마이크로소프트 창업자
+pick_source: 게이츠노츠 연말 추천 목록(2018~2025)
 ---
 ## 해마다 겨울 초입에 올라오는 책 목록
 

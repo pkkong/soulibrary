@@ -357,6 +357,8 @@ Backend Worker로 진행.
 
 Content Writer 단독 발행은 금지한다. 자동화도 동일하다.
 
+주제(이슈·셀럽 추천·랭킹·테마·이용 안내)마다 도입부 정보 순서, frontmatter, 순위 규칙이 다르다. 초안과 검수 모두 [content/blog/_README.md의 "주제별 글 형식"](content/blog/_README.md)을 따른다.
+
 블로그 품질 문제나 발행 게이트 누락이 새로 드러나면 Content Writer 또는 Editor/Fact Checker 작업과 별도로 Instruction Steward Worker가 `content/blog/_README.md`, `AGENTS.md`, `README_DEV.md`, `docs/tasks.md` 등 관련 가이드 갱신 필요성을 검토한다.
 
 ### UI/UX 변경

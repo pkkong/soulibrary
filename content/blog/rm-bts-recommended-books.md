@@ -7,6 +7,9 @@ topic: celebrity
 date: 2026-12-08
 image: /static/img/blog/recommendations/rm-bts-recommended-books/hero-cover-set.png
 image_alt: 데미안, 아몬드, 미드나잇 라이브러리, 요절, 인생, 예술, 쓰고 싶다 쓰고 싶지 않다, 그 여름의 끝 책 표지 세트
+person: RM
+person_role: 방탄소년단
+pick_source: 인터뷰·예능·SNS에 등장한 책
 ---
 ## 사진 한 장에 절판본이 다시 나온 독서가
 
