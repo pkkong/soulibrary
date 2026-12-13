@@ -1148,6 +1148,7 @@ def blog_page(path_topic=""):
         categories=categories,
         blog_query=blog_query,
         active_category_info=active_category_info,
+        show_all_books=show_all_books,
         show_topbar=False,
         topbar_desc="",
         active_tab="blog",
