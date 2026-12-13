@@ -278,6 +278,29 @@ class RelayTests(unittest.TestCase):
                 self.assertFalse(direct.get.call_args.kwargs["verify"])
                 remote.assert_not_called()
 
+    def test_yes24_direct_zero_result_and_error_documents(self):
+        maintenance = "<html><body><h1>서비스 점검 중입니다</h1></body></html>"
+        failures = (maintenance, "<html><body>로그인이 필요합니다.</body></html>",
+                    "<html><body>Access denied</body></html>",
+                    YES24_ZERO.replace("0</em>", "5</em>"),  # count says books but none readable
+                    YES24_RESULT.replace('class="tit"', 'class="x"'))
+        for code in ("yeongdeungpo", "songpa_owned"):
+            for fixture, expected in ((YES24_RESULT, 1), (YES24_ZERO, 0)) + tuple((item, None) for item in failures):
+                direct = MagicMock()
+                direct.get.return_value = response(fixture)
+                with patch.dict(os.environ, {"LIBRARY_RELAY_ENABLED": "0"}), \
+                        patch("live_search.connectors.yes24.make_session", return_value=direct), \
+                        patch("live_search.connectors.yes24.fetch_page") as remote:
+                    if expected is None:
+                        with self.assertRaises(requests.RequestException):
+                            Yes24Connector().search_library(code, LIBRARIES[code], "검증", "title_author", 10, 2.5)
+                    else:
+                        results = Yes24Connector().search_library(code, LIBRARIES[code], "검증", "title_author", 10, 2.5)
+                        self.assertEqual(len(results), expected)
+                        if expected:
+                            self.assertEqual((results[0].title, results[0].identifiers["goods_id"]), ("검증 도서", "12345"))
+                    remote.assert_not_called()
+
     def test_remote_search_success_zero_and_failure_documents(self):
         for code, connector, good, zero in (("seongbuk", KyoboNewConnector(), KYOBO_RESULT, KYOBO_ZERO), ("yeongdeungpo", Yes24Connector(), YES24_RESULT, YES24_ZERO)):
             target = "live_search.connectors.kyobo" if code == "seongbuk" else "live_search.connectors.yes24"

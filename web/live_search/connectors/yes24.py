@@ -72,7 +72,10 @@ class Yes24Connector:
                 )
             response.raise_for_status()
             parsed = self._parse_results(response.text, base_url, lib_code, config)
-            if use_relay:
+            # A maintenance/login/block page parses as zero books. Direct
+            # responses must prove a real zero (count 0 + list) like the relay;
+            # parsed books stay accepted to avoid restricting normal results.
+            if use_relay or not parsed:
                 validate_search_document(response, lib_code, parsed)
             for result in parsed:
                 goods_id = (result.identifiers or {}).get("goods_id") or ""
