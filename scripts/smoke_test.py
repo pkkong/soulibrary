@@ -1455,7 +1455,9 @@ def main():
                 "image_url": "https://image.example.com/hail.jpg", "library_count": 2,
                 "libraries": [
                     {"code": "gangnam", "short": "강남", "service_type": "Owned", "provider": "교보문고"},
+                    {"code": "gangdong_owned", "short": "강동", "service_type": "Owned", "provider": "YES24"},
                     {"code": "gangdong_subs", "short": "강동", "service_type": "Subscription", "provider": "교보문고"},
+                    {"code": "gangnam", "short": "강남", "service_type": "Owned", "provider": "교보문고"},
                 ],
                 "checked_at": "2026-12-03",
             },
@@ -1474,9 +1476,24 @@ def main():
     os.environ["SEO_BOOKS_CATALOG_PATH"] = str(catalog_tmp)
     try:
         snap_page = assert_response(client, "/books/project-hail-mary").get_data(as_text=True)
-        for marker in ('property="og:image"', "BreadcrumbList", "서울 전자도서관 2곳 소장"):
+        for marker in ('property="og:image"', "BreadcrumbList", "서울 전자도서관 3곳 소장"):
             if marker not in snap_page:
                 raise AssertionError(f"SEO book page with snapshot missing {marker}")
+        # Stored library_count stays 2 (districts); display counts distinct codes like the live search.
+        hail_snapshot = next(b for b in seo_books.get_seo_books() if b["slug"] == "project-hail-mary")["snapshot"]
+        if hail_snapshot["library_count"] != 2 or hail_snapshot["holding_count"] != 3:
+            raise AssertionError(f"SEO snapshot counts wrong: {hail_snapshot['library_count']}/{hail_snapshot['holding_count']}")
+        bare_view = app_search._snapshot_view({"snapshot": seo_books._snapshot_from_catalog({"library_count": 2, "libraries": []})})
+        if bare_view["count"] != 2 or bare_view["places"] != []:
+            raise AssertionError(f"Snapshot view without guide rows should keep count: {bare_view}")
+        guide_block = snap_page.split('id="book-guide-links-title"', 1)[-1].split("</section>", 1)[0]
+        if guide_block.count('href="/libraries/gangdong"') != 1 or guide_block.count('href="/libraries/gangnam"') != 1:
+            raise AssertionError("SEO book guide links should stay one per district")
+        books_index = assert_response(client, "/books").get_data(as_text=True)
+        if "인기 전자책 2권" not in books_index or "앤디 위어 · 3곳 소장" not in books_index:
+            raise AssertionError("/books should list catalog books with distinct-code holding counts")
+        if books_index.index("프로젝트 헤일메리") > books_index.index("스모크 카탈로그 전용 책"):
+            raise AssertionError("/books should sort by distinct-code holding count")
         for clutter in ("전자책으로 빌려 읽는 법", 'class="seo-book-places"', "seo-book-breadcrumb"):
             if clutter in snap_page:
                 raise AssertionError(f"SEO book page should not render boilerplate block {clutter}")

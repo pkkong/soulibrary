@@ -420,9 +420,13 @@ def _load_catalog():
 
 def _snapshot_from_catalog(entry):
     libraries = [lib for lib in entry.get("libraries") or [] if isinstance(lib, dict) and lib.get("code")]
+    library_count = int(entry.get("library_count") or 0)
+    # Match the live search: each distinct library code (owned/subscription) counts once.
+    holding_count = len({str(lib["code"]).strip() for lib in libraries if str(lib["code"]).strip()})
     return {
         "image_url": entry.get("image_url") or "",
-        "library_count": int(entry.get("library_count") or 0),
+        "library_count": library_count,
+        "holding_count": holding_count or library_count,
         "counts": entry.get("counts") or {},
         "libraries": libraries,
         "checked_at": entry.get("checked_at") or "",
@@ -431,7 +435,7 @@ def _snapshot_from_catalog(entry):
 
 
 def _catalog_summary(title, snapshot):
-    count = snapshot.get("library_count") or 0
+    count = snapshot.get("holding_count") or snapshot.get("library_count") or 0
     if count:
         return (
             f"{title} 전자책은 서울 공공 전자도서관 {count}곳에서 소장하고 있습니다. "

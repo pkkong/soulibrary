@@ -225,6 +225,9 @@ console.log('frontend status-copy regression: ok (complete zero, real failures, 
     const ctx = vm.createContext({});
     vm.runInContext(['holdingLibraryCount', 'holdingCountHtml'].map(name => copyFunction(searchSource, name)).join('\n'), ctx);
     assert.equal(ctx.holdingLibraryCount({libraries: [{code: 'gwanak'}, {code: 'mapo'}, {code: 'gwanak'}]}), 2);
+    // Same district's owned and subscription libraries count separately; repeated codes once (matches /books).
+    assert.equal(ctx.holdingLibraryCount({libraries: [{code: 'gangnam'}, {code: 'gangdong_owned'},
+        {code: 'gangdong_subs'}, {code: 'gangnam'}]}), 3);
     assert.equal(ctx.holdingLibraryCount({libraries: [], counts: {total: 3}}), 3);
     assert.equal(ctx.holdingLibraryCount({}), 0);
     assert.equal(ctx.holdingCountHtml({}), '');

@@ -1269,6 +1269,12 @@ def discover_page():
     return redirect(url_for("blog_page"), code=301)
 
 
+def _holding_count(snapshot):
+    """Distinct library codes, matching the live search's '도서관 N곳'."""
+    snapshot = snapshot or {}
+    return int(snapshot.get("holding_count") or snapshot.get("library_count") or 0)
+
+
 def _snapshot_view(seo_book):
     """Group the verified holding snapshot by district guide for server rendering."""
     snapshot = seo_book.get("snapshot") or {}
@@ -1299,7 +1305,7 @@ def _snapshot_view(seo_book):
         )
     return {
         "places": rows,
-        "count": len(rows),
+        "count": _holding_count(snapshot),
         "checked_at": snapshot.get("checked_at") or "",
         "image_url": snapshot.get("image_url") or "",
     }
@@ -1308,7 +1314,7 @@ def _snapshot_view(seo_book):
 @app.route("/books")
 def seo_books_index():
     books = [book for book in get_seo_books() if book.get("snapshot")]
-    books.sort(key=lambda book: -int((book.get("snapshot") or {}).get("library_count") or 0))
+    books.sort(key=lambda book: -_holding_count(book.get("snapshot")))
     per_page = 120
     total = len(books)
     pages = max(1, (total + per_page - 1) // per_page)
@@ -1467,7 +1473,7 @@ def _guide_books(guide, limit=24):
             continue
         if any(lib.get("code") in codes for lib in snapshot.get("libraries") or []):
             picked.append(book)
-    picked.sort(key=lambda book: -int((book.get("snapshot") or {}).get("library_count") or 0))
+    picked.sort(key=lambda book: -_holding_count(book.get("snapshot")))
     return picked[:limit], len(picked)
 
 

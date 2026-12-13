@@ -26,7 +26,7 @@
                 <a href="/books/{{ book.slug }}">
                     <span class="seo-book-related-cover">{% if book.snapshot.image_url %}<img src="{{ book.snapshot.image_url }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}</span>
                     <span class="seo-book-related-title">{{ book.title }}</span>
-                    <span class="seo-book-related-author">{% if book.author %}{{ book.author }} · {% endif %}{{ book.snapshot.library_count }}곳 소장</span>
+                    <span class="seo-book-related-author">{% if book.author %}{{ book.author }} · {% endif %}{{ book.snapshot.holding_count or book.snapshot.library_count }}곳 소장</span>
                 </a>
             </li>
             {% endfor %}
