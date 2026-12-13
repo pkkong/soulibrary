@@ -22,8 +22,9 @@
         {% endfor %}
     </nav>
 
-    <section class="blog-primary-list" aria-label="{% if blog_query %}검색 결과{% elif active_category_info %}{{ active_category_info.title }} 글{% else %}최근 글{% endif %}">
+    <section class="blog-primary-list" aria-label="{% if blog_query %}검색 결과{% elif active_category_info %}{{ active_category_info.title }} 글{% elif show_all_books %}최근 글{% else %}블로그 글{% endif %}">
         {% set show_latest = posts and not active_category_info and not blog_query %}
+        {% set show_discovery = show_latest and not show_all_books %}
         {% set feature_count = [posts|length, 3]|min if show_latest else 0 %}
         {% if show_latest %}
         {# Newest posts as sideways editorial cards; each post is linked once on the page (the list below starts after them). #}
@@ -76,6 +77,36 @@
         {% endif %}
         {% set topic = active_category_info.slug if active_category_info and not blog_query else "" %}
         {% set list_posts = posts[feature_count:] %}
+        {% if show_discovery and list_posts %}
+        {% set discoveries = namespace(posts=[]) %}
+        {% for discovery_topic in ("trending", "celebrity", "awards") %}
+            {% set entry = list_posts|selectattr("topic", "equalto", discovery_topic)|first|default(none) %}
+            {% if entry %}{% set discoveries.posts = discoveries.posts + [entry] %}{% endif %}
+        {% endfor %}
+        {% if discoveries.posts %}
+        <ul class="blog-discoveries" role="list" aria-label="주제별 글">
+            {% for post in discoveries.posts %}
+            {% set book = post.books|selectattr("cover")|first|default(none) %}
+            <li>
+                <a class="blog-discovery" href="/blog/{{ post.slug }}">
+                    <span class="blog-discovery-copy">
+                        <span class="blog-discovery-topic">{{ post.category }}</span>
+                        <strong class="blog-discovery-title">{{ post.title }}</strong>
+                    </span>
+                    {% if post.photo and not (post.topic == "awards" and book) %}
+                    <img class="blog-discovery-thumb is-photo" src="{{ post.photo.file_small }}" alt="" width="72" height="64" style="object-position: {{ post.photo.focus }}" loading="lazy" decoding="async">
+                    {% elif book %}
+                    <img class="blog-discovery-thumb" src="{{ book.cover }}" alt="" width="72" height="64" loading="lazy" decoding="async">
+                    {% elif post.image %}
+                    <img class="blog-discovery-thumb" src="{{ post.image }}{% if not post.image_is_external %}?v=20260527c{% endif %}" alt="" width="72" height="64" loading="lazy" decoding="async">
+                    {% endif %}
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% set list_posts = list_posts|rejectattr("slug", "in", discoveries.posts|map(attribute="slug")|list)|list %}
+        {% endif %}
+        {% endif %}
         {% if topic == "awards" and list_posts %}
         <ul class="blog-awards" aria-label="수상작·베스트셀러 글">
             {% for post in list_posts %}
@@ -149,6 +180,7 @@
         {% endif %}
         {% if list_posts %}
         {% set group_months = not active_category_info and not blog_query %}
+        {% if show_discovery %}<h2 class="blog-recent-heading">최근 글</h2>{% endif %}
         <ul class="blog-rows">
             {% for post in list_posts %}
             {% set covers = post.books|selectattr("cover")|list %}
@@ -162,9 +194,9 @@
                         <strong class="blog-row-title">{{ post.title }}</strong>
                         <span class="blog-row-meta">
                             {% if post.date_label %}<time datetime="{{ post.date }}">{{ post.date_label }}</time>{% endif %}
-                            {% if not active_category_info %}<span>{{ post.category }}</span>{% endif %}
+                            {% if not active_category_info and not show_discovery %}<span>{{ post.category }}</span>{% endif %}
                         </span>
-                        {% if post.description %}<span class="blog-row-desc">{{ post.description }}</span>{% endif %}
+                        {% if post.description and not show_discovery %}<span class="blog-row-desc">{{ post.description }}</span>{% endif %}
                     </span>
                     {% if post.photo %}
                     <span class="blog-row-media is-photo">

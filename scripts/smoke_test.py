@@ -111,7 +111,7 @@ class BlogPrimaryListParser(HTMLParser):
             return
 
         starts_card = tag == "a" and bool(
-            classes & {"blog-row", "blog-card", "blog-feature-card", "blog-issue-card", "blog-person-card", "blog-award-card"}
+            classes & {"blog-row", "blog-card", "blog-feature-card", "blog-discovery", "blog-issue-card", "blog-person-card", "blog-award-card"}
         )
         if starts_card:
             self._in_card = True
@@ -181,6 +181,57 @@ def blog_primary_cards(html):
     parser = BlogPrimaryListParser()
     parser.feed(html)
     return parser.cards
+
+
+def assert_blog_home_sections(body, posts):
+    feature_count = min(3, len(posts))
+    remainder = posts[feature_count:]
+    topic_posts = []
+    for topic in ("trending", "celebrity", "awards"):
+        post = next((post for post in remainder if post.get("topic") == topic), None)
+        if post:
+            topic_posts.append(post)
+    selected = {post["slug"] for post in topic_posts}
+    recent = [post for post in remainder if post["slug"] not in selected]
+    expected = [f"/blog/{post['slug']}" for post in [*posts[:feature_count], *topic_posts, *recent]]
+    primary = body.split('class="blog-primary-list"', 1)[1].split("</section>", 1)[0]
+    if [card["href"] for card in blog_primary_cards(body)] != expected or re.findall(r'href="(/blog/[^"/?#]+)"', primary) != expected:
+        raise AssertionError("blog home should link each article once, with the newest carousel, three eligible topics and chronological remainder")
+
+    discovery = re.search(r'<ul class="blog-discoveries"[^>]*>(.*?)</ul>', primary, re.S)
+    if bool(discovery) != bool(topic_posts):
+        raise AssertionError("blog home should only show a topic list when posts remain eligible after the carousel")
+    if discovery:
+        for post in topic_posts:
+            card = discovery[1].split(f'<a class="blog-discovery" href="/blog/{post["slug"]}">', 1)[1].split("</a>", 1)[0]
+            if f'<span class="blog-discovery-topic">{escape(post["category"])}</span>' not in card or f'<strong class="blog-discovery-title">{escape(post["title"])}</strong>' not in card:
+                raise AssertionError(f"topic pick {post['slug']} should show its existing topic label and full article title")
+            cover = next((book["cover"] for book in post["books"] if book.get("cover")), "")
+            photo = post.get("photo")
+            image = post.get("image") or ""
+            if photo and (post["topic"] != "awards" or not cover):
+                expected_image = photo["file_small"]
+                if f'object-position: {photo["focus"]}' not in card:
+                    raise AssertionError(f"topic pick {post['slug']} should use the photo's configured focus")
+            else:
+                expected_image = cover or (image if post["image_is_external"] or not image else f"{image}?v=20260527c")
+            if image_sources(card) != ([expected_image] if expected_image else []):
+                raise AssertionError(f"topic pick {post['slug']} should use one photo or relevant cover when available")
+            if expected_image and ('alt=""' not in card or 'loading="lazy"' not in card):
+                raise AssertionError(f"topic pick {post['slug']} should lazy-load its decorative thumb")
+            if any(token in card for token in ("<time", "blog-row-desc", "사진 출처", "blog-feature-label")):
+                raise AssertionError(f"topic pick {post['slug']} should not repeat date, summary, photo credit or badge")
+
+    recent_list = re.search(r'<h2 class="blog-recent-heading">최근 글</h2>\s*<ul class="blog-rows">(.*?)</ul>', primary, re.S)
+    if bool(recent_list) != bool(recent):
+        raise AssertionError("blog home should render the recent heading only with remaining rows")
+    if recent_list:
+        recent_html = recent_list[1]
+        if "blog-row-desc" in recent_html or 'class="blog-month"' not in recent_html:
+            raise AssertionError("recent rows should keep their month labels without their summaries")
+        rendered_dates = [card["date"] for card in blog_primary_cards(f'<section class="blog-primary-list">{recent_html}</section>')]
+        if rendered_dates != [post.get("date", "") for post in recent]:
+            raise AssertionError("recent rows should keep their original dates")
 
 
 def assert_blog_topic_formats(client, posts):
@@ -325,7 +376,7 @@ def assert_blog_topic_formats(client, posts):
         if "blog-post-kicker is-person" in post_body or "소개한 책" in post_body.split("</header>", 1)[0]:
             raise AssertionError(f"{post['slug']} should not repeat the person or book count above the title")
     search_body = assert_response(client, f"/blog?blog_q={quote('추천')}").get_data(as_text=True)
-    if any(token in search_body for token in ('class="blog-issue-card"', 'blog-person-card', 'class="blog-award-card"', 'class="blog-rankboard"', 'class="blog-month"')):
+    if any(token in search_body for token in ('class="blog-issue-card"', 'blog-person-card', 'class="blog-award-card"', 'class="blog-rankboard"', 'class="blog-month"', 'class="blog-discoveries"', 'class="blog-recent-heading"')):
         raise AssertionError("blog search results should keep the plain list")
     all_body = assert_response(client, "/blog").get_data(as_text=True)
     if 'class="blog-month"' not in all_body or 'class="blog-rankboard"' in all_body:
@@ -1043,10 +1094,6 @@ def main():
         raise AssertionError(f"blog front page should show the newest {feature_count} posts as editorial cards")
     if ('class="blog-feature-controls"' in blog_body) != (feature_count > 1) or (feature_count > 1 and 'aria-label="다음 카드"' not in blog_body):
         raise AssertionError("blog editorial cards should have named previous/next controls only when there is more than one card")
-    primary_html = blog_body.split("blog-primary-list", 1)[1]
-    for post in posts[: feature_count + 1]:
-        if primary_html.count(f'href="/blog/{post["slug"]}"') != 1:
-            raise AssertionError(f"blog front page should link {post['slug']} exactly once")
     for removed in ('blog-topic-panel', "blog-category-section", "blog-starter", "is-feature", "data-tint-src", "blog_tint.js", "blog-filter-head"):
         if removed in blog_body:
             raise AssertionError(f"blog list should not render duplicate or decorative block {removed}")
@@ -1055,14 +1102,15 @@ def main():
     rendered_blog_cards = blog_primary_cards(blog_body)
     if not rendered_blog_cards:
         raise AssertionError("blog page did not render blog post cards")
-    expected_blog_hrefs = [f"/blog/{post['slug']}" for post in posts]
-    rendered_blog_hrefs = [card["href"] for card in rendered_blog_cards]
-    compare_count = min(5, len(expected_blog_hrefs), len(rendered_blog_hrefs))
-    if rendered_blog_hrefs[:compare_count] != expected_blog_hrefs[:compare_count]:
-        raise AssertionError(
-            "blog page did not render latest posts first: "
-            f"expected {expected_blog_hrefs[:compare_count]}, got {rendered_blog_hrefs[:compare_count]}"
-        )
+    featured_hrefs = re.findall(r'<a class="blog-feature-card(?: has-photo)?" href="(/blog/[^\"]+)"', blog_body)
+    if featured_hrefs != [f"/blog/{post['slug']}" for post in posts[:feature_count]]:
+        raise AssertionError("blog home carousel should still contain the newest posts in their original order")
+    assert_blog_home_sections(blog_body, posts)
+    sparse_posts = [post for post in posts if post.get("topic") == "trending"][:4]
+    if len(sparse_posts) == 4:
+        sparse_posts[-1] = dict(sparse_posts[-1], photo=None, books=[], image="")
+        with patch.object(app_search, "get_blog_posts", return_value=sparse_posts):
+            assert_blog_home_sections(assert_response(client, "/blog").get_data(as_text=True), sparse_posts)
     newest_date = max(post.get("date") or "" for post in posts)
     if rendered_blog_cards[0].get("date") != newest_date:
         raise AssertionError(
@@ -1089,12 +1137,18 @@ def main():
             raise AssertionError(f"{topic_path} should not repeat its own topic label on every row")
         if 'class="blog-feature' in topic_body:
             raise AssertionError(f"{topic_path} should not highlight a latest post")
+        if 'class="blog-discoveries"' in topic_body or 'class="blog-recent-heading"' in topic_body:
+            raise AssertionError(f"{topic_path} should not show blog home discoveries")
         if f'<title>{category["meta_title"]} - Soulib 블로그</title>' not in topic_body:
             raise AssertionError(f"{topic_path} lost its search title")
     for legacy_path, target in (("/blog?category=library", "/blog/category/guide"), ("/blog?category=guide", "/blog/category/guide"), ("/blog?category=themes", "/blog/category/themes")):
         legacy = client.get(legacy_path)
         if legacy.status_code != 301 or not legacy.headers.get("Location", "").endswith(target):
             raise AssertionError(f"legacy blog category {legacy_path} should 301 to {target}")
+    books_only = assert_response(client, "/blog?category=recommendations").get_data(as_text=True)
+    book_hrefs = [f"/blog/{post['slug']}" for post in posts if post.get("category_slug") == "recommendations"]
+    if [card["href"] for card in blog_primary_cards(books_only)] != book_hrefs or 'class="blog-discoveries"' in books_only or 'class="blog-recent-heading"' in books_only:
+        raise AssertionError("legacy recommendations should keep the original chronological books-only list")
     assert_response(client, "/blog/category/not-a-topic", expected_status=404)
     from blog_posts import _render_chart, _render_video
     video = _render_video("[[youtube:dQw4w9WgXcQ|공식 예고편]]") or ""
