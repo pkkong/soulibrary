@@ -51,6 +51,15 @@ assert.equal(sent.page_referrer, 'https://example.com');
 assert(!JSON.stringify(production.events).includes('CONTACT_SECRET'));
 assert(!JSON.stringify(production.events).includes('SHARED_SECRET'));
 assert(!JSON.stringify(production.events).includes('PRIVATE_URL'));
+// 2-3: time to first books is a plain number; nothing else rides along.
+production.analytics.track('search_result', {search_term: '허용된 검색어', first_result_ms: 2210.6, streamed: 'yes',
+    first_result_title: 'TITLE_SECRET'});
+assert.equal(production.events.at(-1)[2].first_result_ms, 2211);
+assert.equal(production.events.at(-1)[2].streamed, true);
+assert(!JSON.stringify(production.events).includes('TITLE_SECRET'));
+production.analytics.track('search_result', {search_term: '허용된 검색어', first_result_ms: 'soon'});
+assert.equal(production.events.at(-1)[2].first_result_ms, 0);
+assert.equal(production.events.at(-1)[2].streamed, false);
 assert.equal(production.analytics.track('unknown_event', {}), false);
 production.analytics.track('search_error', {search_term: '허용된 검색어', error_type: 'secret response text', duration_ms: NaN});
 assert.equal(production.events.at(-1)[2].error_type, 'unknown');
@@ -340,3 +349,43 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     }
     console.log('notice line breaks: ok');
 }
+
+(async () => {
+    // 2-3: streamed search answer. Real helpers, fake network.
+    const src = fs.readFileSync(path.join(__dirname, '../web/static/js/search.js'), 'utf8');
+    const helpers = ['fallbackShelfKey', 'bookKey', 'readSearchLines', 'requestSearch']
+        .map(name => (src.includes(`async function ${name}(`) ? 'async ' : '') + copyFunction(src, name)).join('\n');
+    const encoder = new TextEncoder();
+    const streamed = chunks => ({ok: true, body: {getReader() {
+        const queue = chunks.map(text => encoder.encode(text));
+        return {read: async () => queue.length ? {done: false, value: queue.shift()} : {done: true}};
+    }}});
+    const context = vm.createContext({SEARCH_API_ENDPOINT: '/api/live_search', TextDecoder, JSON, Error});
+    vm.runInContext(helpers, context);
+    const early = [];
+    const final = await context.readSearchLines(streamed(['{"stage":"early","items":[{"group_key":"a"}]}\n{"sta', 'ge":"final","total":2,"items":[]}\n']), line => early.push(line));
+    assert.equal(early.length, 1, 'a line split across chunks is read once');
+    assert.equal(final.total, 2);
+    const noFinal = await context.readSearchLines(streamed(['{"stage":"early","items":[]}\n']), () => {});
+    assert.equal(noFinal, null, 'a cut stream has no final line');
+    const plain = await context.readSearchLines({ok: true, text: async () => '{"stage":"final","items":[],"total":0}\n'}, () => {});
+    assert.equal(plain.total, 0, 'browsers without readable streams read the whole text');
+
+    const calls = [];
+    context.fetch = async url => {
+        calls.push(url);
+        if (url.endsWith('&stream=1')) return streamed(['{"stage":"early","items":[{"group_key":"a"}]}\n']);
+        return {ok: true, json: async () => ({total: 1, items: [{group_key: 'a'}]})};
+    };
+    const recovered = await context.requestSearch('query=x', null, () => {});
+    assert.deepEqual(calls, ['/api/live_search?query=x&stream=1', '/api/live_search?query=x'], 'one plain retry after a cut stream');
+    assert.equal(recovered.total, 1);
+    calls.length = 0;
+    context.fetch = async url => { calls.push(url); const error = new Error('aborted'); error.name = 'AbortError'; throw error; };
+    await assert.rejects(context.requestSearch('query=x', null, () => {}), {name: 'AbortError'});
+    assert.equal(calls.length, 1, 'a cancelled search is not retried');
+
+    assert.equal(context.bookKey({group_key: 'meta:책|가', live_detail_key: 'k'}), 'meta:책|가');
+    assert.equal(context.bookKey({live_detail_key: 'k'}), 'k');
+    console.log('streamed search reading: ok');
+})().catch(error => { console.error(error); process.exitCode = 1; });

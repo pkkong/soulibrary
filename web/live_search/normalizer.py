@@ -146,6 +146,8 @@ def merge_live_results(results):
         item_candidates = cover_candidates_for_item(item)
         if not entry:
             entry = {
+                # Stable across early and full answers, so the page can match cards.
+                "group_key": key,
                 "book_id": None,
                 "title": title,
                 "author": author_display,

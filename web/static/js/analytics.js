@@ -80,6 +80,9 @@
                 clean.result_count = number(params.result_count);
                 clean.partial = !!params.partial;
                 clean.failed_library_count = number(params.failed_library_count);
+                // Time to the first books on screen; no search text or titles.
+                clean.first_result_ms = number(params.first_result_ms);
+                clean.streamed = !!params.streamed;
             }
             if (name === "search_error") clean.error_type = ERRORS.has(params.error_type) ? params.error_type : "unknown";
         } else if (name === "library_outbound") {

@@ -4,7 +4,7 @@ import hashlib
 import json
 import threading
 import time
-from concurrent.futures import Future, ThreadPoolExecutor, TimeoutError, as_completed
+from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, TimeoutError, as_completed, wait
 from urllib.parse import urlencode
 
 import requests
@@ -25,6 +25,8 @@ LIVE_SEARCH_TTL_SEC = int(os.environ.get("LIVE_SEARCH_TTL_SEC", "600"))
 LIVE_SEARCH_CACHE_SIZE = int(os.environ.get("LIVE_SEARCH_CACHE_SIZE", "256"))
 LIVE_SEARCH_LIBRARY_TIMEOUT = float(os.environ.get("LIVE_SEARCH_LIBRARY_TIMEOUT", "4.5"))
 LIVE_SEARCH_TOTAL_TIMEOUT = float(os.environ.get("LIVE_SEARCH_TOTAL_TIMEOUT", "5.8"))
+# Streamed searches send what has arrived by this point, then the full answer.
+LIVE_SEARCH_EARLY_AFTER_SEC = float(os.environ.get("LIVE_SEARCH_EARLY_AFTER_SEC", "2.0"))
 LIVE_SEARCH_MAX_WORKERS = int(os.environ.get("LIVE_SEARCH_MAX_WORKERS", "40"))
 LIVE_SEARCH_PER_LIBRARY_LIMIT = int(os.environ.get("LIVE_SEARCH_PER_LIBRARY_LIMIT", "10"))
 LIVE_DETAIL_CACHE_SIZE = int(os.environ.get("LIVE_DETAIL_CACHE_SIZE", "1024"))
@@ -409,19 +411,47 @@ def _filters_from_items(items: list[dict]) -> dict:
     return {"providers": providers_filter, "libraries": libraries_filter}
 
 
-def _slice_response(payload: dict, refine: str, limit: int, offset: int, cache_hit: bool) -> dict:
+def _slice_response(payload: dict, refine: str, limit: int, offset: int, cache_hit: bool,
+                    keep_keys=None) -> dict:
     # Requests sharing an in-flight search must never mutate each other's items.
     payload = copy.deepcopy(payload)
     base_items = payload.get("items") or []
     items = [item for item in base_items if _item_matches_refine(item, refine)]
     _attach_live_detail_urls(items)
+    page = items[offset: offset + limit]
+    if keep_keys:
+        # Books already on screen from the early answer get their full data
+        # even when they rank below this page. "page_size" stays the page.
+        on_page = {item.get("group_key") for item in page}
+        page = page + [item for item in items[offset + limit:]
+                       if item.get("group_key") in keep_keys and item.get("group_key") not in on_page]
     return {
         **payload,
         "total": len(items),
-        "items": items[offset: offset + limit],
+        "page_size": min(limit, max(0, len(items) - offset)),
+        "items": page,
         "filters": _filters_from_items(items),
         "meta": {**payload.get("meta", {}), "cache_hit": cache_hit, "refine": bool((refine or "").strip())},
     }
+
+
+def _early_page(raw_results: list, refine: str, limit: int) -> dict:
+    """First page of what has arrived so far. Never cached: counts are
+    incomplete, and its detail links are replaced by the full answer's."""
+    items = [item for item in merge_live_results(raw_results) if _item_matches_refine(item, refine)]
+    page = items[:limit]
+    for item in page:
+        key = _detail_cache_key(item)
+        params = {"key": key, "title": item.get("title") or ""}
+        if item.get("author"):
+            params["author"] = item.get("author") or ""
+        if item.get("publisher"):
+            params["publisher"] = item.get("publisher") or ""
+        item["live_detail_key"] = key
+        item["live_detail_url"] = f"/live_book?{urlencode(params)}"
+        item["counts_partial"] = True
+        item["counts_partial_reasons"] = ["deadline"]
+    return {"stage": "early", "items": page, "meta": {"mode": "live", "early": True}}
 
 
 def _connector_for_library(code: str, cfg: dict):
@@ -445,7 +475,7 @@ def _library_may_match_providers(code: str, cfg: dict, provider_labels: list[str
 
 
 def _search_libraries(query: str, field: str, library_codes: list[str], provider_labels: list[str],
-                      *, deadline: float | None = None) -> tuple[list, list[dict]]:
+                      *, deadline: float | None = None, on_early=None) -> tuple[list, list[dict]]:
     if not library_codes:
         return [], []
 
@@ -520,8 +550,31 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
             )
             futures[future] = (code, cfg.get("platform") or getattr(connector, "platform", ""))
 
-        for future in as_completed(futures, timeout=max(0, fanout_deadline - time.monotonic())):
-            collect(future)
+        if on_early is None:
+            for future in as_completed(futures, timeout=max(0, fanout_deadline - time.monotonic())):
+                collect(future)
+        else:
+            # Same fan-out, but once LIVE_SEARCH_EARLY_AFTER_SEC has passed and
+            # at least one result is in while libraries are still pending, hand
+            # a snapshot to on_early once. Library timeouts do not change.
+            pending = set(futures)
+            early_at = started + LIVE_SEARCH_EARLY_AFTER_SEC
+            early_sent = False
+            while pending:
+                now = time.monotonic()
+                left = fanout_deadline - now
+                if left <= 0:
+                    raise TimeoutError()
+                timeout = left if early_sent or now >= early_at else min(left, early_at - now)
+                done, pending = wait(pending, timeout=timeout, return_when=FIRST_COMPLETED)
+                for future in done:
+                    collect(future)
+                if not early_sent and pending and results and time.monotonic() >= early_at:
+                    early_sent = True
+                    try:
+                        on_early(list(results))
+                    except Exception as exc:  # an early preview must never break the search
+                        print(f"[live_search early warning] {exc}")
     except TimeoutError:
         for future, (code, platform) in futures.items():
             if future in handled:
@@ -549,9 +602,11 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
 
 
 def _search_payload(query: str, field: str, providers: list[str], libraries: list[str],
-                    *, deadline: float | None = None) -> dict:
+                    *, deadline: float | None = None, on_early=None) -> dict:
     library_codes = _selected_library_codes(libraries)
-    if deadline is None:
+    if deadline is None and on_early is not None:
+        raw_results, diagnostics = _search_libraries(query, field, library_codes, providers, on_early=on_early)
+    elif deadline is None:
         raw_results, diagnostics = _search_libraries(query, field, library_codes, providers)
     else:
         raw_results, diagnostics = _search_libraries(query, field, library_codes, providers, deadline=deadline)
@@ -594,7 +649,10 @@ def live_search(
     refine: str = "",
     *,
     deadline: float | None = None,
+    on_early=None,
 ):
+    """on_early, if given, receives at most one early page (see _early_page)
+    while a fresh full-budget search is still waiting on slow libraries."""
     query = (query or "").strip()
     field = field if field in {"title_author", "title", "author", "publisher"} else "title_author"
     providers = _split_csv(providers_raw)
@@ -641,8 +699,18 @@ def live_search(
             raise
         return _slice_response(payload, refine, limit, offset, False)
 
+    early_keys = set()
+
+    def send_early(raw):
+        page = _early_page(raw, refine, limit)
+        if page["items"]:
+            early_keys.update(item.get("group_key") for item in page["items"])
+            on_early(page)
+
     try:
-        if deadline is None:
+        if deadline is None and on_early is not None:
+            payload = _search_payload(query, field, providers, libraries, on_early=send_early)
+        elif deadline is None:
             payload = _search_payload(query, field, providers, libraries)
         else:
             payload = _search_payload(query, field, providers, libraries, deadline=deadline)
@@ -666,7 +734,7 @@ def live_search(
         with _INFLIGHT_LOCK:
             if _INFLIGHT.get(flight_key) is future:
                 _INFLIGHT.pop(flight_key, None)
-    return _slice_response(payload, refine, limit, offset, False)
+    return _slice_response(payload, refine, limit, offset, False, keep_keys=early_keys)
 
 
 _seed_known_unavailable()

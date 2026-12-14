@@ -951,5 +951,133 @@ class SearchSpeedTests(unittest.TestCase):
         self.assertEqual(sorted(service._unavailable_codes(diagnostics)), sorted(codes))
 
 
+
+class EarlyAnswerTests(unittest.TestCase):
+    """2-3: a streamed search sends books that arrived by ~2s, then the full answer."""
+
+    def setUp(self):
+        from live_search import service
+        self.service = service
+        service._BREAKER.clear()
+        self.addCleanup(service._BREAKER.clear)
+        patcher = patch.object(service, "LIVE_SEARCH_EARLY_AFTER_SEC", 0.1)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def connector(self, plan):
+        """plan: library code -> (delay seconds, [(title, author)])."""
+        import time as _time
+
+        class Fake:
+            platform = "Kyobo_New"
+
+            def search_library(_self, code, cfg, query, field, limit, timeout):
+                delay, books = plan.get(code, (0, []))
+                _time.sleep(delay)
+                return [LiveSearchResult(title=title, author=author, publisher="출판", library_code=code,
+                                         library_name=code, library_short=code, platform="Kyobo_New",
+                                         provider="교보", image_url="", detail_url="", service_type="Owned",
+                                         identifiers={"brcd": f"{code}-{title}"}) for title, author in books]
+        return Fake()
+
+    def run_search(self, query, plan, limit=20):
+        service = self.service
+        early = []
+        with patch.object(service, "_connector_for_library", return_value=self.connector(plan)), \
+                patch.object(service, "_result_matches_query", return_value=True):
+            final = service.live_search(query, "title_author", libraries_raw=",".join(plan), limit=limit,
+                                        on_early=early.append)
+        return early, final
+
+    def test_early_answer_once_then_full_answer_with_same_keys(self):
+        early, final = self.run_search("조기응답 하나", {
+            "mapo": (0, [("빠른 책", "가")]),
+            "seocho": (0.4, [("빠른 책", "가"), ("늦은 책", "나")]),
+        })
+        self.assertEqual(len(early), 1)
+        self.assertEqual(early[0]["stage"], "early")
+        [book] = early[0]["items"]
+        self.assertEqual(book["title"], "빠른 책")
+        self.assertEqual(book["counts"]["total"], 1, "counts are what arrived so far")
+        self.assertEqual(book["counts_partial_reasons"], ["deadline"])
+        self.assertIsNone(self.service.get_cached_live_detail(book["live_detail_key"]),
+                          "early detail links are not cached as if complete")
+        by_key = {item["group_key"]: item for item in final["items"]}
+        self.assertEqual(by_key[book["group_key"]]["counts"]["total"], 2)
+        self.assertIn("늦은 책", [item["title"] for item in final["items"]])
+        self.assertNotIn("stage", final)
+
+    def test_no_early_answer_when_everything_arrives_first(self):
+        early, final = self.run_search("조기응답 둘", {"mapo": (0, [("책", "가")]), "seocho": (0, [("책", "가")])})
+        self.assertEqual(early, [])
+        self.assertEqual(final["items"][0]["counts"]["total"], 2)
+
+    def test_zero_books_at_the_mark_waits_for_the_first_book(self):
+        early, _final = self.run_search("조기응답 셋", {
+            "mapo": (0, []),
+            "seocho": (0.25, [("중간 책", "가")]),
+            "gangnam": (0.6, [("마지막 책", "나")]),
+        })
+        self.assertEqual(len(early), 1)
+        self.assertEqual([item["title"] for item in early[0]["items"]], ["중간 책"])
+
+    def test_cached_search_sends_only_the_full_answer(self):
+        plan = {"mapo": (0, [("캐시 책", "가")]), "seocho": (0.3, [("캐시 책", "가")])}
+        first_early, _ = self.run_search("조기응답 넷", plan)
+        self.assertEqual(len(first_early), 1)
+        again_early, again = self.run_search("조기응답 넷", plan)
+        self.assertEqual(again_early, [])
+        self.assertTrue(again["meta"]["cache_hit"])
+
+    def test_early_books_below_the_page_still_get_full_data(self):
+        early, final = self.run_search("조기응답 다섯", {
+            "mapo": (0, [("먼저 온 책", "가")]),
+            "seocho": (0.3, [("인기 책", "나")]),
+            "gangnam": (0.3, [("인기 책", "나")]),
+        }, limit=1)
+        self.assertEqual([item["title"] for item in early[0]["items"]], ["먼저 온 책"])
+        self.assertEqual([item["title"] for item in final["items"]], ["인기 책", "먼저 온 책"])
+        self.assertEqual(final["page_size"], 1, "load more continues after the real page")
+        self.assertEqual(final["total"], 2)
+
+    def test_regular_calls_never_wait_for_an_early_mark(self):
+        service = self.service
+        with patch.object(service, "_connector_for_library", return_value=self.connector({"mapo": (0, [("책", "가")])})), \
+                patch.object(service, "_result_matches_query", return_value=True), \
+                patch.object(service, "wait", side_effect=AssertionError("regular fan-out uses as_completed")):
+            payload = service.live_search("조기응답 여섯", "title_author", libraries_raw="mapo")
+        self.assertEqual(payload["items"][0]["title"], "책")
+
+    def test_stream_route_sends_early_then_the_regular_answer(self):
+        import live_search_routes
+        app = Flask(__name__)
+        app.register_blueprint(live_search_routes.live_search_bp)
+        plan = {"mapo": (0, [("흐름 책", "가")]), "seocho": (0.3, [("흐름 책", "가")])}
+        with patch.object(self.service, "_connector_for_library", return_value=self.connector(plan)), \
+                patch.object(self.service, "_result_matches_query", return_value=True), \
+                patch.object(live_search_routes, "record_search_results", return_value=None):
+            client = app.test_client()
+            streamed = client.get("/api/live_search?query=흐름검사&libraries=mapo,seocho&stream=1")
+            lines = [json.loads(line) for line in streamed.get_data(as_text=True).splitlines() if line]
+            regular = client.get("/api/live_search?query=흐름검사&libraries=mapo,seocho").get_json()
+            later_page = client.get("/api/live_search?query=흐름검사&libraries=mapo,seocho&stream=1&offset=20")
+        self.assertEqual(streamed.mimetype, "application/x-ndjson")
+        self.assertEqual([line["stage"] for line in lines], ["early", "final"])
+        self.assertEqual(lines[1]["items"][0]["counts"]["total"], 2)
+        self.assertNotIn("stage", regular)
+        self.assertEqual(regular["items"][0]["group_key"], lines[1]["items"][0]["group_key"])
+        self.assertEqual(later_page.mimetype, "application/json", "only the first page streams")
+
+    def test_stream_route_reports_failure_in_the_final_line(self):
+        import live_search_routes
+        app = Flask(__name__)
+        app.register_blueprint(live_search_routes.live_search_bp)
+        with patch.object(live_search_routes, "live_search", side_effect=RuntimeError("boom")), \
+                contextlib.redirect_stdout(io.StringIO()):
+            body = app.test_client().get("/api/live_search?query=실패검사&stream=1").get_data(as_text=True)
+        [line] = [json.loads(text) for text in body.splitlines() if text]
+        self.assertEqual(line["stage"], "final")
+        self.assertIn("error", line)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

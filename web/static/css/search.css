@@ -2506,6 +2506,28 @@ body.has-topbar .search-top {
 .meta-author { font-size:14px; color: #3a3a3c; line-height:1.38; font-weight: var(--fw-plain); }
 .meta-publisher { font-size:13px; color: #8e8e93; line-height:1.38; font-weight: var(--fw-copy); }
 .meta-holdings { white-space: nowrap; }
+/* 2-3: early results. Placeholders match real card size so nothing jumps. */
+.card-skeleton {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    min-height: 116px;
+    padding: 10px 56px 10px 10px;
+}
+.skeleton-bar { height: 14px; margin: 6px 0; border-radius: 7px; background: #f2f2f7; }
+.skeleton-bar.is-title { width: 70%; height: 17px; }
+.skeleton-bar.is-author { width: 35%; }
+.skeleton-bar.is-publisher { width: 50%; }
+.meta-publisher[data-publisher] { min-height: 1.38em; }
+.more-pending { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; color: var(--text-sub); font-size: 13px; font-weight: var(--fw-copy); vertical-align: 1px; }
+.more-pending-dot { width: 6px; height: 6px; border-radius: 50%; background: #c7c7cc; animation: more-pending-pulse 1.2s ease-in-out infinite; }
+.js-book-card.is-new, .meta-publisher .is-fresh { animation: result-fade-in .4s ease-out both; }
+@keyframes more-pending-pulse { 50% { opacity: .3; } }
+@keyframes result-fade-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+    .more-pending-dot, .js-book-card.is-new, .meta-publisher .is-fresh { animation: none; }
+}
 .result-shelf-btn {
     position: absolute;
     right: 8px;
@@ -2737,6 +2759,12 @@ body.has-topbar .search-top {
 }
 @media (min-width: 720px) {
     .js-book-card {
+        grid-template-columns: 84px minmax(0, 1fr) 22px;
+        min-height: 138px;
+        padding: 12px 16px 12px 12px;
+        border-radius: 18px;
+    }
+    .card-skeleton {
         grid-template-columns: 84px minmax(0, 1fr) 22px;
         min-height: 138px;
         padding: 12px 16px 12px 12px;

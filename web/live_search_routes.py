@@ -1,13 +1,16 @@
 from __future__ import annotations
 
 import copy
+import json
 import os
+import queue
+import threading
 import re
 import time
 import traceback
 from urllib.parse import quote, urlencode
 
-from flask import Blueprint, jsonify, render_template, request
+from flask import Blueprint, Response, jsonify, render_template, request
 
 from config import library_notice_name
 
@@ -56,26 +59,64 @@ def api_live_search():
     except ValueError:
         offset = 0
 
+    search_args = dict(
+        query=query,
+        field=(request.args.get("field") or "title_author").strip(),
+        providers_raw=(request.args.get("providers") or "").strip(),
+        libraries_raw=(request.args.get("libraries") or "").strip(),
+        limit=limit,
+        offset=offset,
+        refine=(request.args.get("refine") or "").strip(),
+    )
+    if request.args.get("stream") == "1" and offset == 0:
+        return _stream_live_search(search_args)
     try:
-        payload = live_search(
-            query=query,
-            field=(request.args.get("field") or "title_author").strip(),
-            providers_raw=(request.args.get("providers") or "").strip(),
-            libraries_raw=(request.args.get("libraries") or "").strip(),
-            limit=limit,
-            offset=offset,
-            refine=(request.args.get("refine") or "").strip(),
-        )
-        payload = _attach_summary_urls(payload, query)
-        try:
-            record_search_results(query, payload)
-        except Exception as exc:
-            print(f"[seo capture warning] {exc}")
-        return jsonify(payload)
+        return jsonify(_full_search_payload(search_args))
     except Exception as exc:
         print(f"[live_search error] {exc}")
         print(traceback.format_exc())
         return jsonify({"error": "실시간 검색 처리 오류 발생", "total": 0, "items": []}), 502
+
+
+def _full_search_payload(search_args: dict, on_early=None) -> dict:
+    if on_early is None:
+        payload = live_search(**search_args)
+    else:
+        payload = live_search(**search_args, on_early=on_early)
+    payload = _attach_summary_urls(payload, search_args["query"])
+    try:
+        record_search_results(search_args["query"], payload)
+    except Exception as exc:
+        print(f"[seo capture warning] {exc}")
+    return payload
+
+
+def _stream_live_search(search_args: dict):
+    """Newline-delimited JSON: at most one {"stage": "early"} line while slow
+    libraries are pending, then one {"stage": "final"} line that is exactly the
+    regular response (or {"stage": "final", "error": ...})."""
+    lines = queue.Queue()
+
+    def run():
+        try:
+            payload = _full_search_payload(search_args, on_early=lambda early: lines.put(early))
+            lines.put({"stage": "final", **payload})
+        except Exception as exc:
+            print(f"[live_search error] {exc}")
+            print(traceback.format_exc())
+            lines.put({"stage": "final", "error": "실시간 검색 처리 오류 발생", "total": 0, "items": []})
+
+    threading.Thread(target=run, daemon=True).start()
+
+    def generate():
+        while True:
+            line = lines.get()
+            yield json.dumps(line, ensure_ascii=False) + "\n"
+            if line.get("stage") == "final":
+                return
+
+    return Response(generate(), mimetype="application/x-ndjson",
+                    headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})
 
 
 def _match_score(target: dict, item: dict) -> int:

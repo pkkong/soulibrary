@@ -34,6 +34,11 @@ let searchController = null;
 let loadMoreController = null;
 let searchGeneration = 0;
 let currentMeta = {};
+// Next server offset for "더 보기". With an early answer the screen order is
+// not the server order, so this counts server items, not cards.
+let serverOffset = 0;
+// While true, cards come from the early answer and wait for library counts.
+let holdingsPending = false;
 let lastSuccessParams = "";
 let currentFilters = { providers: [], libraries: [] };
 let selectedProviders = new Set();
@@ -329,10 +334,7 @@ function applyFilters(reset = true) {
         document.getElementById('results').innerHTML = "";
     }
     const countText = totalCount ? totalCount.toLocaleString() : filteredResults.length.toLocaleString();
-    const prefix = currentQueryText ? `'${currentQueryText}'` : "";
-    const refineLabel = refineQueryText ? ` + '${refineQueryText}'` : "";
-    const label = prefix ? `${prefix}${refineLabel} ` : "";
-    document.getElementById('status').innerText = `${label}검색 결과 ${countText}권`;
+    document.getElementById('status').innerText = `${searchStatusLabel()}검색 결과 ${countText}권`;
     updateFilterSummary();
 
     const loadMoreBtn = document.getElementById('load-more');
@@ -343,6 +345,140 @@ function applyFilters(reset = true) {
     }
 
     renderMore();
+}
+
+function searchStatusLabel() {
+    const prefix = currentQueryText ? `'${currentQueryText}'` : "";
+    const refineLabel = refineQueryText ? ` + '${refineQueryText}'` : "";
+    return prefix ? `${prefix}${refineLabel} ` : "";
+}
+
+function bookKey(book) {
+    return (book && (book.group_key || book.live_detail_key)) || fallbackShelfKey(book);
+}
+
+function skeletonCardsHtml(count) {
+    const card = '<div class="card card-skeleton" aria-hidden="true"><div class="thumb-wrap"><div class="thumb"></div></div>'
+        + '<div class="info"><div class="skeleton-bar is-title"></div><div class="skeleton-bar is-author"></div><div class="skeleton-bar is-publisher"></div></div></div>';
+    return card.repeat(count);
+}
+
+// Reads the newline-delimited answer of ?stream=1: an optional early line,
+// then the final line (the regular response). Resolves with the final line.
+async function readSearchLines(response, onEarly) {
+    let finalLine = null;
+    const handle = text => {
+        if (!text.trim()) return;
+        const line = JSON.parse(text);
+        if (line.stage === "early") onEarly(line);
+        else if (line.stage === "final") finalLine = line;
+    };
+    if (response.body && typeof response.body.getReader === "function" && typeof TextDecoder === "function") {
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+        for (;;) {
+            const {done, value} = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, {stream: true});
+            let newline;
+            while ((newline = buffer.indexOf("\n")) >= 0) {
+                handle(buffer.slice(0, newline));
+                buffer = buffer.slice(newline + 1);
+            }
+        }
+        handle(buffer + decoder.decode());
+    } else {
+        (await response.text()).split("\n").forEach(handle);
+    }
+    return finalLine;
+}
+
+// One search request. Tries the streamed answer first; if that breaks before
+// the final line, asks once more for the regular single answer.
+async function requestSearch(params, signal, onEarly) {
+    try {
+        const response = await fetch(`${SEARCH_API_ENDPOINT}?${params}&stream=1`, {signal});
+        if (!response.ok) throw new Error("http");
+        const finalLine = await readSearchLines(response, onEarly);
+        if (finalLine) return finalLine;
+        throw new Error("stream_incomplete");
+    } catch (error) {
+        if (error.name === "AbortError") throw error;
+        const response = await fetch(`${SEARCH_API_ENDPOINT}?${params}`, {signal});
+        if (!response.ok) throw new Error("http");
+        return response.json();
+    }
+}
+
+function showEarlyResults(page) {
+    const items = Array.isArray(page.items) ? page.items : [];
+    if (!items.length) return false;
+    const resultsDiv = document.getElementById('results');
+    resultsDiv.replaceChildren();
+    renderIndex = 0;
+    renderedBooksByShelfKey.clear();
+    currentResults = items.slice();
+    filteredResults = items.slice();
+    totalCount = 0;
+    holdingsPending = true;
+    if (searchPageEl) searchPageEl.classList.add("has-results");
+    document.getElementById('loading-spinner').style.display = "none";
+    // Screen readers hear the result line once, when the full answer is in.
+    document.getElementById('status').innerHTML = `<span aria-hidden="true">${escapeHtml(searchStatusLabel())}검색 결과 <span class="more-pending"><span class="more-pending-dot"></span>더 찾는 중</span></span>`;
+    renderMore();
+    document.getElementById('load-more').style.display = "none";
+    return true;
+}
+
+function fillCardFromFinal(card, book) {
+    const holdingsSlot = card.querySelector(".meta-holdings-slot");
+    if (holdingsSlot) {
+        const count = holdingLibraryCount(book);
+        const publisherLine = holdingsSlot.parentElement;
+        holdingsSlot.outerHTML = count
+            ? `<span class="is-fresh">${publisherLine.dataset.publisher ? '<span class="meta-sep" aria-hidden="true"> · </span>' : ""}<span class="meta-holdings">도서관 ${count}곳</span></span>`
+            : "";
+    }
+    const detailUrl = liveDetailUrlForBook(book);
+    if (detailUrl) card.dataset.liveDetailUrl = detailUrl;
+    const placed = renderedBooksByShelfKey.get(card.querySelector(".js-shelf-add")?.getAttribute("data-shelf-key"));
+    if (placed && (book.image_url || "") !== (placed.image_url || "")) {
+        const thumb = card.querySelector(".thumb");
+        if (thumb) thumb.innerHTML = coverImageHtml(book);
+    }
+}
+
+// Puts the full answer under an early one: placed cards keep their order and
+// get counts, cover and detail link; new books join at the end.
+function mergeFinalIntoEarly(data) {
+    const finalItems = Array.isArray(data.items) ? data.items : [];
+    const byKey = new Map(finalItems.map(book => [bookKey(book), book]));
+    const resultsDiv = document.getElementById('results');
+    const cards = new Map([...resultsDiv.querySelectorAll(".js-book-card[data-group-key]")]
+        .map(card => [card.dataset.groupKey, card]));
+    const placedKeys = new Set();
+    const placed = currentResults.map(book => {
+        const key = bookKey(book);
+        placedKeys.add(key);
+        const finalBook = byKey.get(key);
+        const card = cards.get(key);
+        if (card && finalBook) fillCardFromFinal(card, finalBook);
+        else if (card) card.querySelector(".meta-holdings-slot")?.remove();
+        if (finalBook) {
+            const shelfButton = card && card.querySelector(".js-shelf-add");
+            if (shelfButton) renderedBooksByShelfKey.set(shelfButton.getAttribute("data-shelf-key"), finalBook);
+        }
+        return finalBook || book;
+    });
+    holdingsPending = false;
+    const added = finalItems.filter(book => !placedKeys.has(bookKey(book)));
+    currentResults = placed.concat(added);
+    filteredResults = currentResults.slice();
+    renderIndex = placed.length;
+    // Late books fill the first page only; the rest wait behind "더 보기".
+    const room = Math.max(0, PAGE_SIZE - placed.length);
+    if (room > 0 && added.length) renderMore({limit: room, isNew: true});
 }
 
 async function fetchSearch(query, refine) {
@@ -378,30 +514,48 @@ async function fetchSearch(query, refine) {
         totalCount = 0;
         renderedBooksByShelfKey.clear();
         summaryHydrateStarted.clear();
+        resultsDiv.innerHTML = skeletonCardsHtml(3);
     }
+    holdingsPending = false;
+    let earlyShownAt = 0;
     statusDiv.textContent = "검색 중…";
     resultsDiv.setAttribute("aria-busy", "true");
-    loader.style.display = keepResults ? "none" : "block";
+    loader.style.display = "none";
     loadMoreBtn.style.display = "none";
     syncSearchPageUrl(query, refine);
     trackSearch("search_start", searchMetrics);
     try {
-        const response = await fetch(`${SEARCH_API_ENDPOINT}?${params}`, {signal: controller.signal});
-        if (!response.ok) throw new Error("http");
-        const data = await response.json();
+        const data = await requestSearch(params, controller.signal, page => {
+            if (generation !== searchGeneration || keepResults || earlyShownAt) return;
+            if (showEarlyResults(page)) earlyShownAt = performance.now();
+        });
         if (generation !== searchGeneration) return;
         if (data.error) throw new Error("api");
-        currentResults = Array.isArray(data.items) ? data.items : [];
-        const totalValue = Number(data.total);
-        totalCount = Number.isFinite(totalValue) ? totalValue : currentResults.length;
+        const items = Array.isArray(data.items) ? data.items : [];
+        const pageSize = Number(data.page_size);
+        serverOffset = Number.isFinite(pageSize) ? pageSize : items.length;
         currentMeta = data.meta || {};
         lastSuccessParams = params.toString();
-        buildFilters(currentResults, data.filters || null);
-        applyFilters();
+        const totalValue = Number(data.total);
+        if (earlyShownAt) {
+            mergeFinalIntoEarly(data);
+            totalCount = Number.isFinite(totalValue) ? totalValue : currentResults.length;
+            buildFilters(currentResults, data.filters || null);
+            statusDiv.innerText = `${searchStatusLabel()}검색 결과 ${(totalCount || currentResults.length).toLocaleString()}권`;
+            updateFilterSummary();
+            renderMoreButton();
+        } else {
+            currentResults = items;
+            totalCount = Number.isFinite(totalValue) ? totalValue : currentResults.length;
+            buildFilters(currentResults, data.filters || null);
+            applyFilters();
+        }
         showSearchOutcome();
         loadMoreBtn.onclick = loadMoreFromServer;
+        const finishedAt = performance.now();
         const failedLibraries = currentMeta.failed_libraries;
-        trackSearch("search_result", {...searchMetrics, result_count: totalCount, duration_ms: performance.now() - started,
+        trackSearch("search_result", {...searchMetrics, result_count: totalCount, duration_ms: finishedAt - started,
+            first_result_ms: (earlyShownAt || finishedAt) - started, streamed: !!earlyShownAt,
             partial: !!currentMeta.partial, failed_library_count: Array.isArray(failedLibraries) ? failedLibraries.length : Number(failedLibraries || 0)});
     } catch (error) {
         if (error.name === "AbortError" || generation !== searchGeneration) {
@@ -409,6 +563,13 @@ async function fetchSearch(query, refine) {
             return;
         }
         statusDiv.textContent = "";
+        if (holdingsPending) {
+            // The early cards stay, but nothing claims they are complete.
+            holdingsPending = false;
+            resultsDiv.querySelectorAll(".meta-holdings-slot").forEach(slot => slot.remove());
+        } else if (!currentResults.length) {
+            resultsDiv.replaceChildren();
+        }
         showSearchFeedback("검색 결과를 불러오지 못했습니다.", {retry: true});
         const errorType = error.name === "TypeError" ? "network" : error.name === "SyntaxError" ? "invalid_response" : error.message;
         trackSearch("search_error", {...searchMetrics, duration_ms: performance.now() - started, error_type: errorType});
@@ -452,10 +613,11 @@ function search() {
 }
 
 
-function renderMore() {
+function renderMore(options = {}) {
     const resultsDiv = document.getElementById('results');
     const loadMoreBtn = document.getElementById('load-more');
-    const slice = filteredResults.slice(renderIndex, renderIndex + PAGE_SIZE);
+    const slice = filteredResults.slice(renderIndex, renderIndex + (options.limit || PAGE_SIZE));
+    resultsDiv.querySelectorAll(".card-skeleton").forEach(card => card.remove());
     if (slice.length === 0) {
         if (loadMoreBtn) {
             setLoadMoreLoading(false);
@@ -472,10 +634,15 @@ function renderMore() {
         const publisher = String(book.publisher || "");
         const ariaLabel = `${title || "도서"} 상세로 이동`;
         const imgHtml = coverImageHtml(book);
-        const holdingsHtml = holdingCountHtml(book);
+        const holdingsHtml = holdingsPending ? "" : holdingCountHtml(book);
+        // Early cards keep a slot for the count so filling it never moves the card.
+        const publisherLine = holdingsPending
+            ? `<div class="meta-publisher" data-publisher="${publisher ? "1" : ""}">${escapeHtml(publisher)}<span class="meta-holdings-slot"></span></div>`
+            : (publisher || holdingsHtml ? `<div class="meta-publisher">${escapeHtml(publisher)}${publisher && holdingsHtml ? '<span class="meta-sep" aria-hidden="true"> · </span>' : ""}${holdingsHtml}</div>` : "");
+        const groupKey = bookKey(book);
 
     const html = `
-        <div class="card js-book-card" role="link" tabindex="0" aria-label="${escapeAttr(ariaLabel)}" ${bookId ? `data-book-id="${bookId}"` : ""} ${liveDetailUrl ? `data-live-detail-url="${escapeAttr(liveDetailUrl)}"` : ""} ${book.summary_url ? `data-summary-url="${escapeAttr(book.summary_url)}"` : ""}>
+        <div class="card js-book-card${options.isNew ? " is-new" : ""}" role="link" tabindex="0" aria-label="${escapeAttr(ariaLabel)}" ${groupKey ? `data-group-key="${escapeAttr(groupKey)}"` : ""} ${bookId ? `data-book-id="${bookId}"` : ""} ${liveDetailUrl ? `data-live-detail-url="${escapeAttr(liveDetailUrl)}"` : ""} ${book.summary_url ? `data-summary-url="${escapeAttr(book.summary_url)}"` : ""}>
             <div class="thumb-wrap">
                 <div class="thumb">${imgHtml}</div>
             </div>
@@ -483,7 +650,7 @@ function renderMore() {
                 <h3 class="title" title="${escapeAttr(title)}">${escapeHtml(title)}</h3>
                 <div class="meta">
                     <div class="meta-author">${escapeHtml(author)}</div>
-                    ${publisher || holdingsHtml ? `<div class="meta-publisher">${escapeHtml(publisher)}${publisher && holdingsHtml ? '<span class="meta-sep" aria-hidden="true"> · </span>' : ""}${holdingsHtml}</div>` : ""}
+                    ${publisherLine}
                 </div>
             </div>
             ${shelfButtonHtml(book)}
@@ -495,8 +662,13 @@ function renderMore() {
     syncShelfButtons();
     hydrateSearchCardSummaries();
     renderIndex += slice.length;
-    const loaded = currentResults.length;
-    const canLoadMore = totalCount === 0 ? renderIndex < filteredResults.length : loaded < totalCount;
+    renderMoreButton();
+}
+
+function renderMoreButton() {
+    const loadMoreBtn = document.getElementById('load-more');
+    if (!loadMoreBtn) return;
+    const canLoadMore = !holdingsPending && (renderIndex < filteredResults.length || (totalCount > 0 && serverOffset < totalCount));
     loadMoreBtn.style.display = canLoadMore ? "block" : "none";
     if (!canLoadMore) setLoadMoreLoading(false);
 }
@@ -557,12 +729,18 @@ function setLoadMoreLoading(isLoading) {
 
 async function loadMoreFromServer() {
     if (!currentQueryText || loadMoreInFlight || searchController) return;
+    if (renderIndex < filteredResults.length) {
+        // Late books that did not fit the first page come first.
+        const waiting = filteredResults.length - renderIndex;
+        renderMore();
+        if (waiting >= PAGE_SIZE || !(totalCount > 0 && serverOffset < totalCount)) return;
+    }
     loadMoreInFlight = true;
     setLoadMoreLoading(true);
     const generation = searchGeneration;
     const controller = new AbortController();
     loadMoreController = controller;
-    const params = new URLSearchParams({query: currentQueryText, field: selectedField, limit: String(PAGE_SIZE), offset: String(currentResults.length)});
+    const params = new URLSearchParams({query: currentQueryText, field: selectedField, limit: String(PAGE_SIZE), offset: String(serverOffset)});
     if (refineQueryText) params.set("refine", refineQueryText);
     if (selectedProviders.size) params.set("providers", [...selectedProviders].join(","));
     if (selectedLibraries.size) params.set("libraries", [...selectedLibraries].join(","));
@@ -572,10 +750,15 @@ async function loadMoreFromServer() {
         const data = await response.json();
         if (generation !== searchGeneration) return;
         if (data.error) throw new Error("search_failed");
-        const items = Array.isArray(data.items) ? data.items : [];
+        const pageItems = Array.isArray(data.items) ? data.items : [];
+        const pageSize = Number(data.page_size);
+        serverOffset += Number.isFinite(pageSize) ? pageSize : pageItems.length;
+        // Books placed early sit out of server order; never show one twice.
+        const shown = new Set(currentResults.map(bookKey));
+        const items = pageItems.filter(book => !shown.has(bookKey(book)));
         currentMeta = data.meta || {};
         showSearchFeedback("");
-        if (!items.length) {
+        if (!pageItems.length) {
             document.getElementById('load-more').style.display = "none";
             showSearchOutcome();
             return;
