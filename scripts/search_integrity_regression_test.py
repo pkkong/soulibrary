@@ -601,6 +601,48 @@ class AuthorIdentityTests(unittest.TestCase):
                 self.assertEqual(merge_live_results(items)[0]["author"], author)
 
 
+class VolumeTitleGroupingTests(unittest.TestCase):
+    """1-5·1-6: '제목: ○○ 편' names a volume, not a subtitle to drop."""
+
+    @staticmethod
+    def merge(rows):
+        items = [LiveSearchResult(title=title, author=author, library_code=f"lib{index}")
+                 for index, (title, author) in enumerate(rows)]
+        return merge_live_results(items)
+
+    def test_myeonggyeonmanri_volumes_stay_apart(self):
+        team = "KBS 명견만리 제작팀"
+        volumes = ["불평등, 병리, 금융, 지역 편", "정치, 생애, 직업, 탐구 편",
+                   "인구, 경제, 북한, 의료 편", "새로운 사회 편"]
+        merged = self.merge([(f"명견만리: {volume}", team) for volume in volumes for _ in range(2)])
+        self.assertEqual(len(merged), 4)
+        self.assertTrue(all(len(item["libraries"]) == 2 for item in merged))
+
+    def test_same_volume_with_or_without_colon_merges(self):
+        rows = [("명견만리: 윤리, 기술, 중국, 교육 편", "KBS 명견만리 제작팀")] * 2
+        rows += [("명견만리 윤리, 기술, 중국, 교육 편", "KBS 명견만리 제작팀")]
+        rows += [("명견만리 - 미래의 가치 편", "KBS 명견만리 제작팀"), ("명견만리 미래의 가치 편", "KBS 명견만리 제작팀")]
+        merged = self.merge(rows)
+        self.assertEqual(sorted(len(item["libraries"]) for item in merged), [2, 3])
+        self.assertEqual(result_group_key({"title": "벌거벗은 한국사: 근현대편", "author": "tvN"}),
+                         result_group_key({"title": "벌거벗은 한국사 근현대편", "author": "tvN"}))
+
+    def test_other_titles_group_as_before(self):
+        cases = [
+            ("미움받을 용기", "미움받을 용기(200만 부 기념 스페셜 에디션)", True),
+            ("미움받을 용기", "미움받을 용기 2", False),
+            ("토지 1", "토지 2", False),
+            ("채식주의자", "채식주의자: 한강 연작소설", True),
+            ("불편한 편의점 2", "불편한 편의점 2(단풍 에디션)", True),
+            ("테스트 제목", "테스트 제목-부제", True),
+            ("편의점 인간", "편의점 인간: 무라타 사야카 장편소설", True),
+        ]
+        for left, right, same in cases:
+            with self.subTest(left=left, right=right):
+                keys = [result_group_key({"title": title, "author": "같은 저자"}) for title in (left, right)]
+                self.assertEqual(keys[0] == keys[1], same)
+
+
 class LibraryRegistryContextTests(unittest.TestCase):
     def test_search_and_detail_have_only_public_library_codes_and_names(self):
         import app_search
