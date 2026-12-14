@@ -108,8 +108,11 @@ class KyoboNewConnector:
             parsed = self._parse_results(
                 response.text, base_url=base_url, lib_code=lib_code, config=config,
             )
-            if use_relay:
-                validate_search_document(response, lib_code, parsed)
+            # An error page (e.g. "도서관 정보 조회에 실패했습니다") parses as zero
+            # books. Direct responses must prove a real zero like the relay;
+            # parsed books stay accepted so normal results are not slowed.
+            if use_relay or not parsed:
+                validate_search_document(response, lib_code, parsed, kyobo=True)
             return parsed
 
         # The relay shares one budget across fields, so it stays sequential.

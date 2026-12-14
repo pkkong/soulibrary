@@ -239,12 +239,12 @@ def validate_document(response):
         raise RelayError("invalid_document")
 
 
-def validate_search_document(response, library_code, results):
+def validate_search_document(response, library_code, results, kyobo=False):
     """A login/block/error document is a failure, never a successful zero."""
     validate_document(response)
     try:
         doc = lxml_html.fromstring(response.text)
-        if library_code == "seongbuk":
+        if kyobo or library_code == "seongbuk":
             summary = doc.xpath("//*[contains(concat(' ',normalize-space(@class),' '),' book_resultTxt ')]")
             summary_text = " ".join(summary[0].itertext()) if summary else ""
             if results:

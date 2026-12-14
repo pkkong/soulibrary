@@ -301,6 +301,32 @@ class RelayTests(unittest.TestCase):
                             self.assertEqual((results[0].title, results[0].identifiers["goods_id"]), ("검증 도서", "12345"))
                     remote.assert_not_called()
 
+    def test_kyobo_direct_zero_result_and_error_documents(self):
+        # The 광진 구독형 site answered every search with this error page (HTTP 200).
+        library_error = ("<html><head><script>var library = '광진구립도서관(구독)';</script></head>"
+                         "<body><p>도서관 정보 조회에 실패했습니다. 관리자에게 문의바랍니다.</p></body></html>")
+        failures = (library_error, "<html><body><h1>서비스 점검 중입니다</h1></body></html>",
+                    "<html><body>Access denied</body></html>",
+                    KYOBO_RESULT.replace('class="tit"', 'class="x"'))  # list exists but no book readable
+        for code in ("gwangjin_subs", "seodaemun_subs", "gwangjin", "mapo"):
+            for fixture, expected in ((KYOBO_RESULT, 1), (KYOBO_ZERO, 0)) + tuple((item, None) for item in failures):
+                for field in ("title_author", "author", "publisher"):
+                    direct = MagicMock()
+                    direct.get.return_value = response(fixture)
+                    connector = KyoboNewConnector()
+                    with patch.dict(os.environ, {"LIBRARY_RELAY_ENABLED": "0"}), \
+                            patch.object(connector, "_session", return_value=direct), \
+                            patch("live_search.connectors.kyobo.fetch_page") as remote:
+                        if expected is None:
+                            with self.assertRaises(requests.RequestException):
+                                connector.search_library(code, LIBRARIES[code], "검증", field, 10, 2.5)
+                        else:
+                            results = connector.search_library(code, LIBRARIES[code], "검증", field, 10, 2.5)
+                            self.assertEqual(len(results), expected)
+                            if expected:
+                                self.assertEqual((results[0].title, results[0].identifiers["brcd"]), ("검증 도서", "12345"))
+                        remote.assert_not_called()
+
     def test_remote_search_success_zero_and_failure_documents(self):
         for code, connector, good, zero in (("seongbuk", KyoboNewConnector(), KYOBO_RESULT, KYOBO_ZERO), ("yeongdeungpo", Yes24Connector(), YES24_RESULT, YES24_ZERO)):
             target = "live_search.connectors.kyobo" if code == "seongbuk" else "live_search.connectors.yes24"
