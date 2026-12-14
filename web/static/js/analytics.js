@@ -2,7 +2,7 @@
     const MEASUREMENT_ID = "G-WS1N5XY56P";
     const OPT_OUT_KEY = "soulib.analytics.optOut";
     const PRODUCTION_HOSTS = new Set(["soulib.kr", "www.soulib.kr"]);
-    const EVENTS = new Set(["search_start", "search_result", "search_error", "detail_open", "library_outbound", "shelf_save", "report_success", "blog_book_click"]);
+    const EVENTS = new Set(["search_start", "search_result", "search_error", "detail_open", "library_outbound", "library_outbound_aux", "shelf_save", "report_success", "blog_book_click", "blog_book_click_aux"]);
     const FIELDS = new Set(["title_author", "title", "author", "publisher"]);
     const ERRORS = new Set(["http", "api", "network", "invalid_response", "unknown"]);
     let initialized = false;
@@ -85,7 +85,7 @@
                 clean.streamed = !!params.streamed;
             }
             if (name === "search_error") clean.error_type = ERRORS.has(params.error_type) ? params.error_type : "unknown";
-        } else if (name === "library_outbound") {
+        } else if (name === "library_outbound" || name === "library_outbound_aux") {
             clean.provider = new Set(["교보", "YES24", "기타"]).has(params.provider) ? params.provider : "기타";
         } else if (name === "shelf_save") {
             clean.list_count = number(params.list_count);
@@ -93,7 +93,7 @@
             if (params.book_index) clean.book_index = number(params.book_index);
         }
         else if (name === "report_success") clean.success = true;
-        else if (name === "blog_book_click") {
+        else if (name === "blog_book_click" || name === "blog_book_click_aux") {
             clean.destination = params.destination === "book_page" ? "book_page" : "search";
             clean.book_title = String(params.book_title || "").trim().slice(0, 100);
             clean.book_index = number(params.book_index);
@@ -151,12 +151,14 @@
     function blogCardIndex(card) {
         return Array.from(document.querySelectorAll("a.blog-search-card")).indexOf(card) + 1;
     }
-    document.addEventListener("click", event => {
+    // A middle-button click opens the link in a new tab without a click event.
+    // It is recorded under its own "_aux" name so the existing counts keep their meaning.
+    function onLinkActivate(event, suffix) {
         // 블로그 글의 책 카드 → 책 페이지/검색으로 넘어간 클릭. 책 제목은 공개 글에 실린 정보다.
         const card = event.target.closest && event.target.closest("a.blog-search-card");
         if (card && !event.defaultPrevented) {
             const href = card.getAttribute("href") || "";
-            track("blog_book_click", {
+            track("blog_book_click" + suffix, {
                 destination: href.startsWith("/books/") ? "book_page" : "search",
                 book_title: card.dataset.searchTitle || "",
                 book_index: blogCardIndex(card),
@@ -168,8 +170,12 @@
         try {
             const url = new URL(link.href, window.location.href);
             if (/^https?:$/.test(url.protocol) && url.origin !== window.location.origin) {
-                track("library_outbound", {provider: link.dataset.analyticsProvider});
+                track("library_outbound" + suffix, {provider: link.dataset.analyticsProvider});
             }
         } catch (_) {}
+    }
+    document.addEventListener("click", event => onLinkActivate(event, ""));
+    document.addEventListener("auxclick", event => {
+        if (event.button === 1) onLinkActivate(event, "_aux");
     });
 })();

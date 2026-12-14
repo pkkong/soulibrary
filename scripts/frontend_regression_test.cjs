@@ -135,6 +135,26 @@ assert.deepEqual([blogPost.events.at(-1)[2].list_count, blogPost.events.at(-1)[2
 assert(!JSON.stringify(blogPost.events.at(-1)).includes('PRIVATE_TITLE'));
 blogPost.analytics.track('shelf_save', {list_count: 1});
 assert.equal('book_index' in blogPost.events.at(-1)[2], false, 'saves elsewhere stay as before');
+// Middle-button opens: their own "_aux" names, never doubling the click counts.
+const middleCard = {getAttribute: () => '/books/%EC%95%84%EB%AA%AC%EB%93%9C', dataset: {searchTitle: '아몬드'}};
+blogCards.push(middleCard);
+let auxBefore = blogPost.events.length;
+blogPost.listeners.auxclick({button: 1, defaultPrevented: false, target: {closest: selector => selector === 'a.blog-search-card' ? middleCard : null}});
+assert.equal(blogPost.events.length, auxBefore + 1);
+assert.deepEqual([blogPost.events.at(-1)[1], blogPost.events.at(-1)[2].destination, blogPost.events.at(-1)[2].book_index], ['blog_book_click_aux', 'book_page', 5]);
+blogPost.listeners.auxclick({button: 2, defaultPrevented: false, target: {closest: selector => selector === 'a.blog-search-card' ? middleCard : null}});
+assert.equal(blogPost.events.length, auxBefore + 1, 'right button opens a menu, not a page');
+const outboundPage = page('https://www.soulib.kr/live_book?key=PRIVATE_KEY');
+const libraryLink = {href: 'https://elib.example.go.kr/book?id=1', dataset: {analyticsProvider: 'YES24'}};
+const onLibrary = selector => selector === 'a[data-analytics-provider]' ? libraryLink : null;
+const outboundBefore = outboundPage.events.length;
+outboundPage.listeners.click({defaultPrevented: false, target: {closest: onLibrary}});
+outboundPage.listeners.auxclick({button: 1, defaultPrevented: false, target: {closest: onLibrary}});
+outboundPage.listeners.auxclick({button: 2, defaultPrevented: false, target: {closest: onLibrary}});
+assert.deepEqual(outboundPage.events.slice(outboundBefore).map(e => [e[1], e[2].provider]), [['library_outbound', 'YES24'], ['library_outbound_aux', 'YES24']]);
+const sameSite = {href: 'https://www.soulib.kr/live_book#', dataset: {analyticsProvider: '교보'}};
+outboundPage.listeners.auxclick({button: 1, defaultPrevented: false, target: {closest: selector => selector === 'a[data-analytics-provider]' ? sameSite : null}});
+assert.equal(outboundPage.events.length, outboundBefore + 2, 'cards without a library address stay unrecorded');
 assert(!JSON.stringify(blogPost.events).includes('PRIVATE_QUERY'));
 production.analytics.setOptOut();
 assert.equal(production.analytics.track('report_success'), false);
