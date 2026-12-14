@@ -13,6 +13,7 @@
 
     // Shared with my_shelf.js: the shelf a book was last saved to opens first.
     const ACTIVE_LIST_KEY = "soulib.myShelf.activeList";
+    const SAVE_FAILED = "저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.";
 
     function rememberList(listId) {
         try { localStorage.setItem(ACTIVE_LIST_KEY, listId); } catch (err) { /* storage unavailable */ }
@@ -46,6 +47,7 @@
                 </div>
                 <div class="shelf-picker-book" id="shelf-picker-book"></div>
                 <div class="shelf-picker-lists" id="shelf-picker-lists"></div>
+                <p class="shelf-picker-status" id="shelf-picker-status" role="status" aria-live="polite" hidden></p>
                 <form class="shelf-picker-form" id="shelf-picker-form">
                     <label class="sr-only" for="shelf-picker-new-name">새 서재 이름</label>
                     <input id="shelf-picker-new-name" type="text" maxlength="80" placeholder="새 서재 이름">
@@ -59,29 +61,44 @@
         document.getElementById("shelf-picker-lists").addEventListener("change", event => {
             const input = event.target.closest("[data-shelf-picker-list]");
             if (!input || !activeBook || !activeKey) return;
-            if (input.checked) {
-                const saved = shelf.add(activeBook, input.value);
-                if (saved) rememberList(input.value);
-                if (saved && shelf.has(activeKey, input.value) && window.SoulibAnalytics) {
-                    window.SoulibAnalytics.track("shelf_save", {list_count: shelf.listsForBook(activeKey).length});
+            let failed = false;
+            try {
+                if (input.checked) {
+                    const saved = shelf.add(activeBook, input.value);
+                    if (saved) rememberList(input.value);
+                    if (saved && shelf.has(activeKey, input.value) && window.SoulibAnalytics) {
+                        window.SoulibAnalytics.track("shelf_save", {list_count: shelf.listsForBook(activeKey).length});
+                    }
+                } else {
+                    shelf.removeFromList(activeKey, input.value);
                 }
-            } else {
-                shelf.removeFromList(activeKey, input.value);
+            } catch (err) {
+                failed = true;
             }
+            // Re-read storage so a failed save never stays checked.
             render();
+            setStatus(failed ? SAVE_FAILED : "");
         });
         document.getElementById("shelf-picker-form").addEventListener("submit", event => {
             event.preventDefault();
             const input = document.getElementById("shelf-picker-new-name");
-            const list = shelf.createList(input.value);
-            if (!list) return;
-            const saved = shelf.add(activeBook, list.id);
-            if (saved) rememberList(list.id);
-            if (saved && shelf.has(activeKey, list.id) && window.SoulibAnalytics) {
-                window.SoulibAnalytics.track("shelf_save", {list_count: shelf.listsForBook(activeKey).length});
+            try {
+                const list = shelf.createList(input.value);
+                if (!list) return;
+                const saved = shelf.add(activeBook, list.id);
+                if (saved) rememberList(list.id);
+                if (saved && shelf.has(activeKey, list.id) && window.SoulibAnalytics) {
+                    window.SoulibAnalytics.track("shelf_save", {list_count: shelf.listsForBook(activeKey).length});
+                }
+            } catch (err) {
+                // Keep the typed name so the reader can try again.
+                render();
+                setStatus(SAVE_FAILED);
+                return;
             }
             input.value = "";
             render();
+            setStatus("");
         });
     }
 
@@ -91,6 +108,7 @@
         activeKey = shelf.keyFor(book);
         ensureSheet();
         render();
+        setStatus("");
         document.getElementById("shelf-picker-overlay").hidden = false;
         document.getElementById("shelf-picker-sheet").hidden = false;
         document.body.classList.add("shelf-picker-open");
@@ -107,6 +125,13 @@
         if (sheet) sheet.hidden = true;
         document.body.classList.remove("shelf-picker-open");
         if (window.SoulibDialog) window.SoulibDialog.close(sheet);
+    }
+
+    function setStatus(text) {
+        const status = document.getElementById("shelf-picker-status");
+        if (!status) return;
+        status.textContent = text;
+        status.hidden = !text;
     }
 
     function render() {

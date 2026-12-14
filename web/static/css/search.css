@@ -2675,6 +2675,15 @@ body.has-topbar .search-top {
     font-weight: var(--fw-plain);
     white-space: nowrap;
 }
+.shelf-picker-status {
+    margin: 10px 2px 0;
+    color: var(--text-sub);
+    font-size: 13px;
+    line-height: 1.5;
+}
+.shelf-picker-status[hidden] {
+    display: none;
+}
 .shelf-picker-form {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 42px;
