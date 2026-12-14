@@ -467,7 +467,8 @@ def _render_recent_reports_fragment(reports, reports_unavailable=False, reports_
     )
 
 
-def _create_github_issue(form: dict, user_agent: str) -> dict:
+def _create_github_issue(form: dict) -> dict:
+    """Reports become public issues: only the message and the page address, no browser or device details."""
     title = f"{REPORT_TITLE_PREFIX} {form['category']} - {_clean(form['message'], 70)}"
     body = "\n".join(
         [
@@ -478,9 +479,6 @@ def _create_github_issue(form: dict, user_agent: str) -> dict:
             "",
             "## 문제가 있던 주소",
             form["page_url"] or "(입력 없음)",
-            "",
-            "## User-Agent",
-            f"`{user_agent or '(unknown)'}`",
             "",
             "## 처리 체크리스트",
             "- [ ] 재현 확인",
@@ -536,8 +534,7 @@ def reports_page():
         error = _report_validation_error(form)
         if not error:
             try:
-                user_agent = _clean(request.headers.get("User-Agent"), 500)
-                created_report = _create_github_issue(form, user_agent)
+                created_report = _create_github_issue(form)
                 return _render_reports_page(
                     _default_report_form(),
                     saved=True,
@@ -575,8 +572,7 @@ def api_create_report():
         return jsonify({"error": error}), 400
 
     try:
-        user_agent = _clean(request.headers.get("User-Agent"), 500)
-        created_report = _create_github_issue(form, user_agent)
+        created_report = _create_github_issue(form)
         return jsonify({"ok": True, "report": _api_report_summary(created_report)}), 201
     except Exception as exc:
         detail = _github_error_detail(exc)
