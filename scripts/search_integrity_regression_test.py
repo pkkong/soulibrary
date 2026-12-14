@@ -1,5 +1,6 @@
 """Offline regressions for book-specific loan counts and author identity."""
 
+import ast
 import contextlib
 import io
 import json
@@ -216,6 +217,111 @@ class BookcubeSearchDocumentTests(unittest.TestCase):
             with self.subTest(document=document):
                 with self.assertRaises(BookcubeSearchDocumentError):
                     self.search(document)
+
+
+class TitleAuthorFallbackTests(unittest.TestCase):
+    """'채식주의자 한강': sites that search title and author separately also try the title alone."""
+
+    config = {"homepage_url": "https://ebook.example.test/",
+              "total_count_url": "https://ebook.example.test/FxLibrary/product/list/?itemdv=1&page=1"}
+    # Which (box, words) pairs a fake site answers with a book.
+    FOUND = {}
+
+    def run_search(self, kind, query, field="title_author"):
+        from live_search.connectors.bookcube import BookcubeConnector
+        from live_search.connectors.kyobo import KyoboNewConnector
+        from live_search.connectors.legacy import GangnamConnector
+        calls = []
+
+        def get(url, params=None, **_kwargs):
+            url = str(url)
+            if params:  # Kyobo
+                request = (params["schClst"], params["schTxt"])
+            else:
+                from urllib.parse import parse_qs, urlparse
+                values = parse_qs(urlparse(url).query)
+                if "keyoption2" in values:
+                    request = (values["keyoption2"][0], values["keyword"][0])
+                else:
+                    raw = urlparse(url).query
+                    values = parse_qs(raw, encoding="euc-kr")
+                    request = (values["search"][0], values["strSearch"][0])
+            calls.append(request)
+            if request in self.failing:
+                raise requests.ConnectionError("down")
+            value = response(repr(request))
+            if "strSearch" in url:  # Gangnam pages are EUC-KR
+                value._content = repr(request).encode("euc-kr")
+            return value
+
+        def parse(_self, html, *args, **kwargs):
+            request = ast.literal_eval(html if isinstance(html, str) else html.decode())
+            return [LiveSearchResult(title=f"{request[1]} 책", author="한강", library_code="x",
+                                     identifiers={"content_id": repr(request), "brcd": repr(request)})] \
+                if request in self.FOUND else []
+
+        session = MagicMock()
+        session.get.side_effect = get
+        if kind == "kyobo":
+            connector, module = KyoboNewConnector(), "live_search.connectors.kyobo"
+            extra = [patch.object(connector, "_session", return_value=session),
+                     patch(module + ".validate_search_document"), patch(module + ".relay_enabled", return_value=False)]
+            config = {"homepage_url": "https://ebook.example.test/elibrary-front/main.ink"}
+        elif kind == "bookcube":
+            connector, module = BookcubeConnector(), "live_search.connectors.bookcube"
+            extra = [patch(module + ".make_session", return_value=session), patch(module + "._validate_search_document")]
+            config = self.config
+        else:
+            connector, module = GangnamConnector(), "live_search.connectors.legacy"
+            extra = [patch(module + ".make_session", return_value=session)]
+            config = self.config
+        with contextlib.ExitStack() as stack:
+            for item in extra:
+                stack.enter_context(item)
+            stack.enter_context(patch.object(type(connector), "_parse_results", parse))
+            results = connector.search_library("lib", config, query, field, 10, 4.5)
+        return calls, [result.title for result in results]
+
+    def setUp(self):
+        self.failing = set()
+
+    BOXES = {"kyobo": ("ctts", "autr"), "bookcube": ("1", "2"), "gangnam": ("title", "author")}
+
+    def test_title_and_author_phrase_falls_back_to_title_alone(self):
+        for kind, (title_box, author_box) in self.BOXES.items():
+            with self.subTest(kind=kind):
+                self.FOUND = {(title_box, "채식주의자")}
+                calls, titles = self.run_search(kind, "채식주의자 한강")
+                self.assertEqual(titles, ["채식주의자 책"])
+                self.assertEqual(sorted(calls), sorted([(title_box, "채식주의자 한강"), (author_box, "채식주의자 한강"),
+                                                        (title_box, "채식주의자")]))
+
+    def test_found_phrase_keeps_its_own_answer(self):
+        for kind, (title_box, _author) in self.BOXES.items():
+            with self.subTest(kind=kind):
+                self.FOUND = {(title_box, "불편한 편의점"), (title_box, "불편한")}
+                calls, titles = self.run_search(kind, "불편한 편의점")
+                self.assertEqual(titles, ["불편한 편의점 책"])
+                # Gangnam, the slow site, sends the extra request only after two empty answers.
+                if kind == "gangnam":
+                    self.assertNotIn((title_box, "불편한"), calls)
+
+    def test_one_word_and_single_box_searches_are_unchanged(self):
+        for kind, (title_box, author_box) in self.BOXES.items():
+            with self.subTest(kind=kind):
+                self.FOUND = set()
+                calls, titles = self.run_search(kind, "채식주의자")
+                self.assertEqual((sorted(calls), titles), (sorted([(title_box, "채식주의자"), (author_box, "채식주의자")]), []))
+                calls, _titles = self.run_search(kind, "채식주의자 한강", field="title")
+                self.assertEqual(calls, [(title_box, "채식주의자 한강")])
+
+    def test_failed_extra_request_keeps_the_honest_zero(self):
+        for kind, (title_box, _author) in self.BOXES.items():
+            with self.subTest(kind=kind):
+                self.FOUND = set()
+                self.failing = {(title_box, "채식주의자")}
+                _calls, titles = self.run_search(kind, "채식주의자 한강")
+                self.assertEqual(titles, [])
 
 
 class Yes24RouteTests(unittest.TestCase):

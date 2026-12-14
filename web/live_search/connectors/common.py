@@ -37,6 +37,26 @@ def make_session() -> requests.Session:
     return session
 
 
+def title_fallback_query(query: str, field: str) -> str:
+    """'채식주의자 한강' -> '채식주의자' for sites that search title and author separately.
+
+    Such sites find nothing for the whole phrase in either box. The server's
+    own word filter still drops books whose author does not match.
+    """
+    words = str(query or "").split()
+    return " ".join(words[:-1]) if field == "title_author" and len(words) >= 2 else ""
+
+
+def quiet_fallback(fetch):
+    """A failed extra request keeps the original answer (zero) instead of failing the library."""
+    def run(*args):
+        try:
+            return fetch(*args)
+        except Exception:
+            return []
+    return run
+
+
 def ordered_field_results(fields, fetch, parallel=True):
     """Yield fetch(field) results in the given order.
 

@@ -4,7 +4,8 @@ from urllib.parse import parse_qs, urlencode, urlparse
 from lxml import html as lxml_html
 
 from live_search.connectors.common import (
-    absolute_url, make_session, ordered_field_results, origin_from_url, request_headers, text,
+    absolute_url, make_session, ordered_field_results, origin_from_url, quiet_fallback, request_headers, text,
+    title_fallback_query,
 )
 from live_search.models import LiveSearchResult
 from utils.http import DOBONG_HEADERS
@@ -92,9 +93,9 @@ class GangnamConnector:
         seen = set()
         search_fields = self.FIELD_TO_SEARCH.get(field, self.FIELD_TO_SEARCH["title_author"])
 
-        def fetch(search_type):
+        def fetch(search_type, words=query):
             # One session per request: the field requests may run concurrently.
-            query_string = urlencode({"search": search_type, "strSearch": query}, encoding="euc-kr")
+            query_string = urlencode({"search": search_type, "strSearch": words}, encoding="euc-kr")
             url = f"{base_url}/elibbook/book_info.asp?{query_string}"
             response = make_session().get(url, headers=request_headers(base_url), timeout=timeout, verify=False)
             response.raise_for_status()
@@ -112,6 +113,11 @@ class GangnamConnector:
                     return results
             if field == "title_author" and results:
                 return results[:limit]
+        fallback = title_fallback_query(query, field)
+        if fallback and not results:
+            # Gangnam is slow: the shorter title search goes out only after
+            # title and author both came back empty.
+            results = quiet_fallback(fetch)("title", fallback)[:limit]
         return results
 
     def _parse_results(self, html: str, base_url: str, lib_code: str, config: dict):
