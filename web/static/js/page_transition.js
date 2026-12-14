@@ -38,7 +38,8 @@
         const target = new URL(REPORT_PATH, window.location.origin);
         if (window.location.pathname !== REPORT_PATH) {
             // Page kind only: search words and shelf links stay out of the report.
-            target.searchParams.set("url", `${window.location.origin}${window.location.pathname}`);
+            const path = /^\/shelf\/./.test(window.location.pathname) ? "/shelf/shared" : window.location.pathname;
+            target.searchParams.set("url", `${window.location.origin}${path}`);
         }
         return `${target.pathname}${target.search}`;
     }

@@ -2559,6 +2559,8 @@ def main():
     shelf_report_body = shelf_report.get_data(as_text=True)
     if "SMOKESLUG42" in shelf_report_body or 'value="https://www.soulib.kr/shelf/shared"' not in shelf_report_body:
         raise AssertionError("reports page must not prefill a shared shelf link")
+    if 'placeholder="https://www.soulib.kr/search"' not in shelf_report_body:
+        raise AssertionError("report URL example must not suggest a search word")
 
     missing_store = assert_response(client, "/reports")
     missing_store_body = missing_store.get_data(as_text=True)
