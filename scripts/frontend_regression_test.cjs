@@ -446,6 +446,21 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
         mergeContext.mergeFinalIntoEarly({items: [{group_key: 'meta:코로나사피엔스|최재천', group_aliases: ['meta:코로나사피엔스|장하준']}]});
         assert.equal(lone.dataset.groupKey, 'meta:코로나사피엔스|최재천');
         assert.deepEqual(JSON.parse(JSON.stringify(vm.runInContext('rendered', mergeContext))), [], 'not added again at the end');
+
+        // The merged card takes the main author's name from the final answer.
+        const fillContext = vm.createContext({Map, renderedBooksByShelfKey: new Map(),
+            holdingLibraryCount: book => book.counts.total, liveDetailUrlForBook: () => '/live_book?author=x',
+            coverImageHtml: () => ''});
+        vm.runInContext(copyFunction(src, 'fillCardFromFinal'), fillContext);
+        const authorLine = {textContent: '장하준'};
+        const slotParent = {dataset: {publisher: '1'}};
+        const slot = {parentElement: slotParent, outerHTML: ''};
+        const filledCard = {dataset: {}, querySelector: selector => ({'.meta-author': authorLine, '.meta-holdings-slot': slot}[selector] || null)};
+        fillContext.fillCardFromFinal(filledCard, {author: '최재천', counts: {total: 17}});
+        assert.equal(authorLine.textContent, '최재천');
+        assert.match(slot.outerHTML, /도서관 17곳/);
+        fillContext.fillCardFromFinal({dataset: {}, querySelector: selector => selector === '.meta-author' ? authorLine : null}, {author: '', counts: {total: 1}});
+        assert.equal(authorLine.textContent, '최재천', 'an empty author never blanks the line');
         console.log('coauthor cards across early and final answers: ok');
     }
     console.log('streamed search reading: ok');

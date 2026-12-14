@@ -440,6 +440,9 @@ function fillCardFromFinal(card, book) {
             ? `<span class="is-fresh">${publisherLine.dataset.publisher ? '<span class="meta-sep" aria-hidden="true"> · </span>' : ""}<span class="meta-holdings">도서관 ${count}곳</span></span>`
             : "";
     }
+    // A coauthor card merged into another shows the book's main author, as the detail page does.
+    const authorLine = card.querySelector(".meta-author");
+    if (authorLine && book.author && authorLine.textContent !== String(book.author)) authorLine.textContent = String(book.author);
     const detailUrl = liveDetailUrlForBook(book);
     if (detailUrl) card.dataset.liveDetailUrl = detailUrl;
     const placed = renderedBooksByShelfKey.get(card.querySelector(".js-shelf-add")?.getAttribute("data-shelf-key"));
