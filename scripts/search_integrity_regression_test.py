@@ -725,7 +725,9 @@ class SearchSpeedTests(unittest.TestCase):
             # With a title hit the author request may be cancelled before it starts.
             self.assertIn("ctts", [field for field, _ in seen])
             seen.clear()
-            pages["ctts"] = "<html><body><ul></ul></body></html>"
+            # A real Kyobo zero page carries the "no results" summary.
+            pages["ctts"] = ('<html><body><div class="book_resultTxt"><p><strong>검증</strong> 에 대한 '
+                             '검색 결과가 없습니다.</p></div></body></html>')
             titles = [r.title for r in connector.search_library("mapo", cfg, "검증", "title_author", 10, 4.5)]
             self.assertEqual(titles, ["저자 일치"])
             self.assertEqual(sorted(field for field, _ in seen), ["autr", "ctts"])
