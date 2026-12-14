@@ -333,6 +333,26 @@ class ReportIntegrityTests(unittest.TestCase):
         self.assertNotIn("private@example.com", str(payload))
         self.assertNotIn("## 연락처", payload["body"])
 
+    def test_prefilled_page_url_keeps_only_the_page_kind(self):
+        cases = (
+            ("https://www.soulib.kr/search?q=개인적인+검색어&field=title_author", "https://www.soulib.kr/search"),
+            ("https://www.soulib.kr/shelf/SECRETSLUG123?from=kakao", "https://www.soulib.kr/shelf/shared"),
+            ("https://www.soulib.kr/live_book?title=비밀&isbn=9788900000000", "https://www.soulib.kr/live_book"),
+            ("https://www.soulib.kr/my-shelf#added", "https://www.soulib.kr/my-shelf"),
+            ("https://www.soulib.kr/books/public-book-slug?q=x", "https://www.soulib.kr/books/public-book-slug"),
+            ("https://www.soulib.kr/blog/topic-post", "https://www.soulib.kr/blog/topic-post"),
+            ("https://www.soulib.kr/unknown/path?token=SECRET", "https://www.soulib.kr/"),
+            ("https://www.soulib.kr/reports", ""),
+            ("https://evil.example.com/search?q=SECRET", ""),
+            ("javascript:alert(1)", ""),
+        )
+        with self.app.test_request_context("/reports", base_url="https://www.soulib.kr"):
+            for source, expected in cases:
+                with self.subTest(source=source):
+                    self.assertEqual(reports._prefill_page_url(source), expected)
+        with self.app.test_request_context("/reports", base_url="http://localhost:5000"):
+            self.assertEqual(reports._prefill_page_url("http://localhost:5000/search?q=SECRET"), "http://localhost:5000/search")
+
     def test_creation_http_failure_or_missing_issue_is_not_success(self):
         for result in (Response({}, 503), Response({}, 201), Response(issue(1), 200), Response(issue(True), 201)):
             with self.subTest(result=result):

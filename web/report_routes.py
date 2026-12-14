@@ -2,8 +2,10 @@ from __future__ import annotations
 
 import math
 import os
+import re
 import time
 from datetime import datetime, timedelta, timezone
+from urllib.parse import urlsplit
 
 import requests
 from flask import Blueprint, jsonify, redirect, render_template, request, url_for
@@ -139,6 +141,53 @@ def _github_error_detail(exc: Exception) -> str:
 
 def _report_store_error(exc: Exception) -> str:
     return REPORT_STORE_ERROR
+
+
+SOULIB_HOSTS = frozenset({"www.soulib.kr", "soulib.kr"})
+SEO_LANDING_PATHS = frozenset({"/ebook-search", "/digital-library-search", "/seoul-ebook-library-search"})
+_PUBLIC_SLUG_PATHS = (
+    (re.compile(r"^/blog(?:/[a-z0-9-]+)?/?$"), "/blog"),
+    (re.compile(r"^/books(?:/[^/?#]+)?/?$"), "/books"),
+    (re.compile(r"^/libraries(?:/[a-z0-9_-]+)?/?$"), "/libraries"),
+)
+
+
+def _prefill_page_path(path: str) -> str:
+    """Keep only the kind of page; drop search words, book ids and shelf slugs."""
+    if path == "/":
+        return "/"
+    for pattern, fallback in _PUBLIC_SLUG_PATHS:
+        if path == fallback or path.startswith(fallback + "/"):
+            return path if pattern.match(path) else fallback
+    if path in SEO_LANDING_PATHS:
+        return path
+    if re.match(r"^/search/?$", path):
+        return "/search"
+    if re.match(r"^/(?:live_book|book)(?:/|$)", path):
+        return "/live_book"
+    if re.match(r"^/my-shelf/?$", path):
+        return "/my-shelf"
+    if re.match(r"^/shelf(?:/|$)", path):
+        return "/shelf/shared"
+    if re.match(r"^/reports/?$", path):
+        return ""
+    return "/"
+
+
+def _prefill_page_url(raw_url: str) -> str:
+    """Auto-filled report URL: this site's page kind only, never the full address."""
+    try:
+        parts = urlsplit(str(raw_url or "").strip())
+    except ValueError:
+        return ""
+    host = (parts.hostname or "").lower()
+    own_host = (request.host or "").split(":")[0].lower()
+    if parts.scheme not in ("http", "https") or not host or host not in (SOULIB_HOSTS | {own_host}):
+        return ""
+    path = _prefill_page_path(parts.path or "/")
+    if not path:
+        return ""
+    return f"{parts.scheme}://{parts.netloc}{path}"[:MAX_PAGE_URL_LEN]
 
 
 def _default_report_form(page_url: str = "") -> dict:
@@ -477,7 +526,7 @@ def _create_github_issue(form: dict, user_agent: str) -> dict:
 def reports_page():
     error = ""
     saved = request.args.get("saved") == "1"
-    form = _default_report_form(request.args.get("url") or request.referrer or "")
+    form = _default_report_form(_prefill_page_url(request.args.get("url") or request.referrer or ""))
 
     if request.method == "POST":
         form = _report_form_from_mapping(request.form)

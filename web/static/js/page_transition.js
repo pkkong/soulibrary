@@ -37,7 +37,8 @@
     function currentReportUrl() {
         const target = new URL(REPORT_PATH, window.location.origin);
         if (window.location.pathname !== REPORT_PATH) {
-            target.searchParams.set("url", window.location.href);
+            // Page kind only: search words and shelf links stay out of the report.
+            target.searchParams.set("url", `${window.location.origin}${window.location.pathname}`);
         }
         return `${target.pathname}${target.search}`;
     }
