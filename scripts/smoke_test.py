@@ -2553,8 +2553,14 @@ def main():
     report_source_url = "https://www.soulib.kr/search?q=언스크립티드&field=title_author"
     prefilled_report = assert_response(client, f"/reports?url={quote(report_source_url, safe='')}")
     prefilled_body = prefilled_report.get_data(as_text=True)
-    if "https://www.soulib.kr/search?q=언스크립티드" not in prefilled_body or "field=title_author" not in prefilled_body:
-        raise AssertionError("reports page did not preserve full source URL query string")
+    if 'value="https://www.soulib.kr/search"' not in prefilled_body or "언스크립티드" in prefilled_body or "field=title_author" in prefilled_body:
+        raise AssertionError("reports page must prefill only the page kind, without search words")
+    shelf_report = assert_response(client, f"/reports?url={quote('https://www.soulib.kr/shelf/SMOKESLUG42', safe='')}")
+    shelf_report_body = shelf_report.get_data(as_text=True)
+    if "SMOKESLUG42" in shelf_report_body or 'value="https://www.soulib.kr/shelf/shared"' not in shelf_report_body:
+        raise AssertionError("reports page must not prefill a shared shelf link")
+    if 'placeholder="https://www.soulib.kr/search"' not in shelf_report_body:
+        raise AssertionError("report URL example must not suggest a search word")
 
     missing_store = assert_response(client, "/reports")
     missing_store_body = missing_store.get_data(as_text=True)
