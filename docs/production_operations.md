@@ -39,7 +39,7 @@ Vercel 함수 지역은 `vercel.json`의 `regions: ["iad1"]`(미국)로 명시�
 |---|---|
 | `LIBRARY_RELAY_MODE` | `index.py -> web/app_entrypoint.py`에서 분기한다. `1`인 배포만 `web/library_relay_app.py`를 사용하며, 메인 production에는 설정하지 않아 기본 `web/app_search.py`를 사용한다. |
 | `LIBRARY_RELAY_ENABLED` | 메인 앱의 relay 사용 스위치. 기본 OFF이며 `1`일 때만 후보 기관을 선택한다. |
-| `LIBRARY_RELAY_CODES` | 실제 검색·상태 조회 검증을 통과한 기관 코드만 지정한다. 코드상 허용 범위는 `seongbuk`, `yeongdeungpo`, `songpa_owned`, `gangseo`다. |
+| `LIBRARY_RELAY_CODES` | 실제 검색·상태 조회 검증을 통과한 기관 코드만 지정한다. 코드상 허용 범위는 `seongbuk`, `yeongdeungpo`, `songpa_owned`, `gangseo`, `seongdong`(북큐브 검색만, 시험 단계)이다. |
 | `LIBRARY_RELAY_URL` | 검증한 고정 HTTPS preview의 base URL. production 도메인 alias를 이 배포로 옮기지 않는다. |
 | `LIBRARY_RELAY_SECRET` | 메인과 relay 서버만 공유하는 전용 HMAC secret. 다른 API/DB/deploy credential을 재사용하지 않는다. |
 

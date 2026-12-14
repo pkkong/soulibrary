@@ -35,6 +35,8 @@ CLI_VERSION = "64.2.0"
 CODES = ("seongbuk", "yeongdeungpo", "songpa_owned", "gangseo")
 REQUIRED_CODES = CODES[:2]
 STATUS_CODES = (*REQUIRED_CODES, "gangseo")
+# Search-only trial: reported by preview/prepare, never staged into production.
+SEARCH_TRIAL_CODES = ("seongdong",)
 STAGED_CODE_VALUES = ("seongbuk,yeongdeungpo", "seongbuk,yeongdeungpo,gangseo")
 RETAIN_ALIAS = "soulib-library-relay.vercel.app"
 MAIN_REF = "refs/heads/main"
@@ -360,6 +362,13 @@ def parse_search(response, code):
     from live_search.connectors.kyobo import KyoboNewConnector
     from live_search.connectors.yes24 import Yes24Connector
     from live_search.relay import ORIGINS, validate_search_document
+    if code in SEARCH_TRIAL_CODES:
+        from live_search.connectors.bookcube import BookcubeConnector, _validate_search_document
+        results = BookcubeConnector()._parse_results(response.text, ORIGINS[code], code, LIBRARIES[code])
+        # The image page sent abroad fails here instead of counting as zero books.
+        _validate_search_document(response.text, bool(results))
+        return next(((result.identifiers or {}) for result in results
+                     if (result.identifiers or {}).get("content_id")), None)
     if code == "seongbuk":
         results = KyoboNewConnector()._parse_results(response.text, ORIGINS[code], code, LIBRARIES[code])
     else:
@@ -406,9 +415,12 @@ def page_check(opener, url, secret, code, operation, params):
 
 def check_libraries(opener, url, secret):
     records, found = [], {}
-    for code in CODES:
-        operation = "kyobo_search" if code == "seongbuk" else "yes24_search"
-        params = {"query": FIXED_QUERY, "field": "ctts" if code == "seongbuk" else "title"}
+    for code in (*CODES, *SEARCH_TRIAL_CODES):
+        if code in SEARCH_TRIAL_CODES:
+            operation, params = "bookcube_search", {"query": FIXED_QUERY, "keyoption2": "1", "limit": 10}
+        else:
+            operation = "kyobo_search" if code == "seongbuk" else "yes24_search"
+            params = {"query": FIXED_QUERY, "field": "ctts" if code == "seongbuk" else "title"}
         if code == "seongbuk":
             params["limit"] = 10
         record, response = page_check(opener, url, secret, code, operation, params)
@@ -483,6 +495,7 @@ def preview(environ, opener=None, run=subprocess.run, mask=None, mode="preview")
         verified_status = {row["libraryCode"] for row in report["records"] if row.get("hasStatus") and row["status"] == "ok" and row["region"] == "icn1"}
         report["readyForSelectiveRelay"] = set(REQUIRED_CODES) <= verified_search & verified_status
         report["allFourSearchesRecovered"] = set(CODES) <= verified_search
+        report["searchTrials"] = {code: code in verified_search for code in SEARCH_TRIAL_CODES}
         if mode == "prepare":
             require(report["readyForSelectiveRelay"], "relay_verification_failed")
             staged_codes = STAGED_CODE_VALUES[1] if "gangseo" in verified_search & verified_status else STAGED_CODE_VALUES[0]

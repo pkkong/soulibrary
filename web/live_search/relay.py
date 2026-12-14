@@ -33,7 +33,10 @@ ORIGINS = {
     "yeongdeungpo": "https://ebook.ydplib.or.kr",
     "songpa_owned": "https://ebook.splib.or.kr",
     "gangseo": "https://ebook.gangseo.seoul.kr",
+    # Bookcube search list only; abroad the site serves an image page instead.
+    "seongdong": "https://ebook.sdlib.or.kr",
 }
+BOOKCUBE_CODES = frozenset({"seongdong"})
 ERRORS = frozenset({
     "configuration", "authentication", "invalid_request", "budget_exhausted",
     "transport_error", "upstream_http", "redirect", "body_too_large",
@@ -141,6 +144,21 @@ def page_recipe(payload):
             if value or source != "sntn_auth_code":
                 values[target] = value
         path = "/elibrary-front/content/contentView.ink"
+    elif code in BOOKCUBE_CODES and operation == "bookcube_search":
+        _keys(params, ("query", "keyoption2", "limit"))
+        query = _string(params["query"], 500)
+        if params["keyoption2"] not in ("1", "2", "3"):
+            raise RelayError("invalid_request")
+        if type(params["limit"]) is not int or not 1 <= params["limit"] <= 50:
+            raise RelayError("invalid_request")
+        # Same list page and values the direct connector requests.
+        path = "/FxLibrary/product/list/"
+        values = {"itemdv": "1", "sort": "3", "page": "1", "itemCount": str(params["limit"]), "pageCount": "10",
+                  "cateopt": "total", "group_num": "recommand", "catenavi": "main", "category_type": "book",
+                  "searchoption": "1", "keyoption2": params["keyoption2"], "keyword": query,
+                  "listfilter": "all_list", "selectview": "list_on", "searchType": "search"}
+    elif code in BOOKCUBE_CODES:
+        raise RelayError("invalid_request")
     elif code != "seongbuk" and operation == "yes24_search":
         _keys(params, ("query", "field"))
         query = _string(params["query"], 500)

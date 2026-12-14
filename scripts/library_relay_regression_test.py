@@ -21,6 +21,7 @@ from flask import Flask
 import library_relay_app
 from config import LIBRARIES
 from live_search import relay
+from live_search.connectors.bookcube import BookcubeConnector, BookcubeSearchDocumentError
 from live_search.connectors.kyobo import KyoboNewConnector
 from live_search.connectors.yes24 import Yes24Connector
 import status_api_routes
@@ -39,6 +40,11 @@ KYOBO_STATUS = '<html><body><p class="use">대출 : 1 / 3 예약 : 2</p></body><
 YES24_STAT = '<div class="stat"><li>보유<strong>3</strong></li><li>대출<strong>1</strong></li><li>예약<strong>2</strong></li></div>'
 YES24_STATUS = '<html><body><div class="ebook-view">' + YES24_STAT + '</div><input name="return_url" value="/ebook/detail/?goods_id=12345"></body></html>'
 YES24_STATUS_LIST = '<html><body><div class="ebook-list"><div class="bx"><a href="/ebook/detail?goods_id=12345">검증</a>' + YES24_STAT + '</div></div></body></html>'
+BOOKCUBE_RESULT = ('<html><body><div class="book_list"><ul class="list typelist"><li class="item"><div class="subject">'
+                   '<a href="javascript:goView(\'A123\');">검증 도서</a></div><div class="info"><ul class="i1"><li>홍길동 저</li>'
+                   '<li>검증출판</li></ul></div></li></ul></div></body></html>')
+BOOKCUBE_ZERO = '<html><body><div class="book_list"><div class="no_data">[검증]에 대한 검색결과가 없습니다.</div></div></body></html>'
+BOOKCUBE_IMAGE = '<html><body><img src="data:image/jpeg;base64,AAAA"></body></html>'
 SECRET = "offline-test-secret-which-is-at-least-32-bytes"
 ENV = {"LIBRARY_RELAY_ENABLED": "1", "LIBRARY_RELAY_MODE": "0",
        "LIBRARY_RELAY_CODES": "seongbuk,yeongdeungpo", "LIBRARY_RELAY_SECRET": SECRET,
@@ -341,6 +347,43 @@ class RelayTests(unittest.TestCase):
             KyoboNewConnector().search_library("seongbuk", LIBRARIES["seongbuk"], "검증", "title_author", 10, 4.5)
             self.assertEqual(fetch.call_count, 2)
             self.assertEqual(fetch.call_args_list[0].args[-1], fetch.call_args_list[1].args[-1])
+
+    def test_seongdong_bookcube_search_recipe_and_relay_path(self):
+        url, headers = relay.page_recipe(payload("seongdong", "bookcube_search", {"query": "검증", "keyoption2": "1", "limit": 10}))
+        self.assertTrue(url.startswith("https://ebook.sdlib.or.kr/FxLibrary/product/list/?"))
+        self.assertIn("keyword=%EA%B2%80%EC%A6%9D", url)
+        self.assertNotIn("Cookie", headers)
+        for bad in (payload("seongdong", "bookcube_search", {"query": "검증", "keyoption2": "9", "limit": 10}),
+                    payload("seongdong", "bookcube_search", {"query": "검증", "keyoption2": "1", "limit": 51}),
+                    payload("seongdong", "yes24_search", {"query": "검증", "field": "total"}),
+                    payload("seongdong", "yes24_list", {}),
+                    payload("yeongdeungpo", "bookcube_search", {"query": "검증", "keyoption2": "1", "limit": 10})):
+            with self.assertRaises(relay.RelayError):
+                relay.page_recipe(bad)
+        config = LIBRARIES["seongdong"]
+        # Off unless named in LIBRARY_RELAY_CODES: the direct request stays as before.
+        direct = MagicMock()
+        direct.get.return_value = response(BOOKCUBE_RESULT)
+        with patch("live_search.connectors.bookcube.make_session", return_value=direct), \
+                patch("live_search.connectors.bookcube.fetch_page") as remote:
+            self.assertEqual(len(BookcubeConnector().search_library("seongdong", config, "검증", "title", 10, 4.5)), 1)
+            remote.assert_not_called()
+        with patch.dict(os.environ, {"LIBRARY_RELAY_CODES": "seongbuk,yeongdeungpo,seongdong"}):
+            for fixture, length in ((BOOKCUBE_RESULT, 1), (BOOKCUBE_ZERO, 0)):
+                with patch("live_search.connectors.bookcube.fetch_page", return_value=response(fixture)) as remote, \
+                        patch("live_search.connectors.bookcube.make_session") as session:
+                    self.assertEqual(len(BookcubeConnector().search_library("seongdong", config, "검증", "title", 10, 4.5)), length)
+                    session.assert_not_called()
+                    self.assertEqual(remote.call_args.args[:3], ("seongdong", "bookcube_search", {"query": "검증", "keyoption2": "1", "limit": 10}))
+            # The page sent to foreign addresses is a failure, never zero books.
+            with patch("live_search.connectors.bookcube.fetch_page", return_value=response(BOOKCUBE_IMAGE)):
+                with self.assertRaises(BookcubeSearchDocumentError):
+                    BookcubeConnector().search_library("seongdong", config, "검증", "title", 10, 4.5)
+            # Title then author share one relay budget.
+            with patch("live_search.connectors.bookcube.fetch_page", return_value=response(BOOKCUBE_ZERO)) as remote:
+                BookcubeConnector().search_library("seongdong", config, "검증", "title_author", 10, 4.5)
+                self.assertEqual([call.args[2]["keyoption2"] for call in remote.call_args_list], ["1", "2"])
+                self.assertEqual(remote.call_args_list[0].args[-1], remote.call_args_list[1].args[-1])
 
     def test_yes24_status_matches_requested_book_and_explicit_counts(self):
         from adapters.status_parsers import parse_yes24_status

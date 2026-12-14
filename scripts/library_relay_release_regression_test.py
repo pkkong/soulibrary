@@ -172,6 +172,11 @@ class ReleaseGuards(unittest.TestCase):
             self.assertEqual(report["preparedRelayCodes"], expected.split(","))
             self.assert_private(report)
         api = EnvironmentAPI()
+        report = self.prepare(api, extra_records=[{**search, "libraryCode": "seongdong"}])
+        self.assertTrue(report["ok"])
+        self.assertEqual(api.writes[-1]["value"], release.STAGED_CODE_VALUES[0], "a Seongdong trial is never staged")
+        self.assertEqual(report["searchTrials"], {"seongdong": True})
+        api = EnvironmentAPI()
         report = self.prepare(api, extra_records=[{**search, "libraryCode": "songpa_owned"}, {**detail, "libraryCode": "songpa_owned"}])
         self.assertTrue(report["ok"])
         self.assertEqual(api.writes[-1]["value"], release.STAGED_CODE_VALUES[0])
@@ -191,7 +196,9 @@ class ReleaseGuards(unittest.TestCase):
                 mock.patch.object(release, "parse_status", return_value=True):
             records = release.check_libraries(None, URL, SECRET)
         details = [call for call in calls if call[1].endswith("_detail")]
-        self.assertEqual(len(calls), 7)
+        # Four searches, Seongdong's search-only trial, and at most three details.
+        self.assertEqual(len(calls), 8)
+        self.assertIn(("seongdong", "bookcube_search", {"query": release.FIXED_QUERY, "keyoption2": "1", "limit": 10}), calls)
         self.assertEqual([call[0] for call in details], ["seongbuk", "yeongdeungpo", "gangseo"])
         self.assertEqual(details[-1], ("gangseo", "yes24_detail", {"goods_id": "gangseo-returned-id"}))
         self.assertTrue(next(record for record in records if record["libraryCode"] == "gangseo" and "hasStatus" in record)["hasStatus"])

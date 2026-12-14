@@ -7,6 +7,7 @@ from live_search.connectors.common import (
     absolute_url, make_session, ordered_field_results, origin_from_url, request_headers, text,
 )
 from live_search.models import LiveSearchResult
+from live_search.relay import fetch_page, operation_deadline, relay_enabled
 
 
 FIELD_TO_KEYOPTION2 = {
@@ -76,10 +77,18 @@ class BookcubeConnector:
         seen = set()
         search_fields = FIELD_TO_KEYOPTION2.get(field, FIELD_TO_KEYOPTION2["title_author"])
 
+        use_relay = relay_enabled(lib_code)
+        # Relayed field requests share one budget, like the YES24 relay path.
+        deadline = operation_deadline(timeout) if use_relay else None
+
         def fetch(keyoption2):
-            # One session per request: the field requests may run concurrently.
-            url = _search_url(list_url, query, keyoption2, limit)
-            response = make_session().get(url, headers=request_headers(base_url), timeout=timeout, verify=False)
+            if use_relay:
+                params = {"query": query, "keyoption2": keyoption2, "limit": max(1, min(int(limit or 20), 50))}
+                response = fetch_page(lib_code, "bookcube_search", params, deadline)
+            else:
+                # One session per request: the field requests may run concurrently.
+                url = _search_url(list_url, query, keyoption2, limit)
+                response = make_session().get(url, headers=request_headers(base_url), timeout=timeout, verify=False)
             response.raise_for_status()
             parsed = self._parse_results(response.text, base_url, lib_code, config)
             _validate_search_document(response.text, bool(parsed))
