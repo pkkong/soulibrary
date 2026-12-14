@@ -454,23 +454,38 @@ function fillCardFromFinal(card, book) {
 function mergeFinalIntoEarly(data) {
     const finalItems = Array.isArray(data.items) ? data.items : [];
     const byKey = new Map(finalItems.map(book => [bookKey(book), book]));
+    // A book shown early under a coauthor's key may arrive merged under another key.
+    finalItems.forEach(book => (book.group_aliases || []).forEach(alias => { if (!byKey.has(alias)) byKey.set(alias, book); }));
     const resultsDiv = document.getElementById('results');
     const cards = new Map([...resultsDiv.querySelectorAll(".js-book-card[data-group-key]")]
         .map(card => [card.dataset.groupKey, card]));
     const placedKeys = new Set();
+    const placedFinal = new Set();
     const placed = currentResults.map(book => {
         const key = bookKey(book);
         placedKeys.add(key);
         const finalBook = byKey.get(key);
         const card = cards.get(key);
-        if (card && finalBook) fillCardFromFinal(card, finalBook);
+        if (finalBook && placedFinal.has(finalBook)) {
+            // Two early cards turned out to be one book: keep the first.
+            if (card) card.remove();
+            return null;
+        }
+        if (finalBook) {
+            placedFinal.add(finalBook);
+            placedKeys.add(bookKey(finalBook));
+        }
+        if (card && finalBook) {
+            card.dataset.groupKey = bookKey(finalBook);
+            fillCardFromFinal(card, finalBook);
+        }
         else if (card) card.querySelector(".meta-holdings-slot")?.remove();
         if (finalBook) {
             const shelfButton = card && card.querySelector(".js-shelf-add");
             if (shelfButton) renderedBooksByShelfKey.set(shelfButton.getAttribute("data-shelf-key"), finalBook);
         }
         return finalBook || book;
-    });
+    }).filter(Boolean);
     holdingsPending = false;
     const added = finalItems.filter(book => !placedKeys.has(bookKey(book)));
     currentResults = placed.concat(added);

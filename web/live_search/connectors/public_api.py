@@ -3,7 +3,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from live_search.connectors.common import make_session, request_headers
+from live_search.connectors.common import make_session, request_headers, title_fallback_query
 from live_search.models import LiveSearchResult
 
 
@@ -114,8 +114,8 @@ class SenConnector:
 
     def search_library(self, lib_code: str, config: dict, query: str, field: str, limit: int, timeout: float):
         search = self._search_subs if lib_code == "sen_subs" else self._search_owned
-        words = str(query or "").split()
-        if field != "title_author" or len(words) < 2:
+        shorter_query = title_fallback_query(query, field)
+        if not shorter_query:
             return search(lib_code, config, query, limit, timeout)
         # This catalog matches titles only, so '채식주의자 한강' finds nothing.
         # The search without the last word goes out at the same time and is
@@ -123,7 +123,7 @@ class SenConnector:
         # filter still drops books by other authors.
         pool = ThreadPoolExecutor(max_workers=2)
         try:
-            shorter = pool.submit(search, lib_code, config, " ".join(words[:-1]), limit, timeout)
+            shorter = pool.submit(search, lib_code, config, shorter_query, limit, timeout)
             results = search(lib_code, config, query, limit, timeout)
             if results:
                 return results

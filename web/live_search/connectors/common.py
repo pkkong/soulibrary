@@ -1,3 +1,5 @@
+import functools
+import json
 import os
 import re
 from concurrent.futures import ThreadPoolExecutor
@@ -37,14 +39,54 @@ def make_session() -> requests.Session:
     return session
 
 
+_DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data")
+# Author names that are also everyday words: never read them as a leading author.
+_AUTHOR_WORDS = frozenset({"이상", "은유", "법정", "조국"})
+
+
+@functools.lru_cache(maxsize=1)
+def known_authors() -> frozenset:
+    """Authors of the public book list and its candidates, read once per process."""
+    from live_search.normalizer import normalize_author
+
+    names = set()
+    try:
+        with open(os.path.join(_DATA_DIR, "seo_books_catalog.json"), encoding="utf-8") as handle:
+            catalog = json.load(handle)
+        for book in (catalog.get("books") or []) + (catalog.get("rejected") or []):
+            names.add(normalize_author(book.get("author")))
+        with open(os.path.join(_DATA_DIR, "seo_book_candidates.tsv"), encoding="utf-8") as handle:
+            for line in handle:
+                parts = line.rstrip("\n").split("\t")
+                if len(parts) > 1:
+                    names.add(normalize_author(parts[1]))
+    except (OSError, ValueError, AttributeError):
+        return frozenset()
+    return frozenset(name for name in names if len(name) >= 2)
+
+
 def title_fallback_query(query: str, field: str) -> str:
     """'채식주의자 한강' -> '채식주의자' for sites that search title and author separately.
 
     Such sites find nothing for the whole phrase in either box. The server's
-    own word filter still drops books whose author does not match.
+    own word filter still drops books whose author does not match. The author
+    is usually last; a known author at the front ('한강 채식주의자') is dropped
+    from the front instead. Only one extra request either way.
     """
     words = str(query or "").split()
-    return " ".join(words[:-1]) if field == "title_author" and len(words) >= 2 else ""
+    if field != "title_author" or len(words) < 2:
+        return ""
+    from live_search.normalizer import normalize_author
+
+    known = known_authors()
+    for size in range(min(3, len(words) - 1), 0, -1):
+        if normalize_author(" ".join(words[-size:])) in known:
+            return " ".join(words[:-size])
+    for size in range(min(3, len(words) - 1), 0, -1):
+        lead = normalize_author(" ".join(words[:size]))
+        if lead in known and lead not in _AUTHOR_WORDS:
+            return " ".join(words[size:])
+    return " ".join(words[:-1])
 
 
 def quiet_fallback(fetch):

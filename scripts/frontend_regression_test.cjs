@@ -417,6 +417,37 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
 
     assert.equal(context.bookKey({group_key: 'meta:책|가', live_detail_key: 'k'}), 'meta:책|가');
     assert.equal(context.bookKey({live_detail_key: 'k'}), 'k');
+    {
+        // A coauthor card shown early ('장하준') joins the final '최재천' card instead of staying twice.
+        const mergeContext = vm.createContext({PAGE_SIZE: 20, Map, Set});
+        vm.runInContext(['fallbackShelfKey', 'bookKey', 'mergeFinalIntoEarly'].map(name => copyFunction(src, name)).join('\n')
+            + '\nvar currentResults = [], filteredResults = [], renderIndex = 0, holdingsPending = true, renderedBooksByShelfKey = new Map(), filled = [], rendered = [];'
+            + '\nfunction fillCardFromFinal(card, book) { filled.push([card.dataset.groupKey, book.group_key]); }'
+            + '\nfunction renderMore(options) { rendered.push(options.limit); }', mergeContext);
+        const removed = [];
+        const card = key => ({dataset: {groupKey: key}, remove() { removed.push(key); }, querySelector: () => null});
+        const earlyCards = [card('meta:코로나사피엔스|최재천'), card('meta:코로나사피엔스|장하준'), card('meta:아몬드|손원평')];
+        mergeContext.document = {getElementById: () => ({querySelectorAll: () => earlyCards})};
+        mergeContext.currentResults = earlyCards.map(c => ({group_key: c.dataset.groupKey}));
+        vm.runInContext('currentResults = this.currentResults', mergeContext);
+        mergeContext.mergeFinalIntoEarly({items: [
+            {group_key: 'meta:코로나사피엔스|최재천', group_aliases: ['meta:코로나사피엔스|장하준']},
+            {group_key: 'meta:아몬드|손원평'},
+        ]});
+        const keys = vm.runInContext('currentResults.map(book => book.group_key)', mergeContext);
+        assert.deepEqual(JSON.parse(JSON.stringify(keys)), ['meta:코로나사피엔스|최재천', 'meta:아몬드|손원평']);
+        assert.deepEqual(removed, ['meta:코로나사피엔스|장하준'], 'the second early card of the same book goes away');
+        assert.deepEqual(JSON.parse(JSON.stringify(vm.runInContext('rendered', mergeContext))), [], 'no book is added twice');
+
+        // Shown early only under the alias: that card takes the final key and data.
+        const lone = card('meta:코로나사피엔스|장하준');
+        mergeContext.document = {getElementById: () => ({querySelectorAll: () => [lone]})};
+        vm.runInContext('currentResults = [{group_key: "meta:코로나사피엔스|장하준"}]; filled = []; rendered = [];', mergeContext);
+        mergeContext.mergeFinalIntoEarly({items: [{group_key: 'meta:코로나사피엔스|최재천', group_aliases: ['meta:코로나사피엔스|장하준']}]});
+        assert.equal(lone.dataset.groupKey, 'meta:코로나사피엔스|최재천');
+        assert.deepEqual(JSON.parse(JSON.stringify(vm.runInContext('rendered', mergeContext))), [], 'not added again at the end');
+        console.log('coauthor cards across early and final answers: ok');
+    }
     console.log('streamed search reading: ok');
 })().catch(error => { console.error(error); process.exitCode = 1; });
 

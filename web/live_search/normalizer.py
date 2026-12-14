@@ -62,6 +62,10 @@ def normalize_title_for_group(value: str) -> str:
 
 
 _AUTHOR_ROLES = r"(?:지은이|글쓴이|옮긴이|지음|옮김|저자|역자|공저|공역|저|글|역)"
+_COMMON_SURNAMES = "김이박최정강조윤장임한오서신권황안송류유전홍고문양손배백허남심노하곽성차주우구민진나엄채원천방"
+_GLUED_TRANSLATOR_RE = re.compile(rf"(?:저|지음|글|엮음)[{_COMMON_SURNAMES}][가-힣]{{2}}")
+_INITIAL_RE = re.compile(r"[A-Za-z]\.?")
+_TRANSLATOR_PART_RE = re.compile(r"(?:^|[\s>\]])(?:옮김|옮긴이|역자|번역|역)\s*$")
 
 
 def _primary_author(value: str) -> str:
@@ -78,17 +82,29 @@ def _primary_author(value: str) -> str:
     text = " ".join(text.split())
     text = re.sub(rf"^{_AUTHOR_ROLES}(?:\s*[:：]\s*|\s+)", "", text)
     text = re.sub(rf"\s+{_AUTHOR_ROLES}$", "", text)
-    return text.strip()
+    tokens = text.split()
+    # "팀 마샬 저김미선": the role glued to the translator's name. Only a last
+    # word of role + common surname + two letters, so 말콤 글래드웰 and
+    # 저스틴 게이츠 stay whole.
+    if len(tokens) >= 2 and _GLUED_TRANSLATOR_RE.fullmatch(tokens[-1]):
+        tokens = tokens[:-1]
+    # "패트릭 J. 맥기니스" is "패트릭 맥기니스": drop a lone middle initial.
+    if len(tokens) >= 3 and not _INITIAL_RE.fullmatch(tokens[0]):
+        tokens = [tokens[0]] + [t for t in tokens[1:-1] if not _INITIAL_RE.fullmatch(t)] + [tokens[-1]]
+    return " ".join(tokens).strip()
 
 
 # "기시미 이치로 외 1명", "최인호 외", "알랭 드 보통 등저": the first author is the same book.
 # Needs two letters before it, so 이외수 and 이등 stay whole.
 _AUTHOR_TAIL_RE = re.compile(r"^(.{2,}?)(?:외[0-9]*명?|등저?)$")
+# "KBS 명견만리 제작팀" / "KBS 제작진": the same broadcaster's team.
+_TEAM_TAIL_RE = re.compile(r"^(.{2,}?)제작(?:팀|진)$")
 
 
 def normalize_author(value: str) -> str:
     normalized = normalize_text(_primary_author(value)).replace("〈", "").replace("〉", "")
     normalized = _AUTHOR_TAIL_RE.sub(r"\1", normalized)
+    normalized = _TEAM_TAIL_RE.sub(r"\1", normalized)
     author_aliases = {
         "andyweir": "앤디위어",
         "freidamcfadden": "프리다맥파든",
@@ -121,9 +137,37 @@ def _author_display_quality(value: str) -> int:
     return score
 
 
+def author_names(value: str) -> set:
+    """Every author named before the translator part: '장하준, 최재천, …' -> {장하준, 최재천, …}."""
+    text = unescape(str(value or ""))
+    text = re.sub(r"</?(?:a|b|br|em|i|span|strong)(?:\s[^<>]*)?/?>", " ", text, flags=re.I)
+    names = set()
+    for part in re.split(r"[,·]", re.split(r"[/;|]", text, maxsplit=1)[0]):
+        if _TRANSLATOR_PART_RE.search(part.strip()):
+            continue
+        name = normalize_author(part)
+        if len(name) >= 2:
+            names.add(name)
+    return names
+
+
+def _group_author(title: str, value) -> str:
+    author = normalize_author(value)
+    team = bool(re.search(r"제작(?:팀|진)$", normalize_text(_primary_author(value))))
+    # "KBS 명견만리 제작팀" on 명견만리: 공존의 시대 편 is KBS's team, like "KBS 제작진".
+    for size in range(len(title), 1, -1):
+        at = author.find(title[:size])
+        if at > 0:
+            rest = author[:at] + author[at + size:]
+            if len(rest) >= 2 and (team or rest.isascii()):
+                return rest
+            break
+    return author
+
+
 def result_group_key(item: dict) -> str:
     title = normalize_title_for_group(item.get("title"))
-    author = normalize_author(item.get("author"))
+    author = _group_author(title, item.get("author")) if title else normalize_author(item.get("author"))
     if title and author:
         return f"meta:{title}|{author}"
     isbn = normalize_text(item.get("isbn"))
@@ -144,15 +188,75 @@ def platform_bucket(platform: str) -> str:
     return "other"
 
 
+def _publishers_agree(left: set, right: set) -> bool:
+    if not left or not right:
+        return True
+    return any(a == b or (min(len(a), len(b)) >= 3 and (a in b or b in a)) for a in left for b in right)
+
+
+def _coauthor_key_map(items: list) -> dict:
+    """Same title, same publisher, and one card's author is listed among the
+    other's coauthors ('최재천' / '장하준, 최재천, …'): one book. The card with
+    more libraries keeps its key; the other key becomes its alias."""
+    keys_by_title = {}
+    for item in items:
+        key = item["_key"]
+        if key.startswith("meta:") and key.count("|") == 1:
+            keys_by_title.setdefault(key.split("|", 1)[0], set()).add(key)
+    shared = {key for keys in keys_by_title.values() if len(keys) > 1 for key in keys}
+    if not shared:
+        return {}
+    info = {}
+    for item in items:
+        key = item["_key"]
+        if key not in shared:
+            continue
+        entry = info.setdefault(key, {"names": set(), "publishers": set(), "libraries": set()})
+        entry["names"] |= author_names(item.get("author"))
+        publisher = normalize_text(item.get("publisher"))
+        if publisher:
+            entry["publishers"].add(publisher)
+        entry["libraries"].add(item.get("library_code") or item.get("library_name") or "")
+    by_title = {}
+    for key in info:
+        by_title.setdefault(key.split("|", 1)[0], []).append(key)
+    canonical = {}
+
+    def root(key):
+        while key in canonical:
+            key = canonical[key]
+        return key
+
+    for keys in by_title.values():
+        if len(keys) < 2:
+            continue
+        keys.sort(key=lambda k: (-len(info[k]["libraries"]), k))
+        for index, key in enumerate(keys):
+            author = key.split("|", 1)[1]
+            for other in keys[:index]:
+                other_author = other.split("|", 1)[1]
+                if ((author in info[other]["names"] or other_author in info[key]["names"])
+                        and _publishers_agree(info[key]["publishers"], info[other]["publishers"])):
+                    canonical[key] = root(other)
+                    break
+    return {key: root(key) for key in canonical}
+
+
 def merge_live_results(results):
     grouped = {}
+    items = []
     for result in results:
         item = result.as_dict() if hasattr(result, "as_dict") else dict(result)
-        title = (item.get("title") or "").strip()
-        if not title:
+        if not (item.get("title") or "").strip():
             continue
+        item["_key"] = result_group_key(item)
+        items.append(item)
+    key_map = _coauthor_key_map(items)
+    for item in items:
+        title = (item.get("title") or "").strip()
         author_display = clean_author_display(item.get("author")) or item.get("author") or ""
-        key = result_group_key(item)
+        own_key = item.pop("_key")
+        key = key_map.get(own_key, own_key)
         entry = grouped.get(key)
         item_candidates = cover_candidates_for_item(item)
         if not entry:
@@ -162,6 +266,7 @@ def merge_live_results(results):
                 "book_id": None,
                 "title": title,
                 "author": author_display,
+                "_author_is_own": own_key == key,
                 "publisher": item.get("publisher") or "",
                 "image_url": best_cover_url(item_candidates, item.get("image_url") or ""),
                 "image_candidates": item_candidates,
@@ -170,17 +275,25 @@ def merge_live_results(results):
                 "_seen_library_codes": set(),
             }
             grouped[key] = entry
+        if own_key != key:
+            # An early answer may have shown this book under its own key.
+            aliases = entry.setdefault("group_aliases", [])
+            if own_key not in aliases:
+                aliases.append(own_key)
 
         if item_candidates:
             entry["image_candidates"] = compact_cover_candidates(
                 (entry.get("image_candidates") or []) + item_candidates
             )
             entry["image_url"] = best_cover_url(entry.get("image_candidates") or [], entry.get("image_url") or "")
+        # A merged coauthor card keeps its own first author, so the detail page finds the same book.
         if item.get("author") and (
             not entry.get("author")
-            or _author_display_quality(author_display) > _author_display_quality(entry.get("author"))
+            or (own_key == key and not entry.get("_author_is_own"))
+            or (own_key == key and _author_display_quality(author_display) > _author_display_quality(entry.get("author")))
         ):
             entry["author"] = author_display
+            entry["_author_is_own"] = own_key == key
         if not entry.get("publisher") and item.get("publisher"):
             entry["publisher"] = item.get("publisher") or ""
 
@@ -207,6 +320,7 @@ def merge_live_results(results):
     merged = []
     for entry in grouped.values():
         entry.pop("_seen_library_codes", None)
+        entry.pop("_author_is_own", None)
         params = {
             "title": entry.get("title") or "",
             "author": entry.get("author") or "",

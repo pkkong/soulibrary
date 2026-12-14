@@ -23,7 +23,7 @@ from adapters.status_parsers import (
 )
 from live_search.connectors.yes24 import Yes24Connector
 from live_search.models import LiveSearchResult
-from live_search.normalizer import clean_author_display, merge_live_results, normalize_author, result_group_key
+from live_search.normalizer import author_names, clean_author_display, merge_live_results, normalize_author, result_group_key
 from live_search.relay import RelayError, yes24_status_html
 import status_api_routes
 
@@ -286,6 +286,16 @@ class TitleAuthorFallbackTests(unittest.TestCase):
         self.failing = set()
 
     BOXES = {"kyobo": ("ctts", "autr"), "bookcube": ("1", "2")}
+
+    def test_author_first_phrase_drops_the_known_author_instead(self):
+        # '한강 채식주의자': still one extra request, now for the title words.
+        for kind, (title_box, author_box) in self.BOXES.items():
+            with self.subTest(kind=kind):
+                self.FOUND = {(title_box, "채식주의자")}
+                calls, titles = self.run_search(kind, "한강 채식주의자")
+                self.assertEqual(sorted(calls), sorted([(title_box, "한강 채식주의자"), (author_box, "한강 채식주의자"),
+                                                        (title_box, "채식주의자")]))
+                self.assertEqual(titles, ["채식주의자 책"])
 
     def test_gangnam_sends_no_extra_request(self):
         # Gangnam is slow; an extra round trip was not worth one library (CEO decision).
@@ -717,7 +727,7 @@ class AuthorTailTests(unittest.TestCase):
         for author, key in (("기시미 이치로외 1명", "기시미이치로"), ("최재천 외 6명", "최재천"),
                             ("최인호 외", "최인호"), ("김영하외 2명", "김영하"),
                             ("알랭 드 보통 등저", "알랭드보통"), ("후안 호세 미야스 외/남진희 역", "후안호세미야스"),
-                            ("KBS〈명견만리〉제작진", "kbs명견만리제작진")):
+                            ("KBS〈명견만리〉제작진", "kbs명견만리")):
             with self.subTest(author=author):
                 self.assertEqual(normalize_author(author), key)
 
@@ -732,6 +742,113 @@ class AuthorTailTests(unittest.TestCase):
         marked = LiveSearchResult(library_code="b", library_name="B", platform="Kyobo", title="미움받을 용기",
                                   author="기시미 이치로외 1명", publisher="인플루엔셜")
         self.assertEqual(result_group_key(plain.as_dict()), result_group_key(marked.as_dict()))
+
+
+class ShorterTitleQueryTests(unittest.TestCase):
+    """Which end of a '제목 저자' phrase the one extra request leaves out."""
+
+    def test_author_at_either_end(self):
+        from live_search.connectors.common import title_fallback_query
+        for query, shorter in (("채식주의자 한강", "채식주의자"), ("한강 채식주의자", "채식주의자"),
+                               ("김영하 살인자의 기억법", "살인자의 기억법"),
+                               ("마이클 샌델 정의란 무엇인가", "정의란 무엇인가"),
+                               ("사피엔스 유발 하라리", "사피엔스"),
+                               # No known author: the last word, as before.
+                               ("불편한 편의점", "불편한"), ("이기적 유전자 도킨스", "이기적 유전자"),
+                               # Author names that are everyday words never count as a leading author.
+                               ("이상 날개", "이상")):
+            with self.subTest(query=query):
+                self.assertEqual(title_fallback_query(query, "title_author"), shorter)
+
+    def test_one_word_and_single_box_searches_have_no_extra_request(self):
+        from live_search.connectors.common import title_fallback_query
+        self.assertEqual(title_fallback_query("채식주의자", "title_author"), "")
+        self.assertEqual(title_fallback_query("한강 채식주의자", "title"), "")
+        self.assertEqual(title_fallback_query("한강 채식주의자", "author"), "")
+
+
+class RemainingAuthorVariantTests(unittest.TestCase):
+    """Production teams, a role glued to the translator, middle initials and coauthor order."""
+
+    @staticmethod
+    def row(title, author, publisher, code):
+        return LiveSearchResult(title=title, author=author, publisher=publisher, library_code=code,
+                                library_name=code, platform="Kyobo")
+
+    def cards(self, rows):
+        return [(item["author"], item["counts"]["total"]) for item in merge_live_results(rows)]
+
+    def test_production_team_spellings_are_one_card(self):
+        rows = [self.row("명견만리 - 공존의 시대 편", "KBS 제작진", "인플루엔셜", "a"),
+                self.row("명견만리: 공존의 시대 편", "KBS 〈명견만리〉 제작팀", "인플루엔셜", "b"),
+                self.row("명견만리 - 공존의 시대 편", "<KBS [명견만리] 제작진> 저", "인플루엔셜", "c"),
+                self.row("명견만리_미래의 기회편", "KBS 명견만리", "인플루엔셜", "d"),
+                self.row("명견만리: 미래의 기회 편", "KBS 명견만리 제작팀", "인플루엔셜", "e")]
+        self.assertEqual(sorted(count for _author, count in self.cards(rows)), [2, 3])
+
+    def test_role_glued_to_translator_is_cut(self):
+        for author, key, shown in (("팀 마샬 저김미선", "팀마샬", "팀 마샬"), ("에릭 와이너 저김하현", "에릭와이너", "에릭 와이너")):
+            with self.subTest(author=author):
+                self.assertEqual(normalize_author(author), key)
+                self.assertEqual(clean_author_display(author), shown)
+
+    def test_middle_initial_is_dropped(self):
+        self.assertEqual(normalize_author("패트릭 J. 맥기니스 지음 ;이영래 옮김"), normalize_author("패트릭 맥기니스"))
+        # Leading initials are the name itself.
+        self.assertEqual(normalize_author("J. R. R. 톨킨"), "jrr톨킨")
+        self.assertEqual(normalize_author("J.K. 롤링"), "jk롤링")
+
+    def test_names_that_only_look_like_these_forms_stay_whole(self):
+        for author in ("말콤 글래드웰", "저스틴 게이츠", "저스틴 크로닌", "이외수", "이등", "김민역", "한강",
+                       "저우하오후이", "글렌 벡", "조지 R. R. 마틴"):
+            with self.subTest(author=author):
+                expected = author.replace(" ", "").lower()
+                if author == "조지 R. R. 마틴":
+                    expected = "조지마틴"
+                self.assertEqual(normalize_author(author), expected)
+        # A person whose name starts the title is not a production team.
+        self.assertTrue(result_group_key({"title": "최재천의 공부", "author": "최재천"}).endswith("|최재천"))
+        self.assertTrue(result_group_key({"title": "한강의 기적", "author": "한강"}).endswith("|한강"))
+
+    def test_coauthor_order_is_one_card_with_the_main_authors_name(self):
+        rows = [self.row("코로나 사피엔스", "최재천", "인플루엔셜", code) for code in "abc"]
+        rows.append(self.row("코로나 사피엔스", "장하준(Ha-Joon Chang), 최재천, 최재붕, 홍기빈", "인플루엔셜", "d"))
+        for order in (rows, rows[::-1]):
+            items = merge_live_results(order)
+            self.assertEqual([(item["author"], item["counts"]["total"]) for item in items], [("최재천", 4)])
+            self.assertEqual(items[0]["group_aliases"], ["meta:코로나사피엔스|장하준"])
+
+    def test_coauthor_merge_needs_the_same_title_publisher_and_a_shared_name(self):
+        other_publisher = [self.row("코로나 사피엔스", "최재천", "인플루엔셜", "a"),
+                           self.row("코로나 사피엔스", "장하준, 최재천", "다른출판사", "b")]
+        unrelated = [self.row("미움받을 용기", "기시미 이치로", "인플루엔셜", "a"),
+                     self.row("미움받을 용기", "이재헌", "로이북스", "b"),
+                     self.row("말센스", "셀레스트 헤들리", "스몰빅라이프", "c"),
+                     self.row("말센스", "라이프랩", "스몰빅라이프", "d")]
+        translator = [self.row("지리의 힘", "팀 마샬", "사이", "a"),
+                      self.row("지리의 힘", "김미선", "사이", "b"),
+                      self.row("지리의 힘", "팀 마샬 지음, 김미선 옮김", "사이", "c")]
+        self.assertEqual(len(merge_live_results(other_publisher)), 2)
+        self.assertEqual(len(merge_live_results(unrelated)), 4)
+        # A translator listed after the author is not a coauthor.
+        self.assertEqual(sorted(count for _a, count in self.cards(translator)), [1, 2])
+        self.assertEqual(author_names("팀 마샬 지음, 김미선 옮김"), {"팀마샬"})
+
+    def test_detail_page_counts_the_coauthor_listing(self):
+        import live_search_routes
+        target = {"title": "코로나 사피엔스", "author": "최재천", "publisher": "인플루엔셜"}
+        listing = {"title": "코로나 사피엔스", "author": "장하준(Ha-Joon Chang), 최재천, 최재붕", "publisher": "인플루엔셜"}
+        self.assertTrue(live_search_routes._same_book_family_with_author(target, listing))
+        self.assertFalse(live_search_routes._same_book_family_with_author(
+            target, {"title": "코로나 사피엔스", "author": "장하준", "publisher": "인플루엔셜"}))
+
+    def test_early_card_under_an_alias_keeps_its_full_data(self):
+        payload = {"items": [{"group_key": f"meta:책{i}|가", "title": f"책{i}", "author": "가", "libraries": []}
+                             for i in range(3)], "meta": {}}
+        payload["items"][2]["group_aliases"] = ["meta:책2|나"]
+        from live_search import service
+        page = service._slice_response(payload, "", 1, 0, False, keep_keys={"meta:책2|나"})
+        self.assertEqual([item["group_key"] for item in page["items"]], ["meta:책0|가", "meta:책2|가"])
 
 
 class SenTitleFallbackTests(unittest.TestCase):

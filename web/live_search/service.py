@@ -424,7 +424,8 @@ def _slice_response(payload: dict, refine: str, limit: int, offset: int, cache_h
         # even when they rank below this page. "page_size" stays the page.
         on_page = {item.get("group_key") for item in page}
         page = page + [item for item in items[offset + limit:]
-                       if item.get("group_key") in keep_keys and item.get("group_key") not in on_page]
+                       if ({item.get("group_key")} | set(item.get("group_aliases") or [])) & set(keep_keys)
+                       and item.get("group_key") not in on_page]
     return {
         **payload,
         "total": len(items),

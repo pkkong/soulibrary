@@ -14,7 +14,7 @@ from flask import Blueprint, Response, jsonify, render_template, request
 
 from config import library_notice_name
 
-from live_search.normalizer import normalize_author, normalize_text, normalize_title_for_group
+from live_search.normalizer import author_names, normalize_author, normalize_text, normalize_title_for_group
 from live_search.service import (
     COUNTS_PARTIAL_REASONS,
     LiveSearchDeadlineExceeded,
@@ -168,6 +168,9 @@ def _authors_compatible(target: dict, item: dict) -> bool:
     if not target_author or not item_author:
         return False
     if target_author == item_author:
+        return True
+    # A coauthor card ('최재천' / '장하준, 최재천, …') is the same book as on the list.
+    if target_author in author_names(item.get("author")) or item_author in author_names(target.get("author")):
         return True
     return (
         min(len(target_author), len(item_author)) >= 3
