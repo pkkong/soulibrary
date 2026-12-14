@@ -11,6 +11,7 @@ One markdown file per book: content/books/<slug>.md
 Books without a file simply show no write-up (no boilerplate filler).
 """
 
+import html as html_lib
 import os
 import re
 from functools import lru_cache
@@ -44,7 +45,8 @@ def _load(path, mtime):
         "heading": meta.get("heading") or "",
         "updated": meta.get("updated") or "",
         "html": html,
-        "text": re.sub(r"<[^>]+>", "", html),
+        # Plain text: Jinja escapes it again on output, so decode entities here.
+        "text": html_lib.unescape(re.sub(r"<[^>]+>", "", html)),
     }
 
 

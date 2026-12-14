@@ -500,8 +500,9 @@ def _inline(text):
     escaped = html.escape(text)
 
     def replace_link(match):
-        label = html.escape(match.group(1))
-        url = html.escape(match.group(2), quote=True)
+        # The whole line is already escaped; escaping again would show '&#x27;'.
+        label = match.group(1)
+        url = match.group(2)
         if not re.match(r"^https?://", url):
             return label
         return f'<a href="{url}" target="_blank" rel="noopener">{label}</a>'

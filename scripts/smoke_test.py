@@ -1438,12 +1438,20 @@ def main():
     live_search_routes._find_complete_live_book = blocked_seo_live_lookup
     try:
         seo_page = assert_response(client, "/books/project-hail-mary")
+        story_page = assert_response(client, "/books/1984").get_data(as_text=True)
     finally:
         live_search_routes._find_complete_live_book = original_find_complete_live_book
     if seo_live_calls:
         raise AssertionError("SEO book page called live detail lookup during server render")
     if "/api/live_book_detail?" not in seo_page.get_data(as_text=True):
         raise AssertionError("SEO book page did not include async detail hydration")
+    story_description = re.search(r'<meta name="description" content="([^"]*)"', story_page)
+    if not story_description or "&amp;#" in story_description.group(1) or "&#39;전쟁은 평화&#39;" not in story_description.group(1):
+        raise AssertionError("book story description must escape quotes once, not show entity text")
+    import blog_posts
+    linked = blog_posts._inline("[그의 '말'](https://example.com/read?a=1&b=2)")
+    if linked != '<a href="https://example.com/read?a=1&amp;b=2" target="_blank" rel="noopener">그의 &#x27;말&#x27;</a>':
+        raise AssertionError(f"link text and address must be escaped once: {linked}")
 
     catalog_tmp = ROOT_DIR / "web" / "data" / "_tmp_smoke_catalog.json"
     catalog_tmp.write_text(json.dumps({
