@@ -220,7 +220,7 @@ class BookcubeSearchDocumentTests(unittest.TestCase):
 
 
 class TitleAuthorFallbackTests(unittest.TestCase):
-    """'채식주의자 한강': sites that search title and author separately also try the title alone."""
+    """'채식주의자 한강': Kyobo and Bookcube, which search title and author separately, also try the title alone."""
 
     config = {"homepage_url": "https://ebook.example.test/",
               "total_count_url": "https://ebook.example.test/FxLibrary/product/list/?itemdv=1&page=1"}
@@ -285,7 +285,13 @@ class TitleAuthorFallbackTests(unittest.TestCase):
     def setUp(self):
         self.failing = set()
 
-    BOXES = {"kyobo": ("ctts", "autr"), "bookcube": ("1", "2"), "gangnam": ("title", "author")}
+    BOXES = {"kyobo": ("ctts", "autr"), "bookcube": ("1", "2")}
+
+    def test_gangnam_sends_no_extra_request(self):
+        # Gangnam is slow; an extra round trip was not worth one library (CEO decision).
+        self.FOUND = {("title", "채식주의자")}
+        calls, titles = self.run_search("gangnam", "채식주의자 한강")
+        self.assertEqual((sorted(calls), titles), (sorted([("title", "채식주의자 한강"), ("author", "채식주의자 한강")]), []))
 
     def test_title_and_author_phrase_falls_back_to_title_alone(self):
         for kind, (title_box, author_box) in self.BOXES.items():
@@ -302,9 +308,6 @@ class TitleAuthorFallbackTests(unittest.TestCase):
                 self.FOUND = {(title_box, "불편한 편의점"), (title_box, "불편한")}
                 calls, titles = self.run_search(kind, "불편한 편의점")
                 self.assertEqual(titles, ["불편한 편의점 책"])
-                # Gangnam, the slow site, sends the extra request only after two empty answers.
-                if kind == "gangnam":
-                    self.assertNotIn((title_box, "불편한"), calls)
 
     def test_one_word_and_single_box_searches_are_unchanged(self):
         for kind, (title_box, author_box) in self.BOXES.items():
