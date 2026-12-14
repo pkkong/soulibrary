@@ -800,6 +800,34 @@ class SearchSpeedTests(unittest.TestCase):
         self.assertIn("library_unavailable", payload["items"][0]["counts_partial_reasons"])
         self.assertNotIn("upstream_failure", payload["items"][0]["counts_partial_reasons"])
 
+    def test_gangnam_alone_gets_longer_library_timeout(self):
+        service = self.service
+        seen = {}
+
+        class Fake:
+            platform = "Unknown"
+
+            def search_library(_self, code, cfg, query, field, limit, timeout):
+                seen[code] = timeout
+                return []
+
+        codes = ["gangnam", "mapo", "seocho", "songpa_owned"]
+        with patch.object(service, "_connector_for_library", return_value=Fake()):
+            service._search_libraries("검증", "title_author", codes, [])
+        self.assertEqual(seen["gangnam"], 5.3)
+        for code in codes[1:]:
+            self.assertEqual(seen[code], service.LIVE_SEARCH_LIBRARY_TIMEOUT, code)
+        self.assertEqual(service.LIVE_SEARCH_LIBRARY_TIMEOUT, 4.5)
+        self.assertEqual(service.LIVE_SEARCH_TOTAL_TIMEOUT, 5.8)
+        self.assertEqual([code for code, cfg in service.LIBRARIES.items() if cfg.get("live_timeout")], ["gangnam"])
+
+        seen.clear()
+        with patch.object(service, "_connector_for_library", return_value=Fake()):
+            service._search_libraries("검증", "title_author", ["gangnam", "mapo"], [],
+                                      deadline=service.time.monotonic() + 2.0)
+        self.assertLessEqual(seen["gangnam"], 2.0, "a caller budget still caps the longer limit")
+        self.assertLessEqual(seen["mapo"], 2.0)
+
     def test_breaker_half_opens_after_cooldown_and_success_resets(self):
         service = self.service
         now = 1000.0

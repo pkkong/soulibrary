@@ -508,6 +508,7 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
                 errors.append({"library_code": code, "platform": cfg.get("platform") or "",
                                "error": "search_timeout"})
                 continue
+            library_timeout = float(cfg.get("live_timeout") or LIVE_SEARCH_LIBRARY_TIMEOUT)
             future = executor.submit(
                 connector.search_library,
                 code,
@@ -515,7 +516,7 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
                 query,
                 field,
                 LIVE_SEARCH_PER_LIBRARY_LIMIT,
-                min(LIVE_SEARCH_LIBRARY_TIMEOUT, remaining) if deadline is not None else LIVE_SEARCH_LIBRARY_TIMEOUT,
+                min(library_timeout, remaining) if deadline is not None else library_timeout,
             )
             futures[future] = (code, cfg.get("platform") or getattr(connector, "platform", ""))
 
