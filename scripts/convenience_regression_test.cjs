@@ -213,6 +213,30 @@ async function main() {
     assert.match(safeBook.live_detail_url, /^\/live_book\?/);
     assert.equal(safeBook.image_url, ''); assert.equal(safeBook.image_candidates.length, 0);
 
+    // 3-2: sharing over 200 books asks first and says how many were shared.
+    const share = environment();
+    const shareList = share.shelf.listAll()[0].id;
+    for (let i = 0; i < 203; i++) share.shelf.add({title: `공유 책 ${i}`, author: '저자'}, shareList);
+    const shareEls = {shelfShare: fakeElement(), shelfShareStatus: fakeElement(), shelfSharePanel: fakeElement(), shelfShareUrl: fakeElement()};
+    const sent = [], prompts = [];
+    Object.assign(share.context, shareEls, {shelf: share.shelf, activeListId: shareList,
+        copyShareUrl: async () => { shareEls.shelfShareStatus.textContent = '링크를 복사했습니다.'; },
+        fetch: async (url, options) => {
+            const body = JSON.parse(options.body); sent.push(body.books.length);
+            return {ok: true, json: async () => ({url: 'https://www.soulib.kr/shelf/x', shelf: {books: body.books.slice(0, 200)}})};
+        }});
+    share.window.confirm = prompt => { prompts.push(prompt); return false; };
+    vm.runInContext(copyFunction(shelfUiSource, 'shareOverflowPrompt') + '\n' + copyFunction(shelfUiSource, 'shareActiveList'), share.context);
+    await vm.runInContext('shareActiveList()', share.context);
+    assert.deepEqual(prompts, ['공유는 200권까지 됩니다. 목록 아래쪽 3권은 빠집니다. 공유할까요?']);
+    assert.equal(sent.length, 0, 'cancel sends nothing');
+    share.window.confirm = () => true;
+    await vm.runInContext('shareActiveList()', share.context);
+    assert.deepEqual(sent, [200]);
+    assert.equal(shareEls.shelfShareStatus.textContent, '링크를 복사했습니다. 203권 중 200권이 담겼습니다.');
+    assert.equal(vm.runInContext('shareOverflowPrompt(200)', share.context), '', 'exactly 200 shares without asking');
+    console.log('shared shelf 200 limit: ok');
+
     // Run the actual file handler: cancel and quota failure cannot modify a shelf.
     const ui = environment(), uiElements = {shelfRestore: fakeElement(), shelfBackupStatus: fakeElement(), shelfRestoreFile: fakeElement()};
     let restoreFocusCount = 0;
@@ -283,6 +307,7 @@ async function main() {
     noHelper.shelf.add({title: '새 책', author: '저자', publisher: '출판'}, noHelper.shelf.listAll()[0].id);
     assert.equal(JSON.parse(noHelper.values.get(STORAGE_KEY)).books[firstKey].libraries.length, 40);
     console.log('shelf library identifiers: ok');
+
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; });
