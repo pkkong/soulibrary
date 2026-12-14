@@ -39,7 +39,12 @@ let currentFilters = { providers: [], libraries: [] };
 let selectedProviders = new Set();
 let selectedLibraries = new Set(libraryPreferences ? libraryPreferences.selection(SEARCH_PARAMS) : []);
 let librariesExplicit = SEARCH_PARAMS.has("libraries");
+let librariesFromLink = SEARCH_PARAMS.has("libraries") && !!libraryPreferences && (() => {
+    const saved = libraryPreferences.names();
+    return saved.length > 0 && !(saved.length === selectedLibraries.size && saved.every(name => selectedLibraries.has(name)));
+})();
 let tempRememberLibraries = false;
+let tempRememberInitial = false;
 let tempLibrariesDirty = false;
 let selectedField = "title_author"; // search field: title+author
 let tempSelectedProviders = new Set();
@@ -714,7 +719,10 @@ function openFilterSheet(type) {
     tempSelectedProviders = new Set(selectedProviders);
     tempSelectedLibraries = new Set(selectedLibraries);
     tempSelectedField = selectedField;
-    tempRememberLibraries = !!(libraryPreferences && libraryPreferences.names().length);
+    // A link that picked other libraries starts with "remember" off so it
+    // cannot silently replace the saved list.
+    tempRememberLibraries = !!(libraryPreferences && libraryPreferences.names().length) && !librariesFromLink;
+    tempRememberInitial = tempRememberLibraries;
     tempLibrariesDirty = false;
     document.getElementById("remember-libraries").checked = tempRememberLibraries;
     const titleEl = document.getElementById("sheet-title");
@@ -759,11 +767,14 @@ function applySheet() {
     selectedProviders = new Set(tempSelectedProviders);
     selectedLibraries = new Set(tempSelectedLibraries);
     librariesExplicit = true;
-    if (tempLibrariesDirty && libraryPreferences && !libraryPreferences.save(selectedLibraries, tempRememberLibraries)) {
+    // Started unchecked and left unchecked: leave the saved list as it is.
+    const writePreference = tempLibrariesDirty && (tempRememberLibraries || tempRememberInitial);
+    if (writePreference && libraryPreferences && !libraryPreferences.save(selectedLibraries, tempRememberLibraries)) {
         const notice = document.getElementById("library-preference-status");
         notice.hidden = false;
         notice.textContent = "이 브라우저에서는 도서관 선택을 기억할 수 없습니다.";
     } else {
+        if (writePreference) librariesFromLink = false;
         document.getElementById("library-preference-status").hidden = true;
     }
     closeSheet();
@@ -876,6 +887,7 @@ document.getElementById("remember-libraries").addEventListener("change", event =
 document.getElementById("library-scope-all").addEventListener("click", () => {
     selectedLibraries = new Set();
     librariesExplicit = true;
+    librariesFromLink = false;
     updateLibraryScope();
     updateFilterSummary();
     syncSearchPageUrl(currentQueryText, refineQueryText);
