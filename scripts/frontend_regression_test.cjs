@@ -389,3 +389,68 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     assert.equal(context.bookKey({live_detail_key: 'k'}), 'k');
     console.log('streamed search reading: ok');
 })().catch(error => { console.error(error); process.exitCode = 1; });
+
+(async () => {
+    // Blog card shelf button: shelf code loads on idle or first tap, then the
+    // shared picker opens with the card's book; a failed load falls back to the book page.
+    const source = fs.readFileSync(path.join(__dirname, '../web/static/js/blog_shelf.js'), 'utf8');
+    function setup(loadOk) {
+        const listeners = {};
+        const added = [];
+        const opened = [];
+        const synced = [];
+        const link = {href: '/books/x'};
+        const button = {
+            dataset: {blogShelf: '', title: '데미안', author: '헤르만 헤세', publisher: '브라운힐', image: 'c.jpg', url: '/books/x'},
+            parentElement: {querySelector: () => link},
+            addEventListener: (type, fn) => { button.onclick = fn; },
+        };
+        const window = {
+            location: {href: '/blog/a'},
+            addEventListener: (type, fn) => { listeners[type] = fn; },
+            setTimeout: fn => { listeners.idle = fn; },
+        };
+        const document = {
+            readyState: 'loading',
+            currentScript: {dataset: {shelfSrc: '/s.js', pickerSrc: '/p.js'}},
+            querySelectorAll: () => [button],
+            createElement: () => ({}),
+            head: {appendChild: tag => {
+                added.push(tag.src);
+                setTimeout(() => {
+                    if (!loadOk) return tag.onerror(new Error('blocked'));
+                    if (tag.src === '/p.js') window.SoulibShelfPicker = {
+                        open: book => opened.push(book),
+                        syncTrigger: (b, book) => synced.push(book.title),
+                    };
+                    tag.onload();
+                }, 0);
+            }},
+        };
+        vm.runInNewContext(source, {window, document, Promise, Array});
+        return {window, listeners, added, opened, synced, button, link};
+    }
+    const tick = () => new Promise(resolve => setTimeout(resolve, 5));
+
+    const page = setup(true);
+    assert.deepEqual(page.added, [], 'no shelf code before the page is idle');
+    page.listeners.load();
+    page.listeners.idle();
+    await tick(); await tick();
+    assert.deepEqual(page.added, ['/s.js', '/p.js'], 'shelf storage loads before the picker');
+    assert.deepEqual(page.synced, ['데미안'], 'saved state is shown once the shelf code is ready');
+    page.listeners['soulib:shelf-changed']();
+    assert.equal(page.synced.length, 2, 'buttons follow shelf changes');
+    let prevented = false;
+    page.button.onclick({preventDefault: () => { prevented = true; }});
+    await tick();
+    assert.ok(prevented);
+    assert.deepEqual(JSON.parse(JSON.stringify(page.opened)), [{title: '데미안', author: '헤르만 헤세', publisher: '브라운힐', image_url: 'c.jpg', live_detail_url: '/books/x'}]);
+    assert.equal(page.added.length, 2, 'shelf code is loaded only once');
+
+    const offline = setup(false);
+    offline.button.onclick({preventDefault: () => {}});
+    await tick(); await tick();
+    assert.equal(offline.window.location.href, '/books/x', 'falls back to the book page when shelf code cannot load');
+    console.log('blog shelf button: ok');
+})().catch(error => { console.error(error); process.exitCode = 1; });

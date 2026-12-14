@@ -1223,6 +1223,21 @@ def main():
         raise AssertionError("SF recommendation post did not render local book cover for search cards")
     if "/static/img/blog/recommendations/sf-next-read/hero-cover-set.png" not in sf_rec_body:
         raise AssertionError("SF recommendation post did not render recommendation-specific cover")
+    # Cards that open a book page get the shelf button with that page's title/author;
+    # search-linked cards stay a single link. Shelf code loads lazily, not as page scripts.
+    if "data-blog-shelf" in sf_rec_body.split('data-search-query="마션"', 1)[1].split("</a>", 1)[0] + (
+        sf_rec_body.split('data-search-query="마션"', 1)[1].split("</a>", 1)[1][:40]
+    ):
+        raise AssertionError("search-linked blog cards should not get a shelf button")
+    suneung_body = assert_response(client, "/blog/after-suneung-first-books").get_data(as_text=True)
+    demian = suneung_body.split('href="/books/%EB%8D%B0%EB%AF%B8%EC%95%88"', 1)[1].split("</div>", 1)[0]
+    if ('class="blog-shelf-btn" type="button" data-blog-shelf data-title="데미안" data-author="헤르만 헤세"' not in demian
+            or 'data-url="/books/%EB%8D%B0%EB%AF%B8%EC%95%88"' not in demian or 'aria-label="데미안 내 서재에 담기"' not in demian):
+        raise AssertionError("book-page blog card should carry a shelf button for the same book")
+    if "js/blog_shelf.js?v=20261214a" not in suneung_body or 'data-shelf-src="/static/js/shelf_storage.js' not in suneung_body:
+        raise AssertionError("blog post should load the shelf button script with lazy shelf sources")
+    if '<script src="/static/js/shelf_storage.js' in suneung_body or '<script src="/static/js/shelf_picker.js' in suneung_body:
+        raise AssertionError("blog post should not load shelf code up front")
     if "project-hail-mary-official-poster" in sf_rec_body or "blog-post-cover is-external" in sf_rec_body:
         raise AssertionError("recommendation posts should not use an external poster as the representative image")
     if "blog_search_cards.js" not in sf_rec_body:

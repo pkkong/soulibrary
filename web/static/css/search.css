@@ -6493,6 +6493,49 @@ body.page-blog {
     font-size: 13px;
 }
 
+/* Save button on cards that open a book page: the same quiet bookmark as
+   search results, in the card's top-right corner. */
+.blog-search-card-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.page-blog .blog-search-card-wrap .blog-search-card strong,
+.page-blog .blog-search-card-wrap .blog-search-card-meta {
+    padding-right: 26px;
+}
+
+.blog-shelf-btn {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--blog-sub, #8e8e93);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.blog-shelf-btn:hover,
+.blog-shelf-btn:focus-visible {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.blog-shelf-btn.is-saved {
+    color: var(--blog-ink, #1d1d1f);
+}
+
+.blog-shelf-btn svg {
+    width: 19px;
+    height: 19px;
+}
+
 @media (max-width: 370px) {
     .page-blog .blog-search-card,
     .page-blog .blog-search-card.is-feature {

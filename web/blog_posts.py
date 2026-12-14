@@ -741,7 +741,7 @@ def _render_soulib_search_card(line):
     cover_url = _search_card_cover_url(title)
     cover_attr = f' data-cover-url="{html.escape(cover_url, quote=True)}"' if cover_url else ""
     anchor_attr = f' id="{_book_anchor(title)}"'
-    return (
+    card = (
         f'<a class="blog-search-card"{anchor_attr} href="{safe_href}" data-search-href="{safe_search_href}" data-search-query="{safe_query}" '
         f'data-search-title="{safe_title_attr}" data-search-meta="{safe_meta_attr}" '
         f'data-fallback-query="{safe_fallback_query}"{cover_attr} '
@@ -754,6 +754,36 @@ def _render_soulib_search_card(line):
         '<span class="blog-search-card-cta">대출 가능한 도서관 보기</span>'
         '</span>'
         '</a>'
+    )
+    if not book_page:
+        return card
+    return f'<div class="blog-search-card-wrap">{card}{_blog_shelf_button(book_page, cover_url)}</div>'
+
+
+_BOOKMARK_ICON = (
+    '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" '
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1Z"></path></svg>'
+)
+
+
+def _blog_shelf_button(book_page, cover_url):
+    """Save button for cards that open a book page; same title, author and
+    publisher as that page, so the shelf treats both as one book."""
+    title = _clean(book_page.get("title"))
+    snapshot = book_page.get("snapshot") or {}
+    attrs = {
+        "data-title": title,
+        "data-author": _clean(book_page.get("author")),
+        "data-publisher": _clean(book_page.get("publisher")),
+        "data-image": snapshot.get("image_url") or cover_url or "",
+        "data-url": f"/books/{quote(book_page['slug'])}",
+    }
+    attr_html = "".join(f' {name}="{html.escape(value, quote=True)}"' for name, value in attrs.items())
+    label = html.escape(f"{title} 내 서재에 담기", quote=True)
+    return (
+        f'<button class="blog-shelf-btn" type="button" data-blog-shelf{attr_html} '
+        f'aria-label="{label}" title="내 서재에 담기">{_BOOKMARK_ICON}</button>'
     )
 
 
