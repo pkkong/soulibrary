@@ -4,7 +4,8 @@ from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 from lxml import html as lxml_html
 
 from live_search.connectors.common import (
-    absolute_url, make_session, ordered_field_results, origin_from_url, request_headers, text,
+    absolute_url, make_session, ordered_field_results, origin_from_url, quiet_fallback, request_headers, text,
+    title_fallback_query,
 )
 from live_search.models import LiveSearchResult
 
@@ -76,16 +77,24 @@ class BookcubeConnector:
         seen = set()
         search_fields = FIELD_TO_KEYOPTION2.get(field, FIELD_TO_KEYOPTION2["title_author"])
 
-        def fetch(keyoption2):
+        def fetch(request):
+            keyoption2, words = request
             # One session per request: the field requests may run concurrently.
-            url = _search_url(list_url, query, keyoption2, limit)
+            url = _search_url(list_url, words, keyoption2, limit)
             response = make_session().get(url, headers=request_headers(base_url), timeout=timeout, verify=False)
             response.raise_for_status()
             parsed = self._parse_results(response.text, base_url, lib_code, config)
             _validate_search_document(response.text, bool(parsed))
             return parsed
 
-        for parsed in ordered_field_results(search_fields, fetch):
+        requests = [(keyoption2, query) for keyoption2 in search_fields]
+        fetches = {request: fetch for request in requests}
+        fallback = title_fallback_query(query, field)
+        if fallback:
+            # Sent with the others; read only when title and author both found nothing.
+            requests.append(("1", fallback))
+            fetches[requests[-1]] = quiet_fallback(fetch)
+        for parsed in ordered_field_results(requests, lambda request: fetches[request](request)):
             for result in parsed:
                 content_id = (result.identifiers or {}).get("content_id") or ""
                 key = content_id or f"{result.title}|{result.author}|{result.publisher}"
