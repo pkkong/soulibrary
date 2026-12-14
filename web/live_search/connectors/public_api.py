@@ -113,9 +113,26 @@ class SenConnector:
     platform = "SeoulEducation"
 
     def search_library(self, lib_code: str, config: dict, query: str, field: str, limit: int, timeout: float):
-        if lib_code == "sen_subs":
-            return self._search_subs(lib_code, config, query, limit, timeout)
-        return self._search_owned(lib_code, config, query, limit, timeout)
+        search = self._search_subs if lib_code == "sen_subs" else self._search_owned
+        words = str(query or "").split()
+        if field != "title_author" or len(words) < 2:
+            return search(lib_code, config, query, limit, timeout)
+        # This catalog matches titles only, so '채식주의자 한강' finds nothing.
+        # The search without the last word goes out at the same time and is
+        # used only when the full phrase finds nothing; the server's word
+        # filter still drops books by other authors.
+        pool = ThreadPoolExecutor(max_workers=2)
+        try:
+            shorter = pool.submit(search, lib_code, config, " ".join(words[:-1]), limit, timeout)
+            results = search(lib_code, config, query, limit, timeout)
+            if results:
+                return results
+            try:
+                return shorter.result()
+            except Exception:
+                return results
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)
 
     def _search_owned(self, lib_code: str, config: dict, query: str, limit: int, timeout: float):
         search_query = re.sub(r"\s+", "", query or "")

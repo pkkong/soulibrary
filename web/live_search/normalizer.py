@@ -81,8 +81,14 @@ def _primary_author(value: str) -> str:
     return text.strip()
 
 
+# "기시미 이치로 외 1명", "최인호 외", "알랭 드 보통 등저": the first author is the same book.
+# Needs two letters before it, so 이외수 and 이등 stay whole.
+_AUTHOR_TAIL_RE = re.compile(r"^(.{2,}?)(?:외[0-9]*명?|등저?)$")
+
+
 def normalize_author(value: str) -> str:
-    normalized = normalize_text(_primary_author(value))
+    normalized = normalize_text(_primary_author(value)).replace("〈", "").replace("〉", "")
+    normalized = _AUTHOR_TAIL_RE.sub(r"\1", normalized)
     author_aliases = {
         "andyweir": "앤디위어",
         "freidamcfadden": "프리다맥파든",
