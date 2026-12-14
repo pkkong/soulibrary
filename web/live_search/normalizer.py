@@ -44,14 +44,19 @@ def _compact_hyphen_subtitle_left(text: str) -> str:
 def normalize_title_for_group(value: str) -> str:
     text = str(value or "")
     text = _BRACKET_RE.sub(_strip_descriptive_bracket, text)
-    left, separator, _right = text.partition(":")
+    left, separator, right = text.partition(":")
     if not separator:
-        left, separator, _right = text.partition("：")
+        left, separator, right = text.partition("：")
     if not separator:
-        left, separator, _right = text.partition(" - ")
+        left, separator, right = text.partition(" - ")
     if not separator:
         left = _compact_hyphen_subtitle_left(text)
         separator = "-" if left else ""
+        right = text.split("-", 1)[1] if left else ""
+    # "명견만리: 윤리, 기술, 중국, 교육 편" names a volume, not a subtitle: keep it,
+    # so each 편 is its own book and "…: X 편" matches "… X 편".
+    if separator and normalize_text(right).endswith("편"):
+        separator = ""
     title = left if separator and len(normalize_text(left)) >= 3 else text
     return normalize_text(title) or normalize_text(value)
 
