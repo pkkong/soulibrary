@@ -1313,8 +1313,14 @@ def main():
             raise AssertionError(f"unexpected blog comment create url: {url}")
         if not json or "[블로그댓글] soulib-guide" not in json.get("title", ""):
             raise AssertionError(f"unexpected blog comment payload: {json}")
+        # Comments become public issues: no browser or device details.
+        body = json.get("body", "")
+        if "User-Agent" in body or "SmokeBrowser" in body or not body.rstrip().endswith("댓글 테스트입니다."):
+            raise AssertionError(f"blog comment issue should hold only post, name and comment: {body}")
+        posted_bodies.append(body)
         return FakeBlogCreateResponse()
 
+    posted_bodies = []
     original_comment_env = {
         "GITHUB_ISSUE_TOKEN": os.environ.get("GITHUB_ISSUE_TOKEN"),
         "GITHUB_ISSUE_REPO": os.environ.get("GITHUB_ISSUE_REPO"),
@@ -1332,9 +1338,14 @@ def main():
         comment_submit = client.post(
             "/blog/soulib-guide",
             data={"author": "독자", "message": "댓글 테스트입니다.", "website": ""},
+            headers={"User-Agent": "SmokeBrowser/1.0 (iPhone)"},
         )
         if comment_submit.status_code != 201 or "댓글이 등록되었습니다" not in comment_submit.get_data(as_text=True):
             raise AssertionError(f"blog comment submission failed: {comment_submit.status_code}")
+        if len(posted_bodies) != 1:
+            raise AssertionError("blog comment should create exactly one issue")
+        if "이름과 댓글은 공개 GitHub 저장소에 올라가 누구나 볼 수 있습니다." not in blog_with_comments.get_data(as_text=True):
+            raise AssertionError("blog comment note should say only name and comment are public")
     finally:
         blog_comments.requests.get = original_blog_get
         blog_comments.requests.post = original_blog_post

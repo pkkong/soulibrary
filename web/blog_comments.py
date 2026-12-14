@@ -118,7 +118,8 @@ def get_blog_comments(slug, limit=20):
     return comments
 
 
-def create_blog_comment(slug, post_title, author, message, user_agent=""):
+def create_blog_comment(slug, post_title, author, message):
+    """Post a comment as a public GitHub issue: only the post, name and comment text."""
     slug = _safe_slug(slug)
     author = _clean(author, MAX_AUTHOR_LEN) or "익명"
     message = _clean(message, MAX_COMMENT_LEN)
@@ -140,9 +141,6 @@ def create_blog_comment(slug, post_title, author, message, user_agent=""):
             "",
             "## 댓글 내용",
             message,
-            "",
-            "## User-Agent",
-            f"`{_clean(user_agent, 500) or '(unknown)'}`",
         ]
     )
     response = requests.post(
