@@ -2677,7 +2677,7 @@ body.has-topbar .search-top {
 }
 .shelf-picker-status {
     margin: 10px 2px 0;
-    color: var(--text-sub);
+    color: var(--text-main);
     font-size: 13px;
     line-height: 1.5;
 }
