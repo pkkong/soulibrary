@@ -483,3 +483,13 @@ LIBRARIES = {
         "service_type": "Subscription",
     },
 }
+
+
+def library_notice_name(code: str) -> str:
+    """Short name for notices; subscription libraries share a district name with
+    the owned one, so they read as '광진 구독'."""
+    info = LIBRARIES.get(code) or {}
+    name = LIBRARY_SHORT.get(code) or info.get("library_name") or code
+    if code in LIBRARY_SHORT and info.get("service_type") == "Subscription":
+        return f"{name} 구독"
+    return name

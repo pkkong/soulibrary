@@ -9,7 +9,7 @@ from urllib.parse import urlencode
 
 import requests
 
-from config import LIBRARIES, LIBRARY_SHORT
+from config import LIBRARIES, LIBRARY_SHORT, library_notice_name
 from live_search.cache import TTLMemoryCache
 from live_search.connectors.bookers import BookersConnector
 from live_search.connectors.bookcube import BookcubeConnector, BookcubeSearchDocumentError
@@ -571,7 +571,7 @@ def _search_payload(query: str, field: str, providers: list[str], libraries: lis
         "diagnostics": diagnostics,
     }
     meta["unavailable_library_names"] = [
-        LIBRARY_SHORT.get(code) or (LIBRARIES.get(code) or {}).get("library_name") or code
+        library_notice_name(code)
         for code in meta["unavailable_libraries"]
     ]
     for item in merged_items:

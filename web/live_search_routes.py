@@ -9,7 +9,7 @@ from urllib.parse import quote, urlencode
 
 from flask import Blueprint, jsonify, render_template, request
 
-from config import LIBRARIES, LIBRARY_SHORT
+from config import library_notice_name
 
 from live_search.normalizer import normalize_author, normalize_text, normalize_title_for_group
 from live_search.service import (
@@ -449,7 +449,7 @@ def _unavailable_library_names(book: dict) -> list[str]:
     if "library_unavailable" not in (book.get("counts_partial_reasons") or []):
         return []
     return [
-        LIBRARY_SHORT.get(code) or (LIBRARIES.get(code) or {}).get("library_name") or code
+        library_notice_name(code)
         for code in book.get("failed_libraries") or [] if isinstance(code, str)
     ]
 

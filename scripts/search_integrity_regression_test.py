@@ -830,6 +830,23 @@ class SearchSpeedTests(unittest.TestCase):
         self.assertLessEqual(seen["gangnam"], 2.0, "a caller budget still caps the longer limit")
         self.assertLessEqual(seen["mapo"], 2.0)
 
+    def test_unavailable_subscription_library_is_named_apart_from_owned(self):
+        service = self.service
+        fake, _calls = self.fake_connector()
+        for code in ("gwangjin", "gwangjin_subs"):
+            for _ in range(service.LIVE_SEARCH_BREAKER_THRESHOLD):
+                service._breaker_record(code, False)
+        with patch.object(service, "_connector_for_library", return_value=fake), \
+                patch.object(service, "_result_matches_query", return_value=True):
+            payload = service._search_payload("검증", "title_author", [], ["mapo", "gwangjin", "gwangjin_subs"])
+        self.assertEqual(payload["meta"]["unavailable_library_names"], ["광진", "광진 구독"])
+        import live_search_routes
+        book = {"counts_partial_reasons": ["library_unavailable"], "failed_libraries": ["gwangjin_subs", "sen_subs", "mapo"]}
+        self.assertEqual(live_search_routes._unavailable_library_names(book), ["광진 구독", "서울교육청 구독", "마포"])
+        for code, cfg in service.LIBRARIES.items():
+            if cfg.get("service_type") == "Subscription":
+                self.assertTrue(service.library_notice_name(code).endswith(" 구독"), code)
+
     def test_breaker_half_opens_after_cooldown_and_success_resets(self):
         service = self.service
         now = 1000.0
