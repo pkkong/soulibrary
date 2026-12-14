@@ -213,6 +213,29 @@ async function main() {
     assert.match(safeBook.live_detail_url, /^\/live_book\?/);
     assert.equal(safeBook.image_url, ''); assert.equal(safeBook.image_candidates.length, 0);
 
+    // 3-1 follow-up: copying a shared shelf never claims success after a storage failure.
+    const sharedSource = source('static/js/shared_shelf.js');
+    const copyCase = (allowedWrites) => {
+        const target = environment();
+        const status = fakeElement();
+        const realSet = target.localStorage.setItem;
+        let writes = 0;
+        target.localStorage.setItem = function (key, value) {
+            if (key === STORAGE_KEY && ++writes > allowedWrites) throw Error('quota');
+            return realSet.call(this, key, value);
+        };
+        Object.assign(target.context, {shelf: target.shelf, sharedCopyStatus: status,
+            sharedShelf: {title: '받은 서재', books: [{title: '책 1', author: '가'}, {title: '책 2', author: '나'}, {title: '책 3', author: '다'}]}});
+        vm.runInContext(sharedSource.match(/const COPY_FAILED = [^\n]+/)[0].replace('const ', 'var ') + '\n' + copyFunction(sharedSource, 'copySharedListToShelf'), target.context);
+        vm.runInContext('copySharedListToShelf()', target.context);
+        return status.textContent;
+    };
+    assert.equal(copyCase(0), '복사하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.', 'no shelf could be created');
+    assert.equal(copyCase(1), '복사하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.', 'shelf made but no book saved');
+    assert.equal(copyCase(3), '3권 중 2권만 복사했습니다. 브라우저 저장 공간을 확인해 주세요.');
+    assert.equal(copyCase(99), "'받은 서재' 서재에 복사했습니다.");
+    console.log('shared shelf copy failure: ok');
+
     // Run the actual file handler: cancel and quota failure cannot modify a shelf.
     const ui = environment(), uiElements = {shelfRestore: fakeElement(), shelfBackupStatus: fakeElement(), shelfRestoreFile: fakeElement()};
     let restoreFocusCount = 0;

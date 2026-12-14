@@ -57,14 +57,36 @@ function renderBooks() {
     }).join("");
 }
 
+const COPY_FAILED = "복사하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.";
+
 function copySharedListToShelf() {
     const books = Array.isArray(sharedShelf.books) ? sharedShelf.books : [];
     if (!books.length) return;
-    const list = shelf.createList(sharedShelf.title || "공유 서재", sharedShelf.description || "");
+    let list = null;
+    try {
+        list = shelf.createList(sharedShelf.title || "공유 서재", sharedShelf.description || "");
+    } catch (err) {
+        if (sharedCopyStatus) sharedCopyStatus.textContent = COPY_FAILED;
+        return;
+    }
     if (!list) return;
-    books.forEach(book => shelf.add(book, list.id));
-    if (sharedCopyStatus) {
+    let copied = 0;
+    let failed = false;
+    for (const book of books) {
+        try {
+            if (shelf.add(book, list.id)) copied += 1;
+        } catch (err) {
+            failed = true;
+            break;
+        }
+    }
+    if (!sharedCopyStatus) return;
+    if (!failed) {
         sharedCopyStatus.textContent = `'${list.name}' 서재에 복사했습니다.`;
+    } else if (!copied) {
+        sharedCopyStatus.textContent = COPY_FAILED;
+    } else {
+        sharedCopyStatus.textContent = `${books.length.toLocaleString()}권 중 ${copied.toLocaleString()}권만 복사했습니다. 브라우저 저장 공간을 확인해 주세요.`;
     }
 }
 
