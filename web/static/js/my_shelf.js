@@ -401,10 +401,19 @@ async function copyShareUrl() {
     }
 }
 
+// The server keeps the first 200 books of a shared shelf.
+function shareOverflowPrompt(count) {
+    const over = count - 200;
+    return over > 0 ? `공유는 200권까지 됩니다. 목록 아래쪽 ${over.toLocaleString()}권은 빠집니다. 공유할까요?` : "";
+}
+
 async function shareActiveList() {
     const activeList = shelf.getList(activeListId);
-    const books = shelf.booksForList(activeListId);
-    if (!activeList || !books.length) return;
+    const allBooks = shelf.booksForList(activeListId);
+    if (!activeList || !allBooks.length) return;
+    const overflow = shareOverflowPrompt(allBooks.length);
+    if (overflow && !window.confirm(overflow)) return;
+    const books = allBooks.slice(0, 200);
     shelfShare.disabled = true;
     shelfShareStatus.textContent = "공유 링크 생성 중...";
     shelfSharePanel.hidden = false;
@@ -427,6 +436,10 @@ async function shareActiveList() {
         shelfShareUrl.value = data.url || "";
         shelfShareStatus.textContent = "공유 링크를 만들었습니다.";
         await copyShareUrl();
+        const sharedCount = Array.isArray(data.shelf && data.shelf.books) ? data.shelf.books.length : books.length;
+        if (sharedCount < allBooks.length) {
+            shelfShareStatus.textContent += ` ${allBooks.length.toLocaleString()}권 중 ${sharedCount.toLocaleString()}권이 담겼습니다.`;
+        }
     } catch (err) {
         console.error(err);
         shelfShareStatus.textContent = "공유 링크를 만들지 못했습니다. 다시 시도해주세요.";
