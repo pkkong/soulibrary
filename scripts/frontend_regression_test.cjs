@@ -21,6 +21,7 @@ function page(url, referrer = '', options = {}) {
         createElement: () => ({}),
         addEventListener: (name, handler) => { listeners[name] = handler; },
         querySelector: () => null,
+        querySelectorAll: () => options.cards || [],
     };
     const localStorage = {
         getItem(key) { if (options.blockStorage) throw new Error('storage blocked'); return storage.get(key); },
@@ -110,9 +111,11 @@ for (const publicPath of ['/blog/soulib-guide', '/books', '/books/%EC%95%84%EB%A
     assert.equal(publicPage.events.at(-1)[2].page_location, `https://www.soulib.kr${publicPath}`);
     assert(!JSON.stringify(publicPage.events).includes('PRIVATE_QUERY'));
 }
-const blogPost = page('https://www.soulib.kr/blog/kimjang-cost-lowest-food-books?utm=PRIVATE_QUERY');
+const blogCards = [{}, {}];
+const blogPost = page('https://www.soulib.kr/blog/kimjang-cost-lowest-food-books?utm=PRIVATE_QUERY', '', {cards: blogCards});
 function blogCardClick(href, title) {
     const card = {getAttribute: () => href, dataset: {searchTitle: title}};
+    blogCards.push(card);
     blogPost.listeners.click({defaultPrevented: false, target: {closest: selector => selector === 'a.blog-search-card' ? card : null}});
     return blogPost.events.at(-1);
 }
@@ -120,11 +123,18 @@ let clicked = blogCardClick('/books/%EC%95%84%EB%AA%AC%EB%93%9C', '아몬드');
 assert.equal(clicked[1], 'blog_book_click');
 assert.equal(clicked[2].destination, 'book_page');
 assert.equal(clicked[2].book_title, '아몬드');
+assert.equal(clicked[2].book_index, 3, 'card position in the post, counted from 1');
 assert.equal(clicked[2].page_location, 'https://www.soulib.kr/blog/kimjang-cost-lowest-food-books');
 clicked = blogCardClick('/search?q=PRIVATE_SEARCH', 'x'.repeat(300));
 assert.equal(clicked[2].destination, 'search');
 assert.equal(clicked[2].book_title.length, 100);
 assert(!JSON.stringify(blogPost.events).includes('PRIVATE_SEARCH'));
+assert.equal(clicked[2].book_index, 4);
+blogPost.analytics.track('shelf_save', {list_count: 2, book_index: 3, title: 'PRIVATE_TITLE'});
+assert.deepEqual([blogPost.events.at(-1)[2].list_count, blogPost.events.at(-1)[2].book_index], [2, 3], 'blog saves carry the card position');
+assert(!JSON.stringify(blogPost.events.at(-1)).includes('PRIVATE_TITLE'));
+blogPost.analytics.track('shelf_save', {list_count: 1});
+assert.equal('book_index' in blogPost.events.at(-1)[2], false, 'saves elsewhere stay as before');
 assert(!JSON.stringify(blogPost.events).includes('PRIVATE_QUERY'));
 production.analytics.setOptOut();
 assert.equal(production.analytics.track('report_success'), false);
@@ -406,6 +416,7 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
             addEventListener: (type, fn) => { button.onclick = fn; },
         };
         const window = {
+            SoulibAnalytics: {blogCardIndex: card => (card === link ? 2 : 0)},
             location: {href: '/blog/a'},
             addEventListener: (type, fn) => { listeners[type] = fn; },
             setTimeout: fn => { listeners.idle = fn; },
@@ -420,7 +431,7 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
                 setTimeout(() => {
                     if (!loadOk) return tag.onerror(new Error('blocked'));
                     if (tag.src === '/p.js') window.SoulibShelfPicker = {
-                        open: book => opened.push(book),
+                        open: (book, options) => opened.push([book, options]),
                         syncTrigger: (b, book) => synced.push(book.title),
                     };
                     tag.onload();
@@ -445,7 +456,7 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     page.button.onclick({preventDefault: () => { prevented = true; }});
     await tick();
     assert.ok(prevented);
-    assert.deepEqual(JSON.parse(JSON.stringify(page.opened)), [{title: '데미안', author: '헤르만 헤세', publisher: '브라운힐', image_url: 'c.jpg', live_detail_url: '/books/x'}]);
+    assert.deepEqual(JSON.parse(JSON.stringify(page.opened)), [[{title: '데미안', author: '헤르만 헤세', publisher: '브라운힐', image_url: 'c.jpg', live_detail_url: '/books/x'}, {analytics: {book_index: 2}}]]);
     assert.equal(page.added.length, 2, 'shelf code is loaded only once');
 
     const offline = setup(false);

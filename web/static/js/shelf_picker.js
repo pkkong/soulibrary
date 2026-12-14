@@ -2,6 +2,8 @@
     const shelf = window.SoulibShelf;
     let activeBook = null;
     let activeKey = "";
+    // Extra event values from the opener (e.g. a blog card's position); never saved with the book.
+    let activeExtra = {};
 
     const ICONS = {
         plus: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>',
@@ -67,7 +69,7 @@
                     const saved = shelf.add(activeBook, input.value);
                     if (saved) rememberList(input.value);
                     if (saved && shelf.has(activeKey, input.value) && window.SoulibAnalytics) {
-                        window.SoulibAnalytics.track("shelf_save", {list_count: shelf.listsForBook(activeKey).length});
+                        window.SoulibAnalytics.track("shelf_save", {...activeExtra, list_count: shelf.listsForBook(activeKey).length});
                     }
                 } else {
                     shelf.removeFromList(activeKey, input.value);
@@ -88,7 +90,7 @@
                 const saved = shelf.add(activeBook, list.id);
                 if (saved) rememberList(list.id);
                 if (saved && shelf.has(activeKey, list.id) && window.SoulibAnalytics) {
-                    window.SoulibAnalytics.track("shelf_save", {list_count: shelf.listsForBook(activeKey).length});
+                    window.SoulibAnalytics.track("shelf_save", {...activeExtra, list_count: shelf.listsForBook(activeKey).length});
                 }
             } catch (err) {
                 // Keep the typed name so the reader can try again.
@@ -102,9 +104,10 @@
         });
     }
 
-    function open(book) {
+    function open(book, options = {}) {
         if (!shelf || !book) return;
         activeBook = book;
+        activeExtra = options.analytics || {};
         activeKey = shelf.keyFor(book);
         ensureSheet();
         render();

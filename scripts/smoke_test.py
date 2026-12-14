@@ -1234,7 +1234,7 @@ def main():
     if ('class="blog-shelf-btn" type="button" data-blog-shelf data-title="데미안" data-author="헤르만 헤세"' not in demian
             or 'data-url="/books/%EB%8D%B0%EB%AF%B8%EC%95%88"' not in demian or 'aria-label="데미안 내 서재에 담기"' not in demian):
         raise AssertionError("book-page blog card should carry a shelf button for the same book")
-    if "js/blog_shelf.js?v=20261214a" not in suneung_body or 'data-shelf-src="/static/js/shelf_storage.js' not in suneung_body:
+    if "js/blog_shelf.js?v=20261214b" not in suneung_body or 'data-shelf-src="/static/js/shelf_storage.js' not in suneung_body:
         raise AssertionError("blog post should load the shelf button script with lazy shelf sources")
     if '<script src="/static/js/shelf_storage.js' in suneung_body or '<script src="/static/js/shelf_picker.js' in suneung_body:
         raise AssertionError("blog post should not load shelf code up front")

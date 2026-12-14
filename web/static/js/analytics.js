@@ -87,11 +87,16 @@
             if (name === "search_error") clean.error_type = ERRORS.has(params.error_type) ? params.error_type : "unknown";
         } else if (name === "library_outbound") {
             clean.provider = new Set(["교보", "YES24", "기타"]).has(params.provider) ? params.provider : "기타";
-        } else if (name === "shelf_save") clean.list_count = number(params.list_count);
+        } else if (name === "shelf_save") {
+            clean.list_count = number(params.list_count);
+            // Position of the blog card it was saved from (1 = first card in the post).
+            if (params.book_index) clean.book_index = number(params.book_index);
+        }
         else if (name === "report_success") clean.success = true;
         else if (name === "blog_book_click") {
             clean.destination = params.destination === "book_page" ? "book_page" : "search";
             clean.book_title = String(params.book_title || "").trim().slice(0, 100);
+            clean.book_index = number(params.book_index);
         }
         return clean;
     }
@@ -134,7 +139,7 @@
         return memoryOptOut;
     }
 
-    window.SoulibAnalytics = {track, setOptOut, isEnabled: enabled};
+    window.SoulibAnalytics = {track, setOptOut, isEnabled: enabled, blogCardIndex};
     window.addEventListener("storage", event => {
         if (event.key === OPT_OUT_KEY) window["ga-disable-" + MEASUREMENT_ID] = !enabled();
     });
@@ -142,6 +147,10 @@
     document.addEventListener("DOMContentLoaded", () => {
         if (pageType(window.location.pathname) === "detail" && document.querySelector("[data-detail-cover]")) track("detail_open");
     });
+    // 글 안에서 몇 번째 책 카드인지(1부터). 본문 순서대로 센다.
+    function blogCardIndex(card) {
+        return Array.from(document.querySelectorAll("a.blog-search-card")).indexOf(card) + 1;
+    }
     document.addEventListener("click", event => {
         // 블로그 글의 책 카드 → 책 페이지/검색으로 넘어간 클릭. 책 제목은 공개 글에 실린 정보다.
         const card = event.target.closest && event.target.closest("a.blog-search-card");
@@ -150,6 +159,7 @@
             track("blog_book_click", {
                 destination: href.startsWith("/books/") ? "book_page" : "search",
                 book_title: card.dataset.searchTitle || "",
+                book_index: blogCardIndex(card),
             });
             return;
         }

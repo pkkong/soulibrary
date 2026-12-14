@@ -47,6 +47,12 @@
         };
     }
 
+    function cardIndex(button) {
+        const link = button.parentElement && button.parentElement.querySelector("a.blog-search-card");
+        const analytics = window.SoulibAnalytics;
+        return link && analytics && analytics.blogCardIndex ? analytics.blogCardIndex(link) : 0;
+    }
+
     function syncAll() {
         const picker = window.SoulibShelfPicker;
         if (!picker) return;
@@ -57,7 +63,7 @@
         button.addEventListener("click", event => {
             event.preventDefault();
             loadPicker()
-                .then(picker => picker.open(bookFor(button)))
+                .then(picker => picker.open(bookFor(button), {analytics: {book_index: cardIndex(button)}}))
                 .catch(() => {
                     // Without the shelf code, the book page still has the same button.
                     const link = button.parentElement && button.parentElement.querySelector("a.blog-search-card");
