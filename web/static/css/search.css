@@ -4679,6 +4679,13 @@ body.has-topbar .search-top {
     line-height: 1.5;
 }
 
+.blog-comment-note {
+    margin: 0;
+    color: #6e6e73;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
 .blog-comment-form button {
     height: 46px;
     border: 0;

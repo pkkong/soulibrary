@@ -1249,7 +1249,6 @@ def blog_post_page(slug):
                 post["title"],
                 author,
                 message,
-                request.headers.get("User-Agent") or "",
             )
             return _blog_post_response(post, saved_comment=comment, status_code=201)
         except ValueError as exc:

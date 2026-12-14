@@ -114,8 +114,9 @@
             </label>
             <label>
                 <span>댓글</span>
-                <textarea name="message" maxlength="700" required placeholder="이 글에 대한 의견을 남겨주세요."></textarea>
+                <textarea name="message" maxlength="700" required placeholder="이 글에 대한 의견을 남겨주세요." aria-describedby="blog-comment-note"></textarea>
             </label>
+            <p class="blog-comment-note" id="blog-comment-note">이름과 댓글은 공개 GitHub 저장소에 올라가 누구나 볼 수 있습니다.</p>
             <label class="report-honeypot" aria-hidden="true">
                 <span>website</span>
                 <input type="text" name="website" tabindex="-1" autocomplete="off">
