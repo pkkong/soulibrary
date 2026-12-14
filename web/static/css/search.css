@@ -2108,6 +2108,8 @@ body.has-topbar .search-top {
     color: var(--text-sub);
     font-size: 14px;
     line-height: 1.55;
+    word-break: keep-all;
+    text-wrap: pretty;
 }
 .search-feedback p { display: inline; margin: 0; }
 .search-feedback-actions { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; margin-left: 12px; }

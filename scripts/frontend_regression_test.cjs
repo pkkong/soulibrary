@@ -328,3 +328,15 @@ console.log('frontend status-copy regression: ok (complete zero, real failures, 
     })().catch(error => { console.error(error); process.exitCode = 1; });
 }
 console.log('frontend holdings/status/shelf-availability regression: ok');
+
+{
+    // Notice copy keeps Korean words whole, so a last syllable never sits alone on a line.
+    const css = fs.readFileSync(path.join(__dirname, '../web/static/css/search.css'), 'utf8');
+    for (const selector of ['.detail-status-note', '.search-feedback']) {
+        const rule = css.match(new RegExp(`^${selector.replace('.', '\\.')} \\{([^}]*)\\}`, 'm'));
+        assert.ok(rule, `${selector} rule exists`);
+        assert.match(rule[1], /word-break:\s*keep-all/, `${selector} keeps words whole`);
+        assert.match(rule[1], /text-wrap:\s*pretty/, `${selector} avoids a lone last word`);
+    }
+    console.log('notice line breaks: ok');
+}
