@@ -15,6 +15,7 @@ from config import LIBRARIES, PLATFORM_LABELS, LIBRARY_SHORT
 from seo_books import catalog_generated_at, find_seo_book, get_related_seo_books, get_seo_book_by_slug, get_seo_books, library_guide_key
 from library_guides import get_library_guide, get_library_guides, guides_by_app, loan_summary
 from book_stories import get_book_story
+from stream_probe_routes import stream_probe_bp
 from live_search_routes import live_search_bp
 from report_routes import report_bp
 from live_search.service import live_search as run_live_search
@@ -58,6 +59,7 @@ app.wsgi_app = _NormalizePathInfo(app.wsgi_app)
 app.register_blueprint(status_api_bp)
 app.register_blueprint(live_search_bp)
 app.register_blueprint(report_bp)
+app.register_blueprint(stream_probe_bp)
 
 
 @app.context_processor
