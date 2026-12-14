@@ -4684,6 +4684,8 @@ body.has-topbar .search-top {
     color: #6e6e73;
     font-size: 13px;
     line-height: 1.5;
+    word-break: keep-all;
+    text-wrap: pretty;
 }
 
 .blog-comment-form button {
