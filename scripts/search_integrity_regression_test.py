@@ -626,7 +626,7 @@ class AuthorTailTests(unittest.TestCase):
 
 
 class SenTitleFallbackTests(unittest.TestCase):
-    """서울시교육청 matches titles only: after an empty answer, try once without the last word."""
+    """서울시교육청 matches titles only: the search without the last word goes out alongside, used only after an empty answer."""
 
     def run_search(self, query, field="title_author", found=("채식주의자",), lib_code="sen"):
         from live_search.connectors.public_api import SenConnector
@@ -647,18 +647,38 @@ class SenTitleFallbackTests(unittest.TestCase):
     def test_title_and_author_phrase_retries_title_alone_after_zero(self):
         for lib_code in ("sen", "sen_subs"):
             with self.subTest(lib_code=lib_code):
-                self.assertEqual(self.run_search("채식주의자 한강", lib_code=lib_code),
-                                 (["채식주의자 한강", "채식주의자"], ["채식주의자"]))
+                calls, titles = self.run_search("채식주의자 한강", lib_code=lib_code)
+                self.assertEqual((sorted(calls), titles), (["채식주의자", "채식주의자 한강"], ["채식주의자"]))
 
-    def test_found_one_word_and_single_box_searches_send_one_request(self):
-        self.assertEqual(self.run_search("불편한 편의점", found=("불편한 편의점",)),
-                         (["불편한 편의점"], ["불편한 편의점"]))
+    def test_found_phrase_keeps_its_own_answer(self):
+        calls, titles = self.run_search("불편한 편의점", found=("불편한 편의점", "불편한"))
+        self.assertEqual(titles, ["불편한 편의점"])
+        self.assertIn("불편한 편의점", calls)
+
+    def test_extra_request_goes_out_alongside_not_after(self):
+        import threading
+        from live_search.connectors.public_api import SenConnector
+        both_started = threading.Barrier(2, timeout=2)
+
+        def fake(lib, config, words, limit, timeout):
+            both_started.wait()  # breaks (and fails) if the second request waits for the first
+            return [] if words == "채식주의자 한강" else [LiveSearchResult(
+                library_code=lib, library_name="서울시교육청", platform="SeoulEducation", title=words, author="한강")]
+        with patch.object(SenConnector, "_search_owned", side_effect=fake):
+            results = SenConnector().search_library("sen", {}, "채식주의자 한강", "title_author", 20, 5.0)
+        self.assertEqual([r.title for r in results], ["채식주의자"])
+
+    def test_one_word_and_single_box_searches_send_one_request(self):
         self.assertEqual(self.run_search("없는책"), (["없는책"], []))
         self.assertEqual(self.run_search("채식주의자 한강", field="title"), (["채식주의자 한강"], []))
 
     def test_failed_retry_keeps_the_honest_zero(self):
         from live_search.connectors.public_api import SenConnector
-        with patch.object(SenConnector, "_search_owned", side_effect=[[], requests.Timeout("slow")]):
+        def fake(lib, config, words, limit, timeout):
+            if words == "채식주의자":
+                raise requests.Timeout("slow")
+            return []
+        with patch.object(SenConnector, "_search_owned", side_effect=fake):
             self.assertEqual(SenConnector().search_library("sen", {}, "채식주의자 한강", "title_author", 20, 5.0), [])
 
 
