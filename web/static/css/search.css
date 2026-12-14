@@ -2387,6 +2387,9 @@ body.has-topbar .search-top {
 }
 
 @media (min-width: 860px) {
+    /* Laptop windows are short: a lower cover area brings the libraries into the first screen. */
+    .detail-hero { height: 240px; }
+    .detail-cover { width: 120px; height: 167px; }
     .page-detail .app-main {
         padding-top: 0;
     }
