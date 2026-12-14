@@ -444,6 +444,8 @@ LIBRARIES = {
         "homepage_url": "https://ebook.gangnam.go.kr/",
         "platform": "Unknown",
         "service_type": "Owned",
+        # Title and author pages are fetched in parallel and often answer near 4.5s.
+        "live_timeout": 5.3,
     },
 
     # Custom scripts
