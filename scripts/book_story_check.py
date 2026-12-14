@@ -13,6 +13,7 @@ import seo_books  # noqa: E402
 STORY_DIR = ROOT_DIR / "content" / "books"
 MIN_CHARS, MAX_CHARS = 650, 1500
 BANNED = [
+    "셈이다",
     "에 따르면", "에 의하면", "라고 전했", "고 전했다", "라고 밝혔", "보도했",
     "Soulib", "소울립", "전자도서관", "빌려 보", "빌려 읽",
     "깊은 울림", "선사한다", "선사하는", "라고 할 수 있다", "다양한",
