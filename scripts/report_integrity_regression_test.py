@@ -333,6 +333,24 @@ class ReportIntegrityTests(unittest.TestCase):
         self.assertNotIn("private@example.com", str(payload))
         self.assertNotIn("## 연락처", payload["body"])
 
+    def test_browser_and_device_details_are_not_published(self):
+        browser = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1) PrivateDevice/1.0"
+        with patch.object(reports.requests, "post", return_value=Response(issue(43), 201)) as post:
+            response = self.client.post("/api/reports", json={
+                "message": "검증을 위한 충분한 신고 내용", "page_url": "https://example.com/search",
+            }, headers={"User-Agent": browser})
+            self.assertEqual(response.status_code, 201)
+            # The /reports form uses the same issue builder, which takes no browser value at all.
+            reports._create_github_issue({"category": "오류", "message": "검증을 위한 충분한 신고 내용",
+                                          "page_url": "https://example.com/search"})
+        self.assertEqual(post.call_count, 2)
+        for call in post.call_args_list:
+            body = call.kwargs["json"]["body"]
+            self.assertNotIn("User-Agent", body)
+            self.assertNotIn("PrivateDevice", body)
+            self.assertIn("## 신고 내용", body)
+            self.assertIn("## 처리 체크리스트", body)
+
     def test_prefilled_page_url_keeps_only_the_page_kind(self):
         cases = (
             ("https://www.soulib.kr/search?q=개인적인+검색어&field=title_author", "https://www.soulib.kr/search"),
