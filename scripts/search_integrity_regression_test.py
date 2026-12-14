@@ -601,6 +601,67 @@ class AuthorIdentityTests(unittest.TestCase):
                 self.assertEqual(merge_live_results(items)[0]["author"], author)
 
 
+class AuthorTailTests(unittest.TestCase):
+    """'외 1명', '등저' and 〈 〉 after the first author do not split one book into two cards."""
+
+    def test_trailing_co_author_marks_are_dropped(self):
+        for author, key in (("기시미 이치로외 1명", "기시미이치로"), ("최재천 외 6명", "최재천"),
+                            ("최인호 외", "최인호"), ("김영하외 2명", "김영하"),
+                            ("알랭 드 보통 등저", "알랭드보통"), ("후안 호세 미야스 외/남진희 역", "후안호세미야스"),
+                            ("KBS〈명견만리〉제작진", "kbs명견만리제작진")):
+            with self.subTest(author=author):
+                self.assertEqual(normalize_author(author), key)
+
+    def test_names_that_only_look_like_marks_stay_whole(self):
+        for author in ("이외수", "이등", "말콤 글래드웰", "저스틴 게이츠", "한강"):
+            with self.subTest(author=author):
+                self.assertEqual(normalize_author(author), author.replace(" ", ""))
+
+    def test_same_book_with_and_without_co_author_mark_is_one_card(self):
+        plain = LiveSearchResult(library_code="a", library_name="A", platform="Kyobo", title="미움받을 용기",
+                                 author="기시미 이치로", publisher="인플루엔셜")
+        marked = LiveSearchResult(library_code="b", library_name="B", platform="Kyobo", title="미움받을 용기",
+                                  author="기시미 이치로외 1명", publisher="인플루엔셜")
+        self.assertEqual(result_group_key(plain.as_dict()), result_group_key(marked.as_dict()))
+
+
+class SenTitleFallbackTests(unittest.TestCase):
+    """서울시교육청 matches titles only: after an empty answer, try once without the last word."""
+
+    def run_search(self, query, field="title_author", found=("채식주의자",), lib_code="sen"):
+        from live_search.connectors.public_api import SenConnector
+        connector = SenConnector()
+        calls = []
+
+        def fake(lib, config, words, limit, timeout):
+            calls.append(words)
+            if words in found:
+                return [LiveSearchResult(library_code=lib, library_name="서울시교육청", platform="SeoulEducation",
+                                         title=words, author="한강")]
+            return []
+        method = "_search_subs" if lib_code == "sen_subs" else "_search_owned"
+        with patch.object(SenConnector, method, side_effect=fake):
+            results = connector.search_library(lib_code, {}, query, field, 20, 5.0)
+        return calls, [r.title for r in results]
+
+    def test_title_and_author_phrase_retries_title_alone_after_zero(self):
+        for lib_code in ("sen", "sen_subs"):
+            with self.subTest(lib_code=lib_code):
+                self.assertEqual(self.run_search("채식주의자 한강", lib_code=lib_code),
+                                 (["채식주의자 한강", "채식주의자"], ["채식주의자"]))
+
+    def test_found_one_word_and_single_box_searches_send_one_request(self):
+        self.assertEqual(self.run_search("불편한 편의점", found=("불편한 편의점",)),
+                         (["불편한 편의점"], ["불편한 편의점"]))
+        self.assertEqual(self.run_search("없는책"), (["없는책"], []))
+        self.assertEqual(self.run_search("채식주의자 한강", field="title"), (["채식주의자 한강"], []))
+
+    def test_failed_retry_keeps_the_honest_zero(self):
+        from live_search.connectors.public_api import SenConnector
+        with patch.object(SenConnector, "_search_owned", side_effect=[[], requests.Timeout("slow")]):
+            self.assertEqual(SenConnector().search_library("sen", {}, "채식주의자 한강", "title_author", 20, 5.0), [])
+
+
 class VolumeTitleGroupingTests(unittest.TestCase):
     """1-5·1-6: '제목: ○○ 편' names a volume, not a subtitle to drop."""
 

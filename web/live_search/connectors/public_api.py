@@ -113,9 +113,22 @@ class SenConnector:
     platform = "SeoulEducation"
 
     def search_library(self, lib_code: str, config: dict, query: str, field: str, limit: int, timeout: float):
-        if lib_code == "sen_subs":
-            return self._search_subs(lib_code, config, query, limit, timeout)
-        return self._search_owned(lib_code, config, query, limit, timeout)
+        search = self._search_subs if lib_code == "sen_subs" else self._search_owned
+        started = time.monotonic()
+        results = search(lib_code, config, query, limit, timeout)
+        words = str(query or "").split()
+        if results or field != "title_author" or len(words) < 2:
+            return results
+        # This catalog matches titles only, so '채식주의자 한강' finds nothing.
+        # Only after an empty answer, try once more without the last word;
+        # the server's word filter still drops books by other authors.
+        remaining = timeout - (time.monotonic() - started)
+        if remaining <= 0.5:
+            return results
+        try:
+            return search(lib_code, config, " ".join(words[:-1]), limit, remaining)
+        except Exception:
+            return results
 
     def _search_owned(self, lib_code: str, config: dict, query: str, limit: int, timeout: float):
         search_query = re.sub(r"\s+", "", query or "")
