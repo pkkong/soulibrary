@@ -448,10 +448,20 @@ async function shareActiveList() {
     }
 }
 
+const SHELF_CREATE_FAILED = "서재를 저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.";
+
 shelfCreateForm.addEventListener("submit", event => {
     event.preventDefault();
-    const list = shelf.createList(shelfCreateName.value);
+    let list = null;
+    try {
+        list = shelf.createList(shelfCreateName.value);
+    } catch (err) {
+        // Keep the typed name and the open form so the reader can retry.
+        shelfBackupStatus.textContent = SHELF_CREATE_FAILED;
+        return;
+    }
     if (!list) return;
+    if (shelfBackupStatus.textContent === SHELF_CREATE_FAILED) shelfBackupStatus.textContent = "";
     shelfCreateName.value = "";
     setCreateFormOpen(false);
     setActiveList(list.id);
