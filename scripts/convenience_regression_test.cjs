@@ -309,6 +309,47 @@ async function main() {
     noHelper.shelf.add({title: '새 책', author: '저자', publisher: '출판'}, noHelper.shelf.listAll()[0].id);
     assert.equal(JSON.parse(noHelper.values.get(STORAGE_KEY)).books[firstKey].libraries.length, 40);
     console.log('shelf library identifiers: ok');
+
+    // 3-1: a failed save in the shelf picker never stays checked and says so.
+    const pickerEnv = environment();
+    const pickerEls = new Map();
+    const pickerGet = id => { if (!pickerEls.has(id)) pickerEls.set(id, Object.assign(fakeElement(), {contains: () => false})); return pickerEls.get(id); };
+    let sheetBuilt = false;
+    pickerEnv.context.document = {getElementById: id => (id === 'shelf-picker-sheet' && !sheetBuilt ? null : pickerGet(id)),
+        querySelector: () => pickerGet('close'), activeElement: null,
+        body: {insertAdjacentHTML() { sheetBuilt = true; }, classList: {add() {}, remove() {}}}};
+    vm.runInContext(source('static/js/shelf_picker.js'), pickerEnv.context);
+    const picker = pickerEnv.window.SoulibShelfPicker;
+    const pickBook = {title: '저장 시험 책', author: '저자', publisher: '출판'};
+    const firstList = pickerEnv.shelf.listAll()[0].id;
+    const toggle = checked => pickerGet('shelf-picker-lists').listeners.change({target: {closest: () => ({value: firstList, checked})}});
+    picker.open(pickBook);
+    const status = pickerGet('shelf-picker-status');
+    assert.equal(status.hidden, true, 'no message when the sheet opens');
+    pickerEnv.io.quota = true;
+    toggle(true);
+    assert.equal(pickerEnv.shelf.has(pickerEnv.shelf.keyFor(pickBook)), false);
+    assert.doesNotMatch(pickerGet('shelf-picker-lists').innerHTML, /checked/, 'failed save is shown unchecked');
+    assert.equal(status.hidden, false);
+    assert.equal(status.textContent, '저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.');
+    const nameInput = pickerGet('shelf-picker-new-name'); nameInput.value = '새 서재';
+    pickerGet('shelf-picker-form').listeners.submit({preventDefault() {}});
+    assert.equal(nameInput.value, '새 서재', 'typed name stays after a failed create');
+    assert.equal(pickerEnv.shelf.listAll().length, 1);
+    assert.equal(status.hidden, false);
+    pickerEnv.io.quota = false;
+    toggle(true);
+    assert.equal(pickerEnv.shelf.has(pickerEnv.shelf.keyFor(pickBook), firstList), true);
+    assert.match(pickerGet('shelf-picker-lists').innerHTML, /checked/);
+    assert.equal(status.hidden, true, 'success clears the message');
+    pickerEnv.io.blocked = true;
+    toggle(false);
+    pickerEnv.io.blocked = false;
+    assert.equal(pickerEnv.shelf.has(pickerEnv.shelf.keyFor(pickBook), firstList), true, 'failed removal keeps the book');
+    assert.equal(status.hidden, false);
+    picker.open(pickBook);
+    assert.equal(status.hidden, true, 'reopening clears an old message');
+    console.log('shelf picker save failure: ok');
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; });
