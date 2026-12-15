@@ -777,11 +777,16 @@ function askPassedMyAvailability() {
 
 function observeMyAvailability(scope) {
     if (!myAvailabilityRunning || !myAvailabilityObserver || !scope) return;
+    let added = false;
     scope.querySelectorAll(".js-book-card[data-group-key]").forEach(card => {
         if (card.dataset.myAvailAsked || !card.querySelector("[data-my-avail]")) return;
         card.dataset.myAvailAsked = "1";
         myAvailabilityObserver.observe(card);
+        added = true;
     });
+    // The reader may already be past these cards (scrolled down before the
+    // search finished, or a filter redrew the list under them): sweep once.
+    if (added) onMyAvailabilityScroll();
 }
 
 function askMyAvailability(card) {

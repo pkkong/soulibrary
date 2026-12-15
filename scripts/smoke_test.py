@@ -1071,7 +1071,7 @@ def main():
         raise AssertionError("search page title should keep the service name")
     if "책 제목이나 저자를 검색하세요." not in search_body:
         raise AssertionError("search page should keep the concise empty state")
-    if "search.js?v=live20261215e" not in search_body:
+    if "search.js?v=live20261215f" not in search_body:
         raise AssertionError("search page should use the current search asset")
     if search_body.find("my_availability.js?v=20261215c") < 0 or search_body.find("my_availability.js") > search_body.find("search.js?v="):
         raise AssertionError("search page should load the saved-library availability line before search.js")

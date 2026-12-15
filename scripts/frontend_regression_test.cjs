@@ -678,6 +678,23 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     assert.deepEqual(scrolled.checked, ['on-screen', 'passed-near', 'passed-far'], 'on-screen first, then passed cards; below the screen and hidden cards wait');
     assert.deepEqual(scrolled.unobserved, ['on-screen', 'passed-near', 'passed-far']);
     assert.match(copyFunction(searchSrc, 'startMyAvailability'), /addEventListener\("scroll", onMyAvailabilityScroll, \{passive: true\}\)/);
+    // Checking starts (or a filter's new search starts, or 더 보기 adds cards) with the reader
+    // already scrolled down: one sweep without waiting for another scroll.
+    const lineCard = () => ({dataset: {}, querySelector: () => ({})});
+    const startCards = [lineCard(), lineCard()];
+    const started = vm.createContext({myAvailabilityRunning: true, sweeps: 0, observedCards: []});
+    vm.runInContext(`const myAvailabilityObserver = {observe: card => observedCards.push(card)};
+        function onMyAvailabilityScroll() { sweeps += 1; }
+        ${copyFunction(searchSrc, 'observeMyAvailability')}`, started);
+    started.scope = {querySelectorAll: () => startCards};
+    vm.runInContext('observeMyAvailability(scope)', started);
+    assert.equal(started.sweeps, 1, 'new cards on the page are swept once');
+    assert.equal(started.observedCards.length, 2);
+    vm.runInContext('observeMyAvailability(scope)', started);
+    assert.equal(started.sweeps, 1, 'no sweep when nothing new was added');
+    const startSrc = copyFunction(searchSrc, 'startMyAvailability');
+    assert.ok(startSrc.indexOf('myAvailabilityRunning = true') < startSrc.indexOf('observeMyAvailability('), 'the start sweep runs with checking on');
+    assert.match(copyFunction(searchSrc, 'resetFilters'), /fetchSearch\(/, 'a filter change is a new search, so it starts (and sweeps) again');
     assert.match(copyFunction(searchSrc, 'stopMyAvailability'), /removeEventListener\("scroll", onMyAvailabilityScroll\)/);
 
     // 종로's status check is fixed, so search cards ask it again.
