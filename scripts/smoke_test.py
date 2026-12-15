@@ -1015,6 +1015,116 @@ def assert_partial_provenance_contract():
     assert live_search_routes._status_kind(legacy) == "dobong" and live_search_routes._status_supported(legacy)
 
 
+def assert_book_holdings_contract(client):
+    """Growth test candidate 1: recorded holdings on the first screen of half the book pages."""
+    from datetime import date, timedelta
+
+    # The weekly catalog job keeps holdings fresh; a stalled job shows up here.
+    catalog_books = seo_books._load_catalog()[0]
+    today = app_search._holdings_today()
+    stale = 0
+    for entry in catalog_books:
+        try:
+            checked = date.fromisoformat(str(entry.get("checked_at") or "")[:10])
+        except ValueError:
+            stale += 1
+            continue
+        if (today - checked).days > app_search.HOLDINGS_MAX_AGE_DAYS:
+            stale += 1
+    if catalog_books and stale > len(catalog_books) * 0.10:
+        raise AssertionError(f"{stale}/{len(catalog_books)} catalog books were checked over 45 days ago; is seo-book-catalog.yml running?")
+
+    groups = {app_search.book_holdings_group(slug) for slug in ("a", "b", "c", "d", "e", "f", "g", "h")}
+    if groups != {"A", "B"} or app_search.book_holdings_group("x") != app_search.book_holdings_group("x"):
+        raise AssertionError("holdings test groups must split pages and stay fixed per address")
+
+    libraries = [
+        {"code": "gangnam", "short": "강남", "service_type": "Owned", "provider": "교보전자책"},
+        {"code": "gangnam", "short": "강남", "service_type": "Owned", "provider": "웅진북센"},
+        {"code": "gangnam", "short": "강남", "service_type": "Owned", "provider": "인터파크"},
+        {"code": "gangdong_owned", "short": "강동", "service_type": "Owned", "provider": "YES24"},
+        {"code": "seodaemun_owned", "short": "서대문", "service_type": "Owned", "provider": "교보문고"},
+        {"code": "seodaemun_subs", "short": "서대문", "service_type": "Subscription", "provider": "교보문고"},
+        {"code": "jongno", "short": "종로", "service_type": "Owned", "provider": "YES24"},
+        {"code": "junggu", "short": "중구", "service_type": "Owned", "provider": "교보문고"},
+        {"code": "mapo", "short": "마포", "service_type": "Owned", "provider": "교보문고"},
+        {"code": "seoul", "short": "서울도서관", "service_type": "Subscription", "provider": "교보문고"},
+        {"code": "sen_subs", "short": "교육청", "service_type": "Subscription", "provider": "서울시교육청"},
+    ]
+    titles = [f"스모크 소장 블록 {n}" for n in range(1, 9)]
+    catalog_tmp = ROOT_DIR / "web" / "data" / "_tmp_smoke_holdings_catalog.json"
+    catalog_tmp.write_text(json.dumps({
+        "version": 1, "generated_at": "2026-12-03",
+        "books": [{"title": title, "author": "테스터", "publisher": "테스트", "image_url": "", "library_count": 7,
+                   "libraries": libraries, "checked_at": "2026-12-03"} for title in titles],
+    }, ensure_ascii=False), encoding="utf-8")
+    previous_catalog = os.environ.get("SEO_BOOKS_CATALOG_PATH")
+    os.environ["SEO_BOOKS_CATALOG_PATH"] = str(catalog_tmp)
+    try:
+        books = {book["title"]: book for book in seo_books.get_seo_books() if book["title"] in titles}
+        by_group = {}
+        for title in titles:
+            by_group.setdefault(app_search.book_holdings_group(books[title]["slug"]), books[title])
+        if set(by_group) != {"A", "B"}:
+            raise AssertionError("holdings smoke catalog needs one book in each group")
+        a_path = "/books/" + quote(by_group["A"]["slug"])
+        b_path = "/books/" + quote(by_group["B"]["slug"])
+        with patch.object(app_search, "_holdings_today", return_value=date(2026, 12, 15)):
+            a_page = assert_response(client, a_path).get_data(as_text=True)
+            b_page = assert_response(client, b_path).get_data(as_text=True)
+        holdings_block = a_page.split("data-book-holdings", 1)[-1].split("</div>", 1)[0]
+        count = app_search._snapshot_view(by_group["A"])["count"]
+        expected = [
+            f"서울 전자도서관 {count}곳 소장 · 12월 3일 확인",
+            "종로 YES24", "중구 교보문고", "서대문 교보문고·구독형", "마포 교보문고",
+            "강남 교보문고·웅진북센", "강동 YES24", "서울도서관 구독형", "서울시교육청 구독형",
+        ]
+        for marker in expected:
+            if marker not in holdings_block:
+                raise AssertionError(f"A-group book page first screen is missing {marker!r}")
+        if "인터파크" in holdings_block or 'href=' in holdings_block:
+            raise AssertionError("holdings names are plain text with at most two apps per place")
+        if holdings_block.index("종로") > holdings_block.index("강남"):
+            raise AssertionError("holdings follow the library guide order")
+        if a_page.index("data-book-holdings") > a_page.index("도서관 찾는 중"):
+            raise AssertionError("holdings block must sit above the loading line")
+        title_a = by_group["A"]["title"]
+        new_description = (f'<meta name="description" content="{title_a} 전자책은 서울 전자도서관 {count}곳에 있습니다. '
+                           f"종로, 중구, 서대문, 마포, 강남 외 3곳(12월 3일 확인). 곳마다 지금 대출 가능한지 볼 수 있습니다.")
+        if new_description not in a_page:
+            raise AssertionError("A-group book page without a story should use the holdings description")
+        if "book-holdings-head" in b_page or "lib-placeholder-card" not in b_page:
+            raise AssertionError("B-group book page must stay as it was")
+        if f'content="{by_group["B"]["summary"]}"' not in b_page:
+            raise AssertionError("B-group book page keeps the old description")
+        with patch.object(app_search, "_holdings_today", return_value=date(2026, 12, 3) + timedelta(days=46)):
+            stale_page = assert_response(client, a_path).get_data(as_text=True)
+        if "book-holdings-head" in stale_page or f'content="{by_group["A"]["summary"]}"' not in stale_page:
+            raise AssertionError("holdings older than 45 days must hide the block and restore the old description")
+        with patch.object(app_search, "_holdings_today", return_value=date(2026, 12, 3) + timedelta(days=45)):
+            edge_page = assert_response(client, a_path).get_data(as_text=True)
+        if "book-holdings-head" not in edge_page:
+            raise AssertionError("holdings checked exactly 45 days ago still show")
+        story_path = ROOT_DIR / "content" / "books" / f"{by_group['A']['slug']}.md"
+        story_path.write_text("---\ntitle: 소장 블록 소개\nupdated: 2026-12-03\n---\n\n소개 글 첫 문장이다.\n", encoding="utf-8")
+        try:
+            with patch.object(app_search, "_holdings_today", return_value=date(2026, 12, 15)):
+                story_page = assert_response(client, a_path).get_data(as_text=True)
+        finally:
+            story_path.unlink(missing_ok=True)
+        if "book-holdings-head" not in story_page or '<meta name="description" content="소개 글 첫 문장이다.' not in story_page:
+            raise AssertionError("A-group page with a story shows the block and keeps the story description")
+        detail = assert_response(client, "/live_book?title=" + quote(title_a) + "&author=" + quote("테스터")).get_data(as_text=True)
+        if "book-holdings-head" in detail:
+            raise AssertionError("search detail page must not show the holdings block")
+    finally:
+        catalog_tmp.unlink(missing_ok=True)
+        if previous_catalog is None:
+            os.environ.pop("SEO_BOOKS_CATALOG_PATH", None)
+        else:
+            os.environ["SEO_BOOKS_CATALOG_PATH"] = previous_catalog
+
+
 def main():
     shared_shelves_tmp = Path(os.environ["SHARED_SHELVES_FILE"])
     shared_shelves_tmp.unlink(missing_ok=True)
@@ -1025,6 +1135,7 @@ def main():
     assert_status_budget_cache_contract()
     assert_seo_public_projection_contract()
     assert_partial_provenance_contract()
+    assert_book_holdings_contract(client)
 
     cover_choice = merge_live_results(
         [

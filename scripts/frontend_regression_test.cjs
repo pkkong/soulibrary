@@ -807,3 +807,41 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     assert.deepEqual(sortRow([tile('서대문', 0), tile('강남', 1), tile('서대문', 2)], false), ['서대문', '강남', '서대문'], 'other groups keep status order');
     console.log('my library availability line: ok');
 })().catch(error => { console.error(error); process.exitCode = 1; });
+
+// 2026-12-15: book page holdings block folds past three lines into "외 N곳", names stay in the page.
+{
+    const holdingsSrc = fs.readFileSync(path.join(__dirname, '../web/templates/live_book.html'), 'utf8');
+    function fold(itemCount, perLine) {
+        const items = Array.from({length: itemCount}, () => {
+            const classes = new Set();
+            return {classList: {add: c => classes.add(c), remove: c => classes.delete(c)}, classes};
+        });
+        const more = {hidden: true, textContent: ''};
+        const names = {
+            querySelectorAll: () => items,
+            querySelector: () => more,
+            get scrollHeight() {
+                const shown = items.filter(item => !item.classes.has('is-folded')).length + (more.hidden ? 0 : 1);
+                return Math.ceil(shown / perLine) * 20;
+            },
+        };
+        const ctx = vm.createContext({
+            document: {querySelector: () => names},
+            getComputedStyle: () => ({lineHeight: '20px'}),
+            Array, parseFloat,
+        });
+        vm.runInContext(copyFunction(holdingsSrc, 'foldHoldings') + '\nfoldHoldings();', ctx);
+        return {folded: items.filter(item => item.classes.has('is-folded')).length, more};
+    }
+    let result = fold(9, 4);
+    assert.equal(result.folded, 0, 'three lines or fewer stay open');
+    assert.equal(result.more.hidden, true);
+    result = fold(16, 4);
+    assert.equal(result.folded, 5, 'room is kept for the "외 N곳" label');
+    assert.equal(result.more.textContent, ' 외 5곳');
+    assert.equal(result.more.hidden, false);
+    // Failure keeps the recorded holdings and puts the note under them.
+    assert.match(holdingsSrc, /const holdingsBlock = placeholder && placeholder\.querySelector\("\[data-book-holdings\]"\)/);
+    assert.match(holdingsSrc, /실시간 소장 정보를 불러오지 못했습니다\./);
+    console.log('book holdings block: ok');
+}

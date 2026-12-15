@@ -467,7 +467,18 @@
             } catch (err) {
                 const placeholder = document.querySelector("[data-library-placeholder]");
                 const hasExistingGroups = !!document.querySelector("[data-live-library-groups] .lib-group-row");
-                if (hasExistingGroups || !placeholder) {
+                const holdingsBlock = placeholder && placeholder.querySelector("[data-book-holdings]");
+                if (holdingsBlock) {
+                    // Keep the recorded holdings and put the failure note under them.
+                    const loading = placeholder.querySelector("[data-library-placeholder-loading]");
+                    if (loading) loading.remove();
+                    placeholder.classList.remove("is-loading");
+                    placeholder.classList.add("is-error");
+                    if (note) {
+                        note.hidden = false;
+                        note.textContent = "실시간 소장 정보를 불러오지 못했습니다.";
+                    }
+                } else if (hasExistingGroups || !placeholder) {
                     if (note) {
                         note.hidden = false;
                         note.textContent = hasExistingGroups ? "일부 도서관의 소장 정보를 불러오지 못했습니다." : "소장 정보를 불러오지 못했습니다.";
@@ -483,6 +494,35 @@
                 return false;
             }
         }
+
+        // Recorded holdings show at most three lines; the rest fold into "외 N곳"
+        // on screen but stay in the page text.
+        function foldHoldings() {
+            const names = document.querySelector("[data-holdings-names]");
+            if (!names) return;
+            const items = Array.from(names.querySelectorAll("[data-holdings-item]"));
+            const more = names.querySelector("[data-holdings-more]");
+            items.forEach(item => item.classList.remove("is-folded"));
+            if (more) { more.hidden = true; more.textContent = ""; }
+            const lineHeight = parseFloat(getComputedStyle(names).lineHeight) || 20;
+            const limit = lineHeight * 3 + 2;
+            if (names.scrollHeight <= limit || !more) return;
+            let folded = 0;
+            more.hidden = false;
+            for (let i = items.length - 1; i > 0; i -= 1) {
+                items[i].classList.add("is-folded");
+                folded += 1;
+                more.textContent = ` 외 ${folded}곳`;
+                if (names.scrollHeight <= limit) break;
+            }
+        }
+
+        foldHoldings();
+        let foldTimer = 0;
+        window.addEventListener("resize", () => {
+            window.clearTimeout(foldTimer);
+            foldTimer = window.setTimeout(foldHoldings, 120);
+        });
 
         if (DETAIL_HYDRATE_URL) {
             initStatuses(document);

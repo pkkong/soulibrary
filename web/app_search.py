@@ -4,6 +4,8 @@ import re
 import json
 import secrets
 import traceback
+import hashlib
+from datetime import date, datetime, timedelta, timezone
 from urllib.parse import quote, unquote_to_bytes, urlencode
 
 from db import get_db, using_postgres
@@ -1310,6 +1312,110 @@ def _snapshot_view(seo_book):
     }
 
 
+# Book page holdings block (growth test, candidate 1). Half of the book pages,
+# picked by a hash of the address, show the recorded holdings as text on the
+# first screen; the other half stay as they were so the effect can be measured.
+HOLDINGS_MAX_AGE_DAYS = 45
+HOLDINGS_SUMMARY_NAMES = 5
+HOLDINGS_APPS_PER_PLACE = 2
+_KST = timezone(timedelta(hours=9))
+_HOLDINGS_APP_NAMES = (
+    ("교보", "교보문고"),
+    ("YES24", "YES24"),
+    ("예스24", "YES24"),
+    ("알라딘", "알라딘"),
+    ("북큐브", "북큐브"),
+    ("OPMS", "웅진OPMS"),
+    ("웅진북센", "웅진북센"),
+    ("인터파크", "인터파크"),
+    ("우리전자책", "우리전자책"),
+    ("북레일", "북레일"),
+)
+
+
+def _holdings_today():
+    return datetime.now(_KST).date()
+
+
+def book_holdings_group(slug):
+    """'A' or 'B', fixed per book address."""
+    return "A" if hashlib.sha256(str(slug).encode("utf-8")).digest()[0] % 2 == 0 else "B"
+
+
+def _holdings_app_name(provider):
+    raw = str(provider or "").strip()
+    for needle, name in _HOLDINGS_APP_NAMES:
+        if needle.lower() in raw.lower():
+            return name
+    return ""
+
+
+def _holdings_place_name(area):
+    area = str(area or "")
+    return area[:-1] if area.endswith("구") and len(area) > 2 else area
+
+
+def _holdings_checked_date(checked_at, today=None):
+    """The record date, or None when missing or older than HOLDINGS_MAX_AGE_DAYS."""
+    try:
+        checked = date.fromisoformat(str(checked_at or "")[:10])
+    except ValueError:
+        return None
+    today = today or _holdings_today()
+    if (today - checked).days > HOLDINGS_MAX_AGE_DAYS:
+        return None
+    return checked
+
+
+def _holdings_view(seo_book, count, today=None):
+    """Places in guide order with their app names, for the first-screen block."""
+    snapshot = seo_book.get("snapshot") or {}
+    checked = _holdings_checked_date(snapshot.get("checked_at"), today)
+    if not count or checked is None:
+        return None
+    guides = {guide["key"]: guide for guide in get_library_guides()}
+    places = {}
+    for lib in snapshot.get("libraries") or []:
+        key = library_guide_key(lib.get("code"))
+        if key not in guides:
+            continue
+        place = places.setdefault(key, {"apps": [], "subscription": False})
+        if lib.get("service_type") == "Subscription":
+            place["subscription"] = True
+            continue
+        app_name = _holdings_app_name(lib.get("provider"))
+        if app_name and app_name not in place["apps"]:
+            place["apps"].append(app_name)
+    rows = []
+    for key in guides:
+        if key not in places:
+            continue
+        place = places[key]
+        apps = sorted(place["apps"], key=lambda name: (name != "교보문고", name != "YES24"))[:HOLDINGS_APPS_PER_PLACE]
+        if place["subscription"]:
+            apps.append("구독형")
+        name = _holdings_place_name(guides[key]["area"])
+        rows.append({"name": name, "label": " ".join([name, "·".join(apps)]) if apps else name})
+    if not rows:
+        return None
+    return {
+        "count": count,
+        "date_label": f"{checked.month}월 {checked.day}일",
+        "places": rows,
+    }
+
+
+def _holdings_summary(title, holdings):
+    names = [place["name"] for place in holdings["places"]]
+    shown = ", ".join(names[:HOLDINGS_SUMMARY_NAMES])
+    rest = len(names) - HOLDINGS_SUMMARY_NAMES
+    listed = f"{shown} 외 {rest}곳" if rest > 0 else shown
+    return (
+        f"{title} 전자책은 서울 전자도서관 {holdings['count']}곳에 있습니다. "
+        f"{listed}({holdings['date_label']} 확인). 곳마다 지금 대출 가능한지 볼 수 있습니다."
+    )
+
+
 @app.route("/books")
 def seo_books_index():
     books = [book for book in get_seo_books() if book.get("snapshot")]
@@ -1376,7 +1482,12 @@ def seo_book_page(slug):
     except Exception as exc:  # extras only; the page and live library list must still render
         print(f"[seo book extras skipped] {exc}")
         book_posts, blog_related, related_books = [], [], []
+    holdings = None
+    if book_holdings_group(slug) == "A":
+        holdings = _holdings_view(seo_book, snapshot_view["count"])
     meta_description = seo_book["summary"]
+    if holdings:
+        meta_description = _holdings_summary(seo_book["title"], holdings)
     if book_story:
         first = re.sub(r"\s+", " ", book_story["text"]).strip()
         meta_description = (first[:150].rsplit(" ", 1)[0] + "…") if len(first) > 150 else first
@@ -1389,6 +1500,7 @@ def seo_book_page(slug):
         book=book,
         seo_book=seo_book,
         snapshot_view=snapshot_view,
+        holdings=holdings,
         related_books=related_books,
         related_from_posts=bool(blog_related),
         book_story=book_story,

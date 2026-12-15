@@ -1,16 +1,29 @@
 <div class="lib-groups" data-live-library-groups>
     {% if not book.library_groups %}
-    <div class="lib-groups-placeholder{% if detail_hydrate_url %} is-loading{% endif %}" data-library-placeholder{% if not detail_hydrate_url %} aria-hidden="true"{% endif %}>
+    <div class="lib-groups-placeholder{% if detail_hydrate_url %} is-loading{% endif %}{% if holdings %} has-holdings{% endif %}" data-library-placeholder{% if not detail_hydrate_url and not holdings %} aria-hidden="true"{% endif %}>
+        {% if holdings %}
+        <div class="book-holdings" data-book-holdings>
+            <p class="book-holdings-head">서울 전자도서관 {{ holdings.count }}곳 소장 · {{ holdings.date_label }} 확인</p>
+            <p class="book-holdings-names" data-holdings-names>
+                {%- for place in holdings.places -%}
+                <span class="book-holdings-item" data-holdings-item>{% if not loop.first %}<span class="book-holdings-sep"> · </span>{% endif %}<span class="book-holdings-label">{{ place.label }}</span></span>
+                {%- endfor -%}
+                <span class="book-holdings-more" data-holdings-more hidden></span>
+            </p>
+        </div>
+        {% endif %}
         {% if detail_hydrate_url %}
-        <div class="lib-placeholder-head">
+        <div class="lib-placeholder-head" data-library-placeholder-loading>
             <span class="detail-inline-spinner" aria-hidden="true"></span>
             <span>도서관 찾는 중…</span>
         </div>
+        {% if not holdings %}
         <div class="lib-placeholder-grid" aria-hidden="true">
             {% for _ in range(8) %}
             <span class="lib-placeholder-card"></span>
             {% endfor %}
         </div>
+        {% endif %}
         {% endif %}
     </div>
     {% endif %}

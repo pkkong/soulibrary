@@ -2315,6 +2315,30 @@ body.has-topbar .search-top {
     min-height: auto;
     padding: 10px 0;
 }
+/* Same height as the eight-card skeleton it replaces, so the live list moves
+   the page no more than before. */
+.lib-groups-placeholder.has-holdings { min-height: 148px; }
+.lib-groups-placeholder.has-holdings.is-error { min-height: auto; padding: 4px 0 2px; }
+.lib-groups-placeholder.has-holdings.is-error .book-holdings { margin-bottom: 0; }
+.book-holdings { margin: 2px 0 10px; }
+.book-holdings-head {
+    margin: 0 0 4px;
+    color: #111827;
+    font-size: 14px;
+    font-weight: var(--fw-ui);
+    line-height: 1.45;
+}
+.book-holdings-names {
+    margin: 0;
+    color: #4b5563;
+    font-size: 13px;
+    line-height: 1.6;
+    word-break: keep-all;
+}
+.book-holdings-label { white-space: nowrap; }
+.book-holdings-item.is-folded { display: none; }
+.book-holdings-sep { color: #c7c7cc; }
+.book-holdings-more { color: #8e8e93; white-space: nowrap; }
 .lib-group-row { display:flex; flex-direction:column; gap:6px; align-items:stretch; padding: 12px 0; border-top: 1px solid #f1f5f9; }
 .lib-group-row:first-child { border-top: none; }
 .lib-provider { flex: 0 0 auto; padding-top: 2px; margin-right: 18px; }
