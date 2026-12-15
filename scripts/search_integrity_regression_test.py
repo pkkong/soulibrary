@@ -1331,11 +1331,12 @@ class SearchSpeedTests(unittest.TestCase):
         codes = ["gangnam", "mapo", "seocho", "songpa_owned"]
         with patch.object(service, "_connector_for_library", return_value=Fake()):
             service._search_libraries("검증", "title_author", codes, [])
-        self.assertEqual(seen["gangnam"], 5.3)
+        self.assertEqual(seen["gangnam"], 6.5)
         for code in codes[1:]:
             self.assertEqual(seen[code], service.LIVE_SEARCH_LIBRARY_TIMEOUT, code)
         self.assertEqual(service.LIVE_SEARCH_LIBRARY_TIMEOUT, 4.5)
-        self.assertEqual(service.LIVE_SEARCH_TOTAL_TIMEOUT, 5.8)
+        self.assertEqual(service.LIVE_SEARCH_TOTAL_TIMEOUT, 7.0)
+        self.assertLess(seen["gangnam"], service.LIVE_SEARCH_TOTAL_TIMEOUT, "Gangnam must answer inside the total budget")
         self.assertEqual([code for code, cfg in service.LIBRARIES.items() if cfg.get("live_timeout")], ["gangnam"])
 
         seen.clear()

@@ -446,8 +446,9 @@ LIBRARIES = {
         "homepage_url": "https://ebook.gangnam.go.kr/",
         "platform": "Unknown",
         "service_type": "Owned",
-        # Title and author pages are fetched in parallel and often answer near 4.5s.
-        "live_timeout": 5.3,
+        # Usually ~3s, but about one search in ten answers in 5-5.6s
+        # (artifacts 2026-12-16 gangnam-timeout); the total search budget is 7.0s.
+        "live_timeout": 6.5,
     },
 
     # Custom scripts
