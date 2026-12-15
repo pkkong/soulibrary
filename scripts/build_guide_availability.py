@@ -14,7 +14,8 @@ Loan status goes through the same status routes the site uses
 One request at a time per library with at least --delay seconds between them;
 after a failure the next request to that library waits 30, then 60, then 120
 seconds, and a success brings it back to --delay. A library that fails 5 times
-in a row is stopped, then asked once more after every other library is done;
+in a row is stopped, then asked once more after every other library is done
+and at least 5 minutes after it stopped (skipped when under 3 minutes would be left);
 if it still fails it, like a library whose checks mostly fail, keeps its
 previous record and gets no new one. Every failure is logged with its time,
 step (search or status) and where the connection broke.
@@ -72,6 +73,8 @@ MISSING_RETRY_DAYS = 7
 STALE_REWRITE_HOURS = 20
 GIVE_UP_AFTER = 5  # this many failures in a row: stop asking this library (one retry at the end)
 BACKOFF_SEC = (30, 60, 120)  # wait before the next request after 1, 2, 3+ failures in a row
+RETRY_AFTER_SEC = 300  # a stopped library is retried no sooner than this after it stopped
+RETRY_MIN_LEFT_SEC = 180  # and only if at least this much of the time budget is left then
 
 _status_app = Flask(__name__)
 _status_app.register_blueprint(status_api_bp)
@@ -336,6 +339,7 @@ def check_library(code, books, ids, delay, deadline):
             if give_up:
                 # The site looks down: ask it nothing more for now, statuses included.
                 stats["gave_up"] = True
+                stats["stopped_at"] = time.monotonic()
                 return [], 0, stats
             continue
         in_a_row = 0
@@ -365,6 +369,7 @@ def check_library(code, books, ids, delay, deadline):
             log_failure(code, "status", _take_failure(), in_a_row, None if give_up else pacer.failed(in_a_row))
             if give_up:
                 stats["gave_up"] = True
+                stats["stopped_at"] = time.monotonic()
                 break
         else:
             in_a_row = 0
@@ -432,16 +437,30 @@ def run(args):
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
         for result in pool.map(one, targets):
             if record(*result):
-                stopped.append(result[:2])
+                stopped.append((*result[:2], result[-1].get("stopped_at") or time.monotonic()))
 
-    # Stopped libraries get one more try once every other library is done.
-    if stopped and time.monotonic() < deadline:
-        print(f"Retrying once: {', '.join(code for _key, code in stopped)}", flush=True)
+    # Stopped libraries get one more try once every other library is done, at
+    # least RETRY_AFTER_SEC after they stopped, if enough time is left by then.
+    retry = []
+    for key, code, stopped_at in stopped:
+        start = stopped_at + RETRY_AFTER_SEC
+        if deadline - start < RETRY_MIN_LEFT_SEC:
+            print(f"No time left to retry {code}: {max(0, deadline - start):.0f}s would remain", flush=True)
+        else:
+            retry.append((key, code, start))
+
+    def again(item):
+        key, code, start = item
+        wait = start - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        return one((key, code))
+
+    if retry:
+        print(f"Retrying once: {', '.join(code for _key, code, _start in retry)}", flush=True)
         with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-            for result in pool.map(one, stopped):
+            for result in pool.map(again, retry):
                 record(*result, label="retry ")
-    elif stopped:
-        print(f"No time left to retry: {', '.join(code for _key, code in stopped)}", flush=True)
 
     changed = _comparable(data) != _comparable(old)
     newest_old = max((entry.get("checked_at") or "" for entry in old["libraries"].values()), default="")

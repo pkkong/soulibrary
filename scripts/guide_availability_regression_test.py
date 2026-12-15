@@ -195,7 +195,7 @@ class RecordFileTests(unittest.TestCase):
     def tearDown(self):
         self.dir.cleanup()
 
-    def run_job(self, results):
+    def run_job(self, results, time_budget=1500):
         """results: code -> (rows, failures[, gave_up]) or a list of those, one per try."""
         self.calls = []
 
@@ -206,13 +206,21 @@ class RecordFileTests(unittest.TestCase):
             if isinstance(answer, list):
                 answer = answer[min(self.calls.count(code), len(answer)) - 1]
             rows, failures, *gave_up = answer
-            return rows, failures, {"searches": 0, "search_failures": 0, "status_requests": len(rows), "gave_up": bool(gave_up and gave_up[0])}
+            self.clock.now += 10  # each library takes a little while
+            stats = {"searches": 0, "search_failures": 0, "status_requests": len(rows), "gave_up": bool(gave_up and gave_up[0])}
+            if stats["gave_up"]:
+                stats["stopped_at"] = self.clock.now
+            return rows, failures, stats
 
-        args = argparse.Namespace(out=str(self.path), per_library=40, delay=0, workers=2, time_budget=60, only="")
+        args = argparse.Namespace(out=str(self.path), per_library=40, delay=0, workers=2, time_budget=time_budget, only="")
+        self.clock = FakeClock()
+        self.printed = []
         with mock.patch.object(ga, "guide_libraries", return_value=[("mapo", "mapo"), ("jongno", "jongno")]), \
+                mock.patch.object(ga.time, "monotonic", self.clock.monotonic), \
+                mock.patch.object(ga.time, "sleep", self.clock.sleep), \
                 mock.patch.object(ga, "candidates", return_value=[book("a")]), \
                 mock.patch.object(ga, "check_library", side_effect=check), \
-                mock.patch("builtins.print"):
+                mock.patch("builtins.print", side_effect=lambda *a, **k: self.printed.append(" ".join(map(str, a)))):
             ga.run(args)
         return json.loads(self.path.read_text(encoding="utf-8")) if self.path.exists() else None
 
@@ -243,6 +251,22 @@ class RecordFileTests(unittest.TestCase):
         self.assertEqual(data["libraries"]["jongno"]["books"], ok, "recorded when the retry works")
         self.run_job({"mapo": (ok, 0), "jongno": [stopped, stopped, (ok, 0)]})
         self.assertEqual(self.calls.count("jongno"), 2, "only one retry")
+
+    def test_the_retry_waits_five_minutes_after_the_stop(self):
+        ok = [{"slug": "a", "status": "available"}]
+        stopped = ([{"slug": "x", "status": "failed"}] * 5, 5, True)
+        self.run_job({"mapo": (ok, 0), "jongno": [stopped, (ok, 0)]})
+        self.assertGreaterEqual(sum(self.clock.sleeps), ga.RETRY_AFTER_SEC - 20, "waited out the rest of 5 minutes")
+        self.assertLessEqual(sum(self.clock.sleeps), ga.RETRY_AFTER_SEC)
+
+    def test_no_retry_when_too_little_time_would_be_left(self):
+        ok = [{"slug": "a", "status": "available"}]
+        stopped = ([{"slug": "x", "status": "failed"}] * 5, 5, True)
+        # Stops at ~20s; retry could start at ~320s; a 450s budget leaves ~130s < 180s.
+        self.run_job({"mapo": (ok, 0), "jongno": [stopped, (ok, 0)]}, time_budget=450)
+        self.assertEqual(self.calls.count("jongno"), 1)
+        self.assertEqual(self.clock.sleeps, [])
+        self.assertTrue(any(line.startswith("No time left to retry jongno") for line in self.printed))
 
     def test_unchanged_results_are_not_rewritten_within_a_day(self):
         ok = [{"slug": "a", "status": "available"}]
