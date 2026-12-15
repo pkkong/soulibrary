@@ -1799,6 +1799,8 @@ def main():
     for item in all_guides:
         body = assert_response(client, f"/libraries/{item['key']}").get_data(as_text=True)
         visible = re.sub(r"<script.*?</script>|<head>.*?</head>", "", body, flags=re.S)
+        if "솔잎" in body:
+            raise AssertionError(f"/libraries/{item['key']} should name the service Soulib")
         for leaked in ("자체 플랫폼", "여러 공급사", "정리했어요", "보통 도서관 홈페이지 회원으로"):
             if leaked in visible:
                 raise AssertionError(f"/libraries/{item['key']} shows internal or boilerplate text {leaked!r}")
@@ -1875,8 +1877,8 @@ def main():
             if label in title or label in desc:
                 raise AssertionError(f"/libraries/{key} meta leaked internal label {label}")
     expected_meta = {
-        "eunpyeong": (("리브로피아", "10권·7일", "| 솔잎"), ("리브로피아", "10권·7일", "PC에서 은평구립전자도서관에 로그인")),
-        "sen": (("정회원", "부커스 구독형", "| 솔잎"), ("서울에 살거나 서울 소재 직장·학교에 다니는", "정회원 등록", "소장형", "부커스 앱 구독형", "따로")),
+        "eunpyeong": (("리브로피아", "10권·7일", "| Soulib"), ("리브로피아", "10권·7일", "PC에서 은평구립전자도서관에 로그인")),
+        "sen": (("정회원", "부커스 구독형", "| Soulib"), ("서울에 살거나 서울 소재 직장·학교에 다니는", "정회원 등록", "소장형", "부커스 앱 구독형", "따로")),
     }
     for key, (title_markers, desc_markers) in expected_meta.items():
         title, desc = _guide_meta(f"/libraries/{key}")
