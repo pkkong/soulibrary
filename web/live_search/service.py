@@ -447,7 +447,13 @@ def _slice_response(payload: dict, refine: str, limit: int, offset: int, cache_h
     }
 
 
-def _early_page(raw_results: list, refine: str, limit: int) -> dict:
+def _pending_libraries(codes) -> list[dict]:
+    """Libraries still answering, for "도서관 N곳 확인 중" / "강남 확인 중"."""
+    return [{"code": code, "short": LIBRARY_SHORT.get(code, code), "name": library_notice_name(code)}
+            for code in sorted(set(codes), key=list(LIBRARIES).index)]
+
+
+def _early_page(raw_results: list, refine: str, limit: int, pending=(), stage: str = "early") -> dict:
     """First page of what has arrived so far. Never cached: counts are
     incomplete, and its detail links are replaced by the full answer's."""
     items = [item for item in merge_live_results(raw_results) if _item_matches_refine(item, refine)]
@@ -463,7 +469,8 @@ def _early_page(raw_results: list, refine: str, limit: int) -> dict:
         item["live_detail_url"] = f"/live_book?{urlencode(params)}"
         item["counts_partial"] = True
         item["counts_partial_reasons"] = ["deadline"]
-    return {"stage": "early", "items": page, "meta": {"mode": "live", "early": True}}
+    return {"stage": stage, "items": page, "pending": _pending_libraries(pending),
+            "meta": {"mode": "live", "early": True}}
 
 
 def _connector_for_library(code: str, cfg: dict):
@@ -582,10 +589,12 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
                 done, pending = wait(pending, timeout=timeout, return_when=FIRST_COMPLETED)
                 for future in done:
                     collect(future)
-                if not early_sent and pending and results and time.monotonic() >= early_at:
+                # The early page goes once the mark has passed; after it, one
+                # short update each time a library answers while others still run.
+                if pending and results and (done if early_sent else time.monotonic() >= early_at):
                     early_sent = True
                     try:
-                        on_early(list(results))
+                        on_early(list(results), [futures[future][0] for future in pending])
                     except Exception as exc:  # an early preview must never break the search
                         print(f"[live_search early warning] {exc}")
     except TimeoutError:
@@ -664,8 +673,9 @@ def live_search(
     deadline: float | None = None,
     on_early=None,
 ):
-    """on_early, if given, receives at most one early page (see _early_page)
-    while a fresh full-budget search is still waiting on slow libraries."""
+    """on_early, if given, receives one early page (see _early_page) while a
+    fresh full-budget search is still waiting on slow libraries, then a
+    "progress" page each time another library answers before the last one."""
     query = (query or "").strip()
     field = field if field in {"title_author", "title", "author", "publisher"} else "title_author"
     providers = _split_csv(providers_raw)
@@ -714,8 +724,10 @@ def live_search(
 
     early_keys = set()
 
-    def send_early(raw):
-        page = _early_page(raw, refine, limit)
+    def send_early(raw, pending=()):
+        # The first page is "early"; later lines ("progress") carry the same
+        # page as it grows and the libraries still answering.
+        page = _early_page(raw, refine, limit, pending, "progress" if early_keys else "early")
         if page["items"]:
             early_keys.update(item.get("group_key") for item in page["items"])
             on_early(page)

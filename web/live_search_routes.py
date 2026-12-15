@@ -93,8 +93,10 @@ def _full_search_payload(search_args: dict, on_early=None) -> dict:
 
 def _stream_live_search(search_args: dict):
     """Newline-delimited JSON: at most one {"stage": "early"} line while slow
-    libraries are pending, then one {"stage": "final"} line that is exactly the
-    regular response (or {"stage": "final", "error": ...})."""
+    libraries are pending, a {"stage": "progress"} line each time one more of
+    them answers (same page shape, plus "pending" libraries), then one
+    {"stage": "final"} line that is exactly the regular response (or
+    {"stage": "final", "error": ...})."""
     lines = queue.Queue()
 
     def run():

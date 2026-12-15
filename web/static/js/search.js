@@ -372,14 +372,14 @@ function skeletonCardsHtml(count) {
     return card.repeat(count);
 }
 
-// Reads the newline-delimited answer of ?stream=1: an optional early line,
-// then the final line (the regular response). Resolves with the final line.
+// Reads the newline-delimited answer of ?stream=1: an optional early line and
+// progress lines, then the final line (the regular response). Resolves with the final line.
 async function readSearchLines(response, onEarly) {
     let finalLine = null;
     const handle = text => {
         if (!text.trim()) return;
         const line = JSON.parse(text);
-        if (line.stage === "early") onEarly(line);
+        if (line.stage === "early" || line.stage === "progress") onEarly(line);
         else if (line.stage === "final") finalLine = line;
     };
     if (response.body && typeof response.body.getReader === "function" && typeof TextDecoder === "function") {
@@ -433,11 +433,63 @@ function showEarlyResults(page) {
     holdingsPending = true;
     if (searchPageEl) searchPageEl.classList.add("has-results");
     document.getElementById('loading-spinner').style.display = "none";
-    // Screen readers hear the result line once, when the full answer is in.
-    document.getElementById('status').innerHTML = `<span aria-hidden="true">${escapeHtml(searchStatusLabel())}검색 결과 <span class="more-pending"><span class="more-pending-dot"></span>더 찾는 중</span></span>`;
+    showPendingLibraries(page.pending);
     renderMore();
     document.getElementById('load-more').style.display = "none";
     return true;
+}
+
+// "도서관 3곳 확인 중" while many libraries are still answering, their names
+// once only one or two are left ("강남 확인 중", "강남·종로 확인 중").
+function pendingLibrariesText(pending) {
+    const list = Array.isArray(pending) ? pending : [];
+    if (!list.length) return "확인 중";
+    if (list.length > 2) return `도서관 ${list.length}곳 확인 중`;
+    return `${list.map(lib => lib.name || lib.short || lib.code).join("·")} 확인 중`;
+}
+
+function showPendingLibraries(pending) {
+    // Screen readers hear the result line once, when the full answer is in.
+    document.getElementById('status').innerHTML = `<span aria-hidden="true">${escapeHtml(searchStatusLabel())}검색 결과 <span class="more-pending"><span class="more-pending-dot"></span>${escapeHtml(pendingLibrariesText(pending))}</span></span>`;
+}
+
+// A later progress line: placed cards stay as they are (only their book data
+// is refreshed), new books join at the bottom of the first page, nothing is
+// removed. Two cards that turn out to be one book are merged at the end.
+function addProgressResults(page) {
+    const items = Array.isArray(page.items) ? page.items : [];
+    const byKey = new Map();
+    items.forEach(book => {
+        byKey.set(bookKey(book), book);
+        (book.group_aliases || []).forEach(alias => { if (!byKey.has(alias)) byKey.set(alias, book); });
+    });
+    const used = new Set();
+    currentResults = currentResults.map(book => {
+        const fresh = byKey.get(bookKey(book));
+        if (!fresh || used.has(fresh)) return book;
+        used.add(fresh);
+        return {...fresh, group_key: bookKey(book), live_detail_key: book.live_detail_key || fresh.live_detail_key};
+    });
+    filteredResults = currentResults.slice();
+    const placedKeys = new Set(currentResults.map(bookKey));
+    const added = items.filter(book => !used.has(book) && !placedKeys.has(bookKey(book))
+        && !(book.group_aliases || []).some(alias => placedKeys.has(alias)));
+    const room = Math.max(0, PAGE_SIZE - currentResults.length);
+    if (room > 0 && added.length) {
+        const fitting = added.slice(0, room);
+        currentResults = currentResults.concat(fitting);
+        filteredResults = currentResults.slice();
+        renderMore({limit: fitting.length, isNew: true});
+    }
+    showPendingLibraries(page.pending);
+}
+
+// 2-3b: the saved libraries have all answered (none is still pending), so
+// their copies of each book on screen are known and its line can be asked now.
+function savedLibrariesAnswered(pending) {
+    const list = Array.isArray(pending) ? pending : [];
+    return !list.some(lib => mySavedLibraries.some(saved => (saved.code && saved.code === lib.code)
+        || (saved.name && (saved.name === lib.short || saved.name === lib.name))));
 }
 
 function fillCardFromFinal(card, book) {
@@ -555,8 +607,11 @@ async function fetchSearch(query, refine) {
     trackSearch("search_start", searchMetrics);
     try {
         const data = await requestSearch(params, controller.signal, page => {
-            if (generation !== searchGeneration || keepResults || earlyShownAt) return;
-            if (showEarlyResults(page)) earlyShownAt = performance.now();
+            if (generation !== searchGeneration || keepResults) return;
+            if (earlyShownAt) addProgressResults(page);
+            else if (showEarlyResults(page)) earlyShownAt = performance.now();
+            else return;
+            if (savedLibrariesAnswered(page.pending)) startMyAvailability();
         });
         if (generation !== searchGeneration) return;
         if (data.error) throw new Error("api");
@@ -734,7 +789,13 @@ function stopMyAvailability() {
 
 // Starts once the full answer is on screen; asks only for cards that come into view.
 function startMyAvailability() {
-    if (!myAvailabilityEnabled() || myAvailabilityRunning) return;
+    if (!myAvailabilityEnabled()) return;
+    if (myAvailabilityRunning) {
+        // Started early (2-3b): the full answer can merge cards and add a
+        // saved library's copy to a book already asked; ask those again.
+        recheckMyAvailability();
+        return;
+    }
     myAvailabilityRunning = true;
     myAvailabilityShown = new Map();
     myAvailabilityObserver = new IntersectionObserver(entries => {
@@ -795,12 +856,37 @@ function askMyAvailability(card) {
     const key = card.dataset.groupKey;
     const book = currentResults.find(item => bookKey(item) === key);
     if (!book) return;
+    card.dataset.myAvailHoldings = savedHoldingsSignature(book);
     myAvailabilityChecker.check(book, mySavedLibraries, result => showMyAvailability(card, result));
+}
+
+function savedHoldingsSignature(book) {
+    return myAvailability.savedHoldings(book, mySavedLibraries).map(lib => lib.code || lib.short || lib.name || "").join(",");
+}
+
+function recheckMyAvailability() {
+    document.querySelectorAll('#results .js-book-card[data-my-avail-sent]').forEach(card => {
+        const book = currentResults.find(item => bookKey(item) === card.dataset.groupKey);
+        if (!book || savedHoldingsSignature(book) === card.dataset.myAvailHoldings) return;
+        delete card.dataset.myAvailSent;
+        askMyAvailability(card);
+    });
 }
 
 function showMyAvailability(card, result) {
     const line = card.querySelector("[data-my-avail]");
-    if (!line || !result) return;
+    if (!line) return;
+    if (!result) {
+        // Asked again and no longer certain: the line goes back to empty.
+        if (card.dataset.myAvailKind) {
+            line.replaceChildren();
+            line.classList.remove("is-ok");
+            delete card.dataset.myAvailKind;
+            if (card.dataset.ariaBase) card.setAttribute("aria-label", card.dataset.ariaBase);
+            if (myAvailabilityShown) myAvailabilityShown.delete(card.dataset.groupKey);
+        }
+        return;
+    }
     const span = document.createElement("span");
     span.className = "my-avail-text";
     span.textContent = result.text;

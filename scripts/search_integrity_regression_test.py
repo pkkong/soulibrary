@@ -1501,6 +1501,46 @@ class EarlyAnswerTests(unittest.TestCase):
         self.assertIn("늦은 책", [item["title"] for item in final["items"]])
         self.assertNotIn("stage", final)
 
+    def test_progress_line_each_time_a_library_answers_after_the_early_page(self):
+        service = self.service
+        for _ in range(service.LIVE_SEARCH_BREAKER_THRESHOLD):
+            service._breaker_record("songpa_owned", False)  # skipped: never counted as still answering
+        early, final = self.run_search("진행 표시", {
+            "mapo": (0, [("빠른 책", "가")]),
+            "jongno": (0.3, [("빠른 책", "가"), ("종로 책", "다")]),
+            "gangnam": (0.6, [("강남 책", "나")]),
+            "seocho": (0.9, [("서초 책", "라")]),
+            "songpa_owned": (0, [("송파 책", "마")]),
+        })
+        self.assertEqual([line["stage"] for line in early], ["early", "progress", "progress"])
+        self.assertEqual([sorted(lib["code"] for lib in line["pending"]) for line in early],
+                         [["gangnam", "jongno", "seocho"], ["gangnam", "seocho"], ["seocho"]])
+        self.assertEqual(early[2]["pending"], [{"code": "seocho", "short": "서초", "name": "서초"}])
+        self.assertEqual([item["title"] for item in early[1]["items"]], ["빠른 책", "종로 책"])
+        self.assertTrue(all(item["counts_partial"] for line in early for item in line["items"]))
+        self.assertIn("서초 책", [item["title"] for item in final["items"]])
+        self.assertNotIn("stage", final)
+
+    def test_failed_library_leaves_the_pending_list_when_it_fails(self):
+        class Boom(Exception):
+            pass
+        service = self.service
+        connector = self.connector({"mapo": (0, [("책", "가")]), "seocho": (0.9, [("책", "가")])})
+        original = connector.search_library
+
+        def search_library(code, cfg, query, field, limit, timeout):
+            if code == "jongno":
+                import time as _time
+                _time.sleep(0.3)
+                raise Boom("down")
+            return original(code, cfg, query, field, limit, timeout)
+        connector.search_library = search_library
+        early = []
+        with patch.object(service, "_connector_for_library", return_value=connector), \
+                patch.object(service, "_result_matches_query", return_value=True):
+            service.live_search("실패 진행", "title_author", libraries_raw="mapo,jongno,seocho", on_early=early.append)
+        self.assertEqual([sorted(lib["code"] for lib in line["pending"]) for line in early], [["jongno", "seocho"], ["seocho"]])
+
     def test_no_early_answer_when_everything_arrives_first(self):
         early, final = self.run_search("조기응답 둘", {"mapo": (0, [("책", "가")]), "seocho": (0, [("책", "가")])})
         self.assertEqual(early, [])

@@ -422,6 +422,57 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     await assert.rejects(context.requestSearch('query=x', null, () => {}), {name: 'AbortError'});
     assert.equal(calls.length, 1, 'a cancelled search is not retried');
 
+    // 2-3b: progress lines reach the same handler as the early line.
+    const progressLines = [];
+    await context.readSearchLines(streamed(['{"stage":"early","items":[{"group_key":"a"}],"pending":[{"code":"gangnam"}]}\n',
+        '{"stage":"progress","items":[{"group_key":"a"}],"pending":[]}\n{"stage":"final","items":[]}\n']), line => progressLines.push(line.stage));
+    assert.deepEqual(progressLines, ['early', 'progress']);
+    {
+        // Waiting text: a count while many are left, names once one or two remain.
+        const pendingContext = vm.createContext({});
+        vm.runInContext(copyFunction(src, 'pendingLibrariesText'), pendingContext);
+        const lib = (code, name) => ({code, short: name, name});
+        assert.equal(pendingContext.pendingLibrariesText([lib('a', '종로'), lib('b', '중랑'), lib('c', '강남')]), '도서관 3곳 확인 중');
+        assert.equal(pendingContext.pendingLibrariesText([lib('b', '중랑'), lib('c', '강남')]), '중랑·강남 확인 중');
+        assert.equal(pendingContext.pendingLibrariesText([lib('c', '강남')]), '강남 확인 중');
+        assert.equal(pendingContext.pendingLibrariesText([]), '확인 중');
+        assert.doesNotMatch(src, /더 찾는 중/, 'the old wording is gone');
+
+        // Progress: placed cards are never removed or moved; new books join at the bottom of page one only.
+        const progress = vm.createContext({PAGE_SIZE: 3, Map, Set});
+        vm.runInContext(['fallbackShelfKey', 'bookKey', 'addProgressResults'].map(name => copyFunction(src, name)).join('\n')
+            + '\nvar currentResults = [{group_key: "a", n: 1}, {group_key: "b", n: 1}], filteredResults = [], rendered = [], shown = [];'
+            + '\nfunction renderMore(options) { rendered.push(filteredResults.slice(-options.limit).map(book => book.group_key)); }'
+            + '\nfunction showPendingLibraries(pending) { shown.push(pending.length); }', progress);
+        vm.runInContext(`addProgressResults({items: [{group_key: "c"}, {group_key: "a", n: 2}, {group_key: "d"}, {group_key: "e", group_aliases: ["b"]}], pending: [{code: "x"}]})`, progress);
+        const state = JSON.parse(vm.runInContext('JSON.stringify({keys: currentResults.map(b => b.group_key), a: currentResults[0].n, rendered, shown})', progress));
+        assert.deepEqual(state.keys, ['a', 'b', 'c'], 'order kept, one new book fills the page, the rest wait for the final answer');
+        assert.equal(state.a, 2, 'a placed card gets the newer book data');
+        assert.deepEqual(state.rendered, [['c']]);
+        assert.deepEqual(state.shown, [1]);
+
+        // The saved-library line starts only once no saved library is still answering.
+        const saved = vm.createContext({mySavedLibraries: [{code: '', name: '강남'}, {code: 'mapo', name: '마포'}]});
+        vm.runInContext(copyFunction(src, 'savedLibrariesAnswered'), saved);
+        assert.equal(saved.savedLibrariesAnswered([{code: 'gangnam', short: '강남', name: '강남'}]), false);
+        assert.equal(saved.savedLibrariesAnswered([{code: 'mapo', short: '마포', name: '마포'}]), false);
+        assert.equal(saved.savedLibrariesAnswered([{code: 'jongno', short: '종로', name: '종로'}]), true);
+        assert.equal(saved.savedLibrariesAnswered([]), true);
+        const onEarly = src.slice(src.indexOf('requestSearch(params, controller.signal, page => {'), src.indexOf('if (generation !== searchGeneration) return;\n        if (data.error)'));
+        assert.match(onEarly, /if \(savedLibrariesAnswered\(page\.pending\)\) startMyAvailability\(\);/);
+        assert.match(copyFunction(src, 'startMyAvailability'), /recheckMyAvailability\(\)/, 'the full answer asks again cards whose saved copies changed');
+        // Asked again and no answer now: the line goes back to empty instead of keeping a stale claim.
+        const lineEl = {children: ['x'], replaceChildren() { this.children = []; }, classList: {removed: [], remove(c) { this.removed.push(c); }}};
+        const staleCard = {dataset: {myAvailKind: 'wait', ariaBase: '책 상세로 이동', groupKey: 'k'}, attrs: {},
+            querySelector: () => lineEl, setAttribute(name, value) { this.attrs[name] = value; }};
+        const showContext = vm.createContext({myAvailabilityShown: new Map([['k', 'loan']])});
+        vm.runInContext(copyFunction(src, 'showMyAvailability'), showContext);
+        showContext.showMyAvailability(staleCard, null);
+        assert.equal(lineEl.children.length, 0);
+        assert.equal(staleCard.dataset.myAvailKind, undefined);
+        assert.equal(staleCard.attrs['aria-label'], '책 상세로 이동');
+        assert.equal(showContext.myAvailabilityShown.has('k'), false);
+    }
     assert.equal(context.bookKey({group_key: 'meta:책|가', live_detail_key: 'k'}), 'meta:책|가');
     assert.equal(context.bookKey({live_detail_key: 'k'}), 'k');
     {
@@ -673,6 +724,7 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
         myAvailabilityRunning: true, unobserved: [], checked: []});
     vm.runInContext(`const myAvailabilityObserver = {unobserve: card => unobserved.push(card.dataset.groupKey)};
         const myAvailabilityChecker = {check: book => checked.push(book.key)};
+        function savedHoldingsSignature() { return ''; }
         ${copyFunction(searchSrc, 'askMyAvailability')}\n${copyFunction(searchSrc, 'askPassedMyAvailability')}
         askPassedMyAvailability(); askPassedMyAvailability(); askMyAvailability(cards[2]);`, Object.assign(scrolled, {cards}));
     assert.deepEqual(scrolled.checked, ['on-screen', 'passed-near', 'passed-far'], 'on-screen first, then passed cards; below the screen and hidden cards wait');
