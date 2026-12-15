@@ -1073,7 +1073,10 @@ def assert_book_holdings_contract(client):
             a_page = assert_response(client, a_path).get_data(as_text=True)
             b_page = assert_response(client, b_path).get_data(as_text=True)
         holdings_block = a_page.split("data-book-holdings", 1)[-1].split("</div>", 1)[0]
-        count = app_search._snapshot_view(by_group["A"])["count"]
+        # Counted by district like the names: 서대문 owned + subscription is one place.
+        count = 8
+        if app_search._snapshot_view(by_group["A"])["count"] == count:
+            raise AssertionError("smoke catalog should hold one district twice to test district counting")
         expected = [
             f"서울 전자도서관 {count}곳 소장 · 12월 3일 확인",
             "종로 YES24", "중구 교보문고", "서대문 교보문고·구독형", "마포 교보문고",

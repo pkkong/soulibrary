@@ -1367,11 +1367,12 @@ def _holdings_checked_date(checked_at, today=None):
     return checked
 
 
-def _holdings_view(seo_book, count, today=None):
-    """Places in guide order with their app names, for the first-screen block."""
+def _holdings_view(seo_book, today=None):
+    """Places in guide order with their app names, for the first-screen block.
+    Counted by district, like the list of names, so the number matches it."""
     snapshot = seo_book.get("snapshot") or {}
     checked = _holdings_checked_date(snapshot.get("checked_at"), today)
-    if not count or checked is None:
+    if checked is None:
         return None
     guides = {guide["key"]: guide for guide in get_library_guides()}
     places = {}
@@ -1399,7 +1400,7 @@ def _holdings_view(seo_book, count, today=None):
     if not rows:
         return None
     return {
-        "count": count,
+        "count": len(rows),
         "date_label": f"{checked.month}월 {checked.day}일",
         "places": rows,
     }
@@ -1484,7 +1485,7 @@ def seo_book_page(slug):
         book_posts, blog_related, related_books = [], [], []
     holdings = None
     if book_holdings_group(slug) == "A":
-        holdings = _holdings_view(seo_book, snapshot_view["count"])
+        holdings = _holdings_view(seo_book)
     meta_description = seo_book["summary"]
     if holdings:
         meta_description = _holdings_summary(seo_book["title"], holdings)
