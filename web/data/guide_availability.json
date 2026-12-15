@@ -1061,6 +1061,18 @@
     },
     "found_at": "2026-12-16"
    },
+   "나의-돈키호테": {
+    "fields": {
+     "brcd": "4801161571769",
+     "code": "dongjak",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "나의 돈키호테"
+    },
+    "found_at": "2026-12-16"
+   },
    "내가-원하는-것을-나도-모를-때": {
     "fields": {
      "brcd": "4801193937151",
@@ -1242,6 +1254,18 @@
     },
     "found_at": "2026-12-16"
    },
+   "생각정리스킬": {
+    "fields": {
+     "brcd": "4801195901969",
+     "code": "dongjak",
+     "ctgr_id": "031105",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "생각정리스킬"
+    },
+    "found_at": "2026-12-16"
+   },
    "숙명": {
     "fields": {
      "brcd": "4801165077250",
@@ -1335,6 +1359,18 @@
      "platform_code": "Kyobo_New",
      "service_type": "Owned",
      "title": "연애의 행방"
+    },
+    "found_at": "2026-12-16"
+   },
+   "오늘-밤-세계에서-이-사랑이-사라진다-해도": {
+    "fields": {
+     "brcd": "4801191043298",
+     "code": "dongjak",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도"
     },
     "found_at": "2026-12-16"
    },
@@ -1433,6 +1469,18 @@
      "platform_code": "Kyobo_New",
      "service_type": "Owned",
      "title": "트로피컬 나이트"
+    },
+    "found_at": "2026-12-16"
+   },
+   "하쿠바산장-살인사건": {
+    "fields": {
+     "brcd": "4808925569130",
+     "code": "dongjak",
+     "ctgr_id": "110503",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "하쿠바산장 살인사건"
     },
     "found_at": "2026-12-16"
    }
@@ -2573,6 +2621,16 @@
     },
     "found_at": "2026-12-16"
    },
+   "어른의-어휘력": {
+    "fields": {
+     "code": "gangdong_owned",
+     "goods_id": "92098430",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "어른의 어휘력"
+    },
+    "found_at": "2026-12-16"
+   },
    "여덟-단어": {
     "fields": {
      "code": "gangdong_owned",
@@ -2610,6 +2668,16 @@
      "platform_code": "YES24",
      "service_type": "Owned",
      "title": "오늘 밤은 굶고 자야지"
+    },
+    "found_at": "2026-12-16"
+   },
+   "오리지널스": {
+    "fields": {
+     "code": "gangdong_owned",
+     "goods_id": "24266592",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "오리지널스"
     },
     "found_at": "2026-12-16"
    },
@@ -4933,6 +5001,18 @@
     },
     "found_at": "2026-12-16"
    },
+   "도시는-무엇으로-사는가": {
+    "fields": {
+     "brcd": "4808932472959",
+     "code": "gwangjin",
+     "ctgr_id": "0733",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "도시는 무엇으로 사는가"
+    },
+    "found_at": "2026-12-16"
+   },
    "돈의-속성": {
     "fields": {
      "brcd": "4801188331797",
@@ -5078,6 +5158,18 @@
     },
     "found_at": "2026-12-16"
    },
+   "싱크-어게인": {
+    "fields": {
+     "brcd": "4808947547079",
+     "code": "gwangjin",
+     "ctgr_id": "0115",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "싱크 어게인"
+    },
+    "found_at": "2026-12-16"
+   },
    "아라의-소설": {
     "fields": {
      "brcd": "4801197873066",
@@ -5123,6 +5215,30 @@
      "platform_code": "Kyobo_New",
      "service_type": "Owned",
      "title": "여덟 단어"
+    },
+    "found_at": "2026-12-16"
+   },
+   "연애의-행방": {
+    "fields": {
+     "brcd": "4801161903539",
+     "code": "gwangjin",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "연애의 행방"
+    },
+    "found_at": "2026-12-16"
+   },
+   "오늘-밤은-굶고-자야지": {
+    "fields": {
+     "brcd": "4801160403641",
+     "code": "gwangjin",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "오늘 밤은 굶고 자야지"
     },
     "found_at": "2026-12-16"
    },
@@ -5172,6 +5288,18 @@
      "platform_code": "Kyobo_New",
      "service_type": "Owned",
      "title": "존리의 부자되기 습관"
+    },
+    "found_at": "2026-12-16"
+   },
+   "직지": {
+    "fields": {
+     "brcd": "4808965708322",
+     "code": "gwangjin",
+     "ctgr_id": "110103",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "직지. 1"
     },
     "found_at": "2026-12-16"
    },
@@ -5248,6 +5376,16 @@
      "platform_code": "YES24",
      "service_type": "Owned",
      "title": "나의 돈키호테"
+    },
+    "found_at": "2026-12-16"
+   },
+   "내가-원하는-것을-나도-모를-때": {
+    "fields": {
+     "code": "jongno",
+     "goods_id": "86545704",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "내가 원하는 것을 나도 모를 때"
     },
     "found_at": "2026-12-16"
    },
@@ -5351,6 +5489,16 @@
     },
     "found_at": "2026-12-16"
    },
+   "방구석-미술관": {
+    "fields": {
+     "code": "jongno",
+     "goods_id": "63331631",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "방구석 미술관"
+    },
+    "found_at": "2026-12-16"
+   },
    "방금-떠나온-세계": {
     "fields": {
      "code": "jongno",
@@ -5358,6 +5506,16 @@
      "platform_code": "YES24",
      "service_type": "Owned",
      "title": "방금 떠나온 세계"
+    },
+    "found_at": "2026-12-16"
+   },
+   "불편한-편의점-2": {
+    "fields": {
+     "code": "jongno",
+     "goods_id": "115534702",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "불편한 편의점 2"
     },
     "found_at": "2026-12-16"
    },
@@ -5428,6 +5586,16 @@
      "platform_code": "YES24",
      "service_type": "Owned",
      "title": "싱크 어게인"
+    },
+    "found_at": "2026-12-16"
+   },
+   "아라의-소설": {
+    "fields": {
+     "code": "jongno",
+     "goods_id": "112218734",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "아라의 소설"
     },
     "found_at": "2026-12-16"
    },
@@ -6654,6 +6822,18 @@
     },
     "found_at": "2026-12-16"
    },
+   "내가-원하는-것을-나도-모를-때": {
+    "fields": {
+     "brcd": "4801130627879",
+     "code": "mapo",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "내가 원하는 것을 나도 모를 때"
+    },
+    "found_at": "2026-12-16"
+   },
    "내면소통": {
     "fields": {
      "brcd": "4801168340856",
@@ -6663,6 +6843,18 @@
      "platform_code": "Kyobo_New",
      "service_type": "Owned",
      "title": "내면소통"
+    },
+    "found_at": "2026-12-16"
+   },
+   "노랜드": {
+    "fields": {
+     "brcd": "4801160404945",
+     "code": "mapo",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "노랜드"
     },
     "found_at": "2026-12-16"
    },
@@ -6725,6 +6917,30 @@
      "title": "돈의 속성(100쇄 기념 에디션)"
     },
     "found_at": "2026-12-15"
+   },
+   "마흔에-읽는-니체": {
+    "fields": {
+     "brcd": "4801192300246",
+     "code": "mapo",
+     "ctgr_id": "0729",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "마흔에 읽는 니체"
+    },
+    "found_at": "2026-12-16"
+   },
+   "말투-하나-바꿨을-뿐인데": {
+    "fields": {
+     "brcd": "4801186665504",
+     "code": "mapo",
+     "ctgr_id": "030101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "말투 하나 바꿨을 뿐인데"
+    },
+    "found_at": "2026-12-16"
    },
    "멋진-신세계": {
     "fields": {
@@ -8953,6 +9169,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "project-hail-mary": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "271229410",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "프로젝트 헤일메리"
+    },
+    "found_at": "2026-12-16"
+   },
    "감자": {
     "fields": {
      "code": "seoul",
@@ -9013,6 +9239,16 @@
     },
     "found_at": "2026-12-16"
    },
+   "데미안": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "PRD000152389",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "데미안"
+    },
+    "found_at": "2026-12-16"
+   },
    "마션": {
     "fields": {
      "code": "seoul",
@@ -9030,6 +9266,16 @@
      "platform_code": "SeoulLibrary",
      "service_type": "Owned",
      "title": "말투 하나 바꿨을 뿐인데"
+    },
+    "found_at": "2026-12-16"
+   },
+   "망원동-브라더스": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "24917933",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "망원동 브라더스"
     },
     "found_at": "2026-12-16"
    },
@@ -9100,6 +9346,26 @@
      "platform_code": "SeoulLibrary",
      "service_type": "Owned",
      "title": "어른의 어휘력 : 말에 품격을 더하고 세상을 올바르게 이해하는 힘"
+    },
+    "found_at": "2026-12-16"
+   },
+   "역사의-쓸모": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "1210191001393",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "역사의 쓸모"
+    },
+    "found_at": "2026-12-16"
+   },
+   "열한-계단": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "35185456",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "열한 계단"
     },
     "found_at": "2026-12-16"
    },
@@ -9200,6 +9466,16 @@
      "platform_code": "SeoulLibrary",
      "service_type": "Owned",
      "title": "자존감 수업"
+    },
+    "found_at": "2026-12-16"
+   },
+   "죽은-왕녀를-위한-파반느": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "3808823",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "죽은 왕녀를 위한 파반느"
     },
     "found_at": "2026-12-16"
    },
@@ -9861,6 +10137,19 @@
     },
     "found_at": "2026-12-16"
    },
+   "녹나무의-여신": {
+    "fields": {
+     "brcd": "4801138483040",
+     "code": "yongsan",
+     "ctgr_id": "110503",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000110201",
+     "title": "녹나무의 여신"
+    },
+    "found_at": "2026-12-16"
+   },
    "달러구트-꿈-백화점": {
     "fields": {
      "brcd": "480D200426480",
@@ -9920,6 +10209,18 @@
      "service_type": "Owned",
      "sntn_auth_code": "1114102801",
      "title": "마흔에 읽는 니체"
+    },
+    "found_at": "2026-12-16"
+   },
+   "말투-하나-바꿨을-뿐인데": {
+    "fields": {
+     "brcd": "4801186665504",
+     "code": "yongsan",
+     "ctgr_id": "030101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "말투 하나 바꿨을 뿐인데"
     },
     "found_at": "2026-12-16"
    },
@@ -10100,6 +10401,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "연애의-행방": {
+    "fields": {
+     "brcd": "4801161903539",
+     "code": "yongsan",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "연애의 행방"
+    },
+    "found_at": "2026-12-16"
+   },
    "오늘-밤은-굶고-자야지": {
     "fields": {
      "brcd": "4801160403641",
@@ -10174,6 +10487,18 @@
     },
     "found_at": "2026-12-16"
    },
+   "직지": {
+    "fields": {
+     "brcd": "4808965708322",
+     "code": "yongsan",
+     "ctgr_id": "110103",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "직지. 1"
+    },
+    "found_at": "2026-12-16"
+   },
    "트로피컬-나이트": {
     "fields": {
      "brcd": "4801160408332",
@@ -10201,7 +10526,7 @@
    }
   }
  },
- "generated_at": "2026-12-16T00:00+09:00",
+ "generated_at": "2026-12-16T08:27+09:00",
  "libraries": {
   "dobong": {
    "books": [
@@ -10378,7 +10703,7 @@
      "status": "loaned"
     }
    ],
-   "checked_at": "2026-12-16T00:00+09:00",
+   "checked_at": "2026-12-16T08:27+09:00",
    "guide": "dobong"
   },
   "dongdaemun": {
@@ -10548,7 +10873,7 @@
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-16T00:00+09:00",
+   "checked_at": "2026-12-16T08:27+09:00",
    "guide": "dongdaemun"
   },
   "dongjak": {
@@ -10602,6 +10927,10 @@
      "status": "available"
     },
     {
+     "slug": "하쿠바산장-살인사건",
+     "status": "available"
+    },
+    {
      "slug": "골든아워",
      "status": "available"
     },
@@ -10626,9 +10955,12 @@
      "status": "available"
     },
     {
-     "reserved": 0,
+     "slug": "나의-돈키호테",
+     "status": "available"
+    },
+    {
      "slug": "위버멘쉬",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "slug": "싱크-어게인",
@@ -10649,6 +10981,10 @@
     },
     {
      "slug": "트로피컬-나이트",
+     "status": "available"
+    },
+    {
+     "slug": "생각정리스킬",
      "status": "available"
     },
     {
@@ -10683,6 +11019,10 @@
      "status": "loaned"
     },
     {
+     "slug": "오늘-밤-세계에서-이-사랑이-사라진다-해도",
+     "status": "available"
+    },
+    {
      "reserved": 11,
      "slug": "오만과-편견",
      "status": "loaned"
@@ -10710,7 +11050,7 @@
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-16T00:00+09:00",
+   "checked_at": "2026-12-16T08:27+09:00",
    "guide": "dongjak"
   },
   "eunpyeong": {
@@ -10858,7 +11198,7 @@
      "status": "available"
     },
     {
-     "reserved": 2,
+     "reserved": 1,
      "slug": "데미안",
      "status": "loaned"
     },
@@ -10889,7 +11229,7 @@
      "status": "loaned"
     }
    ],
-   "checked_at": "2026-12-16T00:00+09:00",
+   "checked_at": "2026-12-16T08:27+09:00",
    "guide": "eunpyeong"
   },
   "gangbuk": {
@@ -11059,7 +11399,7 @@
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-16T00:00+09:00",
+   "checked_at": "2026-12-16T08:27+09:00",
    "guide": "gangbuk"
   },
   "gangdong_owned": {
@@ -11171,12 +11511,16 @@
      "status": "available"
     },
     {
+     "slug": "오리지널스",
+     "status": "available"
+    },
+    {
      "reserved": 4,
      "slug": "내면소통",
      "status": "loaned"
     },
     {
-     "reserved": 1,
+     "reserved": 2,
      "slug": "가재가-노래하는-곳",
      "status": "loaned"
     },
@@ -11208,6 +11552,10 @@
      "status": "loaned"
     },
     {
+     "slug": "어른의-어휘력",
+     "status": "available"
+    },
+    {
      "slug": "오늘-밤-세계에서-이-사랑이-사라진다-해도",
      "status": "available"
     },
@@ -11229,7 +11577,7 @@
      "status": "loaned"
     }
    ],
-   "checked_at": "2026-12-16T00:00+09:00",
+   "checked_at": "2026-12-16T08:27+09:00",
    "guide": "gangdong"
   },
   "gangnam": {
@@ -11401,7 +11749,7 @@
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-16T00:00+09:00",
+   "checked_at": "2026-12-16T08:27+09:00",
    "guide": "gangnam"
   },
   "gangseo": {
@@ -11574,7 +11922,7 @@
      "status": "loaned"
     }
    ],
-   "checked_at": "2026-12-16T00:00+09:00",
+   "checked_at": "2026-12-16T08:27+09:00",
    "guide": "gangseo"
   },
   "geumcheon": {
@@ -11622,7 +11970,7 @@
      "status": "available"
     },
     {
-     "reserved": 0,
+     "reserved": 1,
      "slug": "하쿠바산장-살인사건",
      "status": "loaned"
     },
@@ -11743,7 +12091,7 @@
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-16T00:00+09:00",
+   "checked_at": "2026-12-16T08:27+09:00",
    "guide": "geumcheon"
   },
   "guro": {
@@ -11914,7 +12262,7 @@
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-16T00:00+09:00",
+   "checked_at": "2026-12-16T08:27+09:00",
    "guide": "guro"
   },
   "gwanak": {
@@ -12083,7 +12431,7 @@
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-16T00:00+09:00",
+   "checked_at": "2026-12-16T08:27+09:00",
    "guide": "gwanak"
   },
   "gwangjin": {
@@ -12145,6 +12493,14 @@
      "status": "available"
     },
     {
+     "slug": "도시는-무엇으로-사는가",
+     "status": "available"
+    },
+    {
+     "slug": "연애의-행방",
+     "status": "available"
+    },
+    {
      "slug": "존리의-부자되기-습관",
      "status": "available"
     },
@@ -12170,9 +12526,16 @@
      "status": "available"
     },
     {
-     "reserved": 0,
+     "slug": "싱크-어게인",
+     "status": "available"
+    },
+    {
+     "slug": "직지",
+     "status": "available"
+    },
+    {
      "slug": "군주론",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "slug": "물고기는-존재하지-않는다",
@@ -12192,6 +12555,10 @@
     },
     {
      "slug": "생각정리스킬",
+     "status": "available"
+    },
+    {
+     "slug": "오늘-밤은-굶고-자야지",
      "status": "available"
     },
     {
@@ -12223,7 +12590,7 @@
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-16T00:00+09:00",
+   "checked_at": "2026-12-16T08:27+09:00",
    "guide": "gwangjin"
   },
   "jongno": {
@@ -12255,6 +12622,10 @@
     },
     {
      "slug": "여덟-단어",
+     "status": "available"
+    },
+    {
+     "slug": "불편한-편의점-2",
      "status": "available"
     },
     {
@@ -12291,6 +12662,10 @@
      "status": "available"
     },
     {
+     "slug": "아라의-소설",
+     "status": "available"
+    },
+    {
      "slug": "위버멘쉬",
      "status": "available"
     },
@@ -12316,6 +12691,10 @@
      "status": "available"
     },
     {
+     "slug": "방구석-미술관",
+     "status": "available"
+    },
+    {
      "slug": "트로피컬-나이트",
      "status": "available"
     },
@@ -12337,6 +12716,10 @@
     },
     {
      "slug": "가재가-노래하는-곳",
+     "status": "available"
+    },
+    {
+     "slug": "내가-원하는-것을-나도-모를-때",
      "status": "available"
     },
     {
@@ -12377,7 +12760,7 @@
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-16T00:00+09:00",
+   "checked_at": "2026-12-16T08:27+09:00",
    "guide": "jongno"
   },
   "junggu": {
@@ -12488,9 +12871,8 @@
      "status": "available"
     },
     {
-     "reserved": 0,
      "slug": "물고기는-존재하지-않는다",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "slug": "방구석-미술관",
@@ -12546,7 +12928,7 @@
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-16T00:00+09:00",
+   "checked_at": "2026-12-16T08:27+09:00",
    "guide": "junggu"
   },
   "jungnang": {
@@ -12560,7 +12942,7 @@
      "status": "available"
     },
     {
-     "reserved": 1,
+     "reserved": 0,
      "slug": "돈의-속성",
      "status": "loaned"
     },
@@ -12573,7 +12955,7 @@
      "status": "available"
     },
     {
-     "reserved": 0,
+     "reserved": 1,
      "slug": "여덟-단어",
      "status": "loaned"
     },
@@ -12609,9 +12991,8 @@
      "status": "loaned"
     },
     {
-     "reserved": 0,
      "slug": "도파민네이션",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "slug": "도시는-무엇으로-사는가",
@@ -12655,9 +13036,8 @@
      "status": "available"
     },
     {
-     "reserved": 0,
      "slug": "군주론",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "slug": "그냥-하지-말라",
@@ -12723,7 +13103,7 @@
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-16T00:00+09:00",
+   "checked_at": "2026-12-16T08:27+09:00",
    "guide": "jungnang"
   },
   "mapo": {
@@ -12781,6 +13161,10 @@
      "status": "available"
     },
     {
+     "slug": "노랜드",
+     "status": "available"
+    },
+    {
      "slug": "도파민네이션",
      "status": "available"
     },
@@ -12804,6 +13188,10 @@
      "reserved": 8,
      "slug": "위버멘쉬",
      "status": "loaned"
+    },
+    {
+     "slug": "마흔에-읽는-니체",
+     "status": "available"
     },
     {
      "slug": "비가-오면-열리는-상점",
@@ -12834,6 +13222,10 @@
      "status": "available"
     },
     {
+     "slug": "말투-하나-바꿨을-뿐인데",
+     "status": "available"
+    },
+    {
      "slug": "생각정리스킬",
      "status": "available"
     },
@@ -12852,6 +13244,10 @@
     },
     {
      "slug": "가재가-노래하는-곳",
+     "status": "available"
+    },
+    {
+     "slug": "내가-원하는-것을-나도-모를-때",
      "status": "available"
     },
     {
@@ -12875,13 +13271,13 @@
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-16T00:00+09:00",
+   "checked_at": "2026-12-16T08:27+09:00",
    "guide": "mapo"
   },
   "nowon": {
    "books": [
     {
-     "reserved": 80,
+     "reserved": 79,
      "slug": "bulpyeonhan-pyeonuijeom",
      "status": "loaned"
     },
@@ -12922,9 +13318,8 @@
      "status": "loaned"
     },
     {
-     "reserved": 0,
      "slug": "어서-오세요-휴남동-서점입니다",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "reserved": 1,
@@ -12932,14 +13327,12 @@
      "status": "loaned"
     },
     {
-     "reserved": 0,
      "slug": "하쿠바산장-살인사건",
-     "status": "loaned"
+     "status": "available"
     },
     {
-     "reserved": 0,
      "slug": "골든아워",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "slug": "노랜드",
@@ -13064,7 +13457,7 @@
      "status": "loaned"
     }
    ],
-   "checked_at": "2026-12-16T00:00+09:00",
+   "checked_at": "2026-12-16T08:27+09:00",
    "guide": "nowon"
   },
   "sen_owned": {
@@ -13104,7 +13497,7 @@
      "status": "available"
     },
     {
-     "reserved": 4,
+     "reserved": 5,
      "slug": "달러구트-꿈-백화점",
      "status": "loaned"
     },
@@ -13234,7 +13627,7 @@
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-16T00:00+09:00",
+   "checked_at": "2026-12-16T08:27+09:00",
    "guide": "sen"
   },
   "seocho": {
@@ -13330,7 +13723,7 @@
      "status": "available"
     },
     {
-     "reserved": 5,
+     "reserved": 4,
      "slug": "위버멘쉬",
      "status": "loaned"
     },
@@ -13352,9 +13745,8 @@
      "status": "available"
     },
     {
-     "reserved": 0,
      "slug": "군주론",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "slug": "그냥-하지-말라",
@@ -13419,7 +13811,7 @@
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-16T00:00+09:00",
+   "checked_at": "2026-12-16T08:27+09:00",
    "guide": "seocho"
   },
   "seodaemun_owned": {
@@ -13588,13 +13980,13 @@
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-16T00:00+09:00",
+   "checked_at": "2026-12-16T08:27+09:00",
    "guide": "seodaemun"
   },
   "seoul": {
    "books": [
     {
-     "reserved": 8,
+     "reserved": 10,
      "slug": "bulpyeonhan-pyeonuijeom",
      "status": "loaned"
     },
@@ -13636,6 +14028,16 @@
      "status": "available"
     },
     {
+     "reserved": 0,
+     "slug": "데미안",
+     "status": "loaned"
+    },
+    {
+     "reserved": 10,
+     "slug": "project-hail-mary",
+     "status": "loaned"
+    },
+    {
      "slug": "90년생이-온다",
      "status": "available"
     },
@@ -13656,6 +14058,14 @@
     },
     {
      "slug": "고구려",
+     "status": "available"
+    },
+    {
+     "slug": "역사의-쓸모",
+     "status": "available"
+    },
+    {
+     "slug": "망원동-브라더스",
      "status": "available"
     },
     {
@@ -13688,6 +14098,15 @@
     {
      "slug": "이세돌-인생의-수읽기",
      "status": "available"
+    },
+    {
+     "slug": "열한-계단",
+     "status": "available"
+    },
+    {
+     "reserved": 5,
+     "slug": "죽은-왕녀를-위한-파반느",
+     "status": "loaned"
     },
     {
      "reserved": 0,
@@ -13731,7 +14150,7 @@
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-16T00:00+09:00",
+   "checked_at": "2026-12-16T08:27+09:00",
    "guide": "seoul"
   },
   "yangcheon_owned": {
@@ -13762,9 +14181,8 @@
      "status": "available"
     },
     {
-     "reserved": 0,
      "slug": "여덟-단어",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "slug": "불편한-편의점-2",
@@ -13900,7 +14318,7 @@
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-16T00:00+09:00",
+   "checked_at": "2026-12-16T08:27+09:00",
    "guide": "yangcheon"
   },
   "yongsan": {
@@ -13973,6 +14391,10 @@
      "status": "available"
     },
     {
+     "slug": "연애의-행방",
+     "status": "available"
+    },
+    {
      "slug": "존리의-부자되기-습관",
      "status": "available"
     },
@@ -13994,6 +14416,10 @@
     },
     {
      "slug": "싱크-어게인",
+     "status": "available"
+    },
+    {
+     "slug": "직지",
      "status": "available"
     },
     {
@@ -14022,6 +14448,10 @@
      "status": "available"
     },
     {
+     "slug": "말투-하나-바꿨을-뿐인데",
+     "status": "available"
+    },
+    {
      "reserved": 0,
      "slug": "오늘-밤은-굶고-자야지",
      "status": "loaned"
@@ -14044,6 +14474,10 @@
      "status": "available"
     },
     {
+     "slug": "녹나무의-여신",
+     "status": "available"
+    },
+    {
      "slug": "방금-떠나온-세계",
      "status": "available"
     },
@@ -14056,7 +14490,7 @@
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-16T00:00+09:00",
+   "checked_at": "2026-12-16T08:27+09:00",
    "guide": "yongsan"
   }
  },
