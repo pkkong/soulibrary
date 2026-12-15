@@ -663,6 +663,23 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     assert.match(copyFunction(searchSrc, 'renderMore'), /data-my-avail aria-hidden="true"/);
     assert.match(copyFunction(searchSrc, 'renderMore'), /observeMyAvailability\(resultsDiv\)/, 'cards from 더 보기 are asked as they come into view');
 
+    // Fast scroll: cards the observer never saw are asked shortly after scrolling, once each.
+    const fakeCard = (key, top, height = 120) => ({dataset: {groupKey: key, myAvailAsked: '1'}, getBoundingClientRect: () => ({top, bottom: top + height, height})});
+    const cards = [fakeCard('passed-far', -900), fakeCard('passed-near', -300), fakeCard('on-screen', 200),
+        fakeCard('below', 1200), fakeCard('hidden', 0, 0)];
+    const scrolled = vm.createContext({window: {innerHeight: 800}, document: {documentElement: {clientHeight: 800},
+        querySelectorAll: () => cards.filter(card => !card.dataset.myAvailSent)},
+        currentResults: cards.map(card => ({key: card.dataset.groupKey})), bookKey: item => item.key, mySavedLibraries: [],
+        myAvailabilityRunning: true, unobserved: [], checked: []});
+    vm.runInContext(`const myAvailabilityObserver = {unobserve: card => unobserved.push(card.dataset.groupKey)};
+        const myAvailabilityChecker = {check: book => checked.push(book.key)};
+        ${copyFunction(searchSrc, 'askMyAvailability')}\n${copyFunction(searchSrc, 'askPassedMyAvailability')}
+        askPassedMyAvailability(); askPassedMyAvailability(); askMyAvailability(cards[2]);`, Object.assign(scrolled, {cards}));
+    assert.deepEqual(scrolled.checked, ['on-screen', 'passed-near', 'passed-far'], 'on-screen first, then passed cards; below the screen and hidden cards wait');
+    assert.deepEqual(scrolled.unobserved, ['on-screen', 'passed-near', 'passed-far']);
+    assert.match(copyFunction(searchSrc, 'startMyAvailability'), /addEventListener\("scroll", onMyAvailabilityScroll, \{passive: true\}\)/);
+    assert.match(copyFunction(searchSrc, 'stopMyAvailability'), /removeEventListener\("scroll", onMyAvailabilityScroll\)/);
+
     // 종로's status check is fixed, so search cards ask it again.
     assert.equal(api.SKIP_CARD_STATUS.size, 0);
     h = harness({jongno: status(1, 0, 0)});

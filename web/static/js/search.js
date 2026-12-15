@@ -68,6 +68,7 @@ const myAvailabilityChecker = myAvailability ? myAvailability.createChecker() : 
 let mySavedLibraries = [];
 let myAvailabilityObserver = null;
 let myAvailabilityRunning = false;
+let myAvailabilityScrollTimer = null;
 // Books whose card said a saved library can lend or read it now, per search: sent once.
 let myAvailabilityShown = null;
 const RESULT_BOOKMARK_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1Z"></path></svg>';
@@ -725,6 +726,9 @@ function stopMyAvailability() {
     myAvailabilityRunning = false;
     if (myAvailabilityObserver) myAvailabilityObserver.disconnect();
     myAvailabilityObserver = null;
+    window.removeEventListener("scroll", onMyAvailabilityScroll);
+    clearTimeout(myAvailabilityScrollTimer);
+    myAvailabilityScrollTimer = null;
     if (myAvailabilityChecker) myAvailabilityChecker.reset();
 }
 
@@ -741,6 +745,34 @@ function startMyAvailability() {
         });
     });
     observeMyAvailability(document.getElementById("results"));
+    window.addEventListener("scroll", onMyAvailabilityScroll, {passive: true});
+}
+
+// A fast scroll can carry a card past the screen between two checks, so the
+// observer never sees it. Shortly after scrolling, ask the cards that were
+// passed or are on screen and still waiting; each card is asked only once.
+function onMyAvailabilityScroll() {
+    if (myAvailabilityScrollTimer) return;
+    myAvailabilityScrollTimer = setTimeout(() => {
+        myAvailabilityScrollTimer = null;
+        askPassedMyAvailability();
+    }, 250);
+}
+
+function askPassedMyAvailability() {
+    if (!myAvailabilityRunning || !myAvailabilityObserver) return;
+    const viewBottom = window.innerHeight || document.documentElement.clientHeight;
+    const waiting = [];
+    document.querySelectorAll('#results .js-book-card[data-my-avail-asked="1"]:not([data-my-avail-sent])').forEach(card => {
+        const rect = card.getBoundingClientRect();
+        if (rect.height > 0 && rect.top < viewBottom) waiting.push({card, onScreen: rect.bottom > 0, top: rect.top});
+    });
+    // Cards on screen first, then the passed ones nearest the screen.
+    waiting.sort((a, b) => (b.onScreen - a.onScreen) || (b.top - a.top));
+    waiting.forEach(({card}) => {
+        myAvailabilityObserver.unobserve(card);
+        askMyAvailability(card);
+    });
 }
 
 function observeMyAvailability(scope) {
@@ -753,6 +785,8 @@ function observeMyAvailability(scope) {
 }
 
 function askMyAvailability(card) {
+    if (card.dataset.myAvailSent) return;
+    card.dataset.myAvailSent = "1";
     const key = card.dataset.groupKey;
     const book = currentResults.find(item => bookKey(item) === key);
     if (!book) return;
