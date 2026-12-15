@@ -142,9 +142,9 @@ async function main() {
     // Execute the actual detail comparator. Preferred cards retain provider groups.
     const card = (name, code, order, reserved = 0) => ({dataset: {libraryName: name, libraryCode: code, statusOrder: String(order), reserved: String(reserved)}, querySelector: () => ({textContent: name})});
     const cards = [card('마포', 'mapo', 0), card('송파', 'songpa_owned', 2), card('송파', 'songpa_subs', 0)];
-    const group = {querySelectorAll: () => cards.slice(), appendChild(item) { cards.splice(cards.indexOf(item), 1); cards.push(item); }};
+    const group = {querySelectorAll: () => cards.slice(), closest: () => null, appendChild(item) { cards.splice(cards.indexOf(item), 1); cards.push(item); }};
     env.context.group = group;
-    vm.runInContext(copyFunction(source('templates/live_book.html'), 'sortGroup') + '\nsortGroup(group);', env.context);
+    vm.runInContext(['cardName', 'compareStatus', 'sortGroup'].map(name => copyFunction(source('templates/live_book.html'), name)).join('\n') + '\nsortGroup(group);', env.context);
     assert.deepEqual(cards.map(item => item.dataset.libraryCode), ['songpa_subs', 'songpa_owned', 'mapo']);
     prefs.save(['마포'], true);
     vm.runInContext('sortGroup(group)', env.context);

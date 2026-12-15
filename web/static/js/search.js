@@ -68,6 +68,8 @@ const myAvailabilityChecker = myAvailability ? myAvailability.createChecker() : 
 let mySavedLibraries = [];
 let myAvailabilityObserver = null;
 let myAvailabilityRunning = false;
+// Books whose card said a saved library can lend or read it now, per search: sent once.
+let myAvailabilityShown = null;
 const RESULT_BOOKMARK_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1Z"></path></svg>';
 
 function _isValidSearchField(value) {
@@ -694,11 +696,32 @@ function renderMore(options = {}) {
     renderMoreButton();
 }
 
+window.addEventListener("pagehide", sendMyAvailabilitySummary);
+
 function myAvailabilityEnabled() {
     return !!myAvailabilityChecker && mySavedLibraries.length > 0 && typeof IntersectionObserver === "function";
 }
 
+function savedLibraryCount() {
+    return myAvailability ? myAvailability.savedLibraryCount(mySavedLibraries) : 0;
+}
+
+// One event per search: how many cards said "대출 가능" / "바로 읽기".
+function sendMyAvailabilitySummary() {
+    const shown = myAvailabilityShown;
+    myAvailabilityShown = null;
+    if (!shown) return;
+    const kinds = Array.from(shown.values());
+    trackSearch("my_library_available", {
+        available_count: kinds.length,
+        loan_count: kinds.filter(kind => kind === "loan").length,
+        read_count: kinds.filter(kind => kind === "read").length,
+        library_count: savedLibraryCount(),
+    });
+}
+
 function stopMyAvailability() {
+    sendMyAvailabilitySummary();
     myAvailabilityRunning = false;
     if (myAvailabilityObserver) myAvailabilityObserver.disconnect();
     myAvailabilityObserver = null;
@@ -709,6 +732,7 @@ function stopMyAvailability() {
 function startMyAvailability() {
     if (!myAvailabilityEnabled() || myAvailabilityRunning) return;
     myAvailabilityRunning = true;
+    myAvailabilityShown = new Map();
     myAvailabilityObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
             if (!entry.isIntersecting) return;
@@ -747,9 +771,7 @@ function showMyAvailability(card, result) {
     const base = card.dataset.ariaBase || card.getAttribute("aria-label") || "";
     card.dataset.ariaBase = base;
     card.setAttribute("aria-label", `${base}, ${result.text}`);
-    if (result.kind !== "wait") {
-        trackSearch("my_library_available", {kind: result.kind, library_count: mySavedLibraries.length});
-    }
+    if (result.kind !== "wait" && myAvailabilityShown) myAvailabilityShown.set(card.dataset.groupKey, result.kind);
 }
 
 function renderMoreButton() {
@@ -884,7 +906,7 @@ document.addEventListener("click", (event) => {
     const card = event.target.closest(".js-book-card");
     if (!card) return;
     if (card.dataset.myAvailKind === "loan" || card.dataset.myAvailKind === "read") {
-        trackSearch("my_library_available_click", {kind: card.dataset.myAvailKind, library_count: mySavedLibraries.length});
+        trackSearch("my_library_available_click", {kind: card.dataset.myAvailKind, library_count: savedLibraryCount()});
     }
     const liveUrl = card.getAttribute("data-live-detail-url");
     if (liveUrl) {

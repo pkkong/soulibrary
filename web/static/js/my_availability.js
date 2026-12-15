@@ -9,6 +9,9 @@
     const CONCURRENCY = 3;        // books asked at the same time
     const REUSE_MS = 120000;      // same book + library, same as the server's reuse
     const STORE_KEY = "soulib.myAvailability.v1";
+    // Libraries search cards do not ask yet. 종로's status check takes 12-16 s and then
+    // fails; remove it here once that is fixed. The detail page still asks every library.
+    const SKIP_CARD_STATUS = new Set(["jongno"]);
 
     function text(value) {
         return String(value == null ? "" : value).trim();
@@ -34,6 +37,11 @@
             seen.add(id);
             return true;
         });
+    }
+
+    // Saved libraries, counted once each: 서대문 subscription and owned are one library.
+    function savedLibraryCount(saved) {
+        return new Set((Array.isArray(saved) ? saved : []).map(item => text(item && item.name) || text(item && item.code)).filter(Boolean)).size;
     }
 
     function createChecker(options = {}) {
@@ -107,7 +115,7 @@
             let answered = 0;
             let minWait = null;
             for (const lib of holdings) {
-                if (!status.supported(lib)) continue;
+                if (!status.supported(lib) || SKIP_CARD_STATUS.has(text(lib.code))) continue;
                 const result = await ask(status.url(lib, book.title));
                 if (result === undefined) return null;
                 if (!result) continue;
@@ -149,5 +157,5 @@
         };
     }
 
-    window.SoulibMyAvailability = {createChecker, savedHoldings, MAX_REQUESTS, CONCURRENCY, REUSE_MS};
+    window.SoulibMyAvailability = {createChecker, savedHoldings, savedLibraryCount, SKIP_CARD_STATUS, MAX_REQUESTS, CONCURRENCY, REUSE_MS};
 })();

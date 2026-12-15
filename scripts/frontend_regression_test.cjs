@@ -156,8 +156,10 @@ const sameSite = {href: 'https://www.soulib.kr/live_book#', dataset: {analyticsP
 outboundPage.listeners.auxclick({button: 1, defaultPrevented: false, target: {closest: selector => selector === 'a[data-analytics-provider]' ? sameSite : null}});
 assert.equal(outboundPage.events.length, outboundBefore + 2, 'cards without a library address stay unrecorded');
 assert(!JSON.stringify(blogPost.events).includes('PRIVATE_QUERY'));
-production.analytics.track('my_library_available', {kind: 'read', library_count: 2, title: 'PRIVATE_TITLE', library: '강남'});
-assert.deepEqual([production.events.at(-1)[1], production.events.at(-1)[2].kind, production.events.at(-1)[2].library_count], ['my_library_available', 'read', 2]);
+production.analytics.track('my_library_available', {available_count: 4, loan_count: 3, read_count: 1, library_count: 2, kind: 'read', title: 'PRIVATE_TITLE', library: '강남'});
+assert.deepEqual([production.events.at(-1)[1], production.events.at(-1)[2].available_count, production.events.at(-1)[2].loan_count,
+    production.events.at(-1)[2].read_count, production.events.at(-1)[2].library_count, production.events.at(-1)[2].kind],
+    ['my_library_available', 4, 3, 1, 2, undefined], 'the per-search summary keeps only counts');
 assert(!JSON.stringify(production.events.at(-1)).includes('PRIVATE_TITLE') && !JSON.stringify(production.events.at(-1)).includes('강남'));
 production.analytics.track('my_library_available_click', {kind: 'anything'});
 assert.deepEqual([production.events.at(-1)[1], production.events.at(-1)[2].kind], ['my_library_available_click', 'loan']);
@@ -661,6 +663,48 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     assert.match(copyFunction(searchSrc, 'renderMore'), /data-my-avail aria-hidden="true"/);
     assert.match(copyFunction(searchSrc, 'renderMore'), /observeMyAvailability\(resultsDiv\)/, 'cards from 더 보기 are asked as they come into view');
 
-    // Analytics: the two new events keep only their kind and the saved-library count.
+    // 종로 is skipped on search cards: never asked, and never counted as answered.
+    assert(api.SKIP_CARD_STATUS.has('jongno'));
+    h = harness({jongno: status(1, 0, 0), gangnam: status(1, 1, 0)});
+    assert.equal(await run(h, {title: 't', libraries: [kyobo('jongno', '종로')]}, [{code: 'jongno', name: '종로'}]), null);
+    assert.equal(await run(h, {title: 't', libraries: [kyobo('jongno', '종로'), kyobo('gangnam', '강남')]}, [{code: 'jongno', name: '종로'}, {code: 'gangnam', name: '강남'}]), null,
+        'no "대출 중" while 종로 is not asked');
+    assert.deepEqual(h.asked.map(url => new URLSearchParams(url.split('?')[1]).get('library_code')), ['gangnam']);
+    h = harness({gangnam: status(2, 0, 0)});
+    assert.equal((await run(h, {title: 't', libraries: [kyobo('jongno', '종로'), kyobo('gangnam', '강남')]}, [{code: 'jongno', name: '종로'}, {code: 'gangnam', name: '강남'}])).text, '강남 대출 가능');
+
+    // Saved libraries are counted as libraries, not entries.
+    assert.equal(api.savedLibraryCount([{code: 'seodaemun_subs', name: '서대문'}, {code: 'seodaemun_owned', name: '서대문'}, {code: 'gangnam', name: '강남'}]), 2);
+    assert.equal(api.savedLibraryCount([]), 0);
+
+    // Analytics: one my_library_available per search with counts; clicks still one per click.
+    const sent = [];
+    const summary = vm.createContext({Array, myAvailability: api, mySavedLibraries: [{name: '서대문'}, {name: '서대문'}, {name: '강남'}],
+        myAvailabilityShown: null, trackSearch: (name, params) => sent.push([name, params])});
+    vm.runInContext(`${copyFunction(searchSrc, 'savedLibraryCount')}\n${copyFunction(searchSrc, 'sendMyAvailabilitySummary')}`, summary);
+    vm.runInContext(`myAvailabilityShown = new Map([['a', 'loan'], ['b', 'read'], ['c', 'loan']]); myAvailabilityShown.set('a', 'loan');
+        sendMyAvailabilitySummary(); sendMyAvailabilitySummary();`, summary);
+    assert.equal(sent.length, 1, 'sent once per search');
+    assert.deepEqual(JSON.parse(JSON.stringify(sent[0])), ['my_library_available', {available_count: 3, loan_count: 2, read_count: 1, library_count: 2}]);
+    assert.match(copyFunction(searchSrc, 'stopMyAvailability'), /sendMyAvailabilitySummary\(\)/, 'a new search sends the previous summary');
+    assert.match(searchSrc, /addEventListener\("pagehide", sendMyAvailabilitySummary\)/, 'leaving the page sends it');
+    assert.doesNotMatch(copyFunction(searchSrc, 'showMyAvailability'), /trackSearch/, 'no event per card');
+    assert.match(searchSrc, /my_library_available_click", \{kind: card\.dataset\.myAvailKind, library_count: savedLibraryCount\(\)\}/);
+
+    // Detail 내 도서관 row: one library's tiles stay together, libraries ordered by their best tile.
+    const detailSrc = fs.readFileSync(path.join(__dirname, '../web/templates/live_book.html'), 'utf8');
+    const sortContext = vm.createContext({window: {}, parseInt, Map, Array});
+    vm.runInContext(['cardName', 'compareStatus', 'sortGroup'].map(name => copyFunction(detailSrc, name)).join('\n'), sortContext);
+    const tile = (name, order, reserved = 0) => ({name, dataset: {statusOrder: String(order), reserved: String(reserved)},
+        querySelector: () => ({textContent: name})});
+    function sortRow(tiles, mine = true) {
+        const placed = [];
+        sortContext.group = {querySelectorAll: () => tiles, closest: () => (mine ? {} : null), appendChild: card => placed.push(card.name)};
+        vm.runInContext('sortGroup(group)', sortContext);
+        return placed;
+    }
+    assert.deepEqual(sortRow([tile('서대문', 0), tile('강남', 1), tile('서대문', 2)]), ['서대문', '서대문', '강남']);
+    assert.deepEqual(sortRow([tile('서대문', 2, 3), tile('강남', 1), tile('서대문', 2, 1)]), ['강남', '서대문', '서대문']);
+    assert.deepEqual(sortRow([tile('서대문', 0), tile('강남', 1), tile('서대문', 2)], false), ['서대문', '강남', '서대문'], 'other groups keep status order');
     console.log('my library availability line: ok');
 })().catch(error => { console.error(error); process.exitCode = 1; });

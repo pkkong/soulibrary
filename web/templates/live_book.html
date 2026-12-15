@@ -151,21 +151,41 @@
             }));
         }
 
+        function cardName(card) {
+            return (card.querySelector(".lib-badge-name")?.textContent || "").trim();
+        }
+
+        function compareStatus(a, b) {
+            const aOrder = a.dataset.statusOrder || "2";
+            const bOrder = b.dataset.statusOrder || "2";
+            if (aOrder !== bOrder) return aOrder.localeCompare(bOrder);
+            return parseInt(a.dataset.reserved || "0", 10) - parseInt(b.dataset.reserved || "0", 10);
+        }
+
         function sortGroup(group) {
             if (!group) return;
             const cards = Array.from(group.querySelectorAll(".lib-card"));
+            if (group.closest("[data-my-library-row]")) {
+                // 내 도서관: one library's tiles stay side by side (A, A, B, not A, B, A),
+                // libraries ordered by their best tile.
+                const best = new Map();
+                cards.forEach((card) => {
+                    const name = cardName(card);
+                    if (!best.has(name) || compareStatus(card, best.get(name)) < 0) best.set(name, card);
+                });
+                cards.sort((a, b) => {
+                    const aName = cardName(a);
+                    const bName = cardName(b);
+                    if (aName !== bName) return compareStatus(best.get(aName), best.get(bName)) || aName.localeCompare(bName);
+                    return compareStatus(a, b);
+                });
+                cards.forEach((card) => group.appendChild(card));
+                return;
+            }
             cards.sort((a, b) => {
                 const preferredOrder = window.SoulibLibraryPreferences?.compareCards(a, b) || 0;
                 if (preferredOrder) return preferredOrder;
-                const aOrder = a.dataset.statusOrder || "2";
-                const bOrder = b.dataset.statusOrder || "2";
-                if (aOrder !== bOrder) return aOrder.localeCompare(bOrder);
-                const aReserved = parseInt(a.dataset.reserved || "0", 10);
-                const bReserved = parseInt(b.dataset.reserved || "0", 10);
-                if (aReserved !== bReserved) return aReserved - bReserved;
-                const aName = (a.querySelector(".lib-badge-name")?.textContent || "").trim();
-                const bName = (b.querySelector(".lib-badge-name")?.textContent || "").trim();
-                return aName.localeCompare(bName);
+                return compareStatus(a, b) || cardName(a).localeCompare(cardName(b));
             });
             cards.forEach((card) => group.appendChild(card));
         }

@@ -93,8 +93,14 @@
             if (params.book_index) clean.book_index = number(params.book_index);
         }
         else if (name === "report_success") clean.success = true;
-        else if (name === "my_library_available" || name === "my_library_available_click") {
-            // A search card said a saved library can lend the book now ("loan") or it reads by subscription ("read").
+        else if (name === "my_library_available") {
+            // Once per search: cards that said a saved library can lend ("loan") or read by subscription ("read").
+            clean.available_count = number(params.available_count);
+            clean.loan_count = number(params.loan_count);
+            clean.read_count = number(params.read_count);
+            clean.library_count = number(params.library_count);
+        }
+        else if (name === "my_library_available_click") {
             clean.kind = params.kind === "read" ? "read" : "loan";
             clean.library_count = number(params.library_count);
         }
