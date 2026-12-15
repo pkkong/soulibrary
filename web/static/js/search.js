@@ -442,10 +442,11 @@ function showEarlyResults(page) {
 // "도서관 3곳 확인 중" while many libraries are still answering, their names
 // once only one or two are left ("강남 확인 중", "강남·종로 확인 중").
 function pendingLibrariesText(pending) {
-    const list = Array.isArray(pending) ? pending : [];
-    if (!list.length) return "확인 중";
-    if (list.length > 2) return `도서관 ${list.length}곳 확인 중`;
-    return `${list.map(lib => lib.name || lib.short || lib.code).join("·")} 확인 중`;
+    // One place per district: 서대문 owned and subscription still answering read "서대문", counted once.
+    const places = [...new Set((Array.isArray(pending) ? pending : []).map(lib => lib.short || lib.name || lib.code).filter(Boolean))];
+    if (!places.length) return "확인 중";
+    if (places.length > 2) return `도서관 ${places.length}곳 확인 중`;
+    return `${places.join("·")} 확인 중`;
 }
 
 function showPendingLibraries(pending) {

@@ -436,6 +436,11 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
         assert.equal(pendingContext.pendingLibrariesText([lib('b', '중랑'), lib('c', '강남')]), '중랑·강남 확인 중');
         assert.equal(pendingContext.pendingLibrariesText([lib('c', '강남')]), '강남 확인 중');
         assert.equal(pendingContext.pendingLibrariesText([]), '확인 중');
+        const subs = (code, short) => ({code, short, name: `${short} 구독`});
+        assert.equal(pendingContext.pendingLibrariesText([lib('seodaemun_owned', '서대문'), subs('seodaemun_subs', '서대문')]), '서대문 확인 중', 'one district once');
+        assert.equal(pendingContext.pendingLibrariesText([lib('seodaemun_owned', '서대문'), subs('seodaemun_subs', '서대문'), lib('c', '강남')]), '서대문·강남 확인 중',
+            'counted by district, so two places show names');
+        assert.equal(pendingContext.pendingLibrariesText([lib('a', '종로'), subs('b', '서대문'), lib('b2', '서대문'), lib('c', '강남')]), '도서관 3곳 확인 중');
         assert.doesNotMatch(src, /더 찾는 중/, 'the old wording is gone');
 
         // Progress: placed cards are never removed or moved; new books join at the bottom of page one only.
