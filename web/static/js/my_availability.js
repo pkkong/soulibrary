@@ -9,9 +9,9 @@
     const CONCURRENCY = 3;        // books asked at the same time
     const REUSE_MS = 120000;      // same book + library, same as the server's reuse
     const STORE_KEY = "soulib.myAvailability.v1";
-    // Libraries search cards do not ask yet. 종로's status check takes 12-16 s and then
-    // fails; remove it here once that is fixed. The detail page still asks every library.
-    const SKIP_CARD_STATUS = new Set(["jongno"]);
+    // Libraries search cards do not ask (the detail page still asks every library).
+    // Add a code here if a library's status check becomes too slow to show on cards.
+    const SKIP_CARD_STATUS = new Set([]);
 
     function text(value) {
         return String(value == null ? "" : value).trim();

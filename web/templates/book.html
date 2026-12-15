@@ -360,6 +360,7 @@
                 const params = new URLSearchParams({
                     library_code: node.dataset.libraryCode || "",
                     goods_id: node.dataset.goodsId || "",
+                    title: {{ book.title|tojson }},
                 });
                 try {
                     const res = await fetch(`/api/yes24_status?${params.toString()}`);

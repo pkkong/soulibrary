@@ -7,6 +7,7 @@ import io
 import json
 import os
 from pathlib import Path
+from urllib.parse import quote
 import subprocess
 import sys
 import time
@@ -383,11 +384,24 @@ class RelayTests(unittest.TestCase):
             self.assertEqual(client.get(url).status_code, 200)
             self.assertEqual(fetch.call_count, 1)
         status_api_routes.STATUS_CACHE.clear()
-        with patch.object(status_api_routes, "fetch_page", side_effect=[response("<html></html>"), response(YES24_STATUS_LIST)]) as fetch, contextlib.redirect_stdout(io.StringIO()):
-            value = client.get("/api/yes24_status?library_code=yeongdeungpo&goods_id=12345")
+        # Title search first; the relayed detail page only when the search cannot name the book.
+        with patch.object(status_api_routes, "fetch_page", side_effect=[response("<html></html>"), response(YES24_STATUS)]) as fetch, contextlib.redirect_stdout(io.StringIO()):
+            value = client.get("/api/yes24_status?library_code=yeongdeungpo&goods_id=12345&title=" + quote("검증 도서 - 부제"))
             self.assertEqual(value.status_code, 200)
             self.assertEqual(fetch.call_count, 2)
-            self.assertEqual(fetch.call_args_list[0].args[-1], fetch.call_args_list[1].args[-1])
+            self.assertEqual([call.args[1:3] for call in fetch.call_args_list],
+                             [("yes24_search", {"query": "검증 도서", "field": "title"}), ("yes24_detail", {"goods_id": "12345"})])
+            self.assertLessEqual(fetch.call_args_list[0].args[-1], fetch.call_args_list[1].args[-1])
+        status_api_routes.STATUS_CACHE.clear()
+        for code in ("yeongdeungpo", "gangseo", "songpa_owned"):
+            status_api_routes.STATUS_CACHE.clear()
+            with patch.dict(os.environ, {"LIBRARY_RELAY_CODES": f"seongbuk,{code}"}), \
+                    patch.object(status_api_routes, "fetch_page", return_value=response(YES24_STATUS_LIST)) as fetch, contextlib.redirect_stdout(io.StringIO()):
+                value = client.get(f"/api/yes24_status?library_code={code}&goods_id=12345&title=" + quote("검증 도서"))
+                self.assertEqual(value.json["status"], {"owned": 3, "loaned": 1, "reserved": 2})
+                self.assertEqual(fetch.call_count, 1)
+            url, _ = relay.page_recipe(payload(code, "yes24_search", {"query": "검증 도서", "field": "title"}))
+            self.assertIn("/search/?srch_order=title&src_key=", url)
         status_api_routes.STATUS_CACHE.clear()
         out = io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out), patch.object(status_api_routes, "fetch_page", side_effect=requests.RequestException("CANARY-QUERY-SECRET")):

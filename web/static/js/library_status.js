@@ -54,7 +54,7 @@
         if (k === "dobong") {
             return `/api/dobong_status?${p({brcd: text(lib.brcd), product_cd: text(lib.product_cd), category_id: text(lib.category_id)})}`;
         }
-        if (k === "yes24") return `/api/yes24_status?${p({library_code: text(lib.code), goods_id: text(lib.goods_id)})}`;
+        if (k === "yes24") return `/api/yes24_status?${p({library_code: text(lib.code), goods_id: text(lib.goods_id), title: text(title)})}`;
         if (k === "bookcube") return `/api/bookcube_status?${p({library_code: text(lib.code), content_id: text(lib.content_id)})}`;
         if (k === "gangnam") {
             return `/api/gangnam_status?${p({library_code: text(lib.code), content_id: text(lib.content_id), title: text(title)})}`;

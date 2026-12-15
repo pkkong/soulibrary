@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "web"))
 
 import requests
+from urllib.parse import urlencode
 from flask import Flask, template_rendered
 
 from adapters.status_parsers import (
@@ -355,27 +356,81 @@ class Yes24RouteTests(unittest.TestCase):
         self.transport.start()
         self.addCleanup(self.transport.stop)
 
-    def get(self, code="gwanak"):
+    def get(self, code="gwanak", title=None):
+        url = f"/api/yes24_status?library_code={code}&goods_id=222"
+        if title is not None:
+            url += "&" + urlencode({"title": title})
         with contextlib.redirect_stdout(io.StringIO()):
-            return self.client.get(f"/api/yes24_status?library_code={code}&goods_id=222")
+            return self.client.get(url)
 
-    def test_direct_wrong_fallback_returns_failure_and_is_never_cached(self):
-        self.session.get.side_effect = [response('', 404), response(listing(book("111", stat(9, 8, 7))))] * 2
+    def urls(self):
+        return [call.args[0] for call in self.session.get.call_args_list]
+
+    def test_leading_title_part_is_searched(self):
+        query = status_api_routes.yes24_status_query
+        self.assertEqual(query("소년이 온다 - 한강 장편소설"), "소년이 온다")
+        self.assertEqual(query("트렌드 코리아 2026: 서울대 소비트렌드분석센터"), "트렌드 코리아 2026")
+        self.assertEqual(query("채식주의자(개정판)"), "채식주의자")
+        self.assertEqual(query("  불편한   편의점 [큰글자]"), "불편한 편의점")
+        self.assertEqual(query("[큰글자] 아몬드"), "[큰글자] 아몬드", "too short a head keeps the whole title")
+        self.assertEqual(query("Z - 세대"), "Z - 세대")
+        self.assertEqual(query(""), "")
+
+    def test_title_search_answers_with_one_request(self):
+        for code in ("jongno", "gwanak", "gangdong_owned"):
+            with self.subTest(code=code):
+                status_api_routes.STATUS_CACHE.clear()
+                self.session.get.reset_mock()
+                self.session.get.side_effect = [response(listing(book("111", stat(9, 8, 7)), book()))]
+                value = self.get(code, "검증 도서 - 부제")
+                self.assertEqual(value.status_code, 200)
+                self.assertEqual(value.json["status"], {"owned": 3, "loaned": 1, "reserved": 2})
+                self.assertEqual(self.get(code, "검증 도서 - 부제").json, value.json, "answer reused")
+                self.assertEqual(len(self.urls()), 1)
+                self.assertIn("/search/?srch_order=title&src_key=%EA%B2%80%EC%A6%9D+%EB%8F%84%EC%84%9C", self.urls()[0])
+                self.assertEqual(self.session.get.call_args.kwargs["timeout"], status_api_routes.YES24_SEARCH_TIMEOUT_SEC)
+
+    def test_search_without_exactly_one_match_falls_back_to_detail(self):
+        for search_page in (listing(book("111")),                      # book not in the results
+                            listing(book(), book()),                    # same goods_id twice
+                            listing(book("2222"), book("22")),          # only near-miss ids
+                            "<html><body>점검 중</body></html>"):       # no result list
+            with self.subTest(search_page=search_page):
+                status_api_routes.STATUS_CACHE.clear()
+                self.session.get.reset_mock()
+                self.session.get.side_effect = [response(search_page), response(detail(counts=stat(5, 5, 1)))]
+                value = self.get("jongno", "검증 도서")
+                self.assertEqual(value.json["status"], {"owned": 5, "loaned": 5, "reserved": 1})
+                self.assertEqual(len(self.urls()), 2)
+                self.assertIn("/search/", self.urls()[0])
+                self.assertIn("/ebook/detail/?goods_id=222", self.urls()[1])
+                self.assertLessEqual(self.session.get.call_args.kwargs["timeout"], status_api_routes.YES24_STATUS_BUDGET_SEC)
+
+    def test_both_steps_failing_is_not_cached_and_never_reads_the_new_books_list(self):
+        self.session.get.side_effect = [response(listing(book("111"))), response('', 404)] * 2
         for _ in range(2):
-            value = self.get()
+            value = self.get(title="검증 도서")
             self.assertEqual(value.status_code, 502)
             self.assertIsNone(value.json["status"])
             self.assertIsNone(status_api_routes.STATUS_CACHE.get("yes24:gwanak:222"))
-        self.assertEqual(self.session.get.call_count, 4)
+        self.assertEqual(len(self.urls()), 4, "at most two library requests per check, as before")
+        self.assertFalse(any("mode=total" in url for url in self.urls()))
 
-    def test_direct_correct_fallback_succeeds_and_caches_only_requested_book(self):
-        self.session.get.side_effect = [response(detail("111", stat(9, 8, 7))),
-                                        response(listing(book("111", stat(9, 8, 7)), book()))]
+    def test_search_failure_leaves_the_detail_page_the_time_left(self):
+        def slow_search(url, **kwargs):
+            if "/search/" in url:
+                raise requests.Timeout("slow")
+            return response(detail())
+        self.session.get.side_effect = slow_search
+        self.assertEqual(self.get("jongno", "검증 도서").status_code, 200)
+        self.assertEqual(len(self.urls()), 2)
+
+    def test_without_title_only_the_detail_page_is_read(self):
+        self.session.get.side_effect = [response(detail("111", stat(9, 8, 7)))]
         value = self.get()
-        self.assertEqual(value.status_code, 200)
-        self.assertEqual(value.json["status"], {"owned": 3, "loaned": 1, "reserved": 2})
-        self.assertEqual(self.get().json, value.json)
-        self.assertEqual(self.session.get.call_count, 2)
+        self.assertEqual(value.status_code, 502)
+        self.assertEqual(len(self.urls()), 1)
+        self.assertIn("/ebook/detail/?goods_id=222", self.urls()[0])
 
     def test_direct_detail_success_and_zero_are_cached_across_yes24_libraries(self):
         for code in ("gwanak", "gangdong_owned", "jongno"):
@@ -384,6 +439,7 @@ class Yes24RouteTests(unittest.TestCase):
                 with self.subTest(code=code, counts=counts):
                     status_api_routes.STATUS_CACHE.clear()
                     self.session.get.reset_mock()
+                    self.session.get.side_effect = None
                     self.session.get.return_value = response(detail(counts=counts))
                     value = self.get(code)
                     self.assertEqual(value.status_code, 200)
@@ -393,11 +449,18 @@ class Yes24RouteTests(unittest.TestCase):
 
     def test_direct_missing_numeric_counts_fail_without_cache(self):
         bad_counts = '<div class="stat"><ul><li>보유</li><li>대출</li><li>예약</li></ul></div>'
-        self.session.get.side_effect = [response(detail(counts=bad_counts)), response(listing(book(counts=bad_counts)))]
-        value = self.get()
+        self.session.get.side_effect = [response(listing(book(counts=bad_counts))), response(detail(counts=bad_counts))]
+        value = self.get(title="검증 도서")
         self.assertEqual(value.status_code, 502)
         self.assertIsNone(value.json["status"])
         self.assertIsNone(status_api_routes.STATUS_CACHE.get("yes24:gwanak:222"))
+
+    def test_title_search_page_passes_the_identity_check(self):
+        checked = yes24_status_html(response(listing(book("111"), book())), "yes24_search", "222")
+        self.assertEqual(parse_yes24_status(checked, "222", "yes24_list"), {"owned": 3, "loaned": 1, "reserved": 2})
+        for document in (listing(book("111")), listing(book(), book()), detail()):
+            with self.assertRaises(RelayError):
+                yes24_status_html(response(document), "yes24_search", "222")
 
 
 # Minimal structures verified against the public sites on 2026-10-20. Keep only

@@ -1073,7 +1073,7 @@ def main():
         raise AssertionError("search page should keep the concise empty state")
     if "search.js?v=live20261215d" not in search_body:
         raise AssertionError("search page should use the current search asset")
-    if search_body.find("my_availability.js?v=20261215b") < 0 or search_body.find("my_availability.js") > search_body.find("search.js?v="):
+    if search_body.find("my_availability.js?v=20261215c") < 0 or search_body.find("my_availability.js") > search_body.find("search.js?v="):
         raise AssertionError("search page should load the saved-library availability line before search.js")
     live_detail_template = (ROOT_DIR / "web" / "templates" / "live_book.html").read_text(encoding="utf-8")
     if "내 도서관 먼저" in live_detail_template or 'title.textContent = "내 도서관";' not in live_detail_template:

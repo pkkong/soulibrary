@@ -663,8 +663,15 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     assert.match(copyFunction(searchSrc, 'renderMore'), /data-my-avail aria-hidden="true"/);
     assert.match(copyFunction(searchSrc, 'renderMore'), /observeMyAvailability\(resultsDiv\)/, 'cards from 더 보기 are asked as they come into view');
 
-    // 종로 is skipped on search cards: never asked, and never counted as answered.
-    assert(api.SKIP_CARD_STATUS.has('jongno'));
+    // 종로's status check is fixed, so search cards ask it again.
+    assert.equal(api.SKIP_CARD_STATUS.size, 0);
+    h = harness({jongno: status(1, 0, 0)});
+    assert.equal((await run(h, {title: 't', libraries: [kyobo('jongno', '종로')]}, [{code: 'jongno', name: '종로'}])).text, '종로 대출 가능');
+    const yes24Url = context.window.SoulibLibraryStatus.url({code: 'jongno', platform_code: 'YES24', goods_id: '123'}, '채식주의자 - 개정판');
+    assert.deepEqual(Object.fromEntries(new URLSearchParams(yes24Url.split('?')[1])), {library_code: 'jongno', goods_id: '123', title: '채식주의자 - 개정판'},
+        'YES24 status checks carry the title');
+    // The skip switch still works: a skipped library is never asked and never counts as answered.
+    api.SKIP_CARD_STATUS.add('jongno');
     h = harness({jongno: status(1, 0, 0), gangnam: status(1, 1, 0)});
     assert.equal(await run(h, {title: 't', libraries: [kyobo('jongno', '종로')]}, [{code: 'jongno', name: '종로'}]), null);
     assert.equal(await run(h, {title: 't', libraries: [kyobo('jongno', '종로'), kyobo('gangnam', '강남')]}, [{code: 'jongno', name: '종로'}, {code: 'gangnam', name: '강남'}]), null,
@@ -672,6 +679,7 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     assert.deepEqual(h.asked.map(url => new URLSearchParams(url.split('?')[1]).get('library_code')), ['gangnam']);
     h = harness({gangnam: status(2, 0, 0)});
     assert.equal((await run(h, {title: 't', libraries: [kyobo('jongno', '종로'), kyobo('gangnam', '강남')]}, [{code: 'jongno', name: '종로'}, {code: 'gangnam', name: '강남'}])).text, '강남 대출 가능');
+    api.SKIP_CARD_STATUS.delete('jongno');
 
     // Saved libraries are counted as libraries, not entries.
     assert.equal(api.savedLibraryCount([{code: 'seodaemun_subs', name: '서대문'}, {code: 'seodaemun_owned', name: '서대문'}, {code: 'gangnam', name: '강남'}]), 2);

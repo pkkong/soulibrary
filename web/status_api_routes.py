@@ -1,4 +1,5 @@
 import os
+import re
 import time
 import traceback
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
@@ -70,15 +71,24 @@ def yes24_base_url(library_code: str) -> str:
     return f"{parsed.scheme}://{parsed.netloc}"
 
 
-def _yes24_list_url(library_code: str) -> str:
-    info = LIBRARIES.get(library_code) or {}
-    url = info.get("total_count_url")
-    if url:
-        return url.split("#", 1)[0]
+# Leading part of a title for the library's own title search: "제목 - 부제",
+# "제목: 부제", "제목(개정판)" and "제목[큰글자]" all search by "제목".
+_YES24_TITLE_CUT = re.compile(r"\s+-\s+|:|\(|\[")
+YES24_STATUS_BUDGET_SEC = 9.0
+YES24_SEARCH_TIMEOUT_SEC = 4.0
+
+
+def yes24_status_query(title: str) -> str:
+    title = " ".join((title or "").split())
+    head = _YES24_TITLE_CUT.split(title, 1)[0].strip()
+    return (head if len(head) >= 2 else title)[:100]
+
+
+def yes24_search_url(library_code: str, query: str) -> str:
     base_url = yes24_base_url(library_code)
-    if not base_url:
+    if not base_url or not query:
         return ""
-    return f"{base_url}/ebook/?mode=total&sort=pubdt&cate_id=&page_num=1"
+    return f"{base_url}/search/?{urlencode({'srch_order': 'title', 'src_key': query})}"
 
 
 def bookcube_base_url(library_code: str) -> str:
@@ -193,6 +203,7 @@ def api_kyobo_status():
 def api_yes24_status():
     library_code = (request.args.get("library_code") or "").strip()
     goods_id = (request.args.get("goods_id") or "").strip()
+    title = (request.args.get("title") or "").strip()
     if not library_code or not goods_id:
         return jsonify({"error": "missing_library_code_or_goods_id"}), 400
 
@@ -201,46 +212,46 @@ def api_yes24_status():
     if cached is not None:
         return jsonify(cached)
 
-    list_url = _yes24_list_url(library_code)
-    if not list_url:
+    base_url = yes24_base_url(library_code)
+    if not base_url:
         return jsonify({"error": "invalid_library"}), 400
-    detail_url = f"{yes24_base_url(library_code)}/ebook/detail/?goods_id={goods_id}"
-    fallback_url = list_url
+    detail_url = f"{base_url}/ebook/detail/?goods_id={goods_id}"
+    query = yes24_status_query(title)
 
+    # Some books' detail pages take 7-11 s to build (종로), while the library's
+    # title search answers in about a second and shows each book's counts.
+    # 1) search by the leading title part and read only the one result with
+    #    this goods_id; 2) otherwise the detail page, in the time left.
+    # At most two requests to the library, as before (detail, then new-books list).
     status = None
     use_relay = relay_enabled(library_code)
-    deadline = operation_deadline(7) if use_relay else None
-    try:
-        if use_relay:
-            res = fetch_page(library_code, "yes24_detail", {"goods_id": goods_id}, deadline)
-        else:
-            session = get_status_session()
-            res = session.get(detail_url, timeout=7, headers=DEFAULT_HEADERS, verify=False)
-        res.raise_for_status()
-        html = yes24_status_html(res, "yes24_detail", goods_id)
-        status = parse_yes24_status(html, goods_id, "yes24_detail")
-    except Exception as e:
-        if use_relay:
-            print("[status error] library_relay_status_failed")
-        else:
-            print(f"[status error] {e}")
-            print(traceback.format_exc())
-
-    if not status:
+    deadline = operation_deadline(YES24_STATUS_BUDGET_SEC)
+    if query:
         try:
             if use_relay:
-                res = fetch_page(library_code, "yes24_list", {}, deadline)
+                res = fetch_page(library_code, "yes24_search", {"query": query, "field": "title"},
+                                 min(deadline, operation_deadline(YES24_SEARCH_TIMEOUT_SEC)))
             else:
-                res = get_status_session().get(fallback_url, timeout=7, headers=DEFAULT_HEADERS, verify=False)
+                res = get_status_session().get(yes24_search_url(library_code, query), timeout=YES24_SEARCH_TIMEOUT_SEC,
+                                               headers=DEFAULT_HEADERS, verify=False)
             res.raise_for_status()
-            html = yes24_status_html(res, "yes24_list", goods_id)
+            html = yes24_status_html(res, "yes24_search", goods_id)
             status = parse_yes24_status(html, goods_id, "yes24_list")
         except Exception as e:
+            _print_status_error(e, use_relay)
+
+    remaining = deadline - time.monotonic()
+    if not status and remaining > 0.5:
+        try:
             if use_relay:
-                print("[status error] library_relay_status_failed")
+                res = fetch_page(library_code, "yes24_detail", {"goods_id": goods_id}, deadline)
             else:
-                print(f"[status error] {e}")
-                print(traceback.format_exc())
+                res = get_status_session().get(detail_url, timeout=remaining, headers=DEFAULT_HEADERS, verify=False)
+            res.raise_for_status()
+            html = yes24_status_html(res, "yes24_detail", goods_id)
+            status = parse_yes24_status(html, goods_id, "yes24_detail")
+        except Exception as e:
+            _print_status_error(e, use_relay)
 
     if not status:
         return jsonify({"library_code": library_code, "goods_id": goods_id, "status": None}), 502
@@ -248,6 +259,14 @@ def api_yes24_status():
     payload = {"library_code": library_code, "goods_id": goods_id, "status": status}
     STATUS_CACHE.set(cache_key, payload)
     return jsonify(payload)
+
+
+def _print_status_error(error, use_relay):
+    if use_relay:
+        print("[status error] library_relay_status_failed")
+    else:
+        print(f"[status error] {error}")
+        print(traceback.format_exc())
 
 
 @status_api_bp.route("/api/bookcube_status")

@@ -266,9 +266,10 @@ def yes24_status_html(response, operation, goods_id):
     """Verify the requested book and keep its identity for subsequent parsing."""
     validate_document(response)
     _string(goods_id, 32, r"[0-9]+")
-    if operation not in ("yes24_list", "yes24_detail"):
+    if operation not in ("yes24_list", "yes24_search", "yes24_detail"):
         raise RelayError("invalid_request")
-    if parse_yes24_status(response.text, goods_id, operation) is None:
+    # A title-search page lists books the same way as the list page.
+    if parse_yes24_status(response.text, goods_id, "yes24_detail" if operation == "yes24_detail" else "yes24_list") is None:
         raise RelayError("invalid_document")
     return response.text
 
