@@ -186,14 +186,18 @@ function copyFunction(text, name) {
     return text.slice(start, end + 1);
 }
 const searchSource = fs.readFileSync(path.join(__dirname, '../web/static/js/search.js'), 'utf8');
-const searchHelpers = ['showSearchFeedback', 'hasSearchFilters', 'failedSearchLibraryCount', 'unavailableLibraryNote',
+const searchHelpers = ['setFeedbackText', 'showSearchFeedback', 'hasSearchFilters', 'failedSearchLibraryCount', 'unavailableLibraryNote',
     'realFailedLibraryCount', 'showSearchOutcome']
     .map(name => copyFunction(searchSource, name)).join('\n');
 function searchCopy(meta, resultCount, filters = []) {
     const records = Object.fromEntries(['status', 'search-feedback', 'search-feedback-text', 'search-retry',
         'search-reset-filters'].map(id => [id, {textContent: '', hidden: true}]));
     records.status.textContent = `검색 결과 ${resultCount}권`;
-    const context = vm.createContext({document: {getElementById: id => records[id]},
+    const text = records['search-feedback-text'];
+    text.children = [];
+    text.replaceChildren = (...children) => { text.children = children; text.textContent = children.map(child => child.textContent).join(''); };
+    const context = vm.createContext({document: {getElementById: id => records[id],
+            createTextNode: value => ({textContent: value}), createElement: () => ({className: '', textContent: ''})},
         currentMeta: meta, currentResults: Array.from({length: resultCount}, () => ({})),
         selectedField: 'title_author', selectedProviders: new Set(filters), selectedLibraries: new Set(), refineQueryText: ''});
     vm.runInContext(searchHelpers + '\nshowSearchOutcome();', context);
@@ -238,6 +242,8 @@ const knownGap = {partial: true, failed_libraries: ['songpa_owned', 'seongdong']
     failed_library_names: []};
 records = searchCopy(knownGap, 2);
 assert.equal(records['search-feedback-text'].textContent, '현재 연결되지 않는 도서관(송파·성동)은 확인하지 못했습니다.');
+assert.deepEqual(records['search-feedback-text'].children.map(child => child.textContent),
+    ['현재 연결되지 않는 도서관', '(송파·성동)은', ' 확인하지 못했습니다.']);
 assert.equal(records['search-retry'].hidden, true);
 assert.equal(records.status.textContent, '검색 결과 2권');
 records = searchCopy(knownGap, 0);
@@ -249,6 +255,9 @@ const someFail = {...knownGap, failed_libraries: ['yeongdeungpo', 'seongbuk', 's
     failed_library_names: ['영등포', '성북']};
 records = searchCopy(someFail, 0);
 assert.equal(records['search-feedback-text'].textContent, '검색 결과가 없습니다. 도서관 4곳(영등포·성북·송파·성동)은 확인하지 못했습니다.');
+// The bracketed names and their particle wrap as one piece.
+assert.deepEqual(records['search-feedback-text'].children.filter(child => child.className === 'search-feedback-keep').map(child => child.textContent),
+    ['(영등포·성북·송파·성동)은']);
 assert.equal(records.status.textContent, '검색 결과 0권', 'the result line stays');
 assert.equal(records['search-retry'].hidden, false);
 assert.equal(records['search-reset-filters'].hidden, true);

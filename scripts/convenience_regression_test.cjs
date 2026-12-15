@@ -40,13 +40,15 @@ function fakeElement() {
         addEventListener(name, callback) { this.listeners[name] = callback; },
         querySelectorAll() { return []; },
         setAttribute() {}, removeAttribute() {}, focus() {},
-        insertAdjacentHTML(position, html) { this.innerHTML += html; }};
+        insertAdjacentHTML(position, html) { this.innerHTML += html; },
+        replaceChildren(...children) { this.textContent = children.map(child => child.textContent).join(''); }};
 }
 
 function searchPage(env, query = '') {
     const elements = new Map(), ready = [];
     const get = id => { if (!elements.has(id)) elements.set(id, fakeElement()); return elements.get(id); };
     const document = {getElementById: get, querySelector: selector => selector === '.search-page' ? get('page') : null,
+        createTextNode: value => ({textContent: value}), createElement: () => fakeElement(),
         querySelectorAll: () => [], addEventListener(name, callback) { if (name === 'DOMContentLoaded') ready.push(callback); }};
     env.window.location = new URL('https://www.soulib.kr/search' + query);
     env.window.history = {replaceState(state, title, url) { env.lastUrl = url; }};

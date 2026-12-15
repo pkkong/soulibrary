@@ -77,10 +77,22 @@ function _isValidSearchField(value) {
     return value === "title_author" || value === "title" || value === "author" || value === "publisher";
 }
 
+// "(영등포·성북·성동·송파)은" wraps as one piece, so the particle never starts a line alone.
+function setFeedbackText(holder, text) {
+    const parts = String(text || "").split(/(\([^()]*\)[가-힣]?)/).filter(Boolean);
+    holder.replaceChildren(...parts.map((part) => {
+        if (!part.startsWith("(")) return document.createTextNode(part);
+        const keep = document.createElement("span");
+        keep.className = "search-feedback-keep";
+        keep.textContent = part;
+        return keep;
+    }));
+}
+
 function showSearchFeedback(text, options = {}) {
     const feedback = document.getElementById("search-feedback");
     if (!feedback) return;
-    document.getElementById("search-feedback-text").textContent = text || "";
+    setFeedbackText(document.getElementById("search-feedback-text"), text);
     document.getElementById("search-retry").hidden = !options.retry;
     document.getElementById("search-reset-filters").hidden = !options.reset;
     feedback.hidden = !text;

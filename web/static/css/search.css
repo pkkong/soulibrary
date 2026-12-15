@@ -2112,6 +2112,7 @@ body.has-topbar .search-top {
     text-wrap: pretty;
 }
 .search-feedback p { display: inline; margin: 0; }
+.search-feedback-keep { white-space: nowrap; }
 .search-feedback-actions { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; margin-left: 12px; }
 .search-feedback-actions button,
 .search-feedback-actions a {
