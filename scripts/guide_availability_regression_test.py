@@ -75,17 +75,32 @@ class CheckLibraryTests(unittest.TestCase):
         self.run_check([book("a")], ids, find=lambda code, b: (None, True), ask=lambda f, t: (None, 0))
         self.assertEqual(ids, {})
 
-    def test_a_library_that_keeps_failing_is_left_alone_for_the_day(self):
+    def test_five_failures_in_a_row_stop_the_library_for_the_day(self):
         books = [book(str(i)) for i in range(40)]
         ids = {b["slug"]: {"fields": {"code": "mapo", "brcd": b["slug"]}} for b in books}
-        rows, failures, stats, _finder, asker = self.run_check(books, ids, find=None, ask=lambda f, t: (None, 3.0))
-        self.assertEqual(asker.call_count, ga.EARLY_GIVE_UP)
-        self.assertEqual(failures, ga.EARLY_GIVE_UP)
+        # Site goes down after 20 good answers.
+        answers = iter([({"status": "available"}, 0.1)] * 20 + [(None, 3.0)] * 20)
+        rows, failures, stats, _finder, asker = self.run_check(books, ids, find=None, ask=lambda f, t: next(answers))
+        self.assertEqual(asker.call_count, 20 + ga.GIVE_UP_AFTER)
+        self.assertEqual(failures, ga.GIVE_UP_AFTER)
+        self.assertTrue(stats["gave_up"])
 
+    def test_scattered_failures_do_not_stop_the_library(self):
+        books = [book(str(i)) for i in range(12)]
+        ids = {b["slug"]: {"fields": {"code": "mapo", "brcd": b["slug"]}} for b in books}
+        answers = iter(([(None, 3.0)] * 4 + [({"status": "available"}, 0.1)]) * 3)
+        rows, failures, stats, _finder, asker = self.run_check(books, ids, find=None, ask=lambda f, t: next(answers))
+        self.assertEqual((asker.call_count, failures, stats["gave_up"]), (12, 10, False))
+
+    def test_five_failed_searches_in_a_row_skip_statuses_too(self):
         books = [book(str(i)) for i in range(10)]
+        ids = {"9": {"fields": {"code": "mapo", "brcd": "9"}}}
         searched = []
-        self.run_check(books, {}, find=lambda code, b: searched.append(b) or (None, True), ask=None)
-        self.assertEqual(len(searched), ga.EARLY_GIVE_UP)
+        found = iter([({"code": "mapo", "brcd": "x"}, False)] + [(None, True)] * 9)
+        rows, failures, stats, _finder, asker = self.run_check(
+            books, ids, find=lambda code, b: searched.append(b) or next(found), ask=lambda f, t: ({"status": "available"}, 0.1))
+        self.assertEqual(len(searched), 1 + ga.GIVE_UP_AFTER)
+        self.assertEqual((rows, asker.call_count, stats["gave_up"]), ([], 0, True))
 
     def test_requests_to_one_library_are_spaced(self):
         pacer = ga.Pacer(1.0)
@@ -107,8 +122,8 @@ class RecordFileTests(unittest.TestCase):
         """results: code -> (rows, failures)."""
         def check(code, books, ids, delay, deadline):
             ids.setdefault("a", {"fields": {"code": code}})
-            rows, failures = results[code]
-            return rows, failures, {"searches": 0, "search_failures": 0, "status_requests": len(rows)}
+            rows, failures, *gave_up = results[code]
+            return rows, failures, {"searches": 0, "search_failures": 0, "status_requests": len(rows), "gave_up": bool(gave_up and gave_up[0])}
 
         args = argparse.Namespace(out=str(self.path), per_library=40, delay=0, workers=2, time_budget=60, only="")
         with mock.patch.object(ga, "guide_libraries", return_value=[("mapo", "mapo"), ("jongno", "jongno")]), \
@@ -127,6 +142,14 @@ class RecordFileTests(unittest.TestCase):
             second = self.run_job({"mapo": (ok, 0), "jongno": (failed, 2)})
         self.assertEqual(second["libraries"]["jongno"], first["libraries"]["jongno"], "no new record for a failing library")
         self.assertNotEqual(second["libraries"]["mapo"]["checked_at"], first["libraries"]["mapo"]["checked_at"])
+
+    def test_a_library_stopped_for_the_day_keeps_its_previous_record(self):
+        ok = [{"slug": "a", "status": "available"}]
+        first = self.run_job({"mapo": (ok, 0), "jongno": (ok, 0)})
+        mostly_ok = [{"slug": str(i), "status": "available"} for i in range(20)] + [{"slug": "x", "status": "failed"}] * 5
+        with mock.patch.object(ga, "_now", return_value=ga._now() + timedelta(days=1)):
+            second = self.run_job({"mapo": (ok, 0), "jongno": (mostly_ok, 5, True)})
+        self.assertEqual(second["libraries"]["jongno"], first["libraries"]["jongno"])
 
     def test_unchanged_results_are_not_rewritten_within_a_day(self):
         ok = [{"slug": "a", "status": "available"}]

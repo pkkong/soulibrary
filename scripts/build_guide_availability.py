@@ -12,7 +12,8 @@ and writes web/data/guide_availability.json:
 Loan status goes through the same status routes the site uses
 (web/status_api_routes.py), called in-process, so Soulib's servers are not used.
 One request at a time per library with at least --delay seconds between them.
-A library whose checks mostly fail keeps its previous record and no new one.
+A library that fails 5 times in a row is not asked again that day; it, and a
+library whose checks mostly fail, keeps its previous record and gets no new one.
 With --probe it only checks one book per library and prints whether this
 machine can read each library (used before the daily job is turned on).
 
@@ -57,7 +58,7 @@ ID_FIELDS = ("code", "platform_code", "service_type", "brcd", "ctts_dvsn_code", 
 REQUEST_LIMIT_SEC = 20
 MISSING_RETRY_DAYS = 7
 STALE_REWRITE_HOURS = 20
-EARLY_GIVE_UP = 5  # first N status checks all failed: stop asking this library today
+GIVE_UP_AFTER = 5  # this many failures in a row: stop asking this library today
 
 _status_app = Flask(__name__)
 _status_app.register_blueprint(status_api_bp)
@@ -192,7 +193,8 @@ def check_library(code, books, ids, delay, deadline):
     """Find missing book numbers, then ask each book's status, one request at a time."""
     pacer = Pacer(delay)
     today = _now().date()
-    stats = {"searches": 0, "search_failures": 0, "status_requests": 0}
+    stats = {"searches": 0, "search_failures": 0, "status_requests": 0, "gave_up": False}
+    in_a_row = 0
     for book in books:
         known = ids.get(book["slug"])
         if known and (known.get("fields") or _days_since(known.get("searched_at"), today) < MISSING_RETRY_DAYS):
@@ -207,12 +209,17 @@ def check_library(code, books, ids, delay, deadline):
             fields, failed = None, True
         if failed:
             stats["search_failures"] += 1
-            if stats["search_failures"] >= EARLY_GIVE_UP and stats["search_failures"] == stats["searches"]:
-                break
+            in_a_row += 1
+            if in_a_row >= GIVE_UP_AFTER:
+                # The site looks down: ask it nothing more today, statuses included.
+                stats["gave_up"] = True
+                return [], 0, stats
             continue
+        in_a_row = 0
         ids[book["slug"]] = {"fields": fields, "found_at": today.isoformat()} if fields else {"searched_at": today.isoformat()}
 
     rows, failures = [], 0
+    in_a_row = 0
     for book in books:
         fields = (ids.get(book["slug"]) or {}).get("fields")
         if not fields:
@@ -227,10 +234,13 @@ def check_library(code, books, ids, delay, deadline):
             result = None
         if result is None:
             failures += 1
+            in_a_row += 1
             rows.append({"slug": book["slug"], "status": "failed"})
-            if failures >= EARLY_GIVE_UP and failures == len(rows):
+            if in_a_row >= GIVE_UP_AFTER:
+                stats["gave_up"] = True
                 break
         else:
+            in_a_row = 0
             rows.append({"slug": book["slug"], **result})
     return rows, failures, stats
 
@@ -275,7 +285,7 @@ def run(args):
             data["book_ids"][code] = ids
             checked = len(rows)
             ok = checked - failures
-            recorded = checked > 0 and failures * 2 <= checked
+            recorded = checked > 0 and failures * 2 <= checked and not stats.get("gave_up")
             if recorded:
                 data["libraries"][code] = {
                     "guide": key,

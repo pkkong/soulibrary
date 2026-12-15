@@ -89,10 +89,20 @@ jobs:
             exit 0
           fi
           git commit -m "Record guide-page loan status"
+          pushed=0
           for attempt in 1 2 3; do
-            git pull --rebase --quiet origin main && git push origin HEAD:main && break
+            if git pull --rebase --quiet origin main && git push origin HEAD:main; then
+              pushed=1
+              break
+            fi
+            git rebase --abort 2>/dev/null || true
             sleep 10
           done
+          if [ "$pushed" != 1 ]; then
+            # Fail the run so the missed record shows up as a red run, not a quiet green one.
+            echo "::error::Could not push the guide availability record after 3 attempts."
+            exit 1
+          fi
           before="$(git rev-parse HEAD~1)"
           # Pushes made with GITHUB_TOKEN don't start other workflows, so start the deploy explicitly.
           gh workflow run vercel-deploy.yml --ref main -f indexnow_before="$before"
