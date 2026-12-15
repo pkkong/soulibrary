@@ -117,6 +117,17 @@ def _library_wide_failure(exc: BaseException) -> bool:
     return isinstance(exc, BookcubeSearchDocumentError)
 
 
+def _failure_kind(exc: BaseException) -> str:
+    """Error type names only: the message can carry the search URL and query."""
+    if isinstance(exc, RelayError):
+        return f"relay:{exc.code}"
+    first = exc.args[0] if getattr(exc, "args", None) else None
+    cause = getattr(first, "reason", None) or (first if isinstance(first, BaseException) else None)
+    inner = cause.args[-1] if cause is not None and cause.args else None
+    cause = inner if isinstance(inner, BaseException) else cause  # e.g. ProtocolError -> RemoteDisconnected
+    return f"{type(exc).__name__}/{type(cause).__name__}" if cause is not None else type(exc).__name__
+
+
 def _breaker_remaining(codes, now: float | None = None) -> float:
     """Seconds until the earliest of these open breakers lets a probe through."""
     now = time.monotonic() if now is None else now
@@ -521,6 +532,7 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
             # library; only full-budget searches may open the breaker.
             if deadline is None and _library_wide_failure(exc):
                 _breaker_record(code, False)
+                print(f"[live_search breaker] failure counted library={code} kind={_failure_kind(exc)}")
             errors.append({"library_code": code, "platform": platform, "error": str(exc)})
             return
         _breaker_record(code, True)

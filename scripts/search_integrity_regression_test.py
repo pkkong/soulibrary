@@ -1214,6 +1214,36 @@ class SearchSpeedTests(unittest.TestCase):
         self.assertIn("library_unavailable", payload["items"][0]["counts_partial_reasons"])
         self.assertNotIn("upstream_failure", payload["items"][0]["counts_partial_reasons"])
 
+    def test_breaker_failure_logs_library_and_error_kind_only(self):
+        import http.client
+        from urllib3.exceptions import ConnectTimeoutError, MaxRetryError, NewConnectionError, ProtocolError
+        from urllib3.exceptions import SSLError as Urllib3SSLError
+        service = self.service
+        url = "https://ebook.example.test/search?keyword=%EB%B9%84%EB%B0%80%EA%B2%80%EC%83%89%EC%96%B4"
+        kinds = {
+            "ConnectTimeout/ConnectTimeoutError": requests.ConnectTimeout(MaxRetryError(None, url, ConnectTimeoutError(None, "timed out"))),
+            "SSLError/SSLError": requests.exceptions.SSLError(MaxRetryError(None, url, Urllib3SSLError("handshake timed out"))),
+            "ConnectionError/RemoteDisconnected": requests.ConnectionError(ProtocolError("Connection aborted.", http.client.RemoteDisconnected("closed"))),
+            "ConnectionError/NewConnectionError": requests.ConnectionError(MaxRetryError(None, url, NewConnectionError(None, "refused"))),
+            "relay:transport_error": RelayError("transport_error"),
+        }
+        for kind, exc in kinds.items():
+            self.assertEqual(service._failure_kind(exc), kind)
+        failing = {"gangnam": kinds["ConnectTimeout/ConnectTimeoutError"]}
+        fake, _calls = self.fake_connector(failing=failing)
+        out = io.StringIO()
+        with patch.object(service, "_connector_for_library", return_value=fake), contextlib.redirect_stdout(out):
+            service._search_libraries("비밀검색어", "title_author", ["mapo", "gangnam"], [])
+        lines = [line for line in out.getvalue().splitlines() if line.startswith("[live_search breaker]")]
+        self.assertEqual(lines, ["[live_search breaker] failure counted library=gangnam kind=ConnectTimeout/ConnectTimeoutError"])
+        self.assertNotIn("비밀검색어", out.getvalue())
+        self.assertNotIn("example.test", out.getvalue())
+        # A short caller budget does not count toward the breaker, so it logs nothing.
+        out = io.StringIO()
+        with patch.object(service, "_connector_for_library", return_value=fake), contextlib.redirect_stdout(out):
+            service._search_libraries("비밀검색어", "title_author", ["gangnam"], [], deadline=service.time.monotonic() + 2.0)
+        self.assertNotIn("[live_search breaker]", out.getvalue())
+
     def test_gangnam_alone_gets_longer_library_timeout(self):
         service = self.service
         seen = {}
