@@ -11,9 +11,15 @@ and writes web/data/guide_availability.json:
 
 Loan status goes through the same status routes the site uses
 (web/status_api_routes.py), called in-process, so Soulib's servers are not used.
-One request at a time per library with at least --delay seconds between them.
-A library that fails 5 times in a row is not asked again that day; it, and a
-library whose checks mostly fail, keeps its previous record and gets no new one.
+One request at a time per library with at least --delay seconds between them;
+after a failure the next request to that library waits 30, then 60, then 120
+seconds, and a success brings it back to --delay. A library that fails 5 times
+in a row is stopped, then asked once more after every other library is done;
+if it still fails it, like a library whose checks mostly fail, keeps its
+previous record and gets no new one. Every failure is logged with its time,
+step (search or status) and where the connection broke.
+The live search's breaker (skip a library for 5 minutes after 2 failures) is
+switched off here: this job paces and stops libraries by its own rules.
 With --probe it only checks one book per library and prints whether this
 machine can read each library (used before the daily job is turned on).
 
@@ -22,9 +28,12 @@ Needs outbound network access: runs in GitHub Actions
 """
 
 import argparse
+import io
 import json
 import os
+import re
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -39,6 +48,9 @@ os.environ.setdefault("LIVE_SEARCH_TOTAL_TIMEOUT", "12")
 os.environ.setdefault("LIVE_SEARCH_LIBRARY_TIMEOUT", "8")
 # The site starts a few libraries as "known unreachable" (overseas region); this job asks them for real.
 os.environ.setdefault("LIVE_SEARCH_KNOWN_UNAVAILABLE", "")
+# Never let the live search's breaker skip a library: a skipped search costs no
+# request but counted as a failure, so two real failures became five.
+os.environ["LIVE_SEARCH_BREAKER_THRESHOLD"] = "1000000"
 
 from flask import Flask  # noqa: E402
 
@@ -58,7 +70,8 @@ ID_FIELDS = ("code", "platform_code", "service_type", "brcd", "ctts_dvsn_code", 
 REQUEST_LIMIT_SEC = 20
 MISSING_RETRY_DAYS = 7
 STALE_REWRITE_HOURS = 20
-GIVE_UP_AFTER = 5  # this many failures in a row: stop asking this library today
+GIVE_UP_AFTER = 5  # this many failures in a row: stop asking this library (one retry at the end)
+BACKOFF_SEC = (30, 60, 120)  # wait before the next request after 1, 2, 3+ failures in a row
 
 _status_app = Flask(__name__)
 _status_app.register_blueprint(status_api_bp)
@@ -66,6 +79,88 @@ _status_app.register_blueprint(status_api_bp)
 
 def _now():
     return datetime.now(KST)
+
+
+# Where a failed request broke, read from the error text (never logged itself:
+# it can hold the library address and the book title).
+_STAGES = (
+    ("tls", re.compile(r"ssl|eof occurred|certificate|handshake", re.I)),
+    ("connect-timeout", re.compile(r"connecttimeout|connect timeout|connection to \S+ timed out", re.I)),
+    ("connect", re.compile(r"newconnectionerror|connection refused|name ?resolution|nodename|remotedisconnected|connection aborted|connection reset|max retries", re.I)),
+    ("read-timeout", re.compile(r"readtimeout|read timed out", re.I)),
+    ("search-timeout", re.compile(r"search_timeout", re.I)),
+    ("skipped", re.compile(r"library_temporarily_unavailable", re.I)),
+    ("http", re.compile(r"httperror|\b[45]\d\d (client|server) error", re.I)),
+    ("no-status", re.compile(r"status_missing", re.I)),
+)
+_FAILURE = threading.local()
+
+
+def failure_stage(text):
+    for stage, pattern in _STAGES:
+        if pattern.search(text or ""):
+            return stage
+    return "other"
+
+
+def _set_failure(stage, took):
+    _FAILURE.detail = {"stage": stage, "took": took}
+
+
+def _take_failure():
+    detail = getattr(_FAILURE, "detail", None) or {"stage": "unknown", "took": None}
+    _FAILURE.detail = None
+    return detail
+
+
+class _ThreadOutput(io.TextIOBase):
+    """sys.stdout that, on a thread inside capture(), keeps what is printed there."""
+
+    def __init__(self, real):
+        self.real = real
+        self.local = threading.local()
+
+    def write(self, text):
+        buffer = getattr(self.local, "buffer", None)
+        if buffer is None:
+            return self.real.write(text)
+        buffer.append(text)
+        return len(text)
+
+    def flush(self):
+        self.real.flush()
+
+    def capture(self):
+        output = self
+
+        class _Capture:
+            def __enter__(self):
+                output.local.buffer = []
+                return output.local.buffer
+
+            def __exit__(self, *exc):
+                output.local.buffer = None
+
+        return _Capture()
+
+
+_OUTPUT = None
+
+
+def _captured():
+    """Collect this thread's printed lines (status routes print the raw error)."""
+    global _OUTPUT
+    if _OUTPUT is None or sys.stdout is not _OUTPUT:
+        _OUTPUT = _ThreadOutput(sys.stdout)
+        sys.stdout = _OUTPUT
+    return _OUTPUT.capture()
+
+
+def log_failure(code, step, detail, in_a_row, next_wait):
+    took = detail.get("took")
+    print(f"[guide fail] {_now().isoformat(timespec='seconds')} library={code} step={step} "
+          f"stage={detail.get('stage')} took={'-' if took is None else f'{took:.1f}s'} "
+          f"in_a_row={in_a_row} next_wait={'stop' if next_wait is None else f'{next_wait:.0f}s'}", flush=True)
 
 
 def _status_url(lib, title):
@@ -118,19 +213,30 @@ def ask_status(lib, title):
     if not url:
         return None, 0.0
     started = time.monotonic()
-    with _status_app.test_client() as client:
-        res = client.get(url)
+    with _captured() as printed:
+        with _status_app.test_client() as client:
+            res = client.get(url)
     took = time.monotonic() - started
     if res.status_code != 200 or took > REQUEST_LIMIT_SEC:
+        stage = failure_stage("".join(printed)) if res.status_code != 200 else "slow"
+        _set_failure(stage if stage != "other" else f"http-{res.status_code}", took)
         return None, took
-    return _result((res.get_json(silent=True) or {}).get("status")), took
+    result = _result((res.get_json(silent=True) or {}).get("status"))
+    if result is None:
+        _set_failure("no-status", took)
+    return result, took
 
 
 def find_book_id(code, book):
     """One-library search for this catalog book. Returns (fields | None, failed?)."""
-    payload = live_search(query=book["title"], field="title", libraries_raw=code, limit=10)
+    started = time.monotonic()
+    with _captured() as printed:
+        payload = live_search(query=book["title"], field="title", libraries_raw=code, limit=10)
     meta = (payload or {}).get("meta") or {}
     if meta.get("failed_libraries") or meta.get("unavailable_libraries"):
+        errors = " ".join(str(error.get("error") or "") for diagnostic in meta.get("diagnostics") or []
+                          for error in diagnostic.get("errors") or [])
+        _set_failure(failure_stage(errors + " " + "".join(printed)), time.monotonic() - started)
         return None, True
     items = (payload or {}).get("items") or []
     best, _score, _reasons = seo_books._best_validation_match({"title": book["title"], "author": book.get("author") or ""}, items)
@@ -176,17 +282,31 @@ def _days_since(value, today):
 
 
 class Pacer:
-    """At least `delay` seconds between the starts of two requests to one library."""
+    """At least `delay` seconds between the starts of two requests to one library,
+    and BACKOFF_SEC after failures in a row until the next success."""
 
     def __init__(self, delay):
         self.delay = delay
+        self.gap = delay
         self.last = 0.0
 
-    def wait(self):
-        gap = self.last + self.delay - time.monotonic()
+    def wait(self, deadline=None):
+        """Sleep until the next request may start. False if that is past the deadline."""
+        gap = self.last + self.gap - time.monotonic()
+        if deadline is not None and time.monotonic() + max(gap, 0) > deadline:
+            return False
         if gap > 0:
             time.sleep(gap)
         self.last = time.monotonic()
+        return True
+
+    def failed(self, in_a_row):
+        """Seconds the next request will wait."""
+        self.gap = max(self.delay, BACKOFF_SEC[min(in_a_row, len(BACKOFF_SEC)) - 1])
+        return self.gap
+
+    def succeeded(self):
+        self.gap = self.delay
 
 
 def check_library(code, books, ids, delay, deadline):
@@ -199,23 +319,27 @@ def check_library(code, books, ids, delay, deadline):
         known = ids.get(book["slug"])
         if known and (known.get("fields") or _days_since(known.get("searched_at"), today) < MISSING_RETRY_DAYS):
             continue
-        if time.monotonic() > deadline:
+        if time.monotonic() > deadline or not pacer.wait(deadline):
             break
-        pacer.wait()
         stats["searches"] += 1
+        _take_failure()
         try:
             fields, failed = find_book_id(code, book)
-        except Exception:
+        except Exception as exc:
             fields, failed = None, True
+            _set_failure(failure_stage(f"{type(exc).__name__} {exc}"), None)
         if failed:
             stats["search_failures"] += 1
             in_a_row += 1
-            if in_a_row >= GIVE_UP_AFTER:
-                # The site looks down: ask it nothing more today, statuses included.
+            give_up = in_a_row >= GIVE_UP_AFTER
+            log_failure(code, "search", _take_failure(), in_a_row, None if give_up else pacer.failed(in_a_row))
+            if give_up:
+                # The site looks down: ask it nothing more for now, statuses included.
                 stats["gave_up"] = True
                 return [], 0, stats
             continue
         in_a_row = 0
+        pacer.succeeded()
         ids[book["slug"]] = {"fields": fields, "found_at": today.isoformat()} if fields else {"searched_at": today.isoformat()}
 
     rows, failures = [], 0
@@ -224,23 +348,27 @@ def check_library(code, books, ids, delay, deadline):
         fields = (ids.get(book["slug"]) or {}).get("fields")
         if not fields:
             continue
-        if time.monotonic() > deadline:
+        if time.monotonic() > deadline or not pacer.wait(deadline):
             break
-        pacer.wait()
         stats["status_requests"] += 1
+        _take_failure()
         try:
             result, _took = ask_status(fields, fields.get("title") or book["title"])
-        except Exception:
+        except Exception as exc:
             result = None
+            _set_failure(failure_stage(f"{type(exc).__name__} {exc}"), None)
         if result is None:
             failures += 1
             in_a_row += 1
             rows.append({"slug": book["slug"], "status": "failed"})
-            if in_a_row >= GIVE_UP_AFTER:
+            give_up = in_a_row >= GIVE_UP_AFTER
+            log_failure(code, "status", _take_failure(), in_a_row, None if give_up else pacer.failed(in_a_row))
+            if give_up:
                 stats["gave_up"] = True
                 break
         else:
             in_a_row = 0
+            pacer.succeeded()
             rows.append({"slug": book["slug"], **result})
     return rows, failures, stats
 
@@ -279,24 +407,41 @@ def run(args):
         rows, failures, stats = check_library(code, books, ids, args.delay, deadline)
         return key, code, books, ids, rows, failures, stats
 
-    summary = []
+    summary = {}
+
+    def record(key, code, books, ids, rows, failures, stats, label=""):
+        data["book_ids"][code] = ids
+        checked = len(rows)
+        ok = checked - failures
+        recorded = checked > 0 and failures * 2 <= checked and not stats.get("gave_up")
+        if recorded:
+            data["libraries"][code] = {
+                "guide": key,
+                "checked_at": started_at.isoformat(timespec="minutes"),
+                "books": rows,
+            }
+        summary[code] = recorded
+        print(f"{label}{key:13} {code:16} candidates={len(books):2} searches={stats['searches']:2} "
+              f"search_failures={stats['search_failures']:2} status_ok={ok:2} status_failed={failures:2} "
+              f"available={sum(1 for r in rows if r.get('status') == 'available'):2} "
+              f"{'recorded' if recorded else 'stopped (5 in a row)' if stats.get('gave_up') else 'NOT recorded (kept previous)'}",
+              flush=True)
+        return stats.get("gave_up")
+
+    stopped = []
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-        for key, code, books, ids, rows, failures, stats in pool.map(one, targets):
-            data["book_ids"][code] = ids
-            checked = len(rows)
-            ok = checked - failures
-            recorded = checked > 0 and failures * 2 <= checked and not stats.get("gave_up")
-            if recorded:
-                data["libraries"][code] = {
-                    "guide": key,
-                    "checked_at": started_at.isoformat(timespec="minutes"),
-                    "books": rows,
-                }
-            summary.append((key, code, len(books), stats, ok, failures, recorded))
-            print(f"{key:13} {code:16} candidates={len(books):2} searches={stats['searches']:2} "
-                  f"search_failures={stats['search_failures']:2} status_ok={ok:2} status_failed={failures:2} "
-                  f"available={sum(1 for r in rows if r.get('status') == 'available'):2} "
-                  f"{'recorded' if recorded else 'NOT recorded (kept previous)'}", flush=True)
+        for result in pool.map(one, targets):
+            if record(*result):
+                stopped.append(result[:2])
+
+    # Stopped libraries get one more try once every other library is done.
+    if stopped and time.monotonic() < deadline:
+        print(f"Retrying once: {', '.join(code for _key, code in stopped)}", flush=True)
+        with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+            for result in pool.map(one, stopped):
+                record(*result, label="retry ")
+    elif stopped:
+        print(f"No time left to retry: {', '.join(code for _key, code in stopped)}", flush=True)
 
     changed = _comparable(data) != _comparable(old)
     newest_old = max((entry.get("checked_at") or "" for entry in old["libraries"].values()), default="")
@@ -312,7 +457,7 @@ def run(args):
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     os.replace(tmp, path)
-    print(f"Wrote {path} ({sum(1 for s in summary if s[-1])}/{len(summary)} libraries recorded).")
+    print(f"Wrote {path} ({sum(1 for recorded in summary.values() if recorded)}/{len(summary)} libraries recorded).")
     return 0
 
 

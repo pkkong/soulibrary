@@ -17,6 +17,21 @@ def book(slug):
     return {"slug": slug, "title": f"title {slug}", "author": "a"}
 
 
+class FakeClock:
+    """time.monotonic and time.sleep that move together, with no real waiting."""
+
+    def __init__(self):
+        self.now = 1000.0
+        self.sleeps = []
+
+    def monotonic(self):
+        return self.now
+
+    def sleep(self, seconds):
+        self.sleeps.append(round(seconds, 3))
+        self.now += seconds
+
+
 class StatusRequestTests(unittest.TestCase):
     def test_status_url_matches_the_page_helper(self):
         self.assertEqual(
@@ -42,10 +57,15 @@ class StatusRequestTests(unittest.TestCase):
 
 
 class CheckLibraryTests(unittest.TestCase):
-    def run_check(self, books, ids, find, ask):
+    def run_check(self, books, ids, find, ask, delay=0, budget=1e18):
+        self.clock = FakeClock()
+        self.printed = []
         with mock.patch.object(ga, "find_book_id", side_effect=find) as finder, \
-                mock.patch.object(ga, "ask_status", side_effect=ask) as asker:
-            rows, failures, stats = ga.check_library("mapo", books, ids, 0, 1e18)
+                mock.patch.object(ga, "ask_status", side_effect=ask) as asker, \
+                mock.patch.object(ga.time, "monotonic", self.clock.monotonic), \
+                mock.patch.object(ga.time, "sleep", self.clock.sleep), \
+                mock.patch("builtins.print", side_effect=lambda *a, **k: self.printed.append(" ".join(map(str, a)))):
+            rows, failures, stats = ga.check_library("mapo", books, ids, delay, self.clock.now + budget)
         return rows, failures, stats, finder, asker
 
     def test_known_book_numbers_are_reused_and_new_books_searched_once(self):
@@ -102,6 +122,63 @@ class CheckLibraryTests(unittest.TestCase):
         self.assertEqual(len(searched), 1 + ga.GIVE_UP_AFTER)
         self.assertEqual((rows, asker.call_count, stats["gave_up"]), ([], 0, True))
 
+    def test_failures_slow_the_next_request_and_a_success_resets_it(self):
+        books = [book(str(i)) for i in range(9)]
+        ids = {b["slug"]: {"fields": {"code": "mapo", "brcd": b["slug"]}} for b in books}
+        ok, bad = ({"status": "available"}, 0.1), (None, 3.0)
+        answers = iter([ok, bad, bad, bad, bad, ok, bad, ok, ok])
+        self.run_check(books, ids, find=None, ask=lambda f, t: next(answers), delay=1.0)
+        # Gaps before requests 2..9 (the first request does not wait).
+        self.assertEqual(self.clock.sleeps, [1.0, 30, 60, 120, 120, 1.0, 30, 1.0])
+
+    def test_each_failure_is_logged_with_time_step_and_stage(self):
+        books = [book(str(i)) for i in range(3)]
+        ids = {"2": {"fields": {"code": "mapo", "brcd": "2"}}}
+
+        def find(code, b):
+            ga._set_failure("connect-timeout", 3.6)
+            return None, True
+
+        self.run_check(books, ids, find=find, ask=lambda f, t: (ga._set_failure("tls", 0.4), (None, 0.4))[1])
+        lines = [line for line in self.printed if line.startswith("[guide fail]")]
+        self.assertEqual(len(lines), 3)
+        self.assertRegex(lines[0], r"^\[guide fail\] \d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+09:00 library=mapo step=search "
+                                   r"stage=connect-timeout took=3\.6s in_a_row=1 next_wait=30s$")
+        self.assertIn("in_a_row=2 next_wait=60s", lines[1])
+        self.assertIn("step=status stage=tls took=0.4s in_a_row=1 next_wait=30s", lines[2])
+        self.assertFalse(any("title" in line for line in lines), "book titles are not logged")
+
+    def test_failure_stage_names_where_the_connection_broke(self):
+        cases = {
+            "HTTPSConnectionPool(host='x', port=443): Max retries exceeded (Caused by ConnectTimeoutError(..., 'Connection to x timed out. (connect timeout=3.5)'))": "connect-timeout",
+            "HTTPSConnectionPool(host='x'): Max retries exceeded (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol')))": "tls",
+            "HTTPSConnectionPool(host='x'): Read timed out. (read timeout=8)": "read-timeout",
+            "Max retries exceeded (Caused by NewConnectionError('Failed to establish a new connection: [Errno 111] Connection refused'))": "connect",
+            "search_timeout": "search-timeout",
+            "502 Server Error: Bad Gateway for url": "http",
+            "something else": "other",
+        }
+        for text, stage in cases.items():
+            self.assertEqual(ga.failure_stage(text), stage, text)
+
+    def test_a_wait_past_the_time_budget_ends_the_library(self):
+        books = [book(str(i)) for i in range(5)]
+        ids = {b["slug"]: {"fields": {"code": "mapo", "brcd": b["slug"]}} for b in books}
+        rows, failures, stats, _finder, asker = self.run_check(books, ids, find=None, ask=lambda f, t: (None, 3.0), budget=50)
+        self.assertEqual(asker.call_count, 2, "30s then 60s: the third request would start past the budget")
+        self.assertFalse(stats["gave_up"])
+
+    def test_the_live_search_breaker_is_off_for_this_job(self):
+        from live_search import service
+        self.assertGreaterEqual(service.LIVE_SEARCH_BREAKER_THRESHOLD, 1000)
+        service._BREAKER.clear()
+        try:
+            for _ in range(6):
+                service._breaker_record("mapo", False)
+            self.assertFalse(service._breaker_skip("mapo"))
+        finally:
+            service._BREAKER.clear()
+
     def test_requests_to_one_library_are_spaced(self):
         pacer = ga.Pacer(1.0)
         with mock.patch.object(ga.time, "sleep") as sleep, mock.patch.object(ga.time, "monotonic", side_effect=[100.0, 100.0, 100.2, 101.0]):
@@ -119,10 +196,16 @@ class RecordFileTests(unittest.TestCase):
         self.dir.cleanup()
 
     def run_job(self, results):
-        """results: code -> (rows, failures)."""
+        """results: code -> (rows, failures[, gave_up]) or a list of those, one per try."""
+        self.calls = []
+
         def check(code, books, ids, delay, deadline):
             ids.setdefault("a", {"fields": {"code": code}})
-            rows, failures, *gave_up = results[code]
+            self.calls.append(code)
+            answer = results[code]
+            if isinstance(answer, list):
+                answer = answer[min(self.calls.count(code), len(answer)) - 1]
+            rows, failures, *gave_up = answer
             return rows, failures, {"searches": 0, "search_failures": 0, "status_requests": len(rows), "gave_up": bool(gave_up and gave_up[0])}
 
         args = argparse.Namespace(out=str(self.path), per_library=40, delay=0, workers=2, time_budget=60, only="")
@@ -150,6 +233,16 @@ class RecordFileTests(unittest.TestCase):
         with mock.patch.object(ga, "_now", return_value=ga._now() + timedelta(days=1)):
             second = self.run_job({"mapo": (ok, 0), "jongno": (mostly_ok, 5, True)})
         self.assertEqual(second["libraries"]["jongno"], first["libraries"]["jongno"])
+
+    def test_a_stopped_library_is_retried_once_after_the_others(self):
+        ok = [{"slug": "a", "status": "available"}]
+        stopped = ([{"slug": "x", "status": "failed"}] * 5, 5, True)
+        data = self.run_job({"mapo": (ok, 0), "jongno": [stopped, (ok, 0)]})
+        self.assertEqual(self.calls, ["mapo", "jongno", "jongno"] if self.calls[0] == "mapo" else ["jongno", "mapo", "jongno"])
+        self.assertEqual(self.calls[-1], "jongno", "the retry comes after every other library")
+        self.assertEqual(data["libraries"]["jongno"]["books"], ok, "recorded when the retry works")
+        self.run_job({"mapo": (ok, 0), "jongno": [stopped, stopped, (ok, 0)]})
+        self.assertEqual(self.calls.count("jongno"), 2, "only one retry")
 
     def test_unchanged_results_are_not_rewritten_within_a_day(self):
         ok = [{"slug": "a", "status": "available"}]
