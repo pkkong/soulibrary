@@ -62,6 +62,12 @@ const searchEmptyState = document.getElementById("search-empty-state");
 const shelf = window.SoulibShelf;
 const shelfPicker = window.SoulibShelfPicker;
 const renderedBooksByShelfKey = new Map();
+// 2-5: one line per card from the reader's saved libraries, asked after the search.
+const myAvailability = window.SoulibMyAvailability;
+const myAvailabilityChecker = myAvailability ? myAvailability.createChecker() : null;
+let mySavedLibraries = [];
+let myAvailabilityObserver = null;
+let myAvailabilityRunning = false;
 const RESULT_BOOKMARK_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1Z"></path></svg>';
 
 function _isValidSearchField(value) {
@@ -507,6 +513,8 @@ async function fetchSearch(query, refine) {
     loadMoreInFlight = false;
     setLoadMoreLoading(false);
     const generation = ++searchGeneration;
+    stopMyAvailability();
+    mySavedLibraries = libraryPreferences ? libraryPreferences.read() : [];
     const controller = new AbortController();
     searchController = controller;
     const started = performance.now();
@@ -570,6 +578,7 @@ async function fetchSearch(query, refine) {
         }
         showSearchOutcome();
         loadMoreBtn.onclick = loadMoreFromServer;
+        startMyAvailability();
         const finishedAt = performance.now();
         const failedLibraries = currentMeta.failed_libraries;
         trackSearch("search_result", {...searchMetrics, result_count: totalCount, duration_ms: finishedAt - started,
@@ -669,6 +678,7 @@ function renderMore(options = {}) {
                 <div class="meta">
                     <div class="meta-author">${escapeHtml(author)}</div>
                     ${publisherLine}
+                    ${myAvailabilityEnabled() ? '<div class="my-avail" data-my-avail aria-hidden="true"></div>' : ""}
                 </div>
             </div>
             ${shelfButtonHtml(book)}
@@ -679,8 +689,67 @@ function renderMore(options = {}) {
     bindCoverUpgrades(resultsDiv);
     syncShelfButtons();
     hydrateSearchCardSummaries();
+    observeMyAvailability(resultsDiv);
     renderIndex += slice.length;
     renderMoreButton();
+}
+
+function myAvailabilityEnabled() {
+    return !!myAvailabilityChecker && mySavedLibraries.length > 0 && typeof IntersectionObserver === "function";
+}
+
+function stopMyAvailability() {
+    myAvailabilityRunning = false;
+    if (myAvailabilityObserver) myAvailabilityObserver.disconnect();
+    myAvailabilityObserver = null;
+    if (myAvailabilityChecker) myAvailabilityChecker.reset();
+}
+
+// Starts once the full answer is on screen; asks only for cards that come into view.
+function startMyAvailability() {
+    if (!myAvailabilityEnabled() || myAvailabilityRunning) return;
+    myAvailabilityRunning = true;
+    myAvailabilityObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            myAvailabilityObserver.unobserve(entry.target);
+            askMyAvailability(entry.target);
+        });
+    });
+    observeMyAvailability(document.getElementById("results"));
+}
+
+function observeMyAvailability(scope) {
+    if (!myAvailabilityRunning || !myAvailabilityObserver || !scope) return;
+    scope.querySelectorAll(".js-book-card[data-group-key]").forEach(card => {
+        if (card.dataset.myAvailAsked || !card.querySelector("[data-my-avail]")) return;
+        card.dataset.myAvailAsked = "1";
+        myAvailabilityObserver.observe(card);
+    });
+}
+
+function askMyAvailability(card) {
+    const key = card.dataset.groupKey;
+    const book = currentResults.find(item => bookKey(item) === key);
+    if (!book) return;
+    myAvailabilityChecker.check(book, mySavedLibraries, result => showMyAvailability(card, result));
+}
+
+function showMyAvailability(card, result) {
+    const line = card.querySelector("[data-my-avail]");
+    if (!line || !result) return;
+    const span = document.createElement("span");
+    span.className = "my-avail-text";
+    span.textContent = result.text;
+    line.replaceChildren(span);
+    line.classList.toggle("is-ok", result.kind !== "wait");
+    card.dataset.myAvailKind = result.kind;
+    const base = card.dataset.ariaBase || card.getAttribute("aria-label") || "";
+    card.dataset.ariaBase = base;
+    card.setAttribute("aria-label", `${base}, ${result.text}`);
+    if (result.kind !== "wait") {
+        trackSearch("my_library_available", {kind: result.kind, library_count: mySavedLibraries.length});
+    }
 }
 
 function renderMoreButton() {
@@ -814,6 +883,9 @@ document.addEventListener("click", (event) => {
 
     const card = event.target.closest(".js-book-card");
     if (!card) return;
+    if (card.dataset.myAvailKind === "loan" || card.dataset.myAvailKind === "read") {
+        trackSearch("my_library_available_click", {kind: card.dataset.myAvailKind, library_count: mySavedLibraries.length});
+    }
     const liveUrl = card.getAttribute("data-live-detail-url");
     if (liveUrl) {
         navigateToDetail(liveUrl);

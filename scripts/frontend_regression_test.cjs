@@ -156,6 +156,11 @@ const sameSite = {href: 'https://www.soulib.kr/live_book#', dataset: {analyticsP
 outboundPage.listeners.auxclick({button: 1, defaultPrevented: false, target: {closest: selector => selector === 'a[data-analytics-provider]' ? sameSite : null}});
 assert.equal(outboundPage.events.length, outboundBefore + 2, 'cards without a library address stay unrecorded');
 assert(!JSON.stringify(blogPost.events).includes('PRIVATE_QUERY'));
+production.analytics.track('my_library_available', {kind: 'read', library_count: 2, title: 'PRIVATE_TITLE', library: '강남'});
+assert.deepEqual([production.events.at(-1)[1], production.events.at(-1)[2].kind, production.events.at(-1)[2].library_count], ['my_library_available', 'read', 2]);
+assert(!JSON.stringify(production.events.at(-1)).includes('PRIVATE_TITLE') && !JSON.stringify(production.events.at(-1)).includes('강남'));
+production.analytics.track('my_library_available_click', {kind: 'anything'});
+assert.deepEqual([production.events.at(-1)[1], production.events.at(-1)[2].kind], ['my_library_available_click', 'loan']);
 production.analytics.setOptOut();
 assert.equal(production.analytics.track('report_success'), false);
 production.analytics.setOptOut(false);
@@ -530,4 +535,132 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     await tick(); await tick();
     assert.equal(offline.window.location.href, '/books/x', 'falls back to the book page when shelf code cannot load');
     console.log('blog shelf button: ok');
+})().catch(error => { console.error(error); process.exitCode = 1; });
+
+(async () => {
+    // 2-5: saved-library availability line under search cards.
+    const context = vm.createContext({window: {}, URLSearchParams, Map, Set, Promise, JSON, Number, String, Math, Array, Object, Error, Date});
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '../web/static/js/library_status.js'), 'utf8'), context);
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '../web/static/js/my_availability.js'), 'utf8'), context);
+    const api = context.window.SoulibMyAvailability;
+    const tick = () => new Promise(resolve => setImmediate(resolve));
+    const kyobo = (code, short, brcd = 'b1') => ({code, short, platform_code: 'Kyobo_New', brcd});
+    const saved = [{code: 'gangnam', name: '강남'}, {code: 'seodaemun_owned', name: '서대문'}];
+    function harness(answers, options = {}) {
+        const asked = [];
+        let inFlight = 0;
+        let peak = 0;
+        let clock = options.clock || {t: 1000};
+        const pending = [];
+        const checker = api.createChecker({
+            storage: options.storage || null, now: () => clock.t, maxRequests: options.maxRequests,
+            fetchJson: url => {
+                asked.push(url);
+                inFlight += 1;
+                peak = Math.max(peak, inFlight);
+                const code = new URLSearchParams(url.split('?')[1]).get('library_code');
+                const answer = typeof answers === 'function' ? answers(code, url) : answers[code];
+                const finish = () => { inFlight -= 1; };
+                if (options.hold) return new Promise((resolve, reject) => pending.push(() => {
+                    finish(); answer instanceof Error ? reject(answer) : resolve(answer);
+                }));
+                finish();
+                return answer instanceof Error ? Promise.reject(answer) : Promise.resolve(answer);
+            },
+        });
+        return {checker, asked, peak: () => peak, pending, clock};
+    }
+    const run = (h, book, lib = saved) => new Promise(resolve => h.checker.check(book, lib, resolve));
+    const status = (total, loaned, reserved) => ({status: {total, loaned, reserved}});
+
+    // Available at the first saved library: one request, the second is never asked.
+    let h = harness({gangnam: status(3, 2, 0), seodaemun_owned: status(1, 1, 0)});
+    let result = await run(h, {title: 't', libraries: [kyobo('gangnam', '강남'), kyobo('seodaemun_owned', '서대문'), kyobo('mapo', '마포')]});
+    assert.deepEqual(JSON.parse(JSON.stringify(result)), {kind: 'loan', text: '강남 대출 가능'});
+    assert.equal(h.asked.length, 1);
+
+    // Subscription: no request at all.
+    h = harness({});
+    result = await run(h, {title: 't', libraries: [{code: 'seodaemun_subs', short: '서대문', service_type: 'Subscription'}, kyobo('gangnam', '강남')]});
+    assert.equal(result.text, '서대문 바로 읽기');
+    assert.equal(h.asked.length, 0);
+
+    // Every saved library answered and none can lend: shortest wait, or "대기 없음".
+    h = harness({gangnam: status(1, 1, 4), seodaemun_owned: status(2, 2, 2)});
+    result = await run(h, {title: 't', libraries: [kyobo('gangnam', '강남'), kyobo('seodaemun_owned', '서대문')]});
+    assert.deepEqual([result.kind, result.text], ['wait', '대출 중 · 대기 2명']);
+    h = harness({gangnam: status(1, 1, 0)});
+    assert.equal((await run(h, {title: 't', libraries: [kyobo('gangnam', '강남')]})).text, '대출 중 · 대기 없음');
+    // A free copy held for people waiting is "대출 중", as on the detail page.
+    h = harness({gangnam: status(2, 1, 1)});
+    assert.equal((await run(h, {title: 't', libraries: [kyobo('gangnam', '강남')]})).text, '대출 중 · 대기 1명');
+
+    // One saved library did not answer: never "대출 중", the line stays empty.
+    h = harness({gangnam: status(1, 1, 0), seodaemun_owned: new Error('down')});
+    assert.equal(await run(h, {title: 't', libraries: [kyobo('gangnam', '강남'), kyobo('seodaemun_owned', '서대문')]}), null);
+    h = harness({gangnam: status(1, 1, 0)});
+    assert.equal(await run(h, {title: 't', libraries: [kyobo('gangnam', '강남'), {code: 'seodaemun_owned', short: '서대문', platform_code: 'Kyobo_New'}]}), null,
+        'a saved library that cannot be asked keeps the line empty');
+
+    // Books only at libraries the reader did not save: nothing asked, nothing shown.
+    h = harness({mapo: status(1, 0, 0)});
+    assert.equal(await run(h, {title: 't', libraries: [kyobo('mapo', '마포')]}), null);
+    assert.equal(h.asked.length, 0);
+    assert.equal(await run(h, {title: 't', libraries: [kyobo('gangnam', '강남')]}, []), null, 'no saved library: off');
+
+    // At most 3 at a time and 30 per search; over the cap the line stays empty.
+    h = harness(() => status(1, 1, 0), {hold: true});
+    const results = [];
+    for (let i = 0; i < 20; i += 1) {
+        h.checker.check({title: `t${i}`, libraries: [kyobo('gangnam', '강남', `g${i}`), kyobo('seodaemun_owned', '서대문', `s${i}`)]}, saved, r => results.push(r));
+    }
+    while (h.pending.length || results.length < 20) {
+        await tick();
+        h.pending.splice(0).forEach(release => release());
+        await tick();
+        if (!h.pending.length && results.length < 20) await tick();
+    }
+    assert.equal(h.peak(), 3);
+    assert.equal(h.asked.length, 30);
+    assert.equal(h.checker.requestCount(), 30);
+    assert.equal(results.filter(r => r && r.kind === 'wait').length, 15);
+    assert.equal(results.filter(r => r === null).length, 5);
+
+    // Same book and library within 120 s: answered from the browser, not asked again.
+    const store = new Map();
+    const storage = {getItem: key => store.get(key) || null, setItem: (key, value) => store.set(key, value)};
+    const clock = {t: 1000};
+    h = harness({gangnam: status(1, 0, 0)}, {storage, clock});
+    const book = {title: 't', libraries: [kyobo('gangnam', '강남')]};
+    await run(h, book);
+    h.checker.reset();
+    await run(h, book);
+    assert.equal(h.asked.length, 1);
+    const reopened = harness({gangnam: status(1, 0, 0)}, {storage, clock});
+    assert.equal((await run(reopened, book)).text, '강남 대출 가능');
+    assert.equal(reopened.asked.length, 0, 'kept for the next page in this tab');
+    clock.t += 121000;
+    await run(reopened, book);
+    assert.equal(reopened.asked.length, 1, 'asked again after 120 s');
+
+    // A new search drops answers for the old one.
+    h = harness({gangnam: status(1, 0, 0)}, {hold: true});
+    let late = 'unset';
+    h.checker.check(book, saved, r => { late = r; });
+    await tick();
+    h.checker.reset();
+    h.pending.splice(0).forEach(release => release());
+    await tick(); await tick();
+    assert.equal(late, 'unset');
+
+    // Search page wiring: off without saved libraries, starts after the full answer, line reserved at render.
+    const searchSrc = fs.readFileSync(path.join(__dirname, '../web/static/js/search.js'), 'utf8');
+    assert.match(searchSrc, /mySavedLibraries\.length > 0/);
+    assert.match(searchSrc, /loadMoreBtn\.onclick = loadMoreFromServer;\n\s*startMyAvailability\(\);/, 'starts only after the search finished');
+    assert.doesNotMatch(copyFunction(searchSrc, 'showEarlyResults'), /startMyAvailability/, 'never during the early answer');
+    assert.match(copyFunction(searchSrc, 'renderMore'), /data-my-avail aria-hidden="true"/);
+    assert.match(copyFunction(searchSrc, 'renderMore'), /observeMyAvailability\(resultsDiv\)/, 'cards from 더 보기 are asked as they come into view');
+
+    // Analytics: the two new events keep only their kind and the saved-library count.
+    console.log('my library availability line: ok');
 })().catch(error => { console.error(error); process.exitCode = 1; });

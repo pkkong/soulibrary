@@ -7220,3 +7220,14 @@ figure.blog-chart ol li::before { content: none; }
 .page-blog .blog-post-photo { scroll-margin-top: 84px; }
 /* A portrait (4:5) photo sits narrower at the post top instead of being cut to 3:2. */
 .page-blog .blog-post-hero .blog-post-photo.is-portrait img { width: min(100%, 360px); aspect-ratio: 4 / 5; }
+
+/* 2-5: saved-library availability under a search card. The line is reserved
+   from the first render, so a late answer never moves the card. */
+.my-avail { font-size: 13px; line-height: 1.38; min-height: 1.38em; margin-top: 2px; color: #8e8e93; }
+.my-avail.is-ok { color: #0b8e65; font-weight: var(--fw-ui); }
+.my-avail-text { animation: my-avail-in .4s ease-out both; }
+@keyframes my-avail-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .my-avail-text { animation: none; } }
+/* Detail: the reader's saved libraries in their own row; green text only where a copy can be borrowed now. */
+.detail-libs .lib-group-row[hidden] { display: none; }
+.detail-libs .lib-card.status-available .lib-status:not(.is-loading) { color: #0b8e65; }

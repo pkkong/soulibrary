@@ -2,7 +2,7 @@
     const MEASUREMENT_ID = "G-WS1N5XY56P";
     const OPT_OUT_KEY = "soulib.analytics.optOut";
     const PRODUCTION_HOSTS = new Set(["soulib.kr", "www.soulib.kr"]);
-    const EVENTS = new Set(["search_start", "search_result", "search_error", "detail_open", "library_outbound", "library_outbound_aux", "shelf_save", "report_success", "blog_book_click", "blog_book_click_aux"]);
+    const EVENTS = new Set(["search_start", "search_result", "search_error", "detail_open", "library_outbound", "library_outbound_aux", "shelf_save", "report_success", "blog_book_click", "blog_book_click_aux", "my_library_available", "my_library_available_click"]);
     const FIELDS = new Set(["title_author", "title", "author", "publisher"]);
     const ERRORS = new Set(["http", "api", "network", "invalid_response", "unknown"]);
     let initialized = false;
@@ -93,6 +93,11 @@
             if (params.book_index) clean.book_index = number(params.book_index);
         }
         else if (name === "report_success") clean.success = true;
+        else if (name === "my_library_available" || name === "my_library_available_click") {
+            // A search card said a saved library can lend the book now ("loan") or it reads by subscription ("read").
+            clean.kind = params.kind === "read" ? "read" : "loan";
+            clean.library_count = number(params.library_count);
+        }
         else if (name === "blog_book_click" || name === "blog_book_click_aux") {
             clean.destination = params.destination === "book_page" ? "book_page" : "search";
             clean.book_title = String(params.book_title || "").trim().slice(0, 100);
