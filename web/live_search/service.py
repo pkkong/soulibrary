@@ -4,6 +4,7 @@ import hashlib
 import json
 import threading
 import time
+from contextlib import contextmanager
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, TimeoutError, as_completed, wait
 from urllib.parse import urlencode
 
@@ -41,6 +42,30 @@ LIBRARY_UNAVAILABLE_ERROR = "library_temporarily_unavailable"
 _CACHE = TTLMemoryCache(ttl_seconds=LIVE_SEARCH_TTL_SEC, max_items=LIVE_SEARCH_CACHE_SIZE)
 _BREAKER = {}
 _BREAKER_LOCK = threading.Lock()
+
+# Log lines from a search that runs on a helper thread (the streamed search)
+# are handed back to the request thread, because the host only attaches
+# output printed there to the request's log.
+_LOG_SINK = threading.local()
+
+
+def log_line(line: str) -> None:
+    sink = getattr(_LOG_SINK, "fn", None)
+    if sink is None:
+        print(line, flush=True)
+    else:
+        sink(line)
+
+
+@contextmanager
+def log_lines_to(sink):
+    """While active, log_line on this thread calls sink(line) instead of printing."""
+    previous = getattr(_LOG_SINK, "fn", None)
+    _LOG_SINK.fn = sink
+    try:
+        yield
+    finally:
+        _LOG_SINK.fn = previous
 
 
 # Breaker state lives in each server instance, and production runs several.
@@ -539,7 +564,7 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
             # library; only full-budget searches may open the breaker.
             if deadline is None and _library_wide_failure(exc):
                 _breaker_record(code, False)
-                print(f"[live_search breaker] failure counted library={code} kind={_failure_kind(exc)}")
+                log_line(f"[live_search breaker] failure counted library={code} kind={_failure_kind(exc)}")
             errors.append({"library_code": code, "platform": platform, "error": str(exc)})
             return
         _breaker_record(code, True)
@@ -596,7 +621,7 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
                     try:
                         on_early(list(results), [futures[future][0] for future in pending])
                     except Exception as exc:  # an early preview must never break the search
-                        print(f"[live_search early warning] {exc}")
+                        log_line(f"[live_search early warning] {exc}")
     except TimeoutError:
         for future, (code, platform) in futures.items():
             if future in handled:

@@ -21,6 +21,8 @@ from live_search.service import (
     counts_partial_provenance,
     get_cached_live_detail,
     live_search,
+    log_line,
+    log_lines_to,
     set_cached_live_detail,
 )
 from seo_books import record_search_results
@@ -87,7 +89,7 @@ def _full_search_payload(search_args: dict, on_early=None) -> dict:
     try:
         record_search_results(search_args["query"], payload)
     except Exception as exc:
-        print(f"[seo capture warning] {exc}")
+        log_line(f"[seo capture warning] {exc}")
     return payload
 
 
@@ -100,19 +102,25 @@ def _stream_live_search(search_args: dict):
     lines = queue.Queue()
 
     def run():
-        try:
-            payload = _full_search_payload(search_args, on_early=lambda early: lines.put(early))
-            lines.put({"stage": "final", **payload})
-        except Exception as exc:
-            print(f"[live_search error] {exc}")
-            print(traceback.format_exc())
-            lines.put({"stage": "final", "error": "실시간 검색 처리 오류 발생", "total": 0, "items": []})
+        # Log lines go through the queue and are printed by generate(), which
+        # runs on the request thread; they are never sent to the browser.
+        with log_lines_to(lambda text: lines.put({"stage": "log", "line": text})):
+            try:
+                payload = _full_search_payload(search_args, on_early=lambda early: lines.put(early))
+                lines.put({"stage": "final", **payload})
+            except Exception as exc:
+                log_line(f"[live_search error] {exc}")
+                log_line(traceback.format_exc().rstrip())
+                lines.put({"stage": "final", "error": "실시간 검색 처리 오류 발생", "total": 0, "items": []})
 
     threading.Thread(target=run, daemon=True).start()
 
     def generate():
         while True:
             line = lines.get()
+            if line.get("stage") == "log":
+                print(line["line"], flush=True)
+                continue
             yield json.dumps(line, ensure_ascii=False) + "\n"
             if line.get("stage") == "final":
                 return

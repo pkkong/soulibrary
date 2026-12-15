@@ -1468,6 +1468,8 @@ class EarlyAnswerTests(unittest.TestCase):
             def search_library(_self, code, cfg, query, field, limit, timeout):
                 delay, books = plan.get(code, (0, []))
                 _time.sleep(delay)
+                if isinstance(books, Exception):
+                    raise books
                 return [LiveSearchResult(title=title, author=author, publisher="출판", library_code=code,
                                          library_name=code, library_short=code, platform="Kyobo_New",
                                          provider="교보", image_url="", detail_url="", service_type="Owned",
@@ -1601,6 +1603,53 @@ class EarlyAnswerTests(unittest.TestCase):
         self.assertNotIn("stage", regular)
         self.assertEqual(regular["items"][0]["group_key"], lines[1]["items"][0]["group_key"])
         self.assertEqual(later_page.mimetype, "application/json", "only the first page streams")
+
+    def test_stream_route_logs_breaker_failures_on_the_request_thread(self):
+        """The host keeps only lines printed on the request thread, so a streamed
+        search hands its log lines back to the thread that writes the response."""
+        import threading
+        import builtins
+        import live_search_routes
+        app = Flask(__name__)
+        app.register_blueprint(live_search_routes.live_search_bp)
+        plan = {"mapo": (0, [("흐름 책", "가")]), "gangnam": (0, requests.exceptions.ConnectTimeout("http://example.test"))}
+        printed = []
+        real_print = builtins.print
+
+        def recording_print(*args, **kwargs):
+            printed.append((threading.get_ident(), " ".join(str(arg) for arg in args)))
+            real_print(*args, **kwargs)
+
+        out = io.StringIO()
+        with patch.object(self.service, "_connector_for_library", return_value=self.connector(plan)), \
+                patch.object(self.service, "_result_matches_query", return_value=True), \
+                patch.object(live_search_routes, "record_search_results", return_value=None), \
+                patch.object(builtins, "print", recording_print), contextlib.redirect_stdout(out):
+            body = app.test_client().get("/api/live_search?query=비밀흐름검색어&libraries=mapo,gangnam&stream=1").get_data(as_text=True)
+        lines = [json.loads(text) for text in body.splitlines() if text]
+        self.assertEqual(lines[-1]["stage"], "final")
+        self.assertNotIn("log", [line["stage"] for line in lines], "log lines never reach the browser")
+        self.assertNotIn("live_search breaker", body)
+        breaker = [(ident, text) for ident, text in printed if text.startswith("[live_search breaker]")]
+        self.assertEqual([text for _ident, text in breaker],
+                         ["[live_search breaker] failure counted library=gangnam kind=ConnectTimeout"])
+        self.assertEqual(breaker[0][0], threading.get_ident(), "printed on the thread that wrote the response")
+        self.assertNotIn("비밀흐름검색어", out.getvalue())
+        self.assertNotIn("example.test", out.getvalue())
+
+    def test_regular_route_still_logs_breaker_failures(self):
+        import live_search_routes
+        app = Flask(__name__)
+        app.register_blueprint(live_search_routes.live_search_bp)
+        plan = {"mapo": (0, [("흐름 책", "가")]), "gangnam": (0, requests.exceptions.ConnectTimeout("http://example.test"))}
+        out = io.StringIO()
+        with patch.object(self.service, "_connector_for_library", return_value=self.connector(plan)), \
+                patch.object(self.service, "_result_matches_query", return_value=True), \
+                patch.object(live_search_routes, "record_search_results", return_value=None), \
+                contextlib.redirect_stdout(out):
+            app.test_client().get("/api/live_search?query=비밀일반검색어&libraries=mapo,gangnam")
+        self.assertIn("[live_search breaker] failure counted library=gangnam kind=ConnectTimeout", out.getvalue())
+        self.assertNotIn("비밀일반검색어", out.getvalue())
 
     def test_stream_route_reports_failure_in_the_final_line(self):
         import live_search_routes
