@@ -71,6 +71,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Offline checks of the recorder
+        run: python scripts/guide_availability_regression_test.py
+
       - name: Record this morning's loan status
         run: python scripts/build_guide_availability.py --time-budget 1500
 
