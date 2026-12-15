@@ -1244,6 +1244,58 @@ class SearchSpeedTests(unittest.TestCase):
             service._search_libraries("비밀검색어", "title_author", ["gangnam"], [], deadline=service.time.monotonic() + 2.0)
         self.assertNotIn("[live_search breaker]", out.getvalue())
 
+    def test_bookers_libraries_share_one_list_request_per_search(self):
+        import threading
+        from live_search.connectors import bookers
+        from incremental_config import INCREMENTAL_LIBRARY_SETTINGS
+        service = self.service
+        self.assertNotIn("gwangjin_subs", INCREMENTAL_LIBRARY_SETTINGS, "no 교보 list collection for 광진 (구독)")
+        bookers._SHARED.clear()
+        calls = []
+        gate = threading.Event()
+
+        class Session:
+            def get(_self, url, params=None, **kwargs):
+                calls.append(params["innerKeyword"])
+                gate.wait(2)  # both libraries ask while the first request is still out
+                value = MagicMock()
+                value.raise_for_status.return_value = None
+                value.json.return_value = {"CategoryDataList": {"responses": [
+                    {"ucm_code": "UCM1", "ucm_title": "검증 도서", "ucm_writer": "홍길동", "ucp_brand": "검증출판"}]}}
+                return value
+
+        threading.Timer(0.2, gate.set).start()
+        with patch("live_search.connectors.bookers.make_session", return_value=Session()), \
+                patch.object(service, "_result_matches_query", return_value=True):
+            results, diagnostics = service._search_libraries("검증 도서", "title_author", ["gangbuk_subs", "gwangjin_subs"], [])
+            self.assertEqual(calls, ["검증도서"], "one Bookers list request for both libraries")
+            self.assertEqual(diagnostics[0]["errors"], [])
+            links = sorted(r.detail_url for r in results)
+            self.assertEqual(len(links), 2)
+            self.assertIn("paramUisCode=UIS0000000737", links[0] + links[1])
+            self.assertIn("paramUisCode=UIS0000000819", links[0] + links[1])
+            # A new search a few seconds later reuses it; a different query asks again.
+            service._search_libraries("검증 도서", "title_author", ["gwangjin_subs"], [])
+            self.assertEqual(len(calls), 1)
+            service._search_libraries("다른 책", "title_author", ["gwangjin_subs"], [])
+            self.assertEqual(calls, ["검증도서", "다른책"])
+        bookers._SHARED.clear()
+
+    def test_bookers_shared_failure_is_not_reused(self):
+        from live_search.connectors import bookers
+        bookers._SHARED.clear()
+        calls = []
+
+        def failing():
+            calls.append(1)
+            raise requests.ConnectTimeout("down")
+        for _ in range(2):
+            with self.assertRaises(requests.ConnectTimeout):
+                bookers._shared_catalog("검증", 20, 1.0, failing)
+        self.assertEqual(len(calls), 2, "a failed answer is not kept")
+        self.assertEqual(bookers._shared_catalog("검증", 20, 1.0, lambda: {"ok": 1}), {"ok": 1})
+        bookers._SHARED.clear()
+
     def test_gangnam_alone_gets_longer_library_timeout(self):
         service = self.service
         seen = {}

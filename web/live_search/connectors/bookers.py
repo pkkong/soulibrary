@@ -1,6 +1,9 @@
 import re
+import threading
 import time
 from urllib.parse import urlencode
+
+import requests
 
 from live_search.connectors.common import make_session, request_headers
 from live_search.models import LiveSearchResult
@@ -9,6 +12,40 @@ from live_search.models import LiveSearchResult
 BOOKERS_CATALOG_URL = "https://e-lib.sen.go.kr/api/contents/catesearch"
 BOOKERS_DETAIL_URL = "https://www.bookers.life/front/home/bookDetail.do"
 BOOKERS_LOGIN_URL = "https://www.bookers.life/login.do"
+
+
+# 강북·광진 (구독) read the same 서울시교육청 Bookers list, so one search asks it
+# once and both libraries share the answer (and a few seconds after, too).
+BOOKERS_SHARE_SEC = 10.0
+_SHARED_LOCK = threading.Lock()
+_SHARED: dict = {}  # (keyword, page_count) -> {"done": Event, "at": float, "data": dict | None, "error": Exception | None}
+
+
+def _shared_catalog(keyword: str, page_count: int, timeout: float, fetch):
+    key = (keyword, page_count)
+    now = time.monotonic()
+    with _SHARED_LOCK:
+        entry = _SHARED.get(key)
+        if entry and entry["done"].is_set() and (entry["error"] is not None or now - entry["at"] > BOOKERS_SHARE_SEC):
+            entry = None
+        owner = entry is None
+        if owner:
+            entry = _SHARED[key] = {"done": threading.Event(), "at": now, "data": None, "error": None}
+            for stale in [k for k, v in _SHARED.items() if v["done"].is_set() and now - v["at"] > BOOKERS_SHARE_SEC]:
+                _SHARED.pop(stale, None)
+    if owner:
+        try:
+            entry["data"] = fetch()
+        except Exception as exc:
+            entry["error"] = exc
+        finally:
+            entry["at"] = time.monotonic()
+            entry["done"].set()
+    elif not entry["done"].wait(timeout):
+        raise requests.Timeout("bookers shared list did not answer in time")
+    if entry["error"] is not None:
+        raise entry["error"]
+    return entry["data"]
 
 
 def _json_headers() -> dict:
@@ -44,29 +81,34 @@ class BookersConnector:
         if not keyword:
             return []
 
-        response = make_session().get(
-            BOOKERS_CATALOG_URL,
-            params={
-                "contentType": "TY02",
-                "majorCategory": "",
-                "subCategory": "",
-                "tinyCategory": "",
-                "ownerCategory": "",
-                "innerSearchYN": "Y",
-                "innerKeyword": keyword,
-                "orderOption": "1",
-                "typeOption": "1",
-                "currentCount": "1",
-                "pageCount": str(max(1, min(int(limit or 20), 100))),
-                "loanable": "N",
-                "_": int(time.time() * 1000),
-            },
-            headers=_json_headers(),
-            timeout=timeout,
-            verify=False,
-        )
-        response.raise_for_status()
-        data = response.json()
+        page_count = max(1, min(int(limit or 20), 100))
+
+        def fetch():
+            response = make_session().get(
+                BOOKERS_CATALOG_URL,
+                params={
+                    "contentType": "TY02",
+                    "majorCategory": "",
+                    "subCategory": "",
+                    "tinyCategory": "",
+                    "ownerCategory": "",
+                    "innerSearchYN": "Y",
+                    "innerKeyword": keyword,
+                    "orderOption": "1",
+                    "typeOption": "1",
+                    "currentCount": "1",
+                    "pageCount": str(page_count),
+                    "loanable": "N",
+                    "_": int(time.time() * 1000),
+                },
+                headers=_json_headers(),
+                timeout=timeout,
+                verify=False,
+            )
+            response.raise_for_status()
+            return response.json()
+
+        data = _shared_catalog(keyword, page_count, timeout, fetch)
         items = (data.get("CategoryDataList") or {}).get("responses") or []
         return [self._result(lib_code, config, item) for item in items if item.get("ucm_title")][:limit]
 

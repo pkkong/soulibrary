@@ -2,16 +2,6 @@ import math
 
 
 INCREMENTAL_LIBRARY_SETTINGS = {
-    "gwangjin_subs": {
-        "kind": "kyobo_new_subs",
-        "page_size": 80,
-        "min_pages_floor": 12,
-        "min_pages_multiplier": 4,
-        "max_pages_multiplier": 8,
-        "max_pages_buffer": 8,
-        "hard_cap": 120,
-        "stop_after_known_pages": 3,
-    },
     "gangdong_subs": {
         "kind": "kyobo_new_subs",
         "page_size": 80,

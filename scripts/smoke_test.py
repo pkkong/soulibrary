@@ -2217,6 +2217,14 @@ def main():
         or "paramUisCode=UIS0000000737" not in bookers_result.detail_url
     ):
         raise AssertionError(f"bookers connector did not map subscription result: {bookers_result}")
+    # 광진 (구독) moved from 교보 to 부커스: its links carry its own Bookers code.
+    gwangjin_subs = live_service.LIBRARIES["gwangjin_subs"]
+    gwangjin_result = BookersConnector()._result("gwangjin_subs", gwangjin_subs, {"ucm_code": "UCM0000157794", "ucm_title": "프로젝트 헤일메리"})
+    if (gwangjin_subs.get("platform") != "Bookers" or "content_path" in gwangjin_subs or gwangjin_subs.get("cmd")
+            or "paramUisCode=UIS0000000819" not in gwangjin_result.detail_url
+            or BookersConnector()._result("gwangjin_subs", gwangjin_subs, {}).detail_url
+            != "https://www.bookers.life/login.do?requestOrgName=%EA%B4%91%EC%A7%84%EA%B5%AC%EB%A6%BD%EB%8F%84%EC%84%9C%EA%B4%80&requestCode=UIS0000000819"):
+        raise AssertionError(f"광진 (구독) should use Bookers code UIS0000000819: {gwangjin_result.detail_url}")
 
     original_live_search = live_search_routes.live_search
     original_cached_detail = live_search_routes.get_cached_live_detail

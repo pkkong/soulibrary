@@ -68,12 +68,14 @@
       "signup": "최초 1회 광진구립도서관 홈페이지 로그인 후 전자책 홈페이지 접속 필수. 앱에서는 '광진구립도서관'을 검색·즐겨찾기 후 로그인.",
       "loan_limit": "1인 7권, 15일(1회 7일 연장 가능), 만료 시 자동 반납.",
       "apps": [
-        "교보문고 전자도서관"
+        "교보문고 전자도서관",
+        "부커스"
       ],
-      "subscription": null,
+      "subscription": "부커스에서 제공: 월 5권, 15일. 부커스 앱 설치 후 기관명 '광진구립도서관' 검색.",
       "sources": [
         "https://gwangjinlib.seoul.kr/gjinfo/menu/10079/contents/40019/contents.do",
-        "https://www.gwangjinlib.seoul.kr/mobile/contents/eBook.do"
+        "https://www.gwangjinlib.seoul.kr/mobile/contents/eBook.do",
+        "https://www.gwangjinlib.seoul.kr/gjinfo/menu/10043/contents/40007/contents.do"
       ],
       "checked": true
     },

@@ -309,7 +309,7 @@ class RelayTests(unittest.TestCase):
         failures = (library_error, "<html><body><h1>서비스 점검 중입니다</h1></body></html>",
                     "<html><body>Access denied</body></html>",
                     KYOBO_RESULT.replace('class="tit"', 'class="x"'))  # list exists but no book readable
-        for code in ("gwangjin_subs", "seodaemun_subs", "gwangjin", "mapo"):
+        for code in ("gangdong_subs", "seodaemun_subs", "gwangjin", "mapo"):
             for fixture, expected in ((KYOBO_RESULT, 1), (KYOBO_ZERO, 0)) + tuple((item, None) for item in failures):
                 for field in ("title_author", "author", "publisher"):
                     direct = MagicMock()
