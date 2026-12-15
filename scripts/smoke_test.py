@@ -1,5 +1,6 @@
 import re
 import copy
+import html
 import json
 import os
 import subprocess
@@ -1778,6 +1779,16 @@ def main():
         if marker not in guide_page:
             raise AssertionError(f"library guide page missing {marker}")
     assert_response(client, "/libraries/not-a-district", expected_status=404)
+    # Bookers subscription buttons open the login page with the library filled in.
+    for key, code in (("gwangjin", "0000000819"), ("gangbuk", "0000000737")):
+        page = assert_response(client, f"/libraries/{key}").get_data(as_text=True)
+        if f"login.do?requestOrgName=" not in page or f"requestCode={code}" not in page or 'href="https://www.bookers.life/login.do"' in page:
+            raise AssertionError(f"/libraries/{key} 구독형 button should carry the Bookers library name and code {code}")
+    gwangjin_page = assert_response(client, "/libraries/gwangjin").get_data(as_text=True)
+    if "2026-12-03 공식 안내 기준이에요(구독형 전자책은 2026-12-15 확인)." not in gwangjin_page:
+        raise AssertionError("광진 guide should date the rechecked subscription line apart from the rest")
+    if "구독형 전자책은" in assert_response(client, "/libraries/gangbuk").get_data(as_text=True).split("공식 안내 기준이에요")[1][:40]:
+        raise AssertionError("only guides with a later subscription check show the second date")
 
     # Guide pages read in one column: who can use it, open/search, then rules.
     # Internal config labels and boilerplate never reach readers.
@@ -1800,7 +1811,7 @@ def main():
             if marker not in body:
                 raise AssertionError(f"/libraries/{item['key']} search form missing {marker}")
         for row in item["collections"]:
-            if f'href="{row["homepage_url"]}"' not in body:
+            if f'href="{html.escape(row["homepage_url"], quote=True)}"' not in body:
                 raise AssertionError(f"/libraries/{item['key']} lost official link {row['homepage_url']}")
         open_labels = ["소장형 전자책", "구독형 전자책"] if len(item["collections"]) > 1 else ["전자도서관 열기"]
         for label in open_labels:

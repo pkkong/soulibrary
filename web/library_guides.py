@@ -12,6 +12,7 @@ import re
 import threading
 
 from config import LIBRARIES
+from live_search.connectors.bookers import _login_url as bookers_login_url
 
 DATA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "library_guides_research.json")
 
@@ -83,7 +84,8 @@ def _collections(key):
                 "kind": "구독형" if subscription else "소장형",
                 "subscription": subscription,
                 "platform": PLATFORM_NAMES.get(lib.get("platform") or "", lib.get("platform") or ""),
-                "homepage_url": lib.get("homepage_url") or "",
+                # Bookers' plain login page leaves the library blank; fill in its name and code.
+                "homepage_url": bookers_login_url(lib) if lib.get("platform") == "Bookers" else lib.get("homepage_url") or "",
             }
         )
     collections.sort(key=lambda row: row["subscription"])
@@ -133,6 +135,8 @@ def get_library_guides():
                 "sources": _clean_list(row.get("sources"))[:3],
                 "checked": bool(row.get("checked")),
                 "checked_at": checked_at,
+                # A later check of the subscription line only; the rest stays at checked_at.
+                "subscription_checked_at": (row.get("subscription_checked_at") or "").strip(),
             }
         )
     return guides

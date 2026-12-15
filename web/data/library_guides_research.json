@@ -72,6 +72,7 @@
         "부커스"
       ],
       "subscription": "부커스에서 제공: 월 5권, 15일. 부커스 앱 설치 후 기관명 '광진구립도서관' 검색.",
+      "subscription_checked_at": "2026-12-15",
       "sources": [
         "https://gwangjinlib.seoul.kr/gjinfo/menu/10079/contents/40019/contents.do",
         "https://www.gwangjinlib.seoul.kr/mobile/contents/eBook.do",

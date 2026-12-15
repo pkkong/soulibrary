@@ -73,7 +73,7 @@
         </section>
         {% endif %}
         <p class="guide-source">
-            {% if guide.checked_at %}{{ guide.checked_at }} 공식 안내 기준이에요. {% endif %}{% if not guide.checked %}공식 안내에서 확인한 항목만 적었어요. 나머지 조건은 공식 사이트에서 확인할 수 있어요.{% else %}규정은 바뀔 수 있으니 대출 전에 한 번 더 확인하세요.{% endif %}
+            {% if guide.checked_at %}{{ guide.checked_at }} 공식 안내 기준이에요{% if guide.subscription_checked_at %}(구독형 전자책은 {{ guide.subscription_checked_at }} 확인){% endif %}. {% endif %}{% if not guide.checked %}공식 안내에서 확인한 항목만 적었어요. 나머지 조건은 공식 사이트에서 확인할 수 있어요.{% else %}규정은 바뀔 수 있으니 대출 전에 한 번 더 확인하세요.{% endif %}
             {% for url in guide.sources %} <a href="{{ url }}" target="_blank" rel="noopener">공식 안내{% if guide.sources|length > 1 %} {{ loop.index }}{% endif %}</a>{% else %} <a href="{{ guide.homepage_url }}" target="_blank" rel="noopener">{{ guide.name }} 공식 사이트</a>{% endfor %}
         </p>
     </div>
