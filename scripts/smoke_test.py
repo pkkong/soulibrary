@@ -2223,8 +2223,11 @@ def main():
     if (gwangjin_subs.get("platform") != "Bookers" or "content_path" in gwangjin_subs or gwangjin_subs.get("cmd")
             or "paramUisCode=UIS0000000819" not in gwangjin_result.detail_url
             or BookersConnector()._result("gwangjin_subs", gwangjin_subs, {}).detail_url
-            != "https://www.bookers.life/login.do?requestOrgName=%EA%B4%91%EC%A7%84%EA%B5%AC%EB%A6%BD%EB%8F%84%EC%84%9C%EA%B4%80&requestCode=UIS0000000819"):
+            != "https://www.bookers.life/login.do?requestOrgName=%EA%B4%91%EC%A7%84%EA%B5%AC%EB%A6%BD%EB%8F%84%EC%84%9C%EA%B4%80&requestCode=0000000819"):
         raise AssertionError(f"광진 (구독) should use Bookers code UIS0000000819: {gwangjin_result.detail_url}")
+    gangbuk_login = BookersConnector()._result("gangbuk_subs", live_service.LIBRARIES["gangbuk_subs"], {}).detail_url
+    if not gangbuk_login.endswith("&requestCode=0000000737"):
+        raise AssertionError(f"Bookers login link must not double the UIS prefix: {gangbuk_login}")
 
     original_live_search = live_search_routes.live_search
     original_cached_detail = live_search_routes.get_cached_live_detail

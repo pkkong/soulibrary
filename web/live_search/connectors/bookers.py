@@ -63,7 +63,9 @@ def _login_url(config: dict) -> str:
     org_code = (config.get("bookers_org_code") or "").strip()
     if not org_name or not org_code:
         return BOOKERS_LOGIN_URL
-    return f"{BOOKERS_LOGIN_URL}?{urlencode({'requestOrgName': org_name, 'requestCode': org_code})}"
+    # The login page adds "UIS" itself, as the libraries' own buttons expect (requestCode=0000000819).
+    request_code = org_code[3:] if org_code.upper().startswith("UIS") else org_code
+    return f"{BOOKERS_LOGIN_URL}?{urlencode({'requestOrgName': org_name, 'requestCode': request_code})}"
 
 
 def _detail_url(config: dict, content_id: str) -> str:
