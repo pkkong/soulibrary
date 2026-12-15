@@ -507,12 +507,18 @@
             const lineHeight = parseFloat(getComputedStyle(names).lineHeight) || 20;
             const limit = lineHeight * 3 + 2;
             if (names.scrollHeight <= limit || !more) return;
-            let folded = 0;
+            // Districts fold into "외 N개 구"; 서울도서관 and 서울시교육청 keep their names.
+            const districts = [];
+            const others = [];
             more.hidden = false;
             for (let i = items.length - 1; i > 0; i -= 1) {
                 items[i].classList.add("is-folded");
-                folded += 1;
-                more.textContent = ` 외 ${folded}곳`;
+                const name = items[i].dataset && items[i].dataset.holdingsName;
+                if (name) others.unshift(name); else districts.push(items[i]);
+                const parts = [];
+                if (districts.length) parts.push(`${districts.length}개 구`);
+                if (others.length) parts.push(others.join("·"));
+                more.textContent = ` 외 ${parts.join("와 ")}`;
                 if (names.scrollHeight <= limit) break;
             }
         }

@@ -811,10 +811,12 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
 // 2026-12-15: book page holdings block folds past three lines into "외 N곳", names stay in the page.
 {
     const holdingsSrc = fs.readFileSync(path.join(__dirname, '../web/templates/live_book.html'), 'utf8');
-    function fold(itemCount, perLine) {
-        const items = Array.from({length: itemCount}, () => {
+    function fold(itemCount, perLine, cityWide = []) {
+        const items = Array.from({length: itemCount}, (_, i) => {
             const classes = new Set();
-            return {classList: {add: c => classes.add(c), remove: c => classes.delete(c)}, classes};
+            const name = cityWide[i - (itemCount - cityWide.length)];
+            return {classList: {add: c => classes.add(c), remove: c => classes.delete(c)}, classes,
+                    dataset: name ? {holdingsName: name} : {}};
         });
         const more = {hidden: true, textContent: ''};
         const names = {
@@ -838,8 +840,10 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     assert.equal(result.more.hidden, true);
     result = fold(16, 4);
     assert.equal(result.folded, 5, 'room is kept for the "외 N곳" label');
-    assert.equal(result.more.textContent, ' 외 5곳');
+    assert.equal(result.more.textContent, ' 외 5개 구');
     assert.equal(result.more.hidden, false);
+    result = fold(24, 4, ['서울도서관', '서울시교육청']);
+    assert.equal(result.more.textContent, ' 외 11개 구와 서울도서관·서울시교육청', 'city-wide libraries keep their names');
     // Failure keeps the recorded holdings and puts the note under them.
     assert.match(holdingsSrc, /const holdingsBlock = placeholder && placeholder\.querySelector\("\[data-book-holdings\]"\)/);
     assert.match(holdingsSrc, /실시간 소장 정보를 불러오지 못했습니다\./);

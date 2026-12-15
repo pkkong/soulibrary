@@ -1034,6 +1034,13 @@ def assert_book_holdings_contract(client):
     if catalog_books and stale > len(catalog_books) * 0.10:
         raise AssertionError(f"{stale}/{len(catalog_books)} catalog books were checked over 45 days ago; is seo-book-catalog.yml running?")
 
+    holders = app_search._holdings_holders
+    for districts, city_wide, text in ((15, [], "서울 15개 구 전자도서관"),
+                                       (15, ["서울도서관"], "서울 15개 구와 서울도서관"),
+                                       (22, ["서울도서관", "서울시교육청"], "서울 22개 구와 서울도서관·서울시교육청"),
+                                       (0, ["서울도서관"], "서울도서관")):
+        if holders(districts, city_wide) != text:
+            raise AssertionError(f"holdings wording: {holders(districts, city_wide)!r} != {text!r}")
     groups = {app_search.book_holdings_group(slug) for slug in ("a", "b", "c", "d", "e", "f", "g", "h")}
     if groups != {"A", "B"} or app_search.book_holdings_group("x") != app_search.book_holdings_group("x"):
         raise AssertionError("holdings test groups must split pages and stay fixed per address")
@@ -1073,12 +1080,11 @@ def assert_book_holdings_contract(client):
             a_page = assert_response(client, a_path).get_data(as_text=True)
             b_page = assert_response(client, b_path).get_data(as_text=True)
         holdings_block = a_page.split("data-book-holdings", 1)[-1].split("</div>", 1)[0]
-        # Counted by district like the names: 서대문 owned + subscription is one place.
-        count = 8
-        if app_search._snapshot_view(by_group["A"])["count"] == count:
+        # Districts counted as '구' (서대문 owned + subscription is one), city-wide libraries named.
+        if app_search._snapshot_view(by_group["A"])["count"] == 6:
             raise AssertionError("smoke catalog should hold one district twice to test district counting")
         expected = [
-            f"서울 전자도서관 {count}곳 소장 · 12월 3일 확인",
+            "서울 6개 구와 서울도서관·서울시교육청 소장", "· 12월 3일 확인",
             "종로 YES24", "중구 교보문고", "서대문 교보문고·구독형", "마포 교보문고",
             "강남 교보문고·웅진북센", "강동 YES24", "서울도서관 구독형", "서울시교육청 구독형",
         ]
@@ -1092,8 +1098,8 @@ def assert_book_holdings_contract(client):
         if a_page.index("data-book-holdings") > a_page.index("도서관 찾는 중"):
             raise AssertionError("holdings block must sit above the loading line")
         title_a = by_group["A"]["title"]
-        new_description = (f'<meta name="description" content="{title_a} 전자책은 서울 전자도서관 {count}곳에 있습니다. '
-                           f"종로, 중구, 서대문, 마포, 강남 외 3곳(12월 3일 확인). 곳마다 지금 대출 가능한지 볼 수 있습니다.")
+        new_description = (f'<meta name="description" content="{title_a} 전자책은 서울 6개 구와 서울도서관·서울시교육청에 있습니다. '
+                           f"종로, 중구, 서대문, 마포, 강남 외 1개 구와 서울도서관·서울시교육청(12월 3일 확인). 도서관마다 지금 대출 가능한지 볼 수 있습니다.")
         if new_description not in a_page:
             raise AssertionError("A-group book page without a story should use the holdings description")
         if "book-holdings-head" in b_page or "lib-placeholder-card" not in b_page:

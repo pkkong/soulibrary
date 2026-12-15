@@ -1318,6 +1318,7 @@ def _snapshot_view(seo_book):
 HOLDINGS_MAX_AGE_DAYS = 45
 HOLDINGS_SUMMARY_NAMES = 5
 HOLDINGS_APPS_PER_PLACE = 2
+HOLDINGS_CITY_WIDE = ("seoul", "sen")  # guide keys that are not districts
 _KST = timezone(timedelta(hours=9))
 _HOLDINGS_APP_NAMES = (
     ("교보", "교보문고"),
@@ -1369,7 +1370,8 @@ def _holdings_checked_date(checked_at, today=None):
 
 def _holdings_view(seo_book, today=None):
     """Places in guide order with their app names, for the first-screen block.
-    Counted by district, like the list of names, so the number matches it."""
+    Districts are counted as '구' (the page title counts libraries as '곳'),
+    and the city-wide libraries are named."""
     snapshot = seo_book.get("snapshot") or {}
     checked = _holdings_checked_date(snapshot.get("checked_at"), today)
     if checked is None:
@@ -1396,24 +1398,45 @@ def _holdings_view(seo_book, today=None):
         if place["subscription"]:
             apps.append("구독형")
         name = _holdings_place_name(guides[key]["area"])
-        rows.append({"name": name, "label": " ".join([name, "·".join(apps)]) if apps else name})
+        rows.append({"name": name, "label": " ".join([name, "·".join(apps)]) if apps else name,
+                     "district": key not in HOLDINGS_CITY_WIDE})
     if not rows:
         return None
+    districts = sum(1 for row in rows if row["district"])
+    city_wide = [row["name"] for row in rows if not row["district"]]
     return {
-        "count": len(rows),
+        "districts": districts,
+        "holders": _holdings_holders(districts, city_wide),
         "date_label": f"{checked.month}월 {checked.day}일",
         "places": rows,
     }
 
 
+def _holdings_holders(districts, city_wide):
+    """'서울 15개 구 전자도서관', '서울 15개 구와 서울도서관·서울시교육청' and the like."""
+    others = "·".join(city_wide)
+    if not districts:
+        return others
+    if not others:
+        return f"서울 {districts}개 구 전자도서관"
+    return f"서울 {districts}개 구와 {others}"
+
+
 def _holdings_summary(title, holdings):
-    names = [place["name"] for place in holdings["places"]]
-    shown = ", ".join(names[:HOLDINGS_SUMMARY_NAMES])
-    rest = len(names) - HOLDINGS_SUMMARY_NAMES
-    listed = f"{shown} 외 {rest}곳" if rest > 0 else shown
+    places = holdings["places"]
+    shown = places[:HOLDINGS_SUMMARY_NAMES]
+    rest_districts = sum(1 for place in places[HOLDINGS_SUMMARY_NAMES:] if place["district"])
+    if rest_districts:
+        rest_city_wide = [place["name"] for place in places[HOLDINGS_SUMMARY_NAMES:] if not place["district"]]
+        tail = f"외 {rest_districts}개 구"
+        if rest_city_wide:
+            tail += f"와 {'·'.join(rest_city_wide)}"
+        listed = f"{', '.join(place['name'] for place in shown)} {tail}"
+    else:
+        listed = ", ".join(place["name"] for place in places)
     return (
-        f"{title} 전자책은 서울 전자도서관 {holdings['count']}곳에 있습니다. "
-        f"{listed}({holdings['date_label']} 확인). 곳마다 지금 대출 가능한지 볼 수 있습니다."
+        f"{title} 전자책은 {holdings['holders']}에 있습니다. "
+        f"{listed}({holdings['date_label']} 확인). 도서관마다 지금 대출 가능한지 볼 수 있습니다."
     )
 
 

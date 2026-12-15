@@ -2336,6 +2336,7 @@ body.has-topbar .search-top {
     word-break: keep-all;
 }
 .book-holdings-label { white-space: nowrap; }
+.book-holdings-date { white-space: nowrap; }
 .book-holdings-item.is-folded { display: none; }
 .book-holdings-sep { color: #c7c7cc; }
 .book-holdings-more { color: #8e8e93; white-space: nowrap; }
