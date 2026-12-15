@@ -197,7 +197,7 @@ function searchCopy(meta, resultCount, filters = []) {
     text.children = [];
     text.replaceChildren = (...children) => { text.children = children; text.textContent = children.map(child => child.textContent).join(''); };
     const context = vm.createContext({document: {getElementById: id => records[id],
-            createTextNode: value => ({textContent: value}), createElement: () => ({className: '', textContent: ''})},
+            createTextNode: value => ({textContent: value}), createElement: tag => ({tag, className: '', textContent: ''})},
         currentMeta: meta, currentResults: Array.from({length: resultCount}, () => ({})),
         selectedField: 'title_author', selectedProviders: new Set(filters), selectedLibraries: new Set(), refineQueryText: ''});
     vm.runInContext(searchHelpers + '\nshowSearchOutcome();', context);
@@ -242,8 +242,19 @@ const knownGap = {partial: true, failed_libraries: ['songpa_owned', 'seongdong']
     failed_library_names: []};
 records = searchCopy(knownGap, 2);
 assert.equal(records['search-feedback-text'].textContent, '현재 연결되지 않는 도서관(송파·성동)은 확인하지 못했습니다.');
-assert.deepEqual(records['search-feedback-text'].children.map(child => child.textContent),
-    ['현재 연결되지 않는 도서관', '(송파·성동)은', ' 확인하지 못했습니다.']);
+assert.deepEqual(records['search-feedback-text'].children.map(child => child.tag === 'wbr' ? '|' : child.textContent),
+    ['현재 연결되지 않는 도서관', '(송파·', '|', '성동)은', ' 확인하지 못했습니다.']);
+// Twelve unreachable libraries: every name but the last may wrap, so nothing is pushed off a narrow screen.
+const twelve = Array.from({length: 12}, (_, i) => `도서관${i + 1}`);
+const twelveRecords = searchCopy({...knownGap, failed_libraries: twelve.map((_, i) => `c${i}`), unavailable_libraries: twelve.map((_, i) => `c${i}`),
+    unavailable_library_names: twelve, successful_libraries: 22}, 0);
+const twelveParts = twelveRecords['search-feedback-text'].children;
+assert.equal(twelveParts.filter(child => child.tag === 'wbr').length, 11);
+assert.deepEqual(twelveParts.filter(child => child.className === 'search-feedback-keep').map(child => child.textContent), ['도서관12)은']);
+assert.equal(twelveRecords['search-feedback-text'].textContent, `검색 결과가 없습니다. 현재 연결되지 않는 도서관(${twelve.join('·')})은 확인하지 못했습니다.`);
+// One name in brackets stays whole: "(송파)은".
+const oneRecords = searchCopy({...knownGap, failed_libraries: ['songpa_owned'], unavailable_libraries: ['songpa_owned'], unavailable_library_names: ['송파']}, 0);
+assert.deepEqual(oneRecords['search-feedback-text'].children.filter(child => child.className === 'search-feedback-keep').map(child => child.textContent), ['(송파)은']);
 assert.equal(records['search-retry'].hidden, true);
 assert.equal(records.status.textContent, '검색 결과 2권');
 records = searchCopy(knownGap, 0);
@@ -255,9 +266,11 @@ const someFail = {...knownGap, failed_libraries: ['yeongdeungpo', 'seongbuk', 's
     failed_library_names: ['영등포', '성북']};
 records = searchCopy(someFail, 0);
 assert.equal(records['search-feedback-text'].textContent, '검색 결과가 없습니다. 도서관 4곳(영등포·성북·송파·성동)은 확인하지 못했습니다.');
-// The bracketed names and their particle wrap as one piece.
+// Only the last name, ")" and the particle are kept together; the list can wrap after each "·".
+assert.deepEqual(records['search-feedback-text'].children.map(child => child.tag === 'wbr' ? '|' : child.textContent),
+    ['검색 결과가 없습니다. 도서관 4곳', '(영등포·', '|', '성북·', '|', '송파·', '|', '성동)은', ' 확인하지 못했습니다.']);
 assert.deepEqual(records['search-feedback-text'].children.filter(child => child.className === 'search-feedback-keep').map(child => child.textContent),
-    ['(영등포·성북·송파·성동)은']);
+    ['성동)은'], 'the particle never starts a line alone');
 assert.equal(records.status.textContent, '검색 결과 0권', 'the result line stays');
 assert.equal(records['search-retry'].hidden, false);
 assert.equal(records['search-reset-filters'].hidden, true);

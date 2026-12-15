@@ -77,16 +77,29 @@ function _isValidSearchField(value) {
     return value === "title_author" || value === "title" || value === "author" || value === "publisher";
 }
 
-// "(영등포·성북·성동·송파)은" wraps as one piece, so the particle never starts a line alone.
+// In "(영등포·성북·성동·송파)은" only the last name, ")" and the particle stay
+// together ("송파)은"), so the particle never starts a line alone; a long list
+// can still wrap after any "·".
 function setFeedbackText(holder, text) {
-    const parts = String(text || "").split(/(\([^()]*\)[가-힣]?)/).filter(Boolean);
-    holder.replaceChildren(...parts.map((part) => {
-        if (!part.startsWith("(")) return document.createTextNode(part);
+    const nodes = [];
+    String(text || "").split(/(\([^()]*\)[가-힣]?)/).filter(Boolean).forEach((part) => {
+        const bracket = part.match(/^\(([^()]*)\)([가-힣]?)$/);
+        if (!bracket) {
+            nodes.push(document.createTextNode(part));
+            return;
+        }
+        const names = bracket[1].split("·");
+        const last = names.pop();
+        names.forEach((name, index) => {
+            nodes.push(document.createTextNode(`${index ? "" : "("}${name}·`));
+            nodes.push(document.createElement("wbr"));
+        });
         const keep = document.createElement("span");
         keep.className = "search-feedback-keep";
-        keep.textContent = part;
-        return keep;
-    }));
+        keep.textContent = `${names.length ? "" : "("}${last})${bracket[2]}`;
+        nodes.push(keep);
+    });
+    holder.replaceChildren(...nodes);
 }
 
 function showSearchFeedback(text, options = {}) {
