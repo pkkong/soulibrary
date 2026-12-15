@@ -1082,6 +1082,27 @@ class SearchSpeedTests(unittest.TestCase):
         self.assertEqual(bounded_timeout((1, 9)), (1, 9))
         self.assertIsNone(bounded_timeout(None))
 
+    def test_failed_library_names_list_only_real_failures(self):
+        """Zero-fail copy (2026-12-16): real failures are named apart from known-unreachable libraries."""
+        service = self.service
+        service._breaker_record("seongdong", False, now=service.time.monotonic())
+        service._breaker_record("seongdong", False, now=service.time.monotonic())
+        fake, _calls = self.fake_connector(failing={"gangnam": requests.ConnectTimeout("connect timeout")})
+        with patch.object(service, "_connector_for_library", return_value=fake), \
+                patch.object(service, "_result_matches_query", return_value=True), \
+                contextlib.redirect_stdout(io.StringIO()):
+            payload = service.live_search("실패이름검사", "title_author", libraries_raw="mapo,gangnam,seongdong,gwangjin_subs")
+        meta = payload["meta"]
+        self.assertEqual(sorted(meta["failed_libraries"]), ["gangnam", "seongdong"])
+        self.assertEqual(meta["unavailable_library_names"], ["성동"])
+        self.assertEqual(meta["failed_library_names"], ["강남"], "known-unreachable libraries are not real failures")
+        fake, _calls = self.fake_connector(failing={"gwangjin_subs": requests.ConnectTimeout("connect timeout")})
+        with patch.object(service, "_connector_for_library", return_value=fake), \
+                patch.object(service, "_result_matches_query", return_value=True), \
+                contextlib.redirect_stdout(io.StringIO()):
+            payload = service.live_search("실패이름검사 둘", "title_author", libraries_raw="mapo,gwangjin_subs")
+        self.assertEqual(payload["meta"]["failed_library_names"], ["광진 구독"], "same naming rule as the known-gap notice")
+
     def test_ordered_field_results_starts_all_fields_and_keeps_order(self):
         import threading
         from live_search.connectors.common import ordered_field_results

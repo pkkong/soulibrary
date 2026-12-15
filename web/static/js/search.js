@@ -110,24 +110,47 @@ function unavailableLibraryNote() {
     return `현재 연결되지 않는 도서관(${label})은 확인하지 못했습니다.`;
 }
 
+// Libraries that failed this time, not counting the known-unreachable ones.
+function realFailedLibraryCount() {
+    const failed = Array.isArray(currentMeta.failed_libraries) ? currentMeta.failed_libraries : [];
+    if (!failed.length) return failedSearchLibraryCount();
+    const known = new Set(Array.isArray(currentMeta.unavailable_libraries) ? currentMeta.unavailable_libraries : []);
+    return failed.filter((code) => !known.has(code)).length;
+}
+
+// Outcome copy (zero-fail design 2026-12-16, cases 1-7):
+// "불러오지 못했습니다" only when no library answered; otherwise say what was
+// checked and name what was not. Retry only when a real failure could change.
 function showSearchOutcome() {
-    const failedCount = failedSearchLibraryCount();
-    const allFailed = currentMeta.partial && currentMeta.successful_libraries === 0 && Number(currentMeta.searched_libraries) > 0;
-    const knownGapNote = allFailed ? "" : unavailableLibraryNote();
-    if (currentMeta.partial && knownGapNote) {
-        if (!currentResults.length) {
-            showSearchFeedback(`검색 결과가 없습니다. ${knownGapNote}`, {reset: hasSearchFilters()});
-        } else {
-            showSearchFeedback(knownGapNote);
-        }
-    } else if (currentMeta.partial && (failedCount > 0 || allFailed)) {
+    const meta = currentMeta || {};
+    const searched = Number(meta.searched_libraries) || 0;
+    const answered = Number(meta.successful_libraries) || 0;
+    const reset = hasSearchFilters();
+    const missed = failedSearchLibraryCount();
+    if (meta.partial && searched > 0 && answered === 0) {
         if (!currentResults.length) document.getElementById("status").textContent = "";
-        const message = allFailed || !failedCount ? "검색 결과를 불러오지 못했습니다." : `${failedCount}곳의 검색 결과를 불러오지 못했습니다.`;
-        showSearchFeedback(message, {retry: true});
-    } else if (!currentResults.length) {
-        showSearchFeedback("검색 결과가 없습니다. 제목을 줄이거나 저자로 검색해보세요.", {reset: hasSearchFilters()});
+        showSearchFeedback("검색 결과를 불러오지 못했습니다.", {retry: true});
+        return;
+    }
+    if (!meta.partial || !missed) {
+        showSearchFeedback(currentResults.length ? "" : "검색 결과가 없습니다. 제목을 줄이거나 저자로 검색해보세요.", {reset: !currentResults.length && reset});
+        return;
+    }
+    if (!realFailedLibraryCount()) {
+        const note = unavailableLibraryNote();
+        showSearchFeedback(currentResults.length ? note : `검색 결과가 없습니다. ${note}`, {reset: !currentResults.length && reset});
+        return;
+    }
+    const names = [...(meta.failed_library_names || []), ...(meta.unavailable_library_names || [])].filter(Boolean);
+    const named = missed <= 4 && names.length === missed && answered > missed;
+    const gap = named ? `도서관 ${missed}곳(${names.join("·")})은 확인하지 못했습니다.` : `${missed}곳은 확인하지 못했습니다.`;
+    if (currentResults.length) {
+        showSearchFeedback(named ? gap : `도서관 ${gap}`, {retry: true});
+    } else if (named) {
+        showSearchFeedback(`검색 결과가 없습니다. ${gap}`, {retry: true, reset});
     } else {
-        showSearchFeedback("");
+        document.getElementById("status").textContent = "";
+        showSearchFeedback(`확인한 도서관 ${answered}곳에는 없습니다. 나머지 ${gap}`, {retry: true, reset});
     }
 }
 
@@ -642,7 +665,8 @@ async function fetchSearch(query, refine) {
         const failedLibraries = currentMeta.failed_libraries;
         trackSearch("search_result", {...searchMetrics, result_count: totalCount, duration_ms: finishedAt - started,
             first_result_ms: (earlyShownAt || finishedAt) - started, streamed: !!earlyShownAt,
-            partial: !!currentMeta.partial, failed_library_count: Array.isArray(failedLibraries) ? failedLibraries.length : Number(failedLibraries || 0)});
+            partial: !!currentMeta.partial, failed_library_count: Array.isArray(failedLibraries) ? failedLibraries.length : Number(failedLibraries || 0),
+            real_failed_library_count: currentMeta.partial ? realFailedLibraryCount() : 0});
     } catch (error) {
         if (error.name === "AbortError" || generation !== searchGeneration) {
             restoreRetryFocus = false;

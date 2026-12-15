@@ -80,6 +80,8 @@
                 clean.result_count = number(params.result_count);
                 clean.partial = !!params.partial;
                 clean.failed_library_count = number(params.failed_library_count);
+                // Failures this time, without the known-unreachable libraries counted above.
+                clean.real_failed_library_count = number(params.real_failed_library_count);
                 // Time to the first books on screen; no search text or titles.
                 clean.first_result_ms = number(params.first_result_ms);
                 clean.streamed = !!params.streamed;

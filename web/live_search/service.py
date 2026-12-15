@@ -676,6 +676,12 @@ def _search_payload(query: str, field: str, providers: list[str], libraries: lis
         library_notice_name(code)
         for code in meta["unavailable_libraries"]
     ]
+    # Libraries that really failed this time (not the known-unreachable ones), named the same way.
+    known_gaps = set(meta["unavailable_libraries"])
+    meta["failed_library_names"] = [
+        library_notice_name(code)
+        for code in meta["failed_libraries"] if code not in known_gaps
+    ]
     for item in merged_items:
         item.update(counts_partial_provenance(query, item, meta))
     return {

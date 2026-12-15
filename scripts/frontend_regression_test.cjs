@@ -40,12 +40,13 @@ assert(!JSON.stringify(production.events).includes('URL_SECRET'));
 assert(!JSON.stringify(production.events).includes('REFERRER_SECRET'));
 assert(production.analytics.track('search_result', {
     search_term: '허용된 검색어', field: 'author', provider_count: 1, library_count: 2,
-    result_count: 3, duration_ms: 25, partial: true, failed_library_count: 1,
+    result_count: 3, duration_ms: 25, partial: true, failed_library_count: 1, real_failed_library_count: 1,
     contact: 'CONTACT_SECRET', page_url: 'https://example.com/PRIVATE_URL', slug: 'SHARED_SECRET',
 }));
 const sent = production.events.at(-1)[2];
 assert.equal(sent.search_term, '허용된 검색어');
 assert.equal(sent.failed_library_count, 1);
+assert.equal(sent.real_failed_library_count, 1);
 assert.equal(sent.partial, true);
 assert.equal(sent.page_location, 'https://www.soulib.kr/search');
 assert.equal(sent.page_referrer, 'https://example.com');
@@ -185,7 +186,8 @@ function copyFunction(text, name) {
     return text.slice(start, end + 1);
 }
 const searchSource = fs.readFileSync(path.join(__dirname, '../web/static/js/search.js'), 'utf8');
-const searchHelpers = ['showSearchFeedback', 'hasSearchFilters', 'failedSearchLibraryCount', 'unavailableLibraryNote', 'showSearchOutcome']
+const searchHelpers = ['showSearchFeedback', 'hasSearchFilters', 'failedSearchLibraryCount', 'unavailableLibraryNote',
+    'realFailedLibraryCount', 'showSearchOutcome']
     .map(name => copyFunction(searchSource, name)).join('\n');
 function searchCopy(meta, resultCount, filters = []) {
     const records = Object.fromEntries(['status', 'search-feedback', 'search-feedback-text', 'search-retry',
@@ -209,24 +211,31 @@ assert.equal(records.status.textContent, '검색 결과 0권');
 assert.equal(records['search-reset-filters'].hidden, true);
 records = searchCopy({scope_limited: true}, 0, ['교보']);
 assert.equal(records['search-reset-filters'].hidden, false);
-const failures = {partial: true, failed_libraries: ['mapo', 'seongbuk'], searched_libraries: 3, successful_libraries: 1};
+// Few libraries answered (filter picked 3, 2 failed): case 3/6, counts only.
+const failures = {partial: true, failed_libraries: ['mapo', 'seongbuk'], searched_libraries: 3, successful_libraries: 1,
+    failed_library_names: ['마포', '성북']};
 records = searchCopy(failures, 1);
-assert.equal(records['search-feedback-text'].textContent, '2곳의 검색 결과를 불러오지 못했습니다.');
+assert.equal(records['search-feedback-text'].textContent, '도서관 2곳은 확인하지 못했습니다.');
 assert.equal(records.status.textContent, '검색 결과 1권');
 assert.equal(records['search-retry'].hidden, false);
 records = searchCopy(failures, 0);
-assert.equal(records.status.textContent, '', 'incomplete zero results must not claim a completed zero');
-assert.equal(records['search-feedback-text'].textContent, '2곳의 검색 결과를 불러오지 못했습니다.');
+assert.equal(records.status.textContent, '', 'an unsure zero must not claim a completed zero');
+assert.equal(records['search-feedback-text'].textContent, '확인한 도서관 1곳에는 없습니다. 나머지 2곳은 확인하지 못했습니다.');
+assert.equal(records['search-retry'].hidden, false);
+// Case 4: nobody answered.
 records = searchCopy({partial: true, searched_libraries: 3, successful_libraries: 0, failed_libraries: []}, 0);
 assert.equal(records.status.textContent, '');
 assert.equal(records['search-feedback-text'].textContent, '검색 결과를 불러오지 못했습니다.');
+assert.equal(records['search-retry'].hidden, false);
 for (const diagnostics of [[{error_count: 2}], [{errors: [{library_code: 'mapo'}, {library_code: 'seongbuk'}]}]]) {
-    records = searchCopy({partial: true, failed_libraries: [], diagnostics}, 1);
-    assert.equal(records['search-feedback-text'].textContent, '2곳의 검색 결과를 불러오지 못했습니다.', 'legacy diagnostic errors must survive an empty additive array');
+    records = searchCopy({partial: true, failed_libraries: [], diagnostics, searched_libraries: 34, successful_libraries: 32}, 1);
+    assert.equal(records['search-feedback-text'].textContent, '도서관 2곳은 확인하지 못했습니다.', 'legacy diagnostic errors must survive an empty additive array');
+    assert.equal(records['search-retry'].hidden, false);
 }
-// Libraries skipped by the server breaker: named, calm, and without a retry button.
+// Libraries skipped as known-unreachable: named, calm, and without a retry button (cases 1 and 7).
 const knownGap = {partial: true, failed_libraries: ['songpa_owned', 'seongdong'], searched_libraries: 34,
-    successful_libraries: 32, unavailable_libraries: ['songpa_owned', 'seongdong'], unavailable_library_names: ['송파', '성동']};
+    successful_libraries: 32, unavailable_libraries: ['songpa_owned', 'seongdong'], unavailable_library_names: ['송파', '성동'],
+    failed_library_names: []};
 records = searchCopy(knownGap, 2);
 assert.equal(records['search-feedback-text'].textContent, '현재 연결되지 않는 도서관(송파·성동)은 확인하지 못했습니다.');
 assert.equal(records['search-retry'].hidden, true);
@@ -234,13 +243,45 @@ assert.equal(records.status.textContent, '검색 결과 2권');
 records = searchCopy(knownGap, 0);
 assert.equal(records['search-feedback-text'].textContent, '검색 결과가 없습니다. 현재 연결되지 않는 도서관(송파·성동)은 확인하지 못했습니다.');
 assert.equal(records['search-retry'].hidden, true);
-// A real failure alongside a skipped library keeps the failure copy and retry.
-records = searchCopy({...knownGap, failed_libraries: ['songpa_owned', 'seongdong', 'mapo'], successful_libraries: 31}, 2);
-assert.equal(records['search-feedback-text'].textContent, '3곳의 검색 결과를 불러오지 못했습니다.');
+assert.equal(records.status.textContent, '검색 결과 0권');
+// Case 2: zero books, a few real failures: say there are none, name what was not checked, offer retry.
+const someFail = {...knownGap, failed_libraries: ['yeongdeungpo', 'seongbuk', 'songpa_owned', 'seongdong'], successful_libraries: 30,
+    failed_library_names: ['영등포', '성북']};
+records = searchCopy(someFail, 0);
+assert.equal(records['search-feedback-text'].textContent, '검색 결과가 없습니다. 도서관 4곳(영등포·성북·송파·성동)은 확인하지 못했습니다.');
+assert.equal(records.status.textContent, '검색 결과 0권', 'the result line stays');
 assert.equal(records['search-retry'].hidden, false);
+assert.equal(records['search-reset-filters'].hidden, true);
+records = searchCopy(someFail, 0, ['교보']);
+assert.equal(records['search-reset-filters'].hidden, false, 'filters can still be cleared');
+// Case 5: books found, a few real failures: named under the list.
+records = searchCopy(someFail, 6);
+assert.equal(records['search-feedback-text'].textContent, '도서관 4곳(영등포·성북·송파·성동)은 확인하지 못했습니다.');
+assert.equal(records.status.textContent, '검색 결과 6권');
+assert.equal(records['search-retry'].hidden, false);
+// A real failure alongside known gaps, three in all.
+records = searchCopy({...knownGap, failed_libraries: ['songpa_owned', 'seongdong', 'mapo'], successful_libraries: 31,
+    failed_library_names: ['마포']}, 2);
+assert.equal(records['search-feedback-text'].textContent, '도서관 3곳(마포·송파·성동)은 확인하지 못했습니다.');
+assert.equal(records['search-retry'].hidden, false);
+// Case 3/6: many failures: counts only.
+const manyFail = {partial: true, searched_libraries: 34, successful_libraries: 22, unavailable_libraries: ['songpa_owned', 'seongdong'],
+    unavailable_library_names: ['송파', '성동'], failed_libraries: Array.from({length: 12}, (_, i) => i < 2 ? ['songpa_owned', 'seongdong'][i] : `lib${i}`),
+    failed_library_names: Array.from({length: 10}, (_, i) => `구${i}`)};
+records = searchCopy(manyFail, 0);
+assert.equal(records['search-feedback-text'].textContent, '확인한 도서관 22곳에는 없습니다. 나머지 12곳은 확인하지 못했습니다.');
+assert.equal(records.status.textContent, '');
+assert.equal(records['search-retry'].hidden, false);
+records = searchCopy(manyFail, 6);
+assert.equal(records['search-feedback-text'].textContent, '도서관 12곳은 확인하지 못했습니다.');
+assert.equal(records.status.textContent, '검색 결과 6권');
+// Names missing (older cached answer): counts only, never a wrong name.
+records = searchCopy({...someFail, failed_library_names: undefined}, 0);
+assert.equal(records['search-feedback-text'].textContent, '확인한 도서관 30곳에는 없습니다. 나머지 4곳은 확인하지 못했습니다.');
 // Every library unavailable is still a failure, not a calm note.
 records = searchCopy({...knownGap, successful_libraries: 0}, 0);
 assert.equal(records['search-retry'].hidden, false);
+assert.equal(records['search-feedback-text'].textContent, '검색 결과를 불러오지 못했습니다.');
 const detailSource = fs.readFileSync(path.join(__dirname, '../web/templates/live_book.html'), 'utf8');
 const detailHelper = copyFunction(detailSource, 'updateDetailFailureNote');
 for (const [reasons, hidden] of [[[], true], [['scope_limited'], true], [['query_scope'], true],
