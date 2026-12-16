@@ -334,6 +334,10 @@ BLOG_SEARCH_CARD_COVERS = {
     "시선으로부터,": "/static/img/blog/book-covers/from-the-gaze-chung-serang.jpg",
     "사서함 110호의 우편물": "/static/img/blog/book-covers/po-box-110-lee-dowoo.jpg",
     "고양이 말씀은 나무 아래에서": "/static/img/blog/book-covers/cat-message-under-tree-aoyama.jpg",
+    "듄: 익스포저": "/static/img/blog/book-covers/dune-exposures-brolin-fraser.jpg",
+    "동물농장": "/static/img/blog/book-covers/animal-farm-orwell.jpg",
+    "침묵의 봄": "/static/img/blog/book-covers/silent-spring-carson.jpg",
+    "인간의 대지": "/static/img/blog/book-covers/terre-des-hommes-saint-exupery.jpg",
 }
 CATEGORY_ALIASES = {
     "이용 안내": "guide",

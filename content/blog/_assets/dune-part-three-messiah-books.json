@@ -1,0 +1,41 @@
+{
+  "post": "content/blog/dune-part-three-messiah-books.md",
+  "hero": "web/static/img/blog/recommendations/dune-part-three-messiah-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "듄: 익스포저",
+      "file": "web/static/img/blog/book-covers/dune-exposures-brolin-fraser.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/125202327/XL",
+        "https://image.yes24.com/goods/125202327/L"
+      ]
+    },
+    {
+      "title": "동물농장",
+      "file": "web/static/img/blog/book-covers/animal-farm-orwell.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/17352/XL",
+        "https://image.yes24.com/goods/17352/L",
+        "https://image.yes24.com/goods/7290384/XL"
+      ]
+    },
+    {
+      "title": "침묵의 봄",
+      "file": "web/static/img/blog/book-covers/silent-spring-carson.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/126181478/XL",
+        "https://image.yes24.com/goods/126181478/L",
+        "https://image.yes24.com/goods/126578640/XL"
+      ]
+    },
+    {
+      "title": "인간의 대지",
+      "file": "web/static/img/blog/book-covers/terre-des-hommes-saint-exupery.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/3356616/XL",
+        "https://image.yes24.com/goods/3356616/L",
+        "https://image.yes24.com/goods/59286686/XL"
+      ]
+    }
+  ]
+}
