@@ -545,6 +545,11 @@ main().catch(error => { console.error(error); process.exitCode = 1; });
     env.context.SoulibGuidePage = env.window.SoulibGuidePage;
     env.window.SoulibGuidePage.drawSave(holder, false);
     assert.equal(holder.text, '내 도서관에 저장됨 빼기');
+    // The note lists names 가나다순, like the search page's row, whatever order they were saved in.
+    env.values.set(PREF_KEY, JSON.stringify({version: 1, libraries: [{code: 'mapo', name: '마포'}, {code: 'gangbuk', name: '강북'},
+        {code: 'seoul', name: '서울도서관'}, {code: 'nowon', name: '노원'}]}));
+    env.window.SoulibGuidePage.drawSave(holder, true);
+    assert.equal(holder.text, '내 도서관에 저장됨 빼기 검색 결과에 강북·노원·마포·서울도서관 대출 상태가 먼저 표시됩니다.');
     console.log('guide page save button: ok');
 
     // Marks: lendable now → '지금 대출 가능'; out since the check → mark removed; no answer → kept.

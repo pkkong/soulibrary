@@ -16,8 +16,9 @@
     // ---- 내 도서관으로 저장 ----
     // Adds this page's library codes to the saved list (never replaces it) and
     // stays on the page: the search box right below is the next step.
+    // 가나다순, the same order as the search page's 내 도서관 row.
     function savedNames() {
-        return [...new Set(prefs.read().map(item => item.name).filter(Boolean))];
+        return [...new Set(prefs.read().map(item => item.name).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ko"));
     }
 
     function drawSave(holder, justSaved) {
