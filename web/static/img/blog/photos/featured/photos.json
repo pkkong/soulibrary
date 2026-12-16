@@ -461,6 +461,23 @@
       "changes": "원본에서 잘라(관람객·왼쪽 게임 광고 현수막 제외) 크기 조정",
       "focus": "50% 50%",
       "verified": "2026-12-13"
+    },
+    {
+      "file": "/static/img/blog/photos/featured/karina-musinsa-beauty-festa-2024.jpg",
+      "file_small": "/static/img/blog/photos/featured/karina-musinsa-beauty-festa-2024-640.jpg",
+      "file_thumb": "/static/img/blog/photos/featured/karina-musinsa-beauty-festa-2024-640.jpg",
+      "alt": "2024년 9월 무신사 뷰티 페스타 인 성수 포토콜에 선 에스파 카리나",
+      "people": "카리나",
+      "event": "무신사 뷰티 페스타 인 성수 포토콜(2024-09-06)",
+      "credit": "K-POPIT 케이팝잇 (YouTube)",
+      "source_name": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:240906_Karina_at_Musinsa_Beauty_Festa.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/240906_Karina_at_Musinsa_Beauty_Festa.jpg",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "4:5로 자르기",
+      "focus": "50% 20%",
+      "verified": "2026-12-16"
     }
   ]
 }
