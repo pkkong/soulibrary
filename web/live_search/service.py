@@ -39,6 +39,11 @@ LIVE_SEARCH_PARTIAL_TTL_SEC = max(1, min(float(os.environ.get("LIVE_SEARCH_PARTI
 LIVE_SEARCH_BREAKER_THRESHOLD = max(1, int(os.environ.get("LIVE_SEARCH_BREAKER_THRESHOLD", "2")))
 LIVE_SEARCH_BREAKER_COOLDOWN_SEC = max(1.0, float(os.environ.get("LIVE_SEARCH_BREAKER_COOLDOWN_SEC", "300")))
 LIBRARY_UNAVAILABLE_ERROR = "library_temporarily_unavailable"
+# A server that has just started can see its first connections to some
+# libraries refused or held (강남·동작·종로 right after deploys, 2026-12-16).
+# Failures in this window are still logged but do not open the breaker.
+LIVE_SEARCH_BREAKER_WARMUP_SEC = max(0.0, float(os.environ.get("LIVE_SEARCH_BREAKER_WARMUP_SEC", "60")))
+_SERVER_STARTED = time.monotonic()
 
 _CACHE = TTLMemoryCache(ttl_seconds=LIVE_SEARCH_TTL_SEC, max_items=LIVE_SEARCH_CACHE_SIZE)
 _BREAKER = {}
@@ -102,6 +107,16 @@ def _breaker_skip(code: str, now: float | None = None) -> bool:
         # Half-open: let this search probe the library; a failure reopens it.
         state["open_until"] = now + LIVE_SEARCH_BREAKER_COOLDOWN_SEC
         return False
+
+
+def _server_uptime(now: float | None = None) -> float:
+    """Seconds since this server instance loaded the search code."""
+    now = time.monotonic() if now is None else now
+    return max(0.0, now - _SERVER_STARTED)
+
+
+def _breaker_warming_up(now: float | None = None) -> bool:
+    return _server_uptime(now) < LIVE_SEARCH_BREAKER_WARMUP_SEC
 
 
 def _breaker_record(code: str, ok: bool, now: float | None = None) -> None:
@@ -561,19 +576,28 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
     handled = set()
 
     timings = {}
+    submitted = {}
 
     def collect(future):
         code, platform = futures[future]
         handled.add(future)
-        timings[code] = int((time.monotonic() - started) * 1000)
+        now = time.monotonic()
+        timings[code] = int((now - started) * 1000)
         try:
             library_results = future.result()
         except Exception as exc:
             # A short caller budget (detail lookups) can time out a healthy
             # library; only full-budget searches may open the breaker.
             if deadline is None and _library_wide_failure(exc):
-                _breaker_record(code, False)
-                log_line(f"[live_search breaker] failure counted library={code} kind={_failure_kind(exc)}")
+                # Server age and this library's own time, never the query or URL.
+                timing = (f"uptime_s={int(_server_uptime(now))} "
+                          f"elapsed_ms={int((now - submitted.get(future, started)) * 1000)}")
+                if _breaker_warming_up(now):
+                    log_line(f"[live_search breaker] failure not counted (warmup) library={code} "
+                             f"kind={_failure_kind(exc)} {timing}")
+                else:
+                    _breaker_record(code, False)
+                    log_line(f"[live_search breaker] failure counted library={code} kind={_failure_kind(exc)} {timing}")
             errors.append({"library_code": code, "platform": platform, "error": str(exc)})
             return
         _breaker_record(code, True)
@@ -603,6 +627,7 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
                 min(library_timeout, remaining) if deadline is not None else library_timeout,
             )
             futures[future] = (code, cfg.get("platform") or getattr(connector, "platform", ""))
+            submitted[future] = time.monotonic()
 
         if on_early is None:
             for future in as_completed(futures, timeout=max(0, fanout_deadline - time.monotonic())):

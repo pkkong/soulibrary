@@ -310,6 +310,8 @@ async function checkBookAvailability(book, budget) {
             const result = libraryStatus.availability(data && data.status);
             if (!result) continue;
             checked += 1;
+            // 서울도서관·교육청 '전자책(구독형)': same wording as a subscription library.
+            if (result.subscription) return {state: "available", text: `구독형으로 바로 읽기 · ${libraryLabel(lib)}`};
             if (result.available) return {state: "available", text: `대출 가능 · ${libraryLabel(lib)}`};
             minWait = minWait === null ? result.reserved : Math.min(minWait, result.reserved);
         } catch (err) {

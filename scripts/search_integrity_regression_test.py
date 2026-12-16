@@ -1047,6 +1047,10 @@ class SearchSpeedTests(unittest.TestCase):
         service._BREAKER.clear()
         service._CACHE.clear() if hasattr(service._CACHE, "clear") else None
         self.addCleanup(service._BREAKER.clear)
+        # These tests model a server that has been up for a while (warm-up grace: see WarmupGraceTests).
+        warm = patch.object(service, "_SERVER_STARTED", service.time.monotonic() - 3600)
+        warm.start()
+        self.addCleanup(warm.stop)
 
     def fake_connector(self, failing=(), calls=None):
         calls = calls if calls is not None else []
@@ -1256,7 +1260,9 @@ class SearchSpeedTests(unittest.TestCase):
         with patch.object(service, "_connector_for_library", return_value=fake), contextlib.redirect_stdout(out):
             service._search_libraries("비밀검색어", "title_author", ["mapo", "gangnam"], [])
         lines = [line for line in out.getvalue().splitlines() if line.startswith("[live_search breaker]")]
-        self.assertEqual(lines, ["[live_search breaker] failure counted library=gangnam kind=ConnectTimeout/ConnectTimeoutError"])
+        self.assertEqual(len(lines), 1)
+        self.assertRegex(lines[0], r"^\[live_search breaker\] failure counted library=gangnam kind=ConnectTimeout/ConnectTimeoutError "
+                                   r"uptime_s=\d+ elapsed_ms=\d+$")
         self.assertNotIn("비밀검색어", out.getvalue())
         self.assertNotIn("example.test", out.getvalue())
         # A short caller budget does not count toward the breaker, so it logs nothing.
@@ -1476,6 +1482,10 @@ class EarlyAnswerTests(unittest.TestCase):
         self.service = service
         service._BREAKER.clear()
         self.addCleanup(service._BREAKER.clear)
+        # These tests model a server that has been up for a while (warm-up grace: see WarmupGraceTests).
+        warm = patch.object(service, "_SERVER_STARTED", service.time.monotonic() - 3600)
+        warm.start()
+        self.addCleanup(warm.stop)
         patcher = patch.object(service, "LIVE_SEARCH_EARLY_AFTER_SEC", 0.1)
         patcher.start()
         self.addCleanup(patcher.stop)
@@ -1653,8 +1663,8 @@ class EarlyAnswerTests(unittest.TestCase):
         self.assertNotIn("log", [line["stage"] for line in lines], "log lines never reach the browser")
         self.assertNotIn("live_search breaker", body)
         breaker = [(ident, text) for ident, text in printed if text.startswith("[live_search breaker]")]
-        self.assertEqual([text for _ident, text in breaker],
-                         ["[live_search breaker] failure counted library=gangnam kind=ConnectTimeout"])
+        self.assertEqual(len(breaker), 1)
+        self.assertRegex(breaker[0][1], r"^\[live_search breaker\] failure counted library=gangnam kind=ConnectTimeout uptime_s=\d+ elapsed_ms=\d+$")
         self.assertEqual(breaker[0][0], threading.get_ident(), "printed on the thread that wrote the response")
         self.assertNotIn("비밀흐름검색어", out.getvalue())
         self.assertNotIn("example.test", out.getvalue())
@@ -1683,6 +1693,54 @@ class EarlyAnswerTests(unittest.TestCase):
         [line] = [json.loads(text) for text in body.splitlines() if text]
         self.assertEqual(line["stage"], "final")
         self.assertIn("error", line)
+
+class WarmupGraceTests(unittest.TestCase):
+    """2026-12-16: 강남·동작·종로 refuse a fresh server's first connections right after deploys.
+    Failures in the first 60 s are logged but do not open the 5-minute skip."""
+
+    def setUp(self):
+        from live_search import service
+        self.service = service
+        service._BREAKER.clear()
+        self.addCleanup(service._BREAKER.clear)
+
+    def run_search(self, uptime):
+        service = self.service
+        fake, calls = SearchSpeedTests.fake_connector(self, failing={"gangnam": requests.ConnectTimeout("connect timeout")})
+        out = io.StringIO()
+        with patch.object(service, "_SERVER_STARTED", service.time.monotonic() - uptime), \
+                patch.object(service, "_connector_for_library", return_value=fake), \
+                patch.object(service, "_result_matches_query", return_value=True), contextlib.redirect_stdout(out):
+            service._search_libraries("워밍업검색어", "title_author", ["mapo", "gangnam"], [])
+        return calls, [line for line in out.getvalue().splitlines() if line.startswith("[live_search breaker]")]
+
+    def test_first_minute_failures_are_logged_but_never_skip(self):
+        for _ in range(3):
+            calls, lines = self.run_search(uptime=5)
+            self.assertIn("gangnam", calls, "still asked: no skip during warm-up")
+            self.assertEqual(len(lines), 1)
+            self.assertRegex(lines[0], r"^\[live_search breaker\] failure not counted \(warmup\) library=gangnam "
+                                       r"kind=ConnectTimeout uptime_s=[45] elapsed_ms=\d+$")
+            self.assertNotIn("워밍업검색어", lines[0])
+        self.assertNotIn("gangnam", self.service._BREAKER)
+
+    def test_after_the_first_minute_the_breaker_works_as_before(self):
+        service = self.service
+        for _ in range(service.LIVE_SEARCH_BREAKER_THRESHOLD):
+            calls, lines = self.run_search(uptime=61)
+            self.assertIn("gangnam", calls)
+            self.assertRegex(lines[0], r"^\[live_search breaker\] failure counted library=gangnam kind=ConnectTimeout uptime_s=6[12] elapsed_ms=\d+$")
+        calls, lines = self.run_search(uptime=62)
+        self.assertNotIn("gangnam", calls, "skipped for the cooldown, as before")
+        self.assertEqual(lines, [])
+
+    def test_warmup_window(self):
+        service = self.service
+        start = service._SERVER_STARTED
+        self.assertTrue(service._breaker_warming_up(start + 59.9))
+        self.assertFalse(service._breaker_warming_up(start + 60))
+        self.assertEqual(service.LIVE_SEARCH_BREAKER_WARMUP_SEC, 60)
+
 
 class LoanCountTests(unittest.TestCase):
     """2-7 "대출 가능만": counts each owned group already sends with its search answer
