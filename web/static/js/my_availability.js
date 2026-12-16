@@ -98,7 +98,8 @@
             const pending = fetchJson(url).then(data => {
                 const result = status.availability(data && data.status);
                 if (result) {
-                    answers.set(url, {at: now(), result: {available: result.available, reserved: result.reserved}});
+                    answers.set(url, {at: now(), result: {available: result.available, reserved: result.reserved,
+                        ...(result.subscription ? {subscription: true} : {})}});
                     store();
                 }
                 return result;
@@ -120,6 +121,8 @@
                 if (result === undefined) return null;
                 if (!result) continue;
                 answered += 1;
+                // 서울도서관·교육청 '전자책(구독형)' reads now, like a subscription library.
+                if (result.subscription) return {kind: "read", text: `${label(lib)} 바로 읽기`};
                 if (result.available) return {kind: "loan", text: `${label(lib)} 대출 가능`};
                 minWait = minWait === null ? result.reserved : Math.min(minWait, result.reserved);
             }

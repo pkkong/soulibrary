@@ -819,6 +819,26 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     assert.equal(result.text, '서대문 바로 읽기');
     assert.equal(h.asked.length, 0);
 
+    // 서울도서관·교육청 '전자책(구독형)': the answer says subscription → "바로 읽기", also when reused (CEO 2026-12-16).
+    {
+        const seoul = {code: 'seoul', short: '서울도서관', platform_code: 'SeoulLibrary', content_id: 'PRD1'};
+        const sen = {code: 'sen_owned', short: '교육청', platform_code: 'SeoulEducation', content_id: 'N1'};
+        const savedCity = [{code: 'seoul', name: '서울도서관'}, {code: 'sen_owned', name: '교육청'}];
+        const subs = {status: {total: 1, loaned: 23, reserved: 0, subscription: true}};
+        h = harness(() => subs);
+        result = await run(h, {title: 't', libraries: [seoul]}, savedCity);
+        assert.deepEqual([result.kind, result.text], ['read', '서울도서관 바로 읽기']);
+        result = await run(h, {title: 't', libraries: [seoul]}, savedCity);
+        assert.deepEqual([result.kind, result.text], ['read', '서울도서관 바로 읽기'], 'reused answer keeps 바로 읽기');
+        assert.equal(h.asked.length, 1);
+        h = harness(() => subs);
+        result = await run(h, {title: 't', libraries: [sen]}, savedCity);
+        assert.deepEqual([result.kind, result.text], ['read', '교육청 바로 읽기']);
+        h = harness(() => status(1, 0, 0));
+        result = await run(h, {title: 't', libraries: [seoul]}, savedCity);
+        assert.deepEqual([result.kind, result.text], ['loan', '서울도서관 대출 가능'], 'owned copies stay 대출 가능');
+    }
+
     // Every saved library answered and none can lend: shortest wait, or "대기 없음".
     h = harness({gangnam: status(1, 1, 4), seodaemun_owned: status(2, 2, 2)});
     result = await run(h, {title: 't', libraries: [kyobo('gangnam', '강남'), kyobo('seodaemun_owned', '서대문')]});
