@@ -45,6 +45,54 @@
         } catch (_) { return false; }
     }
 
+    // Guide pages add or take out one place without touching the rest of the
+    // saved list (save() replaces the whole list). Same storage, same entries
+    // {code, name} with the registry's names, so search and 2-5 read them as before.
+    function write(libraries) {
+        try {
+            if (!libraries.length) localStorage.removeItem(STORAGE_KEY);
+            else localStorage.setItem(STORAGE_KEY, JSON.stringify({version: 1, libraries: libraries.slice(0, 100)}));
+            window.dispatchEvent(new CustomEvent("soulib:library-preferences-changed"));
+            return true;
+        } catch (_) { return false; }
+    }
+
+    function entriesFor(codes) {
+        const wanted = new Set(Array.from(codes || []).map(clean).filter(Boolean));
+        return registry.filter(item => wanted.has(item.code));
+    }
+
+    function savedEntry(saved, entry) {
+        return saved.some(item => item.code === entry.code || (!item.code && item.name === entry.name));
+    }
+
+    function hasAll(codes) {
+        const entries = entriesFor(codes);
+        const saved = read();
+        return entries.length > 0 && entries.every(entry => savedEntry(saved, entry));
+    }
+
+    function add(codes) {
+        const saved = read();
+        return write(saved.concat(entriesFor(codes).filter(entry => !savedEntry(saved, entry))));
+    }
+
+    function remove(codes) {
+        const entries = entriesFor(codes);
+        const gone = new Set(entries.map(entry => entry.code));
+        const goneNames = new Set(entries.map(entry => entry.name));
+        return write(read().filter(item => (item.code ? !gone.has(item.code) : !goneNames.has(item.name))));
+    }
+
+    function storable() {
+        try {
+            const probe = `${STORAGE_KEY}.probe`;
+            localStorage.setItem(probe, "1");
+            localStorage.removeItem(probe);
+            return true;
+        } catch (_) { return false; }
+    }
+
     function options(current, selected) {
         return [...new Set([...registry.map(item => item.name), ...(current || []),
             ...Array.from(selected || []), ...names()].map(clean).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ko"));
@@ -63,5 +111,6 @@
             window.dispatchEvent(new CustomEvent("soulib:library-preferences-changed"));
         }
     });
-    window.SoulibLibraryPreferences = {configure, read, names, selection, save, options, matches, compareCards};
+    window.SoulibLibraryPreferences = {configure, read, names, selection, save, options, matches, compareCards,
+        add, remove, hasAll, storable};
 })();

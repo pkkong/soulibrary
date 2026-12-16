@@ -171,6 +171,23 @@ production.analytics.track('loan_filter', {state: 'on', shown: 9, hidden: 3, dur
 }
 production.analytics.track('loan_filter', {state: 'whatever'});
 assert.equal(production.events.at(-1)[2].state, 'off');
+// Guide page events (GA4 dimensions source, library, action, tag, book_index registered 2026-12-17).
+production.analytics.track('my_library_save', {source: 'guide_page', library: 'nowon', action: 'add', title: 'PRIVATE_TITLE'});
+{
+    const sent = production.events.at(-1)[2];
+    assert.deepEqual([production.events.at(-1)[1], sent.source, sent.library, sent.action], ['my_library_save', 'guide_page', 'nowon', 'add']);
+    assert(!JSON.stringify(sent).includes('PRIVATE_TITLE'));
+}
+production.analytics.track('my_library_save', {source: 'other', library: '노원 <x>', action: 'drop'});
+assert.deepEqual([production.events.at(-1)[2].source, production.events.at(-1)[2].library, production.events.at(-1)[2].action], ['guide_page', '', 'add']);
+production.analytics.track('guide_book_click', {library: 'seodaemun', book_index: 3, tag: 'live_available', book_title: 'PRIVATE_TITLE'});
+{
+    const sent = production.events.at(-1)[2];
+    assert.deepEqual([sent.library, sent.book_index, sent.tag], ['seodaemun', 3, 'live_available']);
+    assert(!JSON.stringify(sent).includes('PRIVATE_TITLE'));
+}
+production.analytics.track('guide_book_click', {library: 'nowon', book_index: '7', tag: 'maybe'});
+assert.deepEqual([production.events.at(-1)[2].book_index, production.events.at(-1)[2].tag], [7, 'none']);
 production.analytics.track('my_library_available_click', {kind: 'anything'});
 assert.deepEqual([production.events.at(-1)[1], production.events.at(-1)[2].kind], ['my_library_available_click', 'loan']);
 production.analytics.setOptOut();

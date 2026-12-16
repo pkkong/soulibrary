@@ -16,6 +16,7 @@ from blog_posts import get_blog_categories, get_blog_post, get_blog_posts
 from config import LIBRARIES, PLATFORM_LABELS, LIBRARY_SHORT
 from seo_books import catalog_generated_at, find_seo_book, get_related_seo_books, get_seo_book_by_slug, get_seo_books, library_guide_key
 from library_guides import get_library_guide, get_library_guides, guides_by_app, loan_summary
+import guide_availability
 from book_stories import get_book_story
 from live_search_routes import live_search_bp
 from report_routes import report_bp
@@ -1614,6 +1615,34 @@ def _guide_books(guide, limit=24):
     return picked[:limit], len(picked)
 
 
+GUIDE_LIVE_CHECK_BOOKS = 8  # books whose status the page asks again once it opens
+
+
+def _guide_book_list(guide, record, limit=24):
+    """Books for the guide page plus what the daily record says about each.
+
+    Each item is a copy of the catalog book with "guide_available" (the record
+    said it could be borrowed) and, for the first GUIDE_LIVE_CHECK_BOOKS with a
+    known book number, "guide_status_lib" for asking its status again."""
+    usual, total = _guide_books(guide, limit=limit)
+    if not record:
+        return [dict(book, guide_available=False, guide_status_lib=None) for book in usual], total
+    codes = set(guide["codes"])
+    by_slug = {}
+    for slug in record["order"]:
+        book = get_seo_book_by_slug(slug)
+        snapshot = (book or {}).get("snapshot") or {}
+        if book and snapshot.get("image_url") and any(
+                lib.get("code") in codes for lib in snapshot.get("libraries") or []):
+            by_slug[slug] = book
+    books = []
+    for index, book in enumerate(guide_availability.order_books(record, by_slug, usual, limit=limit)):
+        lib = record["ids"].get(book.get("slug")) if index < GUIDE_LIVE_CHECK_BOOKS else None
+        books.append(dict(book, guide_available=record["status"].get(book.get("slug")) == "available",
+                          guide_status_lib=lib))
+    return books, total
+
+
 @app.route("/libraries")
 def library_guides_index():
     canonical_url = _public_url("/libraries")
@@ -1679,7 +1708,12 @@ def library_guide_page(key):
     if not guide:
         abort(404)
     canonical_url = _public_url(f"/libraries/{key}")
-    books, book_total = _guide_books(guide)
+    try:
+        record = guide_availability.guide_record(guide)
+    except Exception as exc:  # the record is extra; the page must still render
+        print(f"[guide availability skipped] {type(exc).__name__}")
+        record = None
+    books, book_total = _guide_book_list(guide, record)
     loan_limit = (guide.get("loan_limit") or "").strip()
     loan_label = "대출 권수" if loan_limit else "대출 안내"
     meta_title = f"{guide['title_name']} 이용방법 - 회원가입, {loan_label}, 전자책 앱 | Soulib"
@@ -1725,6 +1759,7 @@ def library_guide_page(key):
         guide=guide,
         guide_books=books,
         guide_book_total=book_total,
+        guide_check=({"label": record["label"], "morning": record["morning"]} if record else None),
         show_topbar=False,
         topbar_desc="",
         active_tab="home",

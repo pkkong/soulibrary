@@ -33,6 +33,8 @@
             <li><a href="{{ row.homepage_url }}" target="_blank" rel="noopener">{% if guide.collections|length > 1 %}{{ row.kind }} 전자책{% else %}전자도서관 열기{% endif %}<span class="guide-ext" aria-hidden="true">↗</span><span class="sr-only">(새 창)</span></a></li>
             {% endfor %}
         </ul>
+        {# '내 도서관으로 저장': drawn by guide_page.js; the first HTML only keeps its place. #}
+        <div class="guide-save" id="guide-save" data-guide-key="{{ guide.key }}" data-codes="{{ guide.codes|join(',') }}"></div>
         {% if guide.signup %}<p class="guide-first-step"><a href="#guide-signup-title">가입 방법 보기</a></p>{% endif %}
         <form class="guide-search" action="/search" method="get">
             <label for="guide-query">{{ guide.area }} 전자도서관에서 책 찾기</label>
@@ -82,18 +84,27 @@
     {% if guide_books %}
     <section class="seo-landing-section" aria-labelledby="guide-books-title">
         <h2 id="guide-books-title">{{ guide.area }} 전자도서관에 있는 인기 전자책</h2>
-        <ul class="seo-book-related-grid guide-books">
+        {% if guide_check %}
+        {% set mark = "아침 확인 때 대출 가능" if guide_check.morning else "확인 때 대출 가능" %}
+        <p class="guide-checked">{% if guide_check.morning %}매일 아침{% else %}하루 한 번{% endif %} 대출 가능 여부를 확인해요. {{ guide_check.label }} 확인.</p>
+        {% endif %}
+        <ul class="seo-book-related-grid guide-books{% if guide_check %} has-marks{% endif %}">
             {% for book in guide_books %}
             <li>
-                <a href="/books/{{ book.slug }}">
+                <a href="/books/{{ book.slug }}" data-guide-book="{{ loop.index }}" data-tag="{{ 'morning_available' if guide_check and book.guide_available else 'none' }}">
                     <span class="seo-book-related-cover"><img src="{{ book.snapshot.image_url }}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
                     <span class="seo-book-related-title">{{ book.title }}</span>
                     {% if book.author %}<span class="seo-book-related-author">{{ book.author }}</span>{% endif %}
+                    {% if guide_check %}<span class="guide-book-mark"{% if book.guide_status_lib %} data-status-lib="{{ book.guide_status_lib|tojson|forceescape }}"{% endif %}>{% if book.guide_available %}{{ mark }}{% endif %}</span>{% endif %}
                 </a>
             </li>
             {% endfor %}
         </ul>
+        {% if guide_check %}
+        <p class="guide-source">지금 상태는 바뀌었을 수 있어요. 책을 누르면 도서관별 대출 상태가 나와요.</p>
+        {% else %}
         <p class="guide-source">대출 상태는 책 상세에서 확인할 수 있어요.</p>
+        {% endif %}
     </section>
     {% endif %}
 
@@ -166,4 +177,13 @@
     </section>
 {% endif %}
 </div>
+{% endblock %}
+
+{% block scripts %}
+{% if guide %}
+<script src="{{ url_for('static', filename='js/library_preferences.js', v='20261217a') }}"></script>
+<script>window.SoulibLibraryPreferences.configure({{ library_registry|default([])|tojson|safe }});</script>
+<script src="{{ url_for('static', filename='js/library_status.js', v='20261216a') }}"></script>
+<script src="{{ url_for('static', filename='js/guide_page.js', v='20261217a') }}"></script>
+{% endif %}
 {% endblock %}

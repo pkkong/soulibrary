@@ -2,7 +2,7 @@
     const MEASUREMENT_ID = "G-WS1N5XY56P";
     const OPT_OUT_KEY = "soulib.analytics.optOut";
     const PRODUCTION_HOSTS = new Set(["soulib.kr", "www.soulib.kr"]);
-    const EVENTS = new Set(["search_start", "search_result", "search_error", "detail_open", "library_outbound", "library_outbound_aux", "shelf_save", "report_success", "blog_book_click", "blog_book_click_aux", "my_library_available", "my_library_available_click", "loan_filter"]);
+    const EVENTS = new Set(["search_start", "search_result", "search_error", "detail_open", "library_outbound", "library_outbound_aux", "shelf_save", "report_success", "blog_book_click", "blog_book_click_aux", "my_library_available", "my_library_available_click", "loan_filter", "my_library_save", "guide_book_click"]);
     const FIELDS = new Set(["title_author", "title", "author", "publisher"]);
     const ERRORS = new Set(["http", "api", "network", "invalid_response", "unknown"]);
     let initialized = false;
@@ -108,6 +108,18 @@
             clean.shown = number(params.shown);
             clean.hidden = number(params.hidden);
             clean.during_search = !!params.during_search;
+        }
+        else if (name === "my_library_save") {
+            // Saved-library change: where (guide page / search sheet), which guide page, add or remove.
+            clean.source = params.source === "search_sheet" ? "search_sheet" : "guide_page";
+            if (clean.source === "guide_page") clean.library = /^[a-z_]{2,30}$/.test(String(params.library || "")) ? params.library : "";
+            clean.action = params.action === "remove" ? "remove" : "add";
+        }
+        else if (name === "guide_book_click") {
+            // Guide page book list: position (1-24) and the mark it carried. No titles.
+            clean.library = /^[a-z_]{2,30}$/.test(String(params.library || "")) ? params.library : "";
+            clean.book_index = Math.min(number(params.book_index), 99);
+            clean.tag = new Set(["morning_available", "live_available", "loaned", "none"]).has(params.tag) ? params.tag : "none";
         }
         else if (name === "my_library_available_click") {
             clean.kind = params.kind === "read" ? "read" : "loan";

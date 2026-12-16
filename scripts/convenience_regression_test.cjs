@@ -402,3 +402,102 @@ async function main() {
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; });
+
+// 2026-12-17 guide page '내 도서관으로 저장': adds to the saved list (never replaces it),
+// '빼기' takes out only this page's codes, same storage and entries as the search sheet.
+{
+    const env = environment();
+    const prefs = env.prefs;
+    prefs.configure([{code: 'gangnam', name: '강남'}, {code: 'nowon', name: '노원'},
+        {code: 'seodaemun_owned', name: '서대문'}, {code: 'seodaemun_subs', name: '서대문'}]);
+    const stored = () => plain(JSON.parse(env.values.get(PREF_KEY) || 'null'));
+    prefs.save(['강남'], true);
+    assert.equal(prefs.add(['nowon']), true);
+    assert.deepEqual(stored(), {version: 1, libraries: [{code: 'gangnam', name: '강남'}, {code: 'nowon', name: '노원'}]}, '강남 stays');
+    assert.equal(prefs.hasAll(['nowon']), true);
+    prefs.add(['nowon']);
+    assert.equal(stored().libraries.length, 2, 'saving twice adds nothing');
+    prefs.add(['seodaemun_owned', 'seodaemun_subs']);
+    assert.deepEqual(stored().libraries.map(item => item.code), ['gangnam', 'nowon', 'seodaemun_owned', 'seodaemun_subs'], 'both 서대문 codes');
+    assert.deepEqual(plain(prefs.names()), ['강남', '노원', '서대문']);
+    prefs.remove(['nowon']);
+    assert.deepEqual(stored().libraries.map(item => item.code), ['gangnam', 'seodaemun_owned', 'seodaemun_subs'], '빼기 removes only 노원');
+    for (let i = 0; i < 3; i += 1) { prefs.add(['nowon']); prefs.remove(['nowon']); }
+    assert.deepEqual(stored().libraries.map(item => item.code), ['gangnam', 'seodaemun_owned', 'seodaemun_subs'], 'save/remove loops keep the rest');
+    prefs.remove(['gangnam', 'seodaemun_owned', 'seodaemun_subs']);
+    assert.equal(env.values.has(PREF_KEY), false, 'an empty list removes the key, as save() does');
+    // A name-only entry from an older save counts as saved and is removed by name.
+    env.values.set(PREF_KEY, JSON.stringify({version: 1, libraries: [{code: '', name: '노원'}, {code: 'gangnam', name: '강남'}]}));
+    assert.equal(prefs.hasAll(['nowon']), true);
+    prefs.remove(['nowon']);
+    assert.deepEqual(stored().libraries, [{code: 'gangnam', name: '강남'}]);
+    assert.equal(prefs.storable(), true);
+    env.io.blocked = true;
+    assert.equal(prefs.storable(), false, 'private mode: no button');
+    assert.equal(prefs.add(['nowon']), false);
+    env.io.blocked = false;
+
+    // The page's button: draws, saves with the one-line note, removes. Events carry only source/library/action.
+    function el(tag) {
+        const node = {tagName: tag, className: '', type: '', textContent: '', dataset: {}, children: [], listeners: {}, attrs: {},
+            classList: {add(name) { node.className += ` ${name}`; }},
+            set innerHTML(html) { node._html = html; node.textContent = html.replace(/<[^>]+>/g, ''); },
+            get innerHTML() { return node._html || ''; },
+            append(...items) { node.children.push(...items); },
+            replaceChildren(...items) { node.children = items; },
+            remove() { node.removed = true; },
+            setAttribute(name, value) { node.attrs[name] = value; },
+            addEventListener(name, callback) { node.listeners[name] = callback; },
+            contains(other) { return other === node || node.children.some(child => child.contains && child.contains(other)); },
+            focus() { env.context.document.activeElement = node; },
+            querySelector(selector) {
+                for (const child of node.children) {
+                    const match = selector.startsWith('.') ? (` ${child.className} `).includes(` ${selector.slice(1)} `) : child.tagName === selector;
+                    if (match) return child;
+                    const deep = child.querySelector && child.querySelector(selector);
+                    if (deep) return deep;
+                }
+                return null;
+            },
+            get text() { return [node.textContent, ...node.children.map(child => child.text)].join(' ').trim(); }};
+        return node;
+    }
+    const holder = el('div');
+    holder.dataset = {guideKey: 'nowon', codes: 'nowon'};
+    const sent = [];
+    env.window.SoulibAnalytics = {track: (name, params) => sent.push([name, params])};
+    env.context.document = {createElement: el, getElementById: id => (id === 'guide-save' ? holder : null),
+        querySelector: () => null, querySelectorAll: () => [], activeElement: null};
+    env.context.sessionStorage = {getItem: () => null, setItem() {}};
+    prefs.save(['강남'], true);
+    vm.runInContext(source('static/js/guide_page.js'), env.context);
+    const button = holder.querySelector('button');
+    assert.equal(button.text, '내 도서관으로 저장');
+    button.listeners.click();
+    assert.match(holder.text, /^내 도서관에 저장됨 빼기 내 도서관: 강남, 노원\. 검색 결과에 대출 가능 여부가 같이 나와요\.$/);
+    assert.deepEqual(plain(prefs.names()), ['강남', '노원']);
+    holder.querySelector('.guide-save-remove').listeners.click();
+    assert.equal(holder.text, '내 도서관으로 저장', 'back to the button, note gone');
+    assert.deepEqual(plain(prefs.names()), ['강남']);
+    assert.deepEqual(plain(sent), [['my_library_save', {source: 'guide_page', library: 'nowon', action: 'add'}],
+        ['my_library_save', {source: 'guide_page', library: 'nowon', action: 'remove'}]]);
+    // Already saved on arrival: '저장됨 · 빼기' without the note.
+    prefs.add(['nowon']);
+    env.context.SoulibGuidePage = env.window.SoulibGuidePage;
+    env.window.SoulibGuidePage.drawSave(holder, false);
+    assert.equal(holder.text, '내 도서관에 저장됨 빼기');
+    console.log('guide page save button: ok');
+
+    // Marks: lendable now → '지금 대출 가능'; out since the check → mark removed; no answer → kept.
+    const mark = el('span');
+    const link = {dataset: {tag: 'morning_available'}};
+    mark.closest = () => link;
+    mark.textContent = '아침 확인 때 대출 가능';
+    env.window.SoulibGuidePage.show(mark, null);
+    assert.deepEqual([mark.textContent, link.dataset.tag], ['아침 확인 때 대출 가능', 'morning_available']);
+    env.window.SoulibGuidePage.show(mark, {available: true});
+    assert.deepEqual([mark.textContent, link.dataset.tag], ['지금 대출 가능', 'live_available']);
+    env.window.SoulibGuidePage.show(mark, {available: false});
+    assert.deepEqual([mark.textContent, link.dataset.tag], ['', 'loaned']);
+    console.log('guide page marks: ok');
+}

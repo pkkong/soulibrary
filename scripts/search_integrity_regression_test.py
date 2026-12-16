@@ -4,6 +4,7 @@ import ast
 import contextlib
 import io
 import json
+import re
 import os
 from pathlib import Path
 import sys
@@ -1859,6 +1860,80 @@ class LoanCountTests(unittest.TestCase):
         rest = service._slice_response(payload, "", 20, 20, True, loan=True)
         self.assertEqual(len(on["items"]) + len(rest["items"]), on["loan_total"])
         self.assertEqual(on["total"], full["total"], "the search's own total is unchanged")
+
+
+class GuidePageRecordTests(unittest.TestCase):
+    """District guide page, stage 2 (2026-12-17): daily loan record on /libraries/<key>."""
+
+    def setUp(self):
+        import guide_availability
+        from datetime import datetime, timedelta, timezone
+        self.ga = guide_availability
+        self.now = datetime(2026, 12, 17, 3, 0, tzinfo=timezone.utc)  # 12:00 KST
+        self.timedelta = timedelta
+        from app_search import _guide_books
+        from library_guides import get_library_guide
+        self.guide = get_library_guide("nowon")
+        usual, _total = _guide_books(self.guide, limit=40)
+        self.slugs = [book["slug"] for book in usual]
+
+    def data(self, checked_at="2026-12-17T06:40+09:00", available=(2, 5), code="nowon", guide="nowon"):
+        books = [{"slug": slug, "status": "available" if i in available else "loaned", "reserved": 0}
+                 for i, slug in enumerate(self.slugs)]
+        ids = {slug: {"fields": {"code": code, "platform_code": "Kyobo_New", "service_type": "Owned", "brcd": f"B{i}",
+                                 "title": "책", "private_note": "x"}, "found_at": "2026-12-15"}
+               for i, slug in enumerate(self.slugs)}
+        return {"version": 1, "libraries": {code: {"guide": guide, "checked_at": checked_at, "books": books}},
+                "book_ids": {code: ids}}
+
+    def page(self, data):
+        from app_search import app
+        with patch.object(self.ga, "_load", return_value=data), \
+                patch.object(self.ga, "datetime", wraps=self.ga.datetime) as fake_datetime:
+            fake_datetime.now.return_value = self.now
+            fake_datetime.fromisoformat = self.ga.datetime.fromisoformat
+            return app.test_client().get("/libraries/nowon").get_data(as_text=True)
+
+    def test_fresh_morning_record_marks_lendable_books_first(self):
+        html = self.page(self.data())
+        self.assertIn('<p class="guide-checked">매일 아침 대출 가능 여부를 확인해요. 12월 17일 오전 6:40 확인.</p>', html)
+        self.assertIn("노원구 전자도서관에 있는 인기 전자책", html, "the list title stays")
+        links = re.findall(r'href="/books/([^"]+)" data-guide-book="(\d+)" data-tag="([a-z_]+)"', html)
+        self.assertEqual([slug for slug, _i, _t in links[:2]], [self.slugs[2], self.slugs[5]], "lendable books first")
+        self.assertEqual([tag for _s, _i, tag in links[:3]], ["morning_available", "morning_available", "none"])
+        self.assertEqual(html.count(">아침 확인 때 대출 가능</span>"), 2)
+        self.assertNotIn("대출 중", re.search(r'guide-books.*?</ul>', html, re.S).group(0), "no negative mark")
+        self.assertEqual(html.count("data-status-lib="), 8, "only the first 8 books are asked again")
+        self.assertNotIn("private_note", html, "only status fields reach the page")
+        self.assertIn("지금 상태는 바뀌었을 수 있어요. 책을 누르면 도서관별 대출 상태가 나와요.", html)
+        # The first HTML has only the save button's place, never the button.
+        self.assertIn('<div class="guide-save" id="guide-save" data-guide-key="nowon" data-codes="nowon"></div>', html)
+        self.assertNotIn("내 도서관으로 저장", html)
+
+    def test_afternoon_record_does_not_say_morning(self):
+        html = self.page(self.data(checked_at="2026-12-16T18:37+09:00"))
+        self.assertIn("하루 한 번 대출 가능 여부를 확인해요. 12월 16일 오후 6:37 확인.", html)
+        self.assertIn(">확인 때 대출 가능</span>", html)
+        self.assertNotIn("아침", re.search(r'guide-books-title.*?</section>', html, re.S).group(0))
+
+    def test_old_missing_or_broken_records_show_the_page_as_before(self):
+        before = self.page({})
+        for data in (self.data(checked_at="2026-12-15T11:59+09:00"),  # 48 h and 1 minute
+                     self.data(guide="dobong"), self.data(checked_at="not a time"),
+                     {"version": 2, "libraries": self.data()["libraries"]}):
+            html = self.page(data)
+            self.assertNotIn("guide-checked", html)
+            self.assertNotIn("guide-book-mark", html)
+            self.assertNotIn("data-status-lib", html)
+            self.assertIn("대출 상태는 책 상세에서 확인할 수 있어요.", html)
+            self.assertEqual(re.findall(r'href="/books/([^"]+)"', html), re.findall(r'href="/books/([^"]+)"', before))
+        html = self.page(self.data(checked_at="2026-12-15T12:01+09:00"))  # 47 h 59 min
+        self.assertIn("guide-checked", html)
+
+    def test_time_label(self):
+        from datetime import datetime
+        self.assertEqual(self.ga.time_label(datetime.fromisoformat("2026-12-15T00:05+09:00")), "12월 15일 오전 12:05")
+        self.assertEqual(self.ga.time_label(datetime.fromisoformat("2026-12-15T12:30+09:00")), "12월 15일 오후 12:30")
 
 
 if __name__ == "__main__":

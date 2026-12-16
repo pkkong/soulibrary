@@ -6848,6 +6848,30 @@ body.page-blog {
 }
 .guide-open-links a:hover { background: #d9ebe1; }
 .guide-ext { color: #2f6b4a; font-weight: var(--fw-plain); }
+/* '내 도서관으로 저장' (2026-12-17): grey, same size as '전자도서관 열기'; green stays on that link only.
+   The first HTML keeps its place (8px gap + 48px) so nothing moves when the button is drawn. */
+.guide-save { min-height: 56px; padding-top: 8px; box-sizing: border-box; }
+.guide-save-button, .guide-save-done {
+    display: flex; align-items: center; width: 100%; min-height: 48px; box-sizing: border-box;
+    border: 0; border-radius: 12px; background: #f2f2f7; color: #1d1d1f; font: inherit; font-size: 15px; font-weight: var(--fw-title);
+}
+.guide-save-button { justify-content: center; gap: 6px; padding: 0 16px; cursor: pointer; }
+.guide-save-button:hover { background: #e9e9ee; }
+.guide-save-done { justify-content: space-between; gap: 8px; padding: 0 4px 0 16px; }
+.guide-save-label { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.guide-save-check { flex: 0 0 auto; color: #0b8e65; }
+.guide-save-remove {
+    flex: 0 0 auto; min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent;
+    color: #6e6e73; font: inherit; font-size: 14px; font-weight: var(--fw-ui); cursor: pointer;
+}
+.guide-save-remove:hover { color: #1d1d1f; }
+.guide-save-button:focus-visible, .guide-save-remove:focus-visible { outline: 2px solid #1d1d1f; outline-offset: 2px; }
+.guide-save-note { margin: 8px 0 0; color: #6e6e73; font-size: 13px; line-height: 1.5; word-break: keep-all; }
+/* Daily loan marks on the guide book list. The line is held from the start so the list never moves. */
+.page-library-guide .guide-checked { margin: -2px 0 14px; color: #6e6e73; font-size: 13px; line-height: 1.5; word-break: keep-all; }
+.guide-book-mark { display: block; min-height: 16px; color: #0b8e65; font-size: 12px; line-height: 16px; font-weight: var(--fw-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.guide-book-mark.is-live { animation: result-fade-in .4s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .guide-book-mark.is-live { animation: none; } }
 .guide-first-step { margin: 6px 0 0; font-size: 14px; line-height: 1.4; }
 .guide-first-step a { display: inline-flex; align-items: center; min-height: 44px; }
 .guide-search { margin-top: 10px; }
