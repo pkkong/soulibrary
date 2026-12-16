@@ -1,5 +1,5 @@
 ---
-title: 갑자기 추워진 주말, 눈과 겨울이 배경인 소설 다섯 권
+title: 눈과 추위가 배경인 겨울 소설 다섯 권
 description: 설국, 작별하지 않는다 등 눈과 겨울이 배경인 소설 다섯 권을 몇 시간이면 끝나는 책과 주말 내내 읽을 책으로 나눠 소개합니다.
 category: 책 추천
 category_slug: recommendations

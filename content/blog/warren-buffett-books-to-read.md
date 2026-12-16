@@ -1,5 +1,5 @@
 ---
-title: 버핏을 떠나보내며 다시 꺼내 읽을 책들
+title: 워런 버핏 책, 그를 떠나보내며 다시 읽을 다섯 권
 description: 주주들에게 보낸 편지를 주제별로 엮은 책, 스승 벤저민 그레이엄의 현명한 투자자, 주주총회 문답 기록과 버핏과 점심을 먹은 펀드매니저의 회고.
 category: 책 추천
 category_slug: recommendations
