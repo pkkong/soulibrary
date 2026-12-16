@@ -18,6 +18,7 @@ from live_search.connectors.kyobo import KyoboNewConnector
 from live_search.connectors.legacy import DobongKyoboConnector, EunpyeongConnector, GangnamConnector
 from live_search.connectors.public_api import SenConnector, SeoulLibraryConnector
 from live_search.connectors.yes24 import Yes24Connector
+from live_search.loan import lendable_or_unknown
 from live_search.normalizer import merge_live_results, normalize_text
 from live_search.relay import RelayError
 
@@ -448,11 +449,16 @@ def _filters_from_items(items: list[dict]) -> dict:
 
 
 def _slice_response(payload: dict, refine: str, limit: int, offset: int, cache_hit: bool,
-                    keep_keys=None) -> dict:
+                    keep_keys=None, loan: bool = False) -> dict:
     # Requests sharing an in-flight search must never mutate each other's items.
     payload = copy.deepcopy(payload)
     base_items = payload.get("items") or []
     items = [item for item in base_items if _item_matches_refine(item, refine)]
+    # "대출 가능만": the stored answer without books every library reported out.
+    lendable = [item for item in items if lendable_or_unknown(item)]
+    all_items = items
+    if loan:
+        items = lendable
     _attach_live_detail_urls(items)
     page = items[offset: offset + limit]
     if keep_keys:
@@ -464,11 +470,14 @@ def _slice_response(payload: dict, refine: str, limit: int, offset: int, cache_h
                        and item.get("group_key") not in on_page]
     return {
         **payload,
-        "total": len(items),
+        # "total" stays the whole search; a loan=1 page's own length is loan_total.
+        "total": len(all_items),
         "page_size": min(limit, max(0, len(items) - offset)),
         "items": page,
-        "filters": _filters_from_items(items),
-        "meta": {**payload.get("meta", {}), "cache_hit": cache_hit, "refine": bool((refine or "").strip())},
+        "loan_total": len(lendable),
+        "filters": _filters_from_items(all_items),
+        "meta": {**payload.get("meta", {}), "cache_hit": cache_hit, "refine": bool((refine or "").strip()),
+                 "loan": bool(loan)},
     }
 
 
@@ -703,6 +712,7 @@ def live_search(
     *,
     deadline: float | None = None,
     on_early=None,
+    loan: bool = False,
 ):
     """on_early, if given, receives one early page (see _early_page) while a
     fresh full-budget search is still waiting on slow libraries, then a
@@ -720,13 +730,13 @@ def live_search(
     cache_key = _cache_key(query, field, providers, libraries)
     cached = _CACHE.get(cache_key)
     if cached:
-        return _slice_response(cached, refine, limit, offset, True)
+        return _slice_response(cached, refine, limit, offset, True, loan=loan)
 
     with _INFLIGHT_LOCK:
         # A preceding request may have populated the cache after the first read.
         cached = _CACHE.get(cache_key)
         if cached:
-            return _slice_response(cached, refine, limit, offset, True)
+            return _slice_response(cached, refine, limit, offset, True, loan=loan)
         if deadline is not None:
             _remaining_budget(deadline)
         # Budgeted work can join normal work, but a normal request must not
@@ -751,7 +761,7 @@ def live_search(
             if deadline is not None:
                 raise LiveSearchDeadlineExceeded("live_search_deadline_exceeded") from exc
             raise
-        return _slice_response(payload, refine, limit, offset, False)
+        return _slice_response(payload, refine, limit, offset, False, loan=loan)
 
     early_keys = set()
 
@@ -790,7 +800,7 @@ def live_search(
         with _INFLIGHT_LOCK:
             if _INFLIGHT.get(flight_key) is future:
                 _INFLIGHT.pop(flight_key, None)
-    return _slice_response(payload, refine, limit, offset, False, keep_keys=early_keys)
+    return _slice_response(payload, refine, limit, offset, False, keep_keys=early_keys, loan=loan)
 
 
 _seed_known_unavailable()

@@ -275,24 +275,29 @@ def parse_yes24_status(html: str, goods_id: str = "", operation: str = ""):
             return None
         if len(stats) != 1:
             return None
-        counts = {}
-        keys = {"보유": "owned", "대출": "loaned", "예약": "reserved"}
-        for item in stats[0].xpath(".//li"):
-            numbers = item.xpath(".//strong")
-            if len(numbers) != 1:
-                continue
-            number = "".join(numbers[0].itertext())
-            if not re.fullmatch(r"[0-9]+", number):
-                continue
-            label = re.sub(r"\s+", "", "".join(item.itertext()).partition(number)[0])
-            key = keys.get(label)
-            if key:
-                if key in counts:
-                    return None
-                counts[key] = int(number)
-        return counts if set(counts) == set(keys.values()) else None
+        return yes24_stat_counts(stats[0])
     except (ValueError, TypeError, lxml_html.etree.ParserError):
         return None
+
+
+def yes24_stat_counts(stat):
+    """'보유 1 · 대출 0 · 예약 0' from one YES24 stat block (list or detail)."""
+    counts = {}
+    keys = {"보유": "owned", "대출": "loaned", "예약": "reserved"}
+    for item in stat.xpath(".//li"):
+        numbers = item.xpath(".//strong")
+        if len(numbers) != 1:
+            continue
+        number = "".join(numbers[0].itertext())
+        if not re.fullmatch(r"[0-9]+", number):
+            continue
+        label = re.sub(r"\s+", "", "".join(item.itertext()).partition(number)[0])
+        key = keys.get(label)
+        if key:
+            if key in counts:
+                return None
+            counts[key] = int(number)
+    return counts if set(counts) == set(keys.values()) else None
 
 
 def _contents_status(data, content_id):
@@ -306,6 +311,14 @@ def _contents_status(data, content_id):
     keys = {"currentLoanCount": "loaned", "contentsCopys": "total", "currentResvCount": "reserved"}
     result = {target: _explicit_count(selected[0].get(source)) for source, target in keys.items()}
     return result if None not in result.values() else None
+
+
+def explicit_counts(record, fields):
+    """Counts named by `fields` ({source: total|loaned|reserved}); None unless all are plain numbers."""
+    if not isinstance(record, dict):
+        return None
+    result = {target: _explicit_count(record.get(source)) for source, target in fields.items()}
+    return result if set(result) == {"total", "loaned", "reserved"} and None not in result.values() else None
 
 
 def parse_seoul_status(data: dict, content_id: str = ""):

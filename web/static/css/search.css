@@ -1771,7 +1771,9 @@ body.has-topbar .search-top {
     margin-bottom: 0;
 }
 .search-page.has-results .refine-toggle {
-    display: block;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
 }
 .toggle {
     display: inline-flex;
@@ -2552,6 +2554,7 @@ body.has-topbar .search-top {
 .more-pending { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; color: var(--text-sub); font-size: 13px; font-weight: var(--fw-copy); vertical-align: 1px; }
 .more-pending-dot { width: 6px; height: 6px; border-radius: 50%; background: #c7c7cc; animation: more-pending-pulse 1.2s ease-in-out infinite; }
 .js-book-card.is-new, .meta-publisher .is-fresh { animation: result-fade-in .4s ease-out both; }
+.js-book-card[hidden] { display: none; }
 @keyframes more-pending-pulse { 50% { opacity: .3; } }
 @keyframes result-fade-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {

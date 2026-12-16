@@ -36,6 +36,11 @@
                     <span class="toggle-ui" aria-hidden="true"></span>
                     <span class="toggle-label">결과 내 재검색</span>
                 </label>
+                <label class="toggle">
+                    <input type="checkbox" id="loan-toggle" />
+                    <span class="toggle-ui" aria-hidden="true"></span>
+                    <span class="toggle-label">대출 가능만</span>
+                </label>
             </div>
             <p class="library-scope" id="library-scope" hidden><span id="library-scope-label"></span><span aria-hidden="true"> · </span><button type="button" id="library-scope-all">전체 보기</button></p>
             <p class="library-preference-status" id="library-preference-status" role="status" aria-live="polite" hidden></p>
@@ -64,6 +69,7 @@
                 <div class="search-feedback-actions">
                     <button type="button" id="search-retry" hidden>다시 검색</button>
                     <button type="button" id="search-reset-filters" hidden>필터 해제</button>
+                    <button type="button" id="search-loan-off" hidden></button>
                 </div>
             </div>
         </div>
@@ -103,7 +109,7 @@
 <script src="{{ url_for('static', filename='js/shelf_storage.js', v='20261208b') }}"></script>
 <script src="{{ url_for('static', filename='js/shelf_picker.js', v='20261214b') }}"></script>
 <script src="{{ url_for('static', filename='js/my_availability.js', v='20261215c') }}"></script>
-<script src="{{ url_for('static', filename='js/search.js', v='live20261216c') }}"></script>
+<script src="{{ url_for('static', filename='js/search.js', v='live20261216d') }}"></script>
 {% endblock %}
 
 {% block scripts %}

@@ -6,6 +6,7 @@ from lxml import html as lxml_html
 from live_search.connectors.common import (
     absolute_url, make_session, ordered_field_results, origin_from_url, request_headers, text,
 )
+from live_search.loan import eunpyeong_item_loan, gangnam_node_loan, owned
 from live_search.models import LiveSearchResult
 from utils.http import DOBONG_HEADERS
 
@@ -152,6 +153,7 @@ class GangnamConnector:
                     detail_url=detail_url,
                     service_type=config.get("service_type") or "",
                     identifiers={"content_id": content_id},
+                    loan=gangnam_node_loan(node) if owned(config) else None,
                 )
             )
         return results
@@ -226,6 +228,7 @@ class EunpyeongConnector:
                     detail_url=f"{base_url}/content/detail?id={content_id}&contentType={content_type}" if content_id else "",
                     service_type=config.get("service_type") or "",
                     identifiers={"content_id": content_id, "content_type": content_type},
+                    loan=eunpyeong_item_loan(item) if owned(config) else None,
                 )
             )
         return results

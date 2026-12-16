@@ -17,6 +17,8 @@ class LiveSearchResult:
     detail_url: str = ""
     service_type: str = ""
     identifiers: dict = field(default_factory=dict)
+    # {total, loaned, reserved} read from the search page itself (live_search/loan.py); None when not shown.
+    loan: dict | None = None
 
     def as_dict(self):
         return {
@@ -34,4 +36,5 @@ class LiveSearchResult:
             "detail_url": self.detail_url,
             "service_type": self.service_type,
             "identifiers": dict(self.identifiers or {}),
+            "loan": dict(self.loan) if self.loan else None,
         }

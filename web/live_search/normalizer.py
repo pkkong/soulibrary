@@ -298,6 +298,12 @@ def merge_live_results(results):
             entry["publisher"] = item.get("publisher") or ""
 
         library_code = item.get("library_code") or item.get("library_name") or ""
+        if library_code and library_code in entry["_seen_library_codes"]:
+            # Two copies of one book at one library: keep the numbers only when they agree,
+            # so a second record can never make an unknown library look out.
+            for library in entry["libraries"]:
+                if library.get("code") == (item.get("library_code") or "") and library.get("loan") != item.get("loan"):
+                    library.pop("loan", None)
         if library_code and library_code not in entry["_seen_library_codes"]:
             entry["_seen_library_codes"].add(library_code)
             bucket = platform_bucket(item.get("platform") or "")
@@ -314,6 +320,7 @@ def merge_live_results(results):
                     "homepage_url": item.get("homepage_url") or "",
                     "detail_url": item.get("detail_url") or "",
                     **(item.get("identifiers") or {}),
+                    **({"loan": dict(item["loan"])} if item.get("loan") else {}),
                 }
             )
 

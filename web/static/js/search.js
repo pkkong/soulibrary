@@ -71,6 +71,13 @@ let myAvailabilityRunning = false;
 let myAvailabilityScrollTimer = null;
 // Books whose card said a saved library can lend or read it now, per search: sent once.
 let myAvailabilityShown = null;
+// 2-7 "대출 가능만": kept in the address (&loan=1) only, never remembered for the next visit.
+const loanStatus = window.SoulibLibraryStatus;
+let loanOnly = SEARCH_PARAMS.get("loan") === "1";
+let loanTotal = null;            // books not confirmed out in the whole stored answer (server count)
+let lastPending = [];
+let serverPrefixKeys = new Set(); // books from the first serverOffset places of the stored answer
+let loanPageKeys = new Set();    // books received from loan=1 pages
 const RESULT_BOOKMARK_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1Z"></path></svg>';
 
 function _isValidSearchField(value) {
@@ -108,6 +115,11 @@ function showSearchFeedback(text, options = {}) {
     setFeedbackText(document.getElementById("search-feedback-text"), text);
     document.getElementById("search-retry").hidden = !options.retry;
     document.getElementById("search-reset-filters").hidden = !options.reset;
+    const loanOffButton = document.getElementById("search-loan-off");
+    if (loanOffButton) {
+        loanOffButton.hidden = !options.loanOff;
+        if (options.loanOff) loanOffButton.textContent = `대출 중 ${options.loanOff}권 보기`;
+    }
     feedback.hidden = !text;
 }
 
@@ -147,6 +159,10 @@ function realFailedLibraryCount() {
 // "불러오지 못했습니다" only when no library answered; otherwise say what was
 // checked and name what was not. Retry only when a real failure could change.
 function showSearchOutcome() {
+    if (loanOnly && currentResults.length && !loanVisibleCount() && !(loanTotal > 0)) {
+        showLoanZero();
+        return;
+    }
     const meta = currentMeta || {};
     const searched = Number(meta.searched_libraries) || 0;
     const answered = Number(meta.successful_libraries) || 0;
@@ -391,7 +407,7 @@ function applyFilters(reset = true) {
         document.getElementById('results').innerHTML = "";
     }
     const countText = totalCount ? totalCount.toLocaleString() : filteredResults.length.toLocaleString();
-    document.getElementById('status').innerText = `${searchStatusLabel()}검색 결과 ${countText}권`;
+    document.getElementById('status').innerText = loanOnly ? loanStatusText() : `${searchStatusLabel()}검색 결과 ${countText}권`;
     updateFilterSummary();
 
     const loadMoreBtn = document.getElementById('load-more');
@@ -498,8 +514,10 @@ function pendingLibrariesText(pending) {
 }
 
 function showPendingLibraries(pending) {
+    lastPending = pending;
     // Screen readers hear the result line once, when the full answer is in.
-    document.getElementById('status').innerHTML = `<span aria-hidden="true">${escapeHtml(searchStatusLabel())}검색 결과 <span class="more-pending"><span class="more-pending-dot"></span>${escapeHtml(pendingLibrariesText(pending))}</span></span>`;
+    const head = loanOnly ? `${loanStatusText()} ` : `${searchStatusLabel()}검색 결과 `;
+    document.getElementById('status').innerHTML = `<span aria-hidden="true">${escapeHtml(head)}<span class="more-pending"><span class="more-pending-dot"></span>${escapeHtml(pendingLibrariesText(pending))}</span></span>`;
 }
 
 // A later progress line: placed cards stay as they are (only their book data
@@ -530,6 +548,7 @@ function addProgressResults(page) {
         filteredResults = currentResults.slice();
         renderMore({limit: fitting.length, isNew: true});
     }
+    keepLoanCardsInPlace();
     showPendingLibraries(page.pending);
 }
 
@@ -544,10 +563,10 @@ function savedLibrariesAnswered(pending) {
 function fillCardFromFinal(card, book) {
     const holdingsSlot = card.querySelector(".meta-holdings-slot");
     if (holdingsSlot) {
-        const count = holdingLibraryCount(book);
+        const label = holdingsLabel(book);
         const publisherLine = holdingsSlot.parentElement;
-        holdingsSlot.outerHTML = count
-            ? `<span class="is-fresh">${publisherLine.dataset.publisher ? '<span class="meta-sep" aria-hidden="true"> · </span>' : ""}<span class="meta-holdings">도서관 ${count}곳</span></span>`
+        holdingsSlot.outerHTML = label
+            ? `<span class="is-fresh">${publisherLine.dataset.publisher ? '<span class="meta-sep" aria-hidden="true"> · </span>' : ""}<span class="meta-holdings">${label}</span></span>`
             : "";
     }
     // A coauthor card merged into another shows the book's main author, as the detail page does.
@@ -607,6 +626,7 @@ function mergeFinalIntoEarly(data) {
     // Late books fill the first page only; the rest wait behind "더 보기".
     const room = Math.max(0, PAGE_SIZE - placed.length);
     if (room > 0 && added.length) renderMore({limit: room, isNew: true});
+    keepLoanCardsInPlace();
 }
 
 async function fetchSearch(query, refine) {
@@ -647,7 +667,9 @@ async function fetchSearch(query, refine) {
         resultsDiv.innerHTML = skeletonCardsHtml(3);
     }
     holdingsPending = false;
+    loanTotal = null;
     let earlyShownAt = 0;
+    let fillLoanAfter = false;
     statusDiv.textContent = "검색 중…";
     resultsDiv.setAttribute("aria-busy", "true");
     loader.style.display = "none";
@@ -669,12 +691,13 @@ async function fetchSearch(query, refine) {
         serverOffset = Number.isFinite(pageSize) ? pageSize : items.length;
         currentMeta = data.meta || {};
         lastSuccessParams = params.toString();
+        noteServerPage(data, items, false, true);
         const totalValue = Number(data.total);
         if (earlyShownAt) {
             mergeFinalIntoEarly(data);
             totalCount = Number.isFinite(totalValue) ? totalValue : currentResults.length;
             buildFilters(currentResults, data.filters || null);
-            statusDiv.innerText = `${searchStatusLabel()}검색 결과 ${(totalCount || currentResults.length).toLocaleString()}권`;
+            statusDiv.innerText = loanOnly ? loanStatusText() : `${searchStatusLabel()}검색 결과 ${(totalCount || currentResults.length).toLocaleString()}권`;
             updateFilterSummary();
             renderMoreButton();
         } else {
@@ -683,6 +706,7 @@ async function fetchSearch(query, refine) {
             buildFilters(currentResults, data.filters || null);
             applyFilters();
         }
+        fillLoanAfter = loanOnly;
         showSearchOutcome();
         loadMoreBtn.onclick = loadMoreFromServer;
         startMyAvailability();
@@ -719,6 +743,7 @@ async function fetchSearch(query, refine) {
                     focusTarget.focus({preventScroll: true});
                 }
             }
+            if (fillLoanAfter) fillLoanPage();
         }
     }
 }
@@ -732,6 +757,7 @@ function syncSearchPageUrl(query, refine) {
     if (refine) params.set("refine", refine);
     if (selectedProviders.size > 0) params.set("providers", [...selectedProviders].join(","));
     if (selectedLibraries.size > 0 || librariesExplicit) params.set("libraries", [...selectedLibraries].join(","));
+    if (loanOnly) params.set("loan", "1");
     const nextUrl = params.toString() ? `/search?${params.toString()}` : "/search";
     window.history.replaceState({}, "", nextUrl);
     if (window.SoulibPageLoading && typeof window.SoulibPageLoading.syncReportLinks === "function") {
@@ -751,7 +777,10 @@ function search() {
 function renderMore(options = {}) {
     const resultsDiv = document.getElementById('results');
     const loadMoreBtn = document.getElementById('load-more');
-    const slice = filteredResults.slice(renderIndex, renderIndex + (options.limit || PAGE_SIZE));
+    // With "대출 가능만" on, a page is PAGE_SIZE visible books; loaned ones are
+    // placed hidden so turning it off brings them back in their places.
+    const span = options.limit || loanRenderSpan(options.visible || PAGE_SIZE);
+    const slice = filteredResults.slice(renderIndex, renderIndex + span);
     resultsDiv.querySelectorAll(".card-skeleton").forEach(card => card.remove());
     if (slice.length === 0) {
         if (loadMoreBtn) {
@@ -775,9 +804,10 @@ function renderMore(options = {}) {
             ? `<div class="meta-publisher" data-publisher="${publisher ? "1" : ""}">${escapeHtml(publisher)}<span class="meta-holdings-slot"></span></div>`
             : (publisher || holdingsHtml ? `<div class="meta-publisher">${escapeHtml(publisher)}${publisher && holdingsHtml ? '<span class="meta-sep" aria-hidden="true"> · </span>' : ""}${holdingsHtml}</div>` : "");
         const groupKey = bookKey(book);
+        const loanHidden = loanHides(book);
 
     const html = `
-        <div class="card js-book-card${options.isNew ? " is-new" : ""}" role="link" tabindex="0" aria-label="${escapeAttr(ariaLabel)}" ${groupKey ? `data-group-key="${escapeAttr(groupKey)}"` : ""} ${bookId ? `data-book-id="${bookId}"` : ""} ${liveDetailUrl ? `data-live-detail-url="${escapeAttr(liveDetailUrl)}"` : ""} ${book.summary_url ? `data-summary-url="${escapeAttr(book.summary_url)}"` : ""}>
+        <div class="card js-book-card${options.isNew ? " is-new" : ""}"${loanHidden ? " hidden data-loan-hidden" : ""} role="link" tabindex="0" aria-label="${escapeAttr(ariaLabel)}" ${groupKey ? `data-group-key="${escapeAttr(groupKey)}"` : ""} ${bookId ? `data-book-id="${bookId}"` : ""} ${liveDetailUrl ? `data-live-detail-url="${escapeAttr(liveDetailUrl)}"` : ""} ${book.summary_url ? `data-summary-url="${escapeAttr(book.summary_url)}"` : ""}>
             <div class="thumb-wrap">
                 <div class="thumb">${imgHtml}</div>
             </div>
@@ -952,7 +982,9 @@ function showMyAvailability(card, result) {
 function renderMoreButton() {
     const loadMoreBtn = document.getElementById('load-more');
     if (!loadMoreBtn) return;
-    const canLoadMore = !holdingsPending && (renderIndex < filteredResults.length || (totalCount > 0 && serverOffset < totalCount));
+    const canLoadMore = !holdingsPending && (loanOnly
+        ? filteredResults.slice(renderIndex).some(book => !loanHides(book)) || loanMoreOnServer()
+        : renderIndex < filteredResults.length || (totalCount > 0 && serverOffset < totalCount));
     loadMoreBtn.style.display = canLoadMore ? "block" : "none";
     if (!canLoadMore) setLoadMoreLoading(false);
 }
@@ -968,8 +1000,207 @@ function holdingLibraryCount(book) {
 }
 
 function holdingCountHtml(book) {
+    const label = holdingsLabel(book);
+    return label ? `<span class="meta-holdings">${label}</span>` : "";
+}
+
+// "도서관 25곳", or with "대출 가능만" on and a library lending now, "대출 가능 12곳".
+function holdingsLabel(book) {
+    if (loanOnly && bookLoanState(book) === "yes") return `대출 가능 ${loanLibraryCount(book)}곳`;
     const count = holdingLibraryCount(book);
-    return count ? `<span class="meta-holdings">도서관 ${count}곳</span>` : "";
+    return count ? `도서관 ${count}곳` : "";
+}
+
+// ---- 2-7 "대출 가능만" ----
+// One library, by library_status.js availability (the detail page's rule):
+// a free copy with nobody waiting lends now; subscription reads now; no numbers = unknown.
+function libraryLoanState(lib) {
+    if (!lib || typeof lib !== "object") return "unknown";
+    if (lib.service_type === "Subscription") return "yes";
+    const result = lib.loan && loanStatus ? loanStatus.availability(lib.loan) : null;
+    if (!result) return "unknown";
+    return result.available ? "yes" : "no";
+}
+
+// One book: any library lends now = yes; every library gave numbers and all are out = no; else unknown.
+function bookLoanState(book) {
+    const states = (Array.isArray(book && book.libraries) ? book.libraries : []).map(libraryLoanState);
+    if (states.includes("yes")) return "yes";
+    if (!states.length || states.includes("unknown")) return "unknown";
+    return "no";
+}
+
+function loanLibraryCount(book) {
+    const libraries = Array.isArray(book && book.libraries) ? book.libraries : [];
+    return new Set(libraries.filter(lib => libraryLoanState(lib) === "yes").map(lib => lib.code || lib.short)).size;
+}
+
+// Only books confirmed out everywhere are hidden; unknown ones always stay.
+function loanHides(book) {
+    return loanOnly && bookLoanState(book) === "no";
+}
+
+function loanVisibleCount() {
+    return currentResults.filter(book => bookLoanState(book) !== "no").length;
+}
+
+function loanStatusText() {
+    const known = !holdingsPending && !searchController && loanTotal !== null;
+    const count = known ? Math.max(loanTotal, loanVisibleCount()) : loanVisibleCount();
+    return `${searchStatusLabel()}대출 가능 ${count.toLocaleString()}권`;
+}
+
+// How many raw places renderMore must take to place `visible` visible books.
+function loanRenderSpan(visible) {
+    if (!loanOnly) return visible;
+    let end = renderIndex, shown = 0;
+    while (end < filteredResults.length && shown < visible) {
+        if (!loanHides(filteredResults[end])) shown++;
+        end++;
+    }
+    return end - renderIndex;
+}
+
+// Remembers which books came from where in the stored answer, so a loan=1
+// page can start right after the lendable books already on hand.
+function noteServerPage(data, items, fromLoanPage, fresh) {
+    if (fresh) {
+        serverPrefixKeys = new Set();
+        loanPageKeys = new Set();
+    }
+    const pageSize = Number(data && data.page_size);
+    const own = items.slice(0, Number.isFinite(pageSize) ? pageSize : items.length).map(bookKey);
+    own.forEach(key => (fromLoanPage ? loanPageKeys : serverPrefixKeys).add(key));
+    const total = Number(data && data.loan_total);
+    if (Number.isFinite(total)) loanTotal = total;
+}
+
+function loanListOffset() {
+    const keys = new Set(loanPageKeys);
+    currentResults.forEach(book => {
+        const key = bookKey(book);
+        if (serverPrefixKeys.has(key) && bookLoanState(book) !== "no") keys.add(key);
+    });
+    return keys.size;
+}
+
+function loanMoreOnServer() {
+    return loanTotal !== null && loanListOffset() < loanTotal;
+}
+
+function visibleCardCount() {
+    return [...document.getElementById("results").querySelectorAll(".js-book-card")].filter(card => !card.hidden).length;
+}
+
+function booksByCardKey() {
+    const map = new Map();
+    currentResults.forEach(book => {
+        map.set(bookKey(book), book);
+        (book.group_aliases || []).forEach(alias => { if (!map.has(alias)) map.set(alias, book); });
+    });
+    return map;
+}
+
+function setCardHoldings(card, book) {
+    const holdings = card.querySelector(".meta-holdings");
+    const label = holdingsLabel(book);
+    if (holdings && label) holdings.textContent = label;
+}
+
+// The switch was pressed: hide loaned cards where they are (or show them all
+// again) and relabel the counts. No card moves.
+function applyLoanToCards() {
+    const books = booksByCardKey();
+    document.getElementById("results").querySelectorAll(".js-book-card[data-group-key]").forEach(card => {
+        const book = books.get(card.dataset.groupKey);
+        if (!book) return;
+        const hide = loanHides(book);
+        card.hidden = hide;
+        if (hide) card.setAttribute("data-loan-hidden", "");
+        else card.removeAttribute("data-loan-hidden");
+        setCardHoldings(card, book);
+    });
+}
+
+// Books arrived while "대출 가능만" is on: a card on screen never disappears or
+// moves; a hidden book that a later library can lend joins at the bottom.
+function keepLoanCardsInPlace() {
+    if (!loanOnly) return;
+    const resultsDiv = document.getElementById("results");
+    const books = booksByCardKey();
+    resultsDiv.querySelectorAll(".js-book-card[data-loan-hidden]").forEach(card => {
+        const book = books.get(card.dataset.groupKey);
+        if (!book || loanHides(book)) return;
+        card.hidden = false;
+        card.removeAttribute("data-loan-hidden");
+        card.classList.add("is-new");
+        if (!holdingsPending) setCardHoldings(card, book);
+        resultsDiv.appendChild(card);
+    });
+}
+
+// "확인하지 못했습니다" line for the zero case, same words as the search outcome.
+function uncheckedLibrariesLine() {
+    const meta = currentMeta || {};
+    const missed = failedSearchLibraryCount();
+    if (!meta.partial || !missed) return null;
+    if (!realFailedLibraryCount()) {
+        const note = unavailableLibraryNote();
+        return note ? {text: note, retry: false} : null;
+    }
+    const names = [...(meta.failed_library_names || []), ...(meta.unavailable_library_names || [])].filter(Boolean);
+    const named = missed <= 4 && names.length === missed;
+    return {text: named ? `도서관 ${missed}곳(${names.join("·")})은 확인하지 못했습니다.` : `도서관 ${missed}곳은 확인하지 못했습니다.`, retry: true};
+}
+
+function showLoanZero() {
+    const hidden = Math.max(0, (totalCount || currentResults.length) - (loanTotal || 0)) || currentResults.length;
+    document.getElementById("status").textContent = `${searchStatusLabel()}대출 가능 0권`;
+    document.getElementById("load-more").style.display = "none";
+    const gap = uncheckedLibrariesLine();
+    showSearchFeedback(`지금 대출 가능한 책이 없습니다.${gap ? ` ${gap.text}` : ""}`, {retry: !!(gap && gap.retry), loanOff: hidden});
+}
+
+function loanBookCounts() {
+    const hidden = loanOnly ? currentResults.filter(book => bookLoanState(book) === "no").length : 0;
+    return {shown: currentResults.length - hidden, hidden};
+}
+
+// Fills the first page up to PAGE_SIZE visible books: placed-but-unshown
+// books first, then the stored answer's loan=1 page. No library is asked.
+async function fillLoanPage() {
+    if (!loanOnly || searchController || holdingsPending) return;
+    const need = PAGE_SIZE - visibleCardCount();
+    if (need > 0) renderMore({visible: need});
+    if (visibleCardCount() < PAGE_SIZE && loanMoreOnServer()) await loadMoreFromServer();
+    renderMoreButton();
+    showLoanOutcome();
+}
+
+function showLoanOutcome() {
+    if (searchController || holdingsPending || !currentResults.length) return;
+    document.getElementById("status").innerText = loanOnly ? loanStatusText()
+        : `${searchStatusLabel()}검색 결과 ${(totalCount || currentResults.length).toLocaleString()}권`;
+    showSearchOutcome();
+}
+
+function setLoanOnly(on) {
+    if (loanOnly === on) return;
+    loanOnly = on;
+    const toggle = document.getElementById("loan-toggle");
+    if (toggle && toggle.checked !== on) toggle.checked = on;
+    const duringSearch = !!searchController || holdingsPending;
+    syncSearchPageUrl(currentQueryText, refineQueryText);
+    applyLoanToCards();
+    const counts = loanBookCounts();
+    trackSearch("loan_filter", {state: on ? "on" : "off", shown: counts.shown, hidden: counts.hidden, during_search: duringSearch});
+    if (duringSearch) {
+        if (holdingsPending) showPendingLibraries(lastPending);
+        return;
+    }
+    renderMoreButton();
+    showLoanOutcome();
+    if (on) fillLoanPage();
 }
 
 function hydrateSearchCardSummaries() {
@@ -1013,21 +1244,32 @@ function setLoadMoreLoading(isLoading) {
 
 async function loadMoreFromServer() {
     if (!currentQueryText || loadMoreInFlight || searchController) return;
-    if (renderIndex < filteredResults.length) {
+    if (loanOnly) {
+        // Books already on hand that lend (or may) come first, then the stored answer's loan=1 page.
+        const waiting = filteredResults.slice(renderIndex).filter(book => !loanHides(book)).length;
+        if (waiting) renderMore();
+        if (waiting >= PAGE_SIZE || !loanMoreOnServer()) {
+            renderMoreButton();
+            return;
+        }
+    } else if (renderIndex < filteredResults.length) {
         // Late books that did not fit the first page come first.
         const waiting = filteredResults.length - renderIndex;
         renderMore();
         if (waiting >= PAGE_SIZE || !(totalCount > 0 && serverOffset < totalCount)) return;
     }
+    const loanPage = loanOnly;
     loadMoreInFlight = true;
     setLoadMoreLoading(true);
     const generation = searchGeneration;
     const controller = new AbortController();
     loadMoreController = controller;
-    const params = new URLSearchParams({query: currentQueryText, field: selectedField, limit: String(PAGE_SIZE), offset: String(serverOffset)});
+    const params = new URLSearchParams({query: currentQueryText, field: selectedField, limit: String(PAGE_SIZE),
+        offset: String(loanPage ? loanListOffset() : serverOffset)});
     if (refineQueryText) params.set("refine", refineQueryText);
     if (selectedProviders.size) params.set("providers", [...selectedProviders].join(","));
     if (selectedLibraries.size) params.set("libraries", [...selectedLibraries].join(","));
+    if (loanPage) params.set("loan", "1");
     try {
         const response = await fetch(`${SEARCH_API_ENDPOINT}?${params}`, {signal: controller.signal});
         if (!response.ok) throw new Error("search_failed");
@@ -1036,7 +1278,9 @@ async function loadMoreFromServer() {
         if (data.error) throw new Error("search_failed");
         const pageItems = Array.isArray(data.items) ? data.items : [];
         const pageSize = Number(data.page_size);
-        serverOffset += Number.isFinite(pageSize) ? pageSize : pageItems.length;
+        // A loan=1 page is a different list; the place in the full answer stays where it was.
+        if (!loanPage) serverOffset += Number.isFinite(pageSize) ? pageSize : pageItems.length;
+        noteServerPage(data, pageItems, loanPage, false);
         // Books placed early sit out of server order; never show one twice.
         const shown = new Set(currentResults.map(bookKey));
         const items = pageItems.filter(book => !shown.has(bookKey(book)));
@@ -1048,7 +1292,7 @@ async function loadMoreFromServer() {
             return;
         }
         const totalValue = Number(data.total);
-        if (Number.isFinite(totalValue)) totalCount = totalValue;
+        if (!loanPage && Number.isFinite(totalValue)) totalCount = totalValue;
         currentResults = currentResults.concat(items);
         buildFilters(currentResults, data.filters || null);
         applyFilters(false);
@@ -1173,6 +1417,13 @@ if (refineToggle) {
     refineToggle.addEventListener("change", syncRefineUI);
     syncRefineUI();
 }
+
+const loanToggle = document.getElementById("loan-toggle");
+if (loanToggle) {
+    loanToggle.checked = loanOnly;
+    loanToggle.addEventListener("change", () => setLoanOnly(loanToggle.checked));
+}
+document.getElementById("search-loan-off")?.addEventListener("click", () => setLoanOnly(false));
 
 
 // filter sheet

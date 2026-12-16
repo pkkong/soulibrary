@@ -5,6 +5,7 @@ import requests
 from lxml import html as lxml_html
 
 from live_search.connectors.common import make_session, ordered_field_results, quiet_fallback, title_fallback_query
+from live_search.loan import kyobo_node_loan, owned
 from live_search.models import LiveSearchResult
 from live_search.relay import fetch_page, operation_deadline, relay_enabled, validate_search_document
 from utils.http import DEFAULT_HEADERS
@@ -204,6 +205,7 @@ class KyoboNewConnector:
                         "ctgr_id": ctgr_id,
                         "sntn_auth_code": sntn_auth_code,
                     },
+                    loan=kyobo_node_loan(node) if owned(config) else None,
                 )
             )
         return results

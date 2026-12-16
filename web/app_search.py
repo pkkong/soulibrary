@@ -1031,6 +1031,8 @@ def search_page():
         og_title=meta_title,
         og_description=meta_description,
         og_url=canonical_url,
+        # "대출 가능만" (&loan=1) is a view of the same search: keep it out of the index.
+        robots_meta="noindex,follow" if request.args.get("loan") == "1" else None,
     )
 
 

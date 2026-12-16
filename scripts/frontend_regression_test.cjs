@@ -162,6 +162,15 @@ assert.deepEqual([production.events.at(-1)[1], production.events.at(-1)[2].avail
     production.events.at(-1)[2].read_count, production.events.at(-1)[2].library_count, production.events.at(-1)[2].kind],
     ['my_library_available', 4, 3, 1, 2, undefined], 'the per-search summary keeps only counts');
 assert(!JSON.stringify(production.events.at(-1)).includes('PRIVATE_TITLE') && !JSON.stringify(production.events.at(-1)).includes('강남'));
+production.analytics.track('loan_filter', {state: 'on', shown: 9, hidden: 3, during_search: 1, search_term: 'PRIVATE_QUERY', library: '강남'});
+{
+    const sent = production.events.at(-1)[2];
+    assert.deepEqual([sent.state, sent.shown, sent.hidden, sent.during_search], ['on', 9, 3, true]);
+    assert(!JSON.stringify(sent).includes('PRIVATE_QUERY') && !JSON.stringify(sent).includes('강남') && !('search_term' in sent),
+        'the loan switch event keeps only its counts: no search words or library names');
+}
+production.analytics.track('loan_filter', {state: 'whatever'});
+assert.equal(production.events.at(-1)[2].state, 'off');
 production.analytics.track('my_library_available_click', {kind: 'anything'});
 assert.deepEqual([production.events.at(-1)[1], production.events.at(-1)[2].kind], ['my_library_available_click', 'loan']);
 production.analytics.setOptOut();
@@ -199,7 +208,8 @@ function searchCopy(meta, resultCount, filters = []) {
     const context = vm.createContext({document: {getElementById: id => records[id],
             createTextNode: value => ({textContent: value}), createElement: tag => ({tag, className: '', textContent: ''})},
         currentMeta: meta, currentResults: Array.from({length: resultCount}, () => ({})),
-        selectedField: 'title_author', selectedProviders: new Set(filters), selectedLibraries: new Set(), refineQueryText: ''});
+        selectedField: 'title_author', selectedProviders: new Set(filters), selectedLibraries: new Set(), refineQueryText: '',
+        loanOnly: false, loanTotal: null});
     vm.runInContext(searchHelpers + '\nshowSearchOutcome();', context);
     return records;
 }
@@ -331,8 +341,8 @@ console.log('frontend status-copy regression: ok (complete zero, real failures, 
 // 2026-12-08: holdings count, status copy, shelf availability helper.
 {
     const searchSource = fs.readFileSync(path.join(__dirname, '../web/static/js/search.js'), 'utf8');
-    const ctx = vm.createContext({});
-    vm.runInContext(['holdingLibraryCount', 'holdingCountHtml'].map(name => copyFunction(searchSource, name)).join('\n'), ctx);
+    const ctx = vm.createContext({loanOnly: false});
+    vm.runInContext(['holdingLibraryCount', 'holdingCountHtml', 'holdingsLabel'].map(name => copyFunction(searchSource, name)).join('\n'), ctx);
     assert.equal(ctx.holdingLibraryCount({libraries: [{code: 'gwanak'}, {code: 'mapo'}, {code: 'gwanak'}]}), 2);
     // Same district's owned and subscription libraries count separately; repeated codes once (matches /books).
     assert.equal(ctx.holdingLibraryCount({libraries: [{code: 'gangnam'}, {code: 'gangdong_owned'},
@@ -438,6 +448,102 @@ console.log('frontend status-copy regression: ok (complete zero, real failures, 
 }
 console.log('frontend holdings/status/shelf-availability regression: ok');
 
+// 2-7 "대출 가능만" (loan-filter-design 2026-12-16).
+{
+    const searchSource = fs.readFileSync(path.join(__dirname, '../web/static/js/search.js'), 'utf8');
+    const statusSrc = fs.readFileSync(path.join(__dirname, '../web/static/js/library_status.js'), 'utf8');
+    const names = ['bookKey', 'holdingLibraryCount', 'holdingCountHtml', 'holdingsLabel', 'libraryLoanState', 'bookLoanState',
+        'loanLibraryCount', 'loanHides', 'loanVisibleCount', 'booksByCardKey', 'setCardHoldings', 'applyLoanToCards',
+        'keepLoanCardsInPlace', 'loanRenderSpan', 'noteServerPage', 'loanListOffset', 'loanMoreOnServer'];
+    // A tiny results list: cards in order, hidden flags, appendChild moves a card to the end.
+    function card(key) {
+        const attrs = new Set();
+        return {dataset: {groupKey: key}, hidden: false, label: '도서관 1곳',
+            classList: {add() {}}, setAttribute(name) { attrs.add(name); }, removeAttribute(name) { attrs.delete(name); },
+            hasAttribute: name => attrs.has(name),
+            querySelector: () => null};
+    }
+    function setup(books, loanOnly) {
+        const cards = books.map(book => card(book.group_key));
+        const results = {cards,
+            querySelectorAll: selector => selector.includes('data-loan-hidden') ? cards.filter(c => c.hasAttribute('data-loan-hidden')) : cards.slice(),
+            appendChild(c) { cards.splice(cards.indexOf(c), 1); cards.push(c); }};
+        const ctx = vm.createContext({window: {}, URLSearchParams, Set, Map,
+            document: {getElementById: id => id === 'results' ? results : null},
+            currentResults: books, filteredResults: books, renderIndex: 0, loanOnly, holdingsPending: true,
+            serverPrefixKeys: new Set(), loanPageKeys: new Set(), loanTotal: null,
+            fallbackShelfKey: () => ''});
+        vm.runInContext(statusSrc + '\nvar loanStatus = window.SoulibLibraryStatus;\n' + names.map(name => copyFunction(searchSource, name)).join('\n'), ctx);
+        return {ctx, results};
+    }
+    const lib = (code, loan, service_type = 'Owned') => ({code, service_type, ...(loan ? {loan} : {})});
+    const free = {total: 2, loaned: 1, reserved: 0}, out = {total: 1, loaned: 1, reserved: 0}, waiting = {total: 2, loaned: 1, reserved: 3};
+    const {ctx} = setup([], true);
+    // One library, library_status.js availability: a free copy and nobody waiting.
+    assert.equal(ctx.libraryLoanState(lib('mapo', free)), 'yes');
+    assert.equal(ctx.libraryLoanState(lib('mapo', out)), 'no');
+    assert.equal(ctx.libraryLoanState(lib('mapo', waiting)), 'no', 'a free copy with people waiting is not "lend now"');
+    assert.equal(ctx.libraryLoanState(lib('mapo')), 'unknown', 'no numbers = unknown');
+    assert.equal(ctx.libraryLoanState(lib('mapo', {total: 0, loaned: 0, reserved: 0})), 'unknown');
+    assert.equal(ctx.libraryLoanState(lib('songpa_subs', null, 'Subscription')), 'yes', 'subscription reads now');
+    // One book.
+    assert.equal(ctx.bookLoanState({libraries: [lib('a', out), lib('b', free)]}), 'yes', 'any library lending = yes');
+    assert.equal(ctx.bookLoanState({libraries: [lib('a', out), lib('b', waiting)]}), 'no', 'every library gave numbers and all are out');
+    assert.equal(ctx.bookLoanState({libraries: [lib('a', out), lib('b')]}), 'unknown', 'one library without numbers = unknown');
+    assert.equal(ctx.bookLoanState({libraries: []}), 'unknown');
+    // Unknown books are never hidden; only confirmed-out ones.
+    assert.equal(ctx.loanHides({libraries: [lib('a', out), lib('b')]}), false);
+    assert.equal(ctx.loanHides({libraries: [lib('a')]}), false);
+    assert.equal(ctx.loanHides({libraries: [lib('a', out)]}), true);
+    // Card wording: lending libraries counted once each; unknown and off keep "도서관 N곳".
+    ctx.holdingsPending = false;
+    assert.equal(ctx.holdingsLabel({libraries: [lib('a', free), lib('b', out), lib('c', null, 'Subscription'), lib('a', free)]}), '대출 가능 2곳');
+    assert.equal(ctx.holdingsLabel({libraries: [lib('a'), lib('b', out)]}), '도서관 2곳');
+    vm.runInContext('loanOnly = false', ctx);
+    assert.equal(ctx.holdingsLabel({libraries: [lib('a', free), lib('b', out)]}), '도서관 2곳', 'switch off: wording unchanged');
+    assert.equal(ctx.loanHides({libraries: [lib('a', out)]}), false, 'switch off: nothing hidden');
+
+    // Turned on while libraries are still answering: loaned cards hide in place,
+    // nothing else moves; later answers never hide or move a shown card, and a
+    // hidden book that becomes lendable joins at the bottom.
+    const books = [
+        {group_key: 'A', libraries: [lib('a', free)]},
+        {group_key: 'B', libraries: [lib('a', out)]},
+        {group_key: 'C', libraries: [lib('a')]},
+        {group_key: 'D', libraries: [lib('a', out), lib('b', waiting)]},
+    ];
+    const live = setup(books, false);
+    vm.runInContext('loanOnly = true', live.ctx);
+    live.ctx.applyLoanToCards();
+    const order = () => live.results.cards.map(c => c.dataset.groupKey + (c.hidden ? '-' : '+')).join(' ');
+    assert.equal(order(), 'A+ B- C+ D-', 'only confirmed-out books hide, in place; the unknown one stays');
+    // A later library: B can now be borrowed; A's numbers turn worse (cannot happen, but must not hide it).
+    vm.runInContext(`currentResults = [
+        {group_key: 'A', libraries: [{code: 'a', service_type: 'Owned', loan: {total: 1, loaned: 1, reserved: 0}}]},
+        {group_key: 'B', libraries: [{code: 'a', service_type: 'Owned', loan: {total: 1, loaned: 1, reserved: 0}}, {code: 'k', service_type: 'Owned', loan: {total: 1, loaned: 0, reserved: 0}}]},
+        {group_key: 'C', libraries: [{code: 'a', service_type: 'Owned'}]},
+        {group_key: 'D', libraries: [{code: 'a', service_type: 'Owned', loan: {total: 1, loaned: 1, reserved: 0}}]}]`, live.ctx);
+    live.ctx.keepLoanCardsInPlace();
+    assert.equal(order(), 'A+ C+ D- B+', 'shown cards keep their places; the newly lendable book joins at the bottom');
+    // Off again: everything back on screen.
+    vm.runInContext('loanOnly = false', live.ctx);
+    live.ctx.applyLoanToCards();
+    assert.equal(order(), 'A+ C+ D+ B+');
+
+    // A page of 20 visible books skips over hidden ones.
+    const many = Array.from({length: 30}, (_, i) => ({group_key: `k${i}`, libraries: [lib('a', i % 3 === 0 ? out : free)]}));
+    const span = setup(many, true);
+    assert.equal(span.ctx.loanRenderSpan(20), 30, '20 visible books need all 30 places when every third is out');
+    assert.equal(span.ctx.loanRenderSpan(4), 6);
+    // loan=1 pages start right after the lendable books already on hand.
+    span.ctx.noteServerPage({page_size: 20, loan_total: 25}, many.slice(0, 20), false, true);
+    assert.equal(span.ctx.loanListOffset(), 13, '20 places, 7 of them out');
+    assert.equal(span.ctx.loanMoreOnServer(), true);
+    span.ctx.noteServerPage({page_size: 2, loan_total: 25}, [{group_key: 'x1'}, {group_key: 'x2'}], true, false);
+    assert.equal(span.ctx.loanListOffset(), 15);
+    console.log('frontend loan filter regression: ok (rule, unknown kept, in-place while searching, paging)');
+}
+
 {
     // Notice copy keeps Korean words whole, so a last syllable never sits alone on a line.
     const css = fs.readFileSync(path.join(__dirname, '../web/static/css/search.css'), 'utf8');
@@ -511,7 +617,7 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
         vm.runInContext(['fallbackShelfKey', 'bookKey', 'addProgressResults'].map(name => copyFunction(src, name)).join('\n')
             + '\nvar currentResults = [{group_key: "a", n: 1}, {group_key: "b", n: 1}], filteredResults = [], rendered = [], shown = [];'
             + '\nfunction renderMore(options) { rendered.push(filteredResults.slice(-options.limit).map(book => book.group_key)); }'
-            + '\nfunction showPendingLibraries(pending) { shown.push(pending.length); }', progress);
+            + '\nfunction showPendingLibraries(pending) { shown.push(pending.length); }\nfunction keepLoanCardsInPlace() {}', progress);
         vm.runInContext(`addProgressResults({items: [{group_key: "c"}, {group_key: "a", n: 2}, {group_key: "d"}, {group_key: "e", group_aliases: ["b"]}], pending: [{code: "x"}]})`, progress);
         const state = JSON.parse(vm.runInContext('JSON.stringify({keys: currentResults.map(b => b.group_key), a: currentResults[0].n, rendered, shown})', progress));
         assert.deepEqual(state.keys, ['a', 'b', 'c'], 'order kept, one new book fills the page, the rest wait for the final answer');
@@ -549,7 +655,7 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
         vm.runInContext(['fallbackShelfKey', 'bookKey', 'mergeFinalIntoEarly'].map(name => copyFunction(src, name)).join('\n')
             + '\nvar currentResults = [], filteredResults = [], renderIndex = 0, holdingsPending = true, renderedBooksByShelfKey = new Map(), filled = [], rendered = [];'
             + '\nfunction fillCardFromFinal(card, book) { filled.push([card.dataset.groupKey, book.group_key]); }'
-            + '\nfunction renderMore(options) { rendered.push(options.limit); }', mergeContext);
+            + '\nfunction renderMore(options) { rendered.push(options.limit); }\nfunction keepLoanCardsInPlace() {}', mergeContext);
         const removed = [];
         const card = key => ({dataset: {groupKey: key}, remove() { removed.push(key); }, querySelector: () => null});
         const earlyCards = [card('meta:코로나사피엔스|최재천'), card('meta:코로나사피엔스|장하준'), card('meta:아몬드|손원평')];
@@ -577,7 +683,7 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
         const fillContext = vm.createContext({Map, renderedBooksByShelfKey: new Map(),
             holdingLibraryCount: book => book.counts.total, liveDetailUrlForBook: () => '/live_book?author=x',
             coverImageHtml: () => ''});
-        vm.runInContext(copyFunction(src, 'fillCardFromFinal'), fillContext);
+        vm.runInContext(copyFunction(src, 'fillCardFromFinal') + '\nvar loanOnly = false;\n' + copyFunction(src, 'holdingsLabel'), fillContext);
         const authorLine = {textContent: '장하준'};
         const slotParent = {dataset: {publisher: '1'}};
         const slot = {parentElement: slotParent, outerHTML: ''};

@@ -1684,5 +1684,96 @@ class EarlyAnswerTests(unittest.TestCase):
         self.assertEqual(line["stage"], "final")
         self.assertIn("error", line)
 
+class LoanCountTests(unittest.TestCase):
+    """2-7 "대출 가능만": counts each owned group already sends with its search answer
+    (markup trimmed from 2026-12-16 captures), read by status_parsers' rules."""
+
+    @staticmethod
+    def node(html, xpath):
+        from lxml import html as lxml_html
+        return lxml_html.fromstring(f"<div>{html}</div>").xpath(xpath)[0]
+
+    def test_each_group_reads_its_counts(self):
+        from live_search import loan
+        kyobo = self.node('<li><div class="info"><p class="use"><span>[ 대출 : <strong>1/3</strong></span> 예약 : <strong>0</strong> ]</p></div></li>', '//li')
+        self.assertEqual(loan.kyobo_node_loan(kyobo), {"total": 3, "loaned": 1, "reserved": 0})
+        yes24 = self.node('<div class="bx"><div class="stat"><ul><li>보유 <strong>1</strong></li><li>대출 <strong>1</strong></li>'
+                          '<li>예약 <strong>2</strong></li></ul></div></div>', '//div[@class="bx"]')
+        self.assertEqual(loan.yes24_node_loan(yes24), {"total": 1, "loaned": 1, "reserved": 2})
+        bookcube = self.node('<li class="item"><ul class="i2"><li><strong>대출 0/1</strong></li><li>예약 0</li><li>누적대출 18</li></ul></li>', '//li[@class="item"]')
+        self.assertEqual(loan.bookcube_node_loan(bookcube), {"total": 1, "loaned": 0, "reserved": 0})
+        gangnam = self.node('<div class="book"><div class="current"><span>보유 <strong>3</strong></span> <span>대출 <strong>2</strong> </span>'
+                            ' <span>예약 <strong>0</strong></span></div></div>', '//div[@class="book"]')
+        self.assertEqual(loan.gangnam_node_loan(gangnam), {"total": 3, "loaned": 2, "reserved": 0})
+        self.assertEqual(loan.eunpyeong_item_loan({"copys": 1, "loanCnt": 1, "reserveCnt": 5, "unlimitCopysYn": "N"}),
+                         {"total": 1, "loaned": 1, "reserved": 5})
+        # 서울도서관 loanCnt is the running total of past loans; the current count is currentLoanCount.
+        self.assertEqual(loan.seoul_item_loan({"copys": 1, "loanCnt": 40, "currentLoanCount": 1, "currentResvCount": 0}),
+                         {"total": 1, "loaned": 1, "reserved": 0})
+        self.assertEqual(loan.sen_item_loan({"copys": 5, "loanCount": 1, "resvCount": 0, "unlimitCopysYn": "N"}),
+                         {"total": 5, "loaned": 1, "reserved": 0})
+
+    def test_unreadable_counts_are_not_attached(self):
+        from live_search import loan
+        closed = self.node('<div class="book"><div class="current close">예약정원이 마감되었습니다.</div></div>', '//div[@class="book"]')
+        self.assertIsNone(loan.gangnam_node_loan(closed), "no numbers = unknown")
+        self.assertIsNone(loan.kyobo_node_loan(self.node("<li><p>설명</p></li>", "//li")))
+        self.assertIsNone(loan.eunpyeong_item_loan({"copys": 1, "loanCnt": 0, "reserveCnt": 0, "unlimitCopysYn": "Y"}), "unlimited copies")
+        self.assertIsNone(loan.sen_item_loan({"copys": 5, "loanCount": "", "resvCount": 0}))
+        self.assertIsNone(loan.seoul_item_loan({"copys": 1}))
+        # Another book's numbers on the same page never leak into this one.
+        page = self.node('<div class="bx" id="a"><div class="bx" id="b"><div class="stat"><ul><li>보유 <strong>1</strong></li>'
+                         '<li>대출 <strong>0</strong></li><li>예약 <strong>0</strong></li></ul></div></div></div>', '/*')
+        self.assertIsNone(loan.yes24_node_loan(page.xpath('//*[@id="a"]')[0]))
+        self.assertIsNotNone(loan.yes24_node_loan(page.xpath('//*[@id="b"]')[0]))
+
+    def test_book_rule(self):
+        from live_search.loan import book_loan_state, lendable_or_unknown
+        free = {"service_type": "Owned", "loan": {"total": 2, "loaned": 1, "reserved": 0}}
+        out = {"service_type": "Owned", "loan": {"total": 1, "loaned": 1, "reserved": 0}}
+        waiting = {"service_type": "Owned", "loan": {"total": 2, "loaned": 1, "reserved": 3}}
+        unknown = {"service_type": "Owned"}
+        subs = {"service_type": "Subscription"}
+        self.assertEqual(book_loan_state({"libraries": [out, free]}), "yes")
+        self.assertEqual(book_loan_state({"libraries": [out, subs]}), "yes")
+        self.assertEqual(book_loan_state({"libraries": [out, waiting]}), "no")
+        self.assertEqual(book_loan_state({"libraries": [out, unknown]}), "unknown")
+        self.assertTrue(lendable_or_unknown({"libraries": [unknown]}), "unknown books are never hidden")
+        self.assertFalse(lendable_or_unknown({"libraries": [out]}))
+
+    def test_owned_groups_only_and_no_extra_requests(self):
+        from config import LIBRARIES
+        from live_search.connectors.yes24 import Yes24Connector
+        html = ('<div class="bx"><p class="tit"><a href="/ebook/detail/?goods_id=7">책</a></p>'
+                '<div class="stat"><ul><li>보유 <strong>1</strong></li><li>대출 <strong>1</strong></li><li>예약 <strong>0</strong></li></ul></div></div>')
+        code = "gangseo"
+        self.assertEqual((LIBRARIES[code]["platform"], LIBRARIES[code]["service_type"]), ("YES24", "Owned"))
+        session = MagicMock()
+        results = Yes24Connector()._parse_results(html, "https://x", code, dict(LIBRARIES[code]))
+        session.get.assert_not_called()
+        self.assertTrue(results and all(r.loan == {"total": 1, "loaned": 1, "reserved": 0} for r in results))
+        subs_cfg = dict(LIBRARIES[code], service_type="Subscription")
+        self.assertTrue(all(r.loan is None for r in Yes24Connector()._parse_results(html, "https://x", code, subs_cfg)))
+
+    def test_loan_page_drops_only_confirmed_out_books(self):
+        from live_search import service
+        lib = lambda loaned, extra=None: {"code": "a", "short": "가", "service_type": "Owned", "provider": "YES24",
+                                          **({"loan": {"total": 1, "loaned": loaned, "reserved": 0}} if loaned is not None else {}),
+                                          **(extra or {})}
+        items = [{"title": f"책{i}", "group_key": f"k{i}", "libraries": [lib(None if i % 5 == 0 else i % 2)]} for i in range(30)]
+        payload = {"total": 30, "items": items, "meta": {}}
+        full = service._slice_response(payload, "", 20, 0, True)
+        on = service._slice_response(payload, "", 20, 0, True, loan=True)
+        out_keys = {f"k{i}" for i in range(30) if i % 5 and i % 2}
+        self.assertEqual(full["loan_total"], 30 - len(out_keys))
+        self.assertEqual(on["loan_total"], full["loan_total"], "same count either way")
+        self.assertEqual(len(full["items"]), 20)
+        self.assertFalse(out_keys & {item["group_key"] for item in on["items"]})
+        self.assertIn("k0", {item["group_key"] for item in on["items"]}, "unknown books stay")
+        rest = service._slice_response(payload, "", 20, 20, True, loan=True)
+        self.assertEqual(len(on["items"]) + len(rest["items"]), on["loan_total"])
+        self.assertEqual(on["total"], full["total"], "the search's own total is unchanged")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

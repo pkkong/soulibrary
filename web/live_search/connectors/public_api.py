@@ -4,6 +4,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from live_search.connectors.common import make_session, request_headers, title_fallback_query
+from live_search.loan import owned, sen_item_loan, seoul_item_loan
 from live_search.models import LiveSearchResult
 
 
@@ -102,6 +103,7 @@ class SeoulLibraryConnector:
                             isbn=item.get("isbn") or "",
                             service_type=config.get("service_type") or "",
                             identifiers={"content_id": content_id},
+                            loan=seoul_item_loan(item) if owned(config) else None,
                         )
                     )
                     if len(results) >= limit:
@@ -208,6 +210,7 @@ class SenConnector:
             isbn=(item.get("isbn") or "").strip(),
             service_type=config.get("service_type") or "",
             identifiers={"content_id": content_id},
+            loan=sen_item_loan(item) if owned(config) else None,
         )
 
     def _subs_result(self, lib_code: str, config: dict, item: dict):

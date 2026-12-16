@@ -4,6 +4,7 @@ from urllib.parse import urlencode
 from lxml import html as lxml_html
 
 from live_search.connectors.common import absolute_url, make_session, origin_from_url, request_headers, text
+from live_search.loan import owned, yes24_node_loan
 from live_search.models import LiveSearchResult
 from live_search.normalizer import clean_author_display
 from live_search.relay import fetch_page, operation_deadline, relay_enabled, validate_search_document
@@ -127,6 +128,7 @@ class Yes24Connector:
                     detail_url=f"{base_url}/ebook/detail/?goods_id={goods_id}" if goods_id else "",
                     service_type=config.get("service_type") or "",
                     identifiers={"goods_id": goods_id},
+                    loan=yes24_node_loan(node) if owned(config) else None,
                 )
             )
         return results

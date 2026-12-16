@@ -7,6 +7,7 @@ from live_search.connectors.common import (
     absolute_url, make_session, ordered_field_results, origin_from_url, quiet_fallback, request_headers, text,
     title_fallback_query,
 )
+from live_search.loan import bookcube_node_loan, owned
 from live_search.models import LiveSearchResult
 
 
@@ -158,6 +159,7 @@ class BookcubeConnector:
                     detail_url=f"{base_url}/FxLibrary/product/view/?num={content_id}&category=&category_type=book" if content_id else "",
                     service_type=config.get("service_type") or "",
                     identifiers={"content_id": content_id},
+                    loan=bookcube_node_loan(node) if owned(config) else None,
                 )
             )
         return results

@@ -71,7 +71,12 @@ def api_live_search():
         refine=(request.args.get("refine") or "").strip(),
     )
     if request.args.get("stream") == "1" and offset == 0:
+        # The streamed first search always carries every book; the page hides
+        # loaned ones itself so cards already shown never move.
         return _stream_live_search(search_args)
+    # "대출 가능만" on '더 보기': pages of the stored answer without loaned books.
+    if request.args.get("loan") == "1":
+        search_args["loan"] = True
     try:
         return jsonify(_full_search_payload(search_args))
     except Exception as exc:
