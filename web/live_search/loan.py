@@ -8,7 +8,8 @@ plainly, no ``loan`` is attached and the book counts as unknown.
 
 The rule matches library_status.js ``availability``: a library can lend now
 when it holds more copies than are out and nobody is waiting. A subscription
-library always reads now. A book is "yes" when any library says yes, "no"
+library, or a 구독형 item in an owned library's answer, always reads now; more
+copies out than held is not trusted as "out" and counts as unknown. A book is "yes" when any library says yes, "no"
 only when every library gave numbers and all are out, otherwise "unknown".
 """
 
@@ -20,6 +21,7 @@ from adapters.status_parsers import (
     _gangnam_counts,
     _nearest_class,
     explicit_counts,
+    is_subscription_record,
     parse_eunpyeong_status,
     parse_kyobo_status,
     yes24_stat_counts,
@@ -36,6 +38,8 @@ def loan_counts(status):
     values = {"total": total, "loaned": status.get("loaned"), "reserved": status.get("reserved")}
     if any(isinstance(value, bool) or not isinstance(value, int) or value < 0 for value in values.values()):
         return None
+    if status.get("subscription") is True:
+        values["subscription"] = True
     return values
 
 
@@ -95,14 +99,22 @@ def eunpyeong_item_loan(item):
 @_safe
 def seoul_item_loan(item):
     # loanCnt here is the all-time count; the current one is currentLoanCount.
-    return explicit_counts(item, {"copys": "total", "currentLoanCount": "loaned", "currentResvCount": "reserved"})
+    return _with_subscription(item, explicit_counts(
+        item, {"copys": "total", "currentLoanCount": "loaned", "currentResvCount": "reserved"}))
+
+
+def _with_subscription(item, counts):
+    if counts is not None and is_subscription_record(item):
+        counts["subscription"] = True
+    return counts
 
 
 @_safe
 def sen_item_loan(item):
     if not isinstance(item, dict) or item.get("unlimitCopysYn") == "Y":
         return None
-    return explicit_counts(item, {"copys": "total", "loanCount": "loaned", "resvCount": "reserved"})
+    return _with_subscription(item, explicit_counts(
+        item, {"copys": "total", "loanCount": "loaned", "resvCount": "reserved"}))
 
 
 def library_loan_state(library: dict) -> str:
@@ -111,7 +123,10 @@ def library_loan_state(library: dict) -> str:
     if library.get("service_type") == SUBSCRIPTION:
         return "yes"
     loan = loan_counts(library.get("loan"))
-    if not loan or loan["total"] <= 0:
+    if loan and loan.get("subscription"):
+        return "yes"  # 구독형 자료: copies are not a limit
+    # More out than held is not a plain owned-copy count: never call it "out".
+    if not loan or loan["total"] <= 0 or loan["loaned"] > loan["total"]:
         return "unknown"
     return "yes" if loan["total"] > loan["loaned"] and loan["reserved"] == 0 else "no"
 

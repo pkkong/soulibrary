@@ -1713,6 +1713,34 @@ class LoanCountTests(unittest.TestCase):
         self.assertEqual(loan.sen_item_loan({"copys": 5, "loanCount": 1, "resvCount": 0, "unlimitCopysYn": "N"}),
                          {"total": 5, "loaned": 1, "reserved": 0})
 
+    def test_seoul_subscription_items_read_now(self):
+        """QA 2026-12-16: 서울도서관 '전자책(구독형)' showed 보유 1 · 대출 13/16/23 and was hidden as out."""
+        from adapters.status_parsers import parse_seoul_status
+        from live_search.loan import book_loan_state, library_loan_state, seoul_item_loan
+        subs = {"contentsKey": "PRD000155959", "contentsType": "TY02", "contentsTypeDesc": "전자책(구독형)",
+                "copys": 1, "currentLoanCount": 23, "currentResvCount": 0, "loanCnt": 198}
+        owned_item = {"contentsKey": "106327339", "contentsType": "TY01", "contentsTypeDesc": "전자책(소장형)",
+                      "copys": 5, "currentLoanCount": 5, "currentResvCount": 0}
+        loan = seoul_item_loan(subs)
+        self.assertTrue(loan["subscription"])
+        self.assertEqual(library_loan_state({"service_type": "Owned", "loan": loan}), "yes")
+        # Loan equal to copies on a 구독형 item is still "reads now".
+        self.assertEqual(library_loan_state({"service_type": "Owned", "loan": seoul_item_loan(dict(subs, currentLoanCount=1))}), "yes")
+        self.assertNotIn("subscription", seoul_item_loan(owned_item))
+        self.assertEqual(library_loan_state({"service_type": "Owned", "loan": seoul_item_loan(owned_item)}), "no")
+        self.assertEqual(book_loan_state({"libraries": [{"service_type": "Owned", "loan": loan}]}), "yes")
+        # The detail check reads the same marker from /api/contents/{id}.
+        detail = {"Contents": {"contentsKey": "PRD000155959", "contentsType": "TY02", "contentsTypeDesc": "전자책(구독형)",
+                               "contentsCopys": 1, "currentLoanCount": 1, "currentResvCount": 0}}
+        self.assertEqual(parse_seoul_status(detail, "PRD000155959"), {"loaned": 1, "total": 1, "reserved": 0, "subscription": True})
+        owned_detail = {"Contents": dict(detail["Contents"], contentsType="TY01", contentsTypeDesc="전자책(소장형)")}
+        self.assertNotIn("subscription", parse_seoul_status(owned_detail, "PRD000155959"))
+
+    def test_more_out_than_held_is_unknown(self):
+        from live_search.loan import library_loan_state
+        self.assertEqual(library_loan_state({"service_type": "Owned", "loan": {"total": 1, "loaned": 13, "reserved": 0}}), "unknown")
+        self.assertEqual(library_loan_state({"service_type": "Owned", "loan": {"total": 1, "loaned": 1, "reserved": 0}}), "no")
+
     def test_unreadable_counts_are_not_attached(self):
         from live_search import loan
         closed = self.node('<div class="book"><div class="current close">예약정원이 마감되었습니다.</div></div>', '//div[@class="book"]')

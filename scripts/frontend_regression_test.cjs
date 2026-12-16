@@ -400,6 +400,11 @@ console.log('frontend status-copy regression: ok (complete zero, real failures, 
     assert.equal(helper.supported({code: 'songpa_subs', platform_code: 'Kyobo_New', brcd: 'B', service_type: 'Subscription'}), false);
     assert.deepEqual(JSON.parse(JSON.stringify(helper.availability({total: 1, loaned: 0, reserved: 0}))), {available: true, free: 1, total: 1, reserved: 0});
     assert.equal(helper.availability({total: 0}), null);
+    // 서울도서관 '전자책(구독형)' reads now; more out than held is unknown, never "out" (QA 2026-12-16).
+    assert.equal(helper.availability({total: 1, loaned: 23, reserved: 0, subscription: true}).available, true);
+    assert.equal(helper.availability({total: 1, loaned: 1, reserved: 0, subscription: true}).available, true);
+    assert.equal(helper.availability({total: 1, loaned: 13, reserved: 0}), null);
+    assert.equal(helper.availability({total: 1, loaned: 1, reserved: 0}).available, false);
     const compacted = helper.compact([
         {code: 'mapo', platform_code: 'Kyobo_New', brcd: 'B1', name: '마포', homepage_url: 'drop', provider: 'drop'},
         {code: 'mapo', platform_code: 'Kyobo_New', brcd: 'B1'},
@@ -486,6 +491,8 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     assert.equal(ctx.libraryLoanState(lib('mapo')), 'unknown', 'no numbers = unknown');
     assert.equal(ctx.libraryLoanState(lib('mapo', {total: 0, loaned: 0, reserved: 0})), 'unknown');
     assert.equal(ctx.libraryLoanState(lib('songpa_subs', null, 'Subscription')), 'yes', 'subscription reads now');
+    assert.equal(ctx.libraryLoanState(lib('seoul', {total: 1, loaned: 16, reserved: 0, subscription: true})), 'yes', '서울도서관 구독형');
+    assert.equal(ctx.libraryLoanState(lib('seoul', {total: 1, loaned: 16, reserved: 0})), 'unknown', 'more out than held');
     // One book.
     assert.equal(ctx.bookLoanState({libraries: [lib('a', out), lib('b', free)]}), 'yes', 'any library lending = yes');
     assert.equal(ctx.bookLoanState({libraries: [lib('a', out), lib('b', waiting)]}), 'no', 'every library gave numbers and all are out');
@@ -976,6 +983,29 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     assert.deepEqual(sortRow([tile('서대문', 0), tile('강남', 1), tile('서대문', 2)], false), ['서대문', '강남', '서대문'], 'other groups keep status order');
     console.log('my library availability line: ok');
 })().catch(error => { console.error(error); process.exitCode = 1; });
+
+// 2026-12-16 (2-7 QA): 서울도서관 '전자책(구독형)' reads now on the book page; more out than held shows "check the library".
+{
+    const detailSrc = fs.readFileSync(path.join(__dirname, '../web/templates/live_book.html'), 'utf8');
+    async function tileFor(status) {
+        const holder = {textContent: '확인 중', classList: {add() {}, remove() {}}, removeAttribute() {}};
+        const card = {dataset: {serviceType: 'Owned'}, kind: null, querySelector: () => holder};
+        const ctx = vm.createContext({Error, Number, Math,
+            TEXT: {subscription: '구독형', checkLibrary: '도서관에서 확인'},
+            statusUrl: () => '/api/seoul_status?content_id=PRD1', requestStatus: async () => ({status}),
+            setStatusText: (h, text) => { h.textContent = text; },
+            applyKind: (c, kind) => { c.kind = kind; }});
+        vm.runInContext(['formatAvailability', 'fetchStatus'].map(name => (name === 'fetchStatus' ? 'async ' : '') + copyFunction(detailSrc, name)).join('\n'), ctx);
+        await ctx.fetchStatus(card);
+        return [holder.textContent, card.kind];
+    }
+    (async () => {
+        assert.deepEqual(await tileFor({total: 1, loaned: 23, reserved: 0, subscription: true}), ['구독형', 'available']);
+        assert.deepEqual(await tileFor({total: 1, loaned: 13, reserved: 0}), ['도서관에서 확인', 'unknown']);
+        assert.deepEqual(await tileFor({total: 1, loaned: 1, reserved: 0}), ['대출 중 · 대기 없음', 'reservable']);
+        console.log('book page 구독형 / unclear counts: ok');
+    })().catch(error => { console.error(error); process.exitCode = 1; });
+}
 
 // 2026-12-15: book page holdings block folds past three lines into "외 N곳", names stay in the page.
 {

@@ -67,10 +67,14 @@
 
     // Same rule as the detail page: a free copy with nobody waiting can be borrowed now.
     function availability(status) {
+        // 구독형 자료 (서울도서관 '전자책(구독형)'): copies are not a limit, it reads now.
+        if (status && status.subscription === true) return {available: true, free: 1, total: 1, reserved: 0, subscription: true};
         const loaned = Number(status && status.loaned || 0);
         const total = Number(status && (status.total ?? status.owned) || 0);
         const reserved = Number(status && status.reserved || 0);
         if (!Number.isFinite(total) || total <= 0) return null;
+        // More out than held is not a plain owned-copy count: unknown, never "out".
+        if (loaned > total) return null;
         return {available: total > loaned && reserved === 0, free: Math.max(total - loaned, 0), total, reserved};
     }
 

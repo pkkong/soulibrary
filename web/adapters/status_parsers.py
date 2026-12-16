@@ -310,7 +310,19 @@ def _contents_status(data, content_id):
         return None
     keys = {"currentLoanCount": "loaned", "contentsCopys": "total", "currentResvCount": "reserved"}
     result = {target: _explicit_count(selected[0].get(source)) for source, target in keys.items()}
-    return result if None not in result.values() else None
+    if None in result.values():
+        return None
+    if is_subscription_record(selected[0]):
+        result["subscription"] = True
+    return result
+
+
+def is_subscription_record(record) -> bool:
+    """서울도서관·교육청 자료의 '전자책(구독형)' (contentsType TY02). Its copy count is
+    not a lending limit (보유 1, 대출 23 happens), so the book reads now."""
+    if not isinstance(record, dict):
+        return False
+    return record.get("contentsType") == "TY02" or "구독" in str(record.get("contentsTypeDesc") or "")
 
 
 def explicit_counts(record, fields):
