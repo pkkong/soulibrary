@@ -64,6 +64,10 @@ assert(!JSON.stringify(production.events).includes('TITLE_SECRET'));
     const bucket = ms => { production.analytics.track('search_result', {search_term: 'x', first_result_ms: ms}); return production.events.at(-1)[2].first_result_bucket; };
     assert.deepEqual([0, 999, 1000, 1999.4, 2000, 3999, 4000, 5999, 6000, 25000].map(bucket),
         ['0-1s', '0-1s', '1-2s', '1-2s', '2-3s', '3-4s', '4-6s', '4-6s', '6s+', '6s+']);
+    // No first-result time is "none", not "0-1s" (데이터팀 12-16).
+    assert.deepEqual([undefined, null, '', 'soon', NaN].map(bucket), ['none', 'none', 'none', 'none', 'none']);
+    production.analytics.track('search_result', {search_term: 'x'});
+    assert.deepEqual([production.events.at(-1)[2].first_result_ms, production.events.at(-1)[2].first_result_bucket], [0, 'none']);
     production.analytics.track('search_start', {search_term: 'x', first_result_ms: 500});
     assert.equal(production.events.at(-1)[2].first_result_bucket, undefined, 'only on search_result');
 }
