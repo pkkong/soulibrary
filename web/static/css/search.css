@@ -2016,7 +2016,8 @@ body.has-topbar .search-top {
 .library-scope[hidden], .detail-library-preference[hidden], .sheet-note[hidden] { display: none; }
 .library-scope { margin: 0 14px; color: var(--text-sub); font-size: 13px; line-height: 1.5; }
 /* "내 도서관 강북·마포 · 바꾸기": with results only; long name lists end in "…", the button stays. */
-.my-library-row { display: flex; align-items: center; min-width: 0; }
+.my-library-row { display: flex; align-items: center; min-width: 0; color: #3a3a3c; }
+.my-library-row button { color: var(--text-main); font-weight: var(--fw-ui); }
 .my-library-row[hidden], .search-page:not(.has-results) .my-library-row { display: none; }
 .my-library-label { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .my-library-row > span[aria-hidden] { flex: 0 0 auto; white-space: pre; }
@@ -2556,7 +2557,7 @@ body.has-topbar .search-top {
 .meta-byline { line-height:1.38; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .meta-author { font-size:14px; color: #3a3a3c; font-weight: var(--fw-plain); }
 .meta-publisher { font-size:13px; color: #8e8e93; font-weight: var(--fw-copy); }
-.meta-avail { min-height: 1.38em; font-size: 13px; line-height: 1.38; color: #8e8e93; font-weight: var(--fw-copy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta-avail { min-height: 1.38em; font-size: 13px; line-height: 1.38; color: #6e6e73; font-weight: var(--fw-copy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .meta-avail.is-ok { color: #248a3d; font-weight: var(--fw-ui); }
 /* 2-3: early results. Placeholders match real card size so nothing jumps. */
 .card-skeleton {
