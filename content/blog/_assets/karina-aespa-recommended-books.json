@@ -1,0 +1,54 @@
+{
+  "post": "content/blog/karina-aespa-recommended-books.md",
+  "hero": "web/static/img/blog/recommendations/karina-aespa-recommended-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "칵테일, 러브, 좀비",
+      "file": "web/static/img/blog/book-covers/cocktail-love-zombie-cho-yeeun.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/89913383/XL",
+        "https://image.yes24.com/goods/89913383/L"
+      ]
+    },
+    {
+      "title": "말뚝들",
+      "file": "web/static/img/blog/book-covers/stakes-kim-hong.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/151680349/XL",
+        "https://image.yes24.com/goods/151680349/L"
+      ]
+    },
+    {
+      "title": "절창",
+      "file": "web/static/img/blog/book-covers/incised-wound-gu-byeongmo.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/153497469/XL",
+        "https://image.yes24.com/goods/153497469/L"
+      ]
+    },
+    {
+      "title": "시선으로부터,",
+      "file": "web/static/img/blog/book-covers/from-the-gaze-chung-serang.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/90367403/XL",
+        "https://image.yes24.com/goods/90367403/L"
+      ]
+    },
+    {
+      "title": "사서함 110호의 우편물",
+      "file": "web/static/img/blog/book-covers/po-box-110-lee-dowoo.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/24912652/XL",
+        "https://image.yes24.com/goods/24912652/L"
+      ]
+    },
+    {
+      "title": "고양이 말씀은 나무 아래에서",
+      "file": "web/static/img/blog/book-covers/cat-message-under-tree-aoyama.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/94774016/XL",
+        "https://image.yes24.com/goods/94774016/L"
+      ]
+    }
+  ]
+}

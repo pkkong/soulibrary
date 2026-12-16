@@ -328,6 +328,12 @@ BLOG_SEARCH_CARD_COVERS = {
     "은하수를 여행하는 히치하이커를 위한 안내서 1": "/static/img/blog/book-covers/hitchhikers-guide-adams.jpg",
     "반지의 제왕 1": "/static/img/blog/book-covers/lord-of-the-rings-1-tolkien.jpg",
     "나니아 연대기": "/static/img/blog/book-covers/chronicles-of-narnia-lewis.jpg",
+    "칵테일, 러브, 좀비": "/static/img/blog/book-covers/cocktail-love-zombie-cho-yeeun.jpg",
+    "말뚝들": "/static/img/blog/book-covers/stakes-kim-hong.jpg",
+    "절창": "/static/img/blog/book-covers/incised-wound-gu-byeongmo.jpg",
+    "시선으로부터,": "/static/img/blog/book-covers/from-the-gaze-chung-serang.jpg",
+    "사서함 110호의 우편물": "/static/img/blog/book-covers/po-box-110-lee-dowoo.jpg",
+    "고양이 말씀은 나무 아래에서": "/static/img/blog/book-covers/cat-message-under-tree-aoyama.jpg",
 }
 CATEGORY_ALIASES = {
     "이용 안내": "guide",
