@@ -253,3 +253,9 @@ Local files in this directory are used to compose Soulib blog recommendation her
 | `hitchhikers-guide-adams.jpg` | `https://image.yes24.com/goods/30120421/XL` |
 | `lord-of-the-rings-1-tolkien.jpg` | `https://image.yes24.com/goods/2598825/XL` |
 | `chronicles-of-narnia-lewis.jpg` | `https://image.yes24.com/goods/1942709/XL` |
+| `cocktail-love-zombie-cho-yeeun.jpg` | `https://image.yes24.com/goods/89913383/XL` |
+| `stakes-kim-hong.jpg` | `https://image.yes24.com/goods/151680349/XL` |
+| `incised-wound-gu-byeongmo.jpg` | `https://image.yes24.com/goods/153497469/XL` |
+| `from-the-gaze-chung-serang.jpg` | `https://image.yes24.com/goods/90367403/XL` |
+| `po-box-110-lee-dowoo.jpg` | `https://image.yes24.com/goods/24912652/XL` |
+| `cat-message-under-tree-aoyama.jpg` | `https://image.yes24.com/goods/94774016/L` |
