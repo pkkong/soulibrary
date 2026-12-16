@@ -1745,10 +1745,14 @@ class WarmupGraceTests(unittest.TestCase):
         self.assertEqual(lines, [])
 
     def test_warmup_window(self):
+        # A fixed start: with the runner's real clock (often under 100 s on a fresh
+        # machine) (start + 60) - start rounds to 59.99999999999977 about one run in five.
         service = self.service
-        start = service._SERVER_STARTED
-        self.assertTrue(service._breaker_warming_up(start + 59.9))
-        self.assertFalse(service._breaker_warming_up(start + 60))
+        start = 1000.0
+        with patch.object(service, "_SERVER_STARTED", start):
+            self.assertTrue(service._breaker_warming_up(start + 59.9))
+            self.assertFalse(service._breaker_warming_up(start + 60))
+            self.assertFalse(service._breaker_warming_up(start + 60.1))
         self.assertEqual(service.LIVE_SEARCH_BREAKER_WARMUP_SEC, 60)
 
 
