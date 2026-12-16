@@ -1,6 +1,6 @@
 ---
-title: 교보문고 2026 올해의 책, 독자 투표 1~10위
-description: 그중 전자도서관에 있는 네 권과 순위 밖 한 권을 골라 읽어 봅니다.
+title: 2026 올해의 책, 교보문고 독자 투표 1~10위
+description: 1위 구멍청, 2위 오뒷세이아, 3위 도스토옙스키 번역 일기. 그중 오뒷세이아, 도스토옙스키 번역 일기, 세상이 그대를 속일지라도, 나나 올리브에게는 서울 전자도서관에 있습니다.
 category: 책 추천
 category_slug: recommendations
 topic: awards
