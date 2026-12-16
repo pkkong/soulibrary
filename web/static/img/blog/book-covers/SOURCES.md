@@ -259,3 +259,7 @@ Local files in this directory are used to compose Soulib blog recommendation her
 | `from-the-gaze-chung-serang.jpg` | `https://image.yes24.com/goods/90367403/XL` |
 | `po-box-110-lee-dowoo.jpg` | `https://image.yes24.com/goods/24912652/XL` |
 | `cat-message-under-tree-aoyama.jpg` | `https://image.yes24.com/goods/94774016/L` |
+| `dune-exposures-brolin-fraser.jpg` | `https://image.yes24.com/goods/125202327/XL` |
+| `animal-farm-orwell.jpg` | `https://image.yes24.com/goods/17352/XL` |
+| `silent-spring-carson.jpg` | `https://image.yes24.com/goods/126181478/XL` |
+| `terre-des-hommes-saint-exupery.jpg` | `https://image.yes24.com/goods/3356616/XL` |
