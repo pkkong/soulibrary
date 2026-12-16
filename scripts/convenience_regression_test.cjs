@@ -483,7 +483,7 @@ main().catch(error => { console.error(error); process.exitCode = 1; });
     const button = holder.querySelector('button');
     assert.equal(button.text, '내 도서관으로 저장');
     button.listeners.click();
-    assert.equal(holder.text, '내 도서관에 저장됨 빼기 검색할 때 강남·노원 대출 상태가 책마다 표시됩니다.');
+    assert.equal(holder.text, '내 도서관에 저장됨 빼기 검색 결과에 강남·노원 대출 상태가 먼저 표시됩니다.');
     assert.deepEqual(plain(prefs.names()), ['강남', '노원']);
     holder.querySelector('.guide-save-remove').listeners.click();
     assert.equal(holder.text, '내 도서관으로 저장', 'back to the button, note gone');
