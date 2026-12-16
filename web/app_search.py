@@ -1737,6 +1737,11 @@ def _guide_app_brands(guide):
     return brands[:2]
 
 
+def _guide_offers_subscription(guide):
+    """구독형 e-books at this place: in search (config) or in the official notice."""
+    return bool(guide.get("has_subscription") or (guide.get("subscription_note") or "").strip())
+
+
 def _first_sentence(text):
     text = (text or "").strip()
     if not text:
@@ -1760,7 +1765,10 @@ def _guide_meta(guide):
     brands = _guide_app_brands(guide)
     app_part = f", {'·'.join(brands)} 앱" if brands else ""
     if summary["count"] and summary["days"] and "임시" not in loan_limit:
-        title = f"{shown_name} 이용방법 - 대출 {summary['count']}·{summary['days']}{app_part} | Soulib"
+        # Where 구독형 runs too (its own monthly limit), the numbers are 소장형's:
+        # "대출 7권·15일, 교보문고·부커스 앱" would read as 부커스 7권·15일.
+        label = "소장형" if _guide_offers_subscription(guide) else "대출"
+        title = f"{shown_name} 이용방법 - {label} {summary['count']}·{summary['days']}{app_part} | Soulib"
     else:
         loan_label = "대출 권수" if loan_limit else "대출 안내"
         title = f"{shown_name} 이용방법 - 회원가입, {loan_label}, 전자책 앱 | Soulib"

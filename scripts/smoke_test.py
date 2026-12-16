@@ -2060,18 +2060,23 @@ def main():
         if guide["key"] in {"eunpyeong", "sen"}:
             continue
         facts = guides_module.loan_summary(guide["loan_limit"])
-        numbers = re.search(r"대출 (\d+권)·(\d+일)", title)
-        if numbers and (numbers.group(1), numbers.group(2)) != (facts["count"], facts["days"]):
+        numbers = re.search(r"(대출|소장형) (\d+권)·(\d+일)", title)
+        if numbers and (numbers.group(2), numbers.group(3)) != (facts["count"], facts["days"]):
             raise AssertionError(f"/libraries/{guide['key']} title numbers differ from the notice: {title}")
+        # 구독형 has its own limit: where it runs, the numbers say 소장형.
+        offers_subscription = bool(guide["has_subscription"] or (guide["subscription_note"] or "").strip())
+        if numbers and numbers.group(1) != ("소장형" if offers_subscription else "대출"):
+            raise AssertionError(f"/libraries/{guide['key']} title should label the numbers {'소장형' if offers_subscription else '대출'}: {title}")
         if not numbers and facts["count"] and facts["days"] and "임시" not in guide["loan_limit"]:
             raise AssertionError(f"/libraries/{guide['key']} title should carry the notice numbers: {title}")
         if guide["loan_limit"] and guide["loan_limit"].split(".")[0] not in desc:
             raise AssertionError(f"/libraries/{guide['key']} description should quote the loan rule: {desc}")
     expected_titles = {
-        "yangcheon": "양천구 전자도서관 이용방법 - 대출 3권·14일, 교보문고·북큐브 앱 | Soulib",
+        "yangcheon": "양천구 전자도서관 이용방법 - 소장형 3권·14일, 교보문고·북큐브 앱 | Soulib",
+        "gwangjin": "광진구 전자도서관 이용방법 - 소장형 7권·15일, 교보문고·부커스 앱 | Soulib",
         "junggu": "서울 중구 전자도서관 이용방법 - 대출 5권·14일, 교보문고 앱 | Soulib",
         "dongdaemun": "동대문구 전자도서관 이용방법 - 대출 5권·7일, 교보문고·YES24 앱 | Soulib",
-        "yeongdeungpo": "영등포구 전자도서관 이용방법 - 대출 3권·5일, 교보문고·YES24 앱 | Soulib",
+        "yeongdeungpo": "영등포구 전자도서관 이용방법 - 소장형 3권·5일, 교보문고·YES24 앱 | Soulib",
         # Temporary limit (3권, 임시 7권): no number in the title.
         "seodaemun": "서대문구 전자도서관 이용방법 - 회원가입, 대출 권수, 전자책 앱 | Soulib",
     }
