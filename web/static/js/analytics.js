@@ -68,6 +68,16 @@
         return Number.isFinite(parsed) ? Math.max(0, Math.round(parsed)) : 0;
     }
 
+    // Grouped for GA reports: 0-1s, 1-2s, 2-3s, 3-4s, 4-6s, 6s+.
+    function firstResultBucket(ms) {
+        if (ms < 1000) return "0-1s";
+        if (ms < 2000) return "1-2s";
+        if (ms < 3000) return "2-3s";
+        if (ms < 4000) return "3-4s";
+        if (ms < 6000) return "4-6s";
+        return "6s+";
+    }
+
     function eventParams(name, params) {
         const clean = pageParams();
         if (name.startsWith("search_")) {
@@ -84,6 +94,7 @@
                 clean.real_failed_library_count = number(params.real_failed_library_count);
                 // Time to the first books on screen; no search text or titles.
                 clean.first_result_ms = number(params.first_result_ms);
+                clean.first_result_bucket = firstResultBucket(clean.first_result_ms);
                 clean.streamed = !!params.streamed;
             }
             if (name === "search_error") clean.error_type = ERRORS.has(params.error_type) ? params.error_type : "unknown";

@@ -69,6 +69,9 @@ let myAvailabilityRunning = false;
 let myAvailabilityScrollTimer = null;
 // Books whose card said a saved library can lend or read it now, per search: sent once.
 let myAvailabilityShown = null;
+// my_library_available is sent once per search: when the full answer is on screen
+// and the first round of 내 도서관 checks (the cards on screen) has answered. Not on leaving.
+let myAvailSummary = null;
 // 2-7 "대출 가능만": kept in the address (&loan=1) only, never remembered for the next visit.
 const loanStatus = window.SoulibLibraryStatus;
 let loanOnly = SEARCH_PARAMS.get("loan") === "1";
@@ -635,6 +638,7 @@ async function fetchSearch(query, refine) {
     setLoadMoreLoading(false);
     const generation = ++searchGeneration;
     stopMyAvailability();
+    myAvailSummary = {done: false, seen: false, pending: 0, sent: false};
     mySavedLibraries = libraryPreferences ? libraryPreferences.read() : [];
     const controller = new AbortController();
     searchController = controller;
@@ -713,6 +717,9 @@ async function fetchSearch(query, refine) {
             first_result_ms: (earlyShownAt || finishedAt) - started, streamed: !!earlyShownAt,
             partial: !!currentMeta.partial, failed_library_count: Array.isArray(failedLibraries) ? failedLibraries.length : Number(failedLibraries || 0),
             real_failed_library_count: currentMeta.partial ? realFailedLibraryCount() : 0});
+        // Full answer in: my_library_available may go as soon as the first round has answered.
+        myAvailSummary.done = true;
+        sendMyAvailabilitySummary();
     } catch (error) {
         if (error.name === "AbortError" || generation !== searchGeneration) {
             restoreRetryFocus = false;
@@ -826,8 +833,6 @@ function renderMore(options = {}) {
     renderMoreButton();
 }
 
-window.addEventListener("pagehide", sendMyAvailabilitySummary);
-
 function myAvailabilityEnabled() {
     return !!myAvailabilityChecker && mySavedLibraries.length > 0 && typeof IntersectionObserver === "function";
 }
@@ -836,12 +841,13 @@ function savedLibraryCount() {
     return myAvailability ? myAvailability.savedLibraryCount(mySavedLibraries) : 0;
 }
 
-// One event per search: how many cards said "대출 가능" / "바로 읽기".
+// One event per search: how many cards of the first round said "대출 가능" / "바로 읽기".
+// Waits for the full answer, the first look at the screen and every check it asked.
 function sendMyAvailabilitySummary() {
-    const shown = myAvailabilityShown;
-    myAvailabilityShown = null;
-    if (!shown) return;
-    const kinds = Array.from(shown.values());
+    const state = myAvailSummary;
+    if (!state || state.sent || !state.done || !state.seen || state.pending > 0 || !myAvailabilityShown) return;
+    state.sent = true;
+    const kinds = Array.from(myAvailabilityShown.values());
     trackSearch("my_library_available", {
         available_count: kinds.length,
         loan_count: kinds.filter(kind => kind === "loan").length,
@@ -851,7 +857,11 @@ function sendMyAvailabilitySummary() {
 }
 
 function stopMyAvailability() {
-    sendMyAvailabilitySummary();
+    // Checks still out are dropped with the checker below; a restart counts again.
+    if (myAvailSummary) {
+        myAvailSummary.pending = 0;
+        myAvailSummary.seen = false;
+    }
     myAvailabilityRunning = false;
     if (myAvailabilityObserver) myAvailabilityObserver.disconnect();
     myAvailabilityObserver = null;
@@ -878,6 +888,9 @@ function startMyAvailability() {
             myAvailabilityObserver.unobserve(entry.target);
             askMyAvailability(entry.target);
         });
+        // The first report covers every card on screen: that is the first round.
+        if (myAvailSummary) myAvailSummary.seen = true;
+        sendMyAvailabilitySummary();
     });
     observeMyAvailability(document.getElementById("results"));
     window.addEventListener("scroll", onMyAvailabilityScroll, {passive: true});
@@ -931,7 +944,15 @@ function askMyAvailability(card) {
     const book = currentResults.find(item => bookKey(item) === key);
     if (!book) return;
     card.dataset.myAvailHoldings = savedHoldingsSignature(book);
-    myAvailabilityChecker.check(book, mySavedLibraries, result => showMyAvailability(card, result));
+    const state = myAvailSummary && !myAvailSummary.sent ? myAvailSummary : null;
+    if (state) state.pending += 1;
+    myAvailabilityChecker.check(book, mySavedLibraries, result => {
+        showMyAvailability(card, result);
+        if (state && state === myAvailSummary && state.pending > 0) {
+            state.pending -= 1;
+            sendMyAvailabilitySummary();
+        }
+    });
 }
 
 function savedHoldingsSignature(book) {

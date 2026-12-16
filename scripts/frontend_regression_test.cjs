@@ -57,8 +57,16 @@ assert(!JSON.stringify(production.events).includes('PRIVATE_URL'));
 production.analytics.track('search_result', {search_term: '허용된 검색어', first_result_ms: 2210.6, streamed: 'yes',
     first_result_title: 'TITLE_SECRET'});
 assert.equal(production.events.at(-1)[2].first_result_ms, 2211);
+assert.equal(production.events.at(-1)[2].first_result_bucket, '2-3s');
 assert.equal(production.events.at(-1)[2].streamed, true);
 assert(!JSON.stringify(production.events).includes('TITLE_SECRET'));
+{
+    const bucket = ms => { production.analytics.track('search_result', {search_term: 'x', first_result_ms: ms}); return production.events.at(-1)[2].first_result_bucket; };
+    assert.deepEqual([0, 999, 1000, 1999.4, 2000, 3999, 4000, 5999, 6000, 25000].map(bucket),
+        ['0-1s', '0-1s', '1-2s', '1-2s', '2-3s', '3-4s', '4-6s', '4-6s', '6s+', '6s+']);
+    production.analytics.track('search_start', {search_term: 'x', first_result_ms: 500});
+    assert.equal(production.events.at(-1)[2].first_result_bucket, undefined, 'only on search_result');
+}
 production.analytics.track('search_result', {search_term: '허용된 검색어', first_result_ms: 'soon'});
 assert.equal(production.events.at(-1)[2].first_result_ms, 0);
 assert.equal(production.events.at(-1)[2].streamed, false);
@@ -993,7 +1001,7 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     const fakeCard = (key, top, height = 120) => ({dataset: {groupKey: key, myAvailAsked: '1'}, getBoundingClientRect: () => ({top, bottom: top + height, height})});
     const cards = [fakeCard('passed-far', -900), fakeCard('passed-near', -300), fakeCard('on-screen', 200),
         fakeCard('below', 1200), fakeCard('hidden', 0, 0)];
-    const scrolled = vm.createContext({window: {innerHeight: 800}, document: {documentElement: {clientHeight: 800},
+    const scrolled = vm.createContext({myAvailSummary: null, window: {innerHeight: 800}, document: {documentElement: {clientHeight: 800},
         querySelectorAll: () => cards.filter(card => !card.dataset.myAvailSent)},
         currentResults: cards.map(card => ({key: card.dataset.groupKey})), bookKey: item => item.key, mySavedLibraries: [],
         myAvailabilityRunning: true, unobserved: [], checked: []});
@@ -1046,17 +1054,47 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     assert.equal(api.savedLibraryCount([{code: 'seodaemun_subs', name: '서대문'}, {code: 'seodaemun_owned', name: '서대문'}, {code: 'gangnam', name: '강남'}]), 3);
     assert.equal(api.savedLibraryCount([]), 0);
 
-    // Analytics: one my_library_available per search with counts; clicks still one per click.
+    // Analytics: one my_library_available per search, sent when the full answer is in and the
+    // first round of checks (cards on screen) has answered; never on leaving. Clicks one per click.
     const sent = [];
     const summary = vm.createContext({Array, myAvailability: api, mySavedLibraries: [{name: '서대문'}, {name: '서대문'}, {name: '강남'}],
-        myAvailabilityShown: null, trackSearch: (name, params) => sent.push([name, params])});
-    vm.runInContext(`${copyFunction(searchSrc, 'savedLibraryCount')}\n${copyFunction(searchSrc, 'sendMyAvailabilitySummary')}`, summary);
-    vm.runInContext(`myAvailabilityShown = new Map([['a', 'loan'], ['b', 'read'], ['c', 'loan']]); myAvailabilityShown.set('a', 'loan');
-        sendMyAvailabilitySummary(); sendMyAvailabilitySummary();`, summary);
-    assert.equal(sent.length, 1, 'sent once per search');
-    assert.deepEqual(JSON.parse(JSON.stringify(sent[0])), ['my_library_available', {available_count: 3, loan_count: 2, read_count: 1, library_count: 2}]);
-    assert.match(copyFunction(searchSrc, 'stopMyAvailability'), /sendMyAvailabilitySummary\(\)/, 'a new search sends the previous summary');
-    assert.match(searchSrc, /addEventListener\("pagehide", sendMyAvailabilitySummary\)/, 'leaving the page sends it');
+        myAvailabilityShown: new Map(), myAvailSummary: null, trackSearch: (name, params) => sent.push([name, params]), callbacks: [], checkedCards: []});
+    vm.runInContext(`const currentResults = [{key: 'a'}, {key: 'b'}, {key: 'c'}];
+        function bookKey(book) { return book.key; }
+        function savedHoldingsSignature() { return ''; }
+        function showMyAvailability(card, result) { if (result) myAvailabilityShown.set(card.dataset.groupKey, result.kind); }
+        const myAvailabilityChecker = {check: (book, saved, done) => { checkedCards.push(book.key); callbacks.push(done); }};
+        ${copyFunction(searchSrc, 'savedLibraryCount')}\n${copyFunction(searchSrc, 'sendMyAvailabilitySummary')}\n${copyFunction(searchSrc, 'askMyAvailability')}
+        const card = key => ({dataset: {groupKey: key}});`, summary);
+    // Before the full answer: early checks answer, nothing is sent.
+    vm.runInContext(`myAvailSummary = {done: false, seen: false, pending: 0, sent: false};
+        askMyAvailability(card('a')); askMyAvailability(card('b')); myAvailSummary.seen = true; sendMyAvailabilitySummary();
+        callbacks[0]({kind: 'loan'});`, summary);
+    assert.equal(sent.length, 0, 'not sent while the search is still answering');
+    vm.runInContext('myAvailSummary.done = true; sendMyAvailabilitySummary();', summary);
+    assert.equal(sent.length, 0, 'not sent while a first-round check is still out');
+    vm.runInContext(`callbacks[1]({kind: 'read'});`, summary);
+    assert.equal(sent.length, 1, 'sent as the last first-round check answers');
+    assert.deepEqual(JSON.parse(JSON.stringify(sent[0])), ['my_library_available', {available_count: 2, loan_count: 1, read_count: 1, library_count: 2}]);
+    vm.runInContext(`askMyAvailability(card('c')); callbacks[2]({kind: 'loan'}); sendMyAvailabilitySummary();`, summary);
+    assert.equal(sent.length, 1, 'once per search: later cards do not send again');
+    // Full answer in, but the screen was not looked at yet: wait for the first look.
+    vm.runInContext(`myAvailSummary = {done: true, seen: false, pending: 0, sent: false}; sendMyAvailabilitySummary();`, summary);
+    assert.equal(sent.length, 1);
+    vm.runInContext(`myAvailSummary.seen = true; sendMyAvailabilitySummary();`, summary);
+    assert.equal(sent.length, 2, 'no card on screen to check: sent after the first look');
+    // A check from an earlier search answering late does not count for the new one.
+    vm.runInContext(`myAvailSummary = {done: true, seen: true, pending: 0, sent: false}; askMyAvailability(card('a'));
+        const old = callbacks.at(-1); myAvailSummary = {done: true, seen: true, pending: 1, sent: false}; old({kind: 'loan'});`, summary);
+    assert.equal(summary.myAvailSummary.pending, 1, 'a late answer from the previous search is ignored');
+    assert.doesNotMatch(searchSrc, /pagehide/, 'leaving the page sends nothing');
+    assert.doesNotMatch(copyFunction(searchSrc, 'stopMyAvailability'), /sendMyAvailabilitySummary/, 'a new search does not send the previous one');
+    assert.match(copyFunction(searchSrc, 'stopMyAvailability'), /myAvailSummary\.pending = 0/, 'dropped checks no longer hold it back');
+    const fetchSrc = copyFunction(searchSrc, 'fetchSearch');
+    assert.ok(fetchSrc.indexOf('myAvailSummary = {done: false') < fetchSrc.indexOf('requestSearch('), 'each search starts a fresh summary');
+    assert.ok(fetchSrc.indexOf('myAvailSummary.done = true') > fetchSrc.indexOf('trackSearch("search_result"'), 'done only after the full answer, after search_result');
+    assert.match(fetchSrc, /myAvailSummary\.done = true;\s*sendMyAvailabilitySummary\(\);/);
+    assert.match(copyFunction(searchSrc, 'startMyAvailability'), /myAvailSummary\.seen = true;\s*sendMyAvailabilitySummary\(\);/, 'the first observer report is the first round');
     assert.doesNotMatch(copyFunction(searchSrc, 'showMyAvailability'), /trackSearch/, 'no event per card');
     assert.match(searchSrc, /my_library_available_click", \{kind: card\.dataset\.myAvailKind, library_count: savedLibraryCount\(\)\}/);
 
