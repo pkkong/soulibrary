@@ -7,7 +7,7 @@ topic: celebrity
 date: 2026-12-16
 image: /static/img/blog/recommendations/karina-aespa-recommended-books/hero-cover-set.png
 image_alt: 칵테일, 러브, 좀비, 말뚝들, 절창, 시선으로부터, 사서함 110호의 우편물, 고양이 말씀은 나무 아래에서 책 표지 세트
-photo: /static/img/blog/photos/featured/karina-musinsa-beauty-festa-2024.jpg
+photo: /static/img/blog/photos/featured/karina-melon-music-awards-2023.jpg
 ---
 
 올해 초 에스파 공식 유튜브 채널에 [카리나의 브이로그](https://www.youtube.com/watch?v=R2P0sW9CGX8)가 올라왔습니다. 제목에는 프라다 패션쇼 일정과 함께 '책 이야기'가 나란히 붙어 있습니다. 카리나는 이 영상에서 요즘 즐겨 읽은 소설을 하나하나 소개하며 [어떤 점이 좋았는지 이야기했습니다](https://www.koreaherald.com/article/10768292).

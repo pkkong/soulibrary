@@ -7,7 +7,7 @@ topic: celebrity
 date: 2026-12-12
 image: /static/img/blog/recommendations/park-jungmin-recommended-books/hero-cover-set.png
 image_alt: 죽은 왕녀를 위한 파반느, 나는 나를 파괴할 권리가 있다, 혼모노, 두고 온 여름, 복자에게, 누구에게나 친절한 교회 오빠 강민호 책 표지 세트
-photo: /static/img/blog/photos/featured/park-jeong-min-tiff-2025.jpg
+photo: /static/img/blog/photos/featured/park-jeong-min-tiff-2025-2.jpg
 ---
 
 배우 박정민은 2025년 봄 [출판사 무제를 꾸리는 대표](https://www.khan.co.kr/article/202504301508001)로 여러 인터뷰에 나섰습니다. 한 인터뷰에서는 책장으로 가서 어딜 가든 꼭 이야기한다는 책 세 권을 꺼내 왔고, 가장 좋아하는 책을 물으면 [“내 첫사랑 같은 책들이다.”](https://byline.network/2025/04/28-464)라고 했습니다.
