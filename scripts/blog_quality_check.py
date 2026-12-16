@@ -236,6 +236,68 @@ def frontmatter_image_allowed(url: str) -> bool:
     return static_path_exists(url)
 
 
+# Body photos in recommendation posts (CEO decision 2026-12-17; rules: content/blog/_README.md).
+# Allowed only when the picture is a free-licence photo fetched by scripts/fetch_blog_assets.py
+# (row in photos/SOURCES.md from an allowed source, with a free licence) and the caption names
+# the source as "사진: …". Everything else (posters, stills, book covers, screenshots) stays blocked.
+BODY_PHOTO_PREFIX = "/static/img/blog/photos/"
+BODY_PHOTO_SOURCES_MD = WEB_DIR / "static" / "img" / "blog" / "photos" / "SOURCES.md"
+BODY_PHOTO_MAX_PER_POST = 2
+BODY_PHOTO_SOURCE_HOSTS = (
+    "commons.wikimedia.org", "upload.wikimedia.org",
+    "images-assets.nasa.gov", "images.nasa.gov", "www.nasa.gov", "nasa.gov",
+    "www.korea.kr", "korea.kr",
+    "unsplash.com", "images.unsplash.com", "www.pexels.com", "pexels.com", "images.pexels.com",
+)
+BODY_PHOTO_LICENSE_RE = re.compile(
+    r"(public\s*domain|퍼블릭\s*도메인|cc0|cc\s*by(?:-sa)?\s*[0-9.]+|"
+    r"공공누리\s*(?:제\s*)?1\s*유형|kogl\s*type\s*1|unsplash\s*license|pexels\s*license)",
+    re.I,
+)
+BODY_PHOTO_CREDIT_RE = re.compile(r"사진\s*[:：]\s*\S")
+
+
+def body_photo_sources() -> dict[str, tuple[str, str, str]]:
+    """file name -> (source page, credit, licence) from photos/SOURCES.md."""
+    try:
+        lines = BODY_PHOTO_SOURCES_MD.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return {}
+    rows = {}
+    for line in lines:
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) < 4 or not cells[0].startswith("`"):
+            continue
+        rows[cells[0].strip("`")] = (cells[1], cells[2], cells[3])
+    return rows
+
+
+def body_photo_errors(label: object, alt: str, url: str) -> list[str]:
+    blocked = (
+        f"{label}: recommendation body image `{url}` is not allowed; only free-licence photos under "
+        f"`{BODY_PHOTO_PREFIX}` with a source row and a `사진: 출처` caption may go in the body "
+        "(covers stay in the frontmatter cover set and search cards)"
+    )
+    if not url.startswith(BODY_PHOTO_PREFIX) or url.startswith(FEATURED_PHOTO_PREFIX):
+        return [blocked]
+    name = Path(url).name
+    row = body_photo_sources().get(name)
+    if row is None:
+        return [f"{label}: body photo `{name}` needs a row in photos/SOURCES.md (add it through the post's asset manifest)"]
+    page, credit, license_name = row
+    errors = []
+    host = re.sub(r"^https?://", "", page).split("/", 1)[0].lower()
+    if host not in BODY_PHOTO_SOURCE_HOSTS:
+        errors.append(f"{label}: body photo `{name}` source `{page}` is not an allowed free-licence source")
+    if not credit:
+        errors.append(f"{label}: body photo `{name}` needs a credit in photos/SOURCES.md")
+    if not BODY_PHOTO_LICENSE_RE.search(license_name or ""):
+        errors.append(f"{label}: body photo `{name}` licence `{license_name}` is not a free licence (PD, CC0, CC BY, CC BY-SA, 공공누리 1유형, Unsplash, Pexels)")
+    if not BODY_PHOTO_CREDIT_RE.search(alt):
+        errors.append(f"{label}: body photo `{name}` caption must name the source, e.g. `… — 사진: Wikimedia Commons`")
+    return errors
+
+
 def featured_photo_entries() -> dict[str, dict]:
     try:
         entries = json.loads((FEATURED_PHOTO_DIR / "photos.json").read_text(encoding="utf-8")).get("photos") or []
@@ -596,11 +658,10 @@ def validate_post(path: Path, strict: bool, all_paths: list[Path]) -> list[str]:
             )
         if not image_url and not images:
             errors.append(f"{label}: strict recommendation posts need a real visual asset")
-        if images:
-            errors.append(
-                f"{label}: recommendation body images are not allowed; use the frontmatter cover set "
-                "and Soulib search cards instead"
-            )
+        for alt, url in images:
+            errors.extend(body_photo_errors(label, alt, url))
+        if len(images) > BODY_PHOTO_MAX_PER_POST:
+            errors.append(f"{label}: recommendation posts may carry at most {BODY_PHOTO_MAX_PER_POST} body photos")
         if max_consecutive_search_cards(body) > 2:
             errors.append(f"{label}: recommendation search cards must be placed near each book section, not grouped in a top card pile")
         for entry in search_entries:
