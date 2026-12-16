@@ -181,9 +181,9 @@
 
 {% block scripts %}
 {% if guide %}
-<script src="{{ url_for('static', filename='js/library_preferences.js', v='20261217a') }}"></script>
+<script src="{{ url_for('static', filename='js/library_preferences.js', v='20261217b') }}"></script>
 <script>window.SoulibLibraryPreferences.configure({{ library_registry|default([])|tojson|safe }});</script>
 <script src="{{ url_for('static', filename='js/library_status.js', v='20261216a') }}"></script>
-<script src="{{ url_for('static', filename='js/guide_page.js', v='20261217a') }}"></script>
+<script src="{{ url_for('static', filename='js/guide_page.js', v='20261217b') }}"></script>
 {% endif %}
 {% endblock %}

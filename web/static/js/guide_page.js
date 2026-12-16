@@ -46,7 +46,7 @@
                 const note = document.createElement("p");
                 note.className = "guide-save-note";
                 note.setAttribute("role", "status");
-                note.textContent = `내 도서관: ${savedNames().join(", ")}. 검색 결과에 대출 가능 여부가 같이 나와요.`;
+                note.textContent = `검색할 때 ${savedNames().join("·")} 대출 상태가 책마다 표시됩니다.`;
                 holder.append(note);
             }
             return;

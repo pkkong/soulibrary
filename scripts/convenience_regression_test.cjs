@@ -104,6 +104,15 @@ async function main() {
     prefs.save(['송파'], true);
     assert.deepEqual(plain(prefs.selection(new URLSearchParams('libraries='))), []);
     assert.deepEqual(plain(prefs.selection(new URLSearchParams('libraries=mapo'))), ['마포']);
+    // My libraries are shown, not searched: with a saved list a plain search still covers all libraries.
+    assert.deepEqual(plain(prefs.selection(new URLSearchParams())), [], 'saved list is not the search scope');
+    {
+        const scoped = environment();
+        scoped.prefs.save(['송파'], true);
+        const scopedPage = searchPage(scoped, '?q=x');
+        assert.equal(scopedPage.run('selectedLibraries.size'), 0, 'search page starts with every library');
+        assert.deepEqual(plain(scoped.prefs.names()), ['송파'], 'saved list is still read for display');
+    }
     assert.deepEqual(plain(prefs.options([], ['결과없는 기관'])), ['결과없는 기관', '마포', '송파']);
     assert.equal(JSON.parse(env.values.get(PREF_KEY)).libraries.length, 2, 'one named institution includes owned/subscription codes');
     const reloaded = environment();
@@ -474,7 +483,7 @@ main().catch(error => { console.error(error); process.exitCode = 1; });
     const button = holder.querySelector('button');
     assert.equal(button.text, '내 도서관으로 저장');
     button.listeners.click();
-    assert.match(holder.text, /^내 도서관에 저장됨 빼기 내 도서관: 강남, 노원\. 검색 결과에 대출 가능 여부가 같이 나와요\.$/);
+    assert.equal(holder.text, '내 도서관에 저장됨 빼기 검색할 때 강남·노원 대출 상태가 책마다 표시됩니다.');
     assert.deepEqual(plain(prefs.names()), ['강남', '노원']);
     holder.querySelector('.guide-save-remove').listeners.click();
     assert.equal(holder.text, '내 도서관으로 저장', 'back to the button, note gone');

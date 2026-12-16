@@ -26,7 +26,10 @@
             return [...new Set((params.get("libraries") || "").split(",").map(clean).filter(Boolean)
                 .map(value => registry.find(item => item.code === value)?.name || value))];
         }
-        return names();
+        // 2026-12-17: the saved list is "my libraries" for display (card line,
+        // detail group), not the search scope. Without libraries= in the link a
+        // search always covers every library.
+        return [];
     }
 
     function save(values, remember) {
