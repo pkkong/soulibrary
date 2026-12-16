@@ -1192,6 +1192,10 @@ def main():
         raise AssertionError("search page title should keep the service name")
     if "책 제목이나 저자를 검색하세요." not in search_body:
         raise AssertionError("search page should keep the concise empty state")
+    # The search box and its result views are not landing pages (title-fix-8, 8).
+    for path in ("/search", "/search?q=" + quote("소년이 온다"), "/search?q=x&loan=1"):
+        if '<meta name="robots" content="noindex,follow">' not in client.get(path).get_data(as_text=True):
+            raise AssertionError(f"{path} should be noindex,follow")
     home_body = client.get("/").get_data(as_text=True)
     if '서울도서관 전자책이 대출 중이면 같은 책을 빌릴 수 있는 구 전자도서관을 보여 줍니다. 서울 전자도서관 27곳을 한 번에 검색합니다.' not in home_body:
         raise AssertionError("home page should carry the agreed search description")
@@ -1882,6 +1886,8 @@ def main():
             raise AssertionError(f"static sitemap did not include {path}")
     if "/reports" in static_sitemap_body:
         raise AssertionError("static sitemap should not include /reports")
+    if "/search<" in static_sitemap_body:
+        raise AssertionError("static sitemap should not list the noindex /search page")
     for path in ("/libraries", "/libraries/gangnam", "/libraries/sen", "/books"):
         if path not in static_sitemap_body:
             raise AssertionError(f"static sitemap did not include {path}")
@@ -1897,6 +1903,18 @@ def main():
     for marker in ("대출 권수·기간 비교", '<table class="guide-compare">', "앱별로 보기", "서울 전자도서관 비교"):
         if marker not in guides_index:
             raise AssertionError(f"library guide index missing comparison marker {marker}")
+    # Search title/description: the numbers are the table's own (official notices).
+    import library_guides as guides_module
+    index_title = re.search(r"<title>(.*?)</title>", guides_index, re.S).group(1).strip()
+    index_desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', guides_index).group(1))
+    if index_title != "서울 전자도서관 27곳 대출 권수·기간 비교 - 서울도서관·교육청·25개 구 | Soulib":
+        raise AssertionError(f"/libraries title changed: {index_title}")
+    for key, label in (("seoul", "서울도서관"), ("sen", "서울시교육청"), ("gangnam", "강남구")):
+        facts = guides_module.loan_summary(guides_module.get_library_guide(key)["loan_limit"])
+        if f"{label} {facts['count']}·{facts['days']}" not in index_desc:
+            raise AssertionError(f"/libraries description should carry {label}'s notice numbers: {index_desc}")
+    if "가입 자격을 한 표로" in index_desc:
+        raise AssertionError("the comparison table has no eligibility column")
     guide_page = assert_response(client, "/libraries/gangnam").get_data(as_text=True)
     for marker in ('name="libraries" value="gangnam"', "ebook.gangnam.go.kr", "BreadcrumbList", "다른 지역 전자도서관"):
         if marker not in guide_page:
@@ -2001,7 +2019,7 @@ def main():
                 raise AssertionError(f"/libraries/{key} meta leaked internal label {label}")
     expected_meta = {
         "eunpyeong": (("리브로피아", "10권·7일", "| Soulib"), ("리브로피아", "10권·7일", "PC에서 은평구립전자도서관에 로그인")),
-        "sen": (("정회원", "부커스 구독형", "| Soulib"), ("서울에 살거나 서울 소재 직장·학교에 다니는", "정회원 등록", "소장형", "부커스 앱 구독형", "따로")),
+        "sen": (("정회원 가입", "소장형 10권·7일", "부커스", "| Soulib"), ("서울에 살거나 서울에서 일하거나 학교에 다니면", "정회원", "소장형 전자책은 1인 10권, 7일, 1회 연장", "부커스 앱 구독형", "따로")),
     }
     for key, (title_markers, desc_markers) in expected_meta.items():
         title, desc = _guide_meta(f"/libraries/{key}")
@@ -2014,8 +2032,9 @@ def main():
             if marker not in desc:
                 raise AssertionError(f"/libraries/{key} description missing {marker}: {desc}")
     sen_title, sen_desc = _guide_meta("/libraries/sen")
-    if re.search(r"\d", sen_title + sen_desc):
-        raise AssertionError("SEN meta should not carry loan numbers (owned vs subscription is ambiguous)")
+    # 부커스 구독형 has its own monthly limit: SEN numbers only ever stand next to "소장형".
+    if re.search(r"(?<!\d)(?<!소장형 )\d+권", sen_title) or re.search(r"(?<!\d)(?<!1인 )\d+권", sen_desc):
+        raise AssertionError(f"SEN loan numbers must be labelled 소장형: {sen_title} / {sen_desc}")
     # Hand-written facts must still match the research file.
     eunpyeong_row, sen_row = guide_research["eunpyeong"], guide_research["sen"]
     if (
@@ -2028,11 +2047,41 @@ def main():
         "부커스" not in sen_row["apps"]
         or "구독형" not in (sen_row["subscription"] or "")
         or "서울 소재 직장·학교" not in (sen_row["eligibility"] or "")
+        or "소장형 전자책은 1인 10권, 7일" not in (sen_row["loan_limit"] or "")
+        or "한 번 연장" not in (sen_row["loan_limit"] or "")
     ):
         raise AssertionError("sen meta override no longer matches library_guides_research.json")
-    ydp_title, ydp_desc = _guide_meta("/libraries/yeongdeungpo")
-    if "| Soulib" not in ydp_title or "YES24 전자책 앱" not in ydp_desc:
-        raise AssertionError(f"yeongdeungpo generic meta changed unexpectedly: {ydp_title} / {ydp_desc}")
+    # One template for every district (title-fix-8, 3-5): numbers only from the notice.
+    for guide in guides_module.get_library_guides():
+        title, desc = _guide_meta(f"/libraries/{guide['key']}")
+        title, desc = html.unescape(title), html.unescape(desc)
+        if "지금 빌릴 수 있는" in desc:
+            raise AssertionError(f"/libraries/{guide['key']} description should not promise current availability")
+        if guide["key"] in {"eunpyeong", "sen"}:
+            continue
+        facts = guides_module.loan_summary(guide["loan_limit"])
+        numbers = re.search(r"대출 (\d+권)·(\d+일)", title)
+        if numbers and (numbers.group(1), numbers.group(2)) != (facts["count"], facts["days"]):
+            raise AssertionError(f"/libraries/{guide['key']} title numbers differ from the notice: {title}")
+        if not numbers and facts["count"] and facts["days"] and "임시" not in guide["loan_limit"]:
+            raise AssertionError(f"/libraries/{guide['key']} title should carry the notice numbers: {title}")
+        if guide["loan_limit"] and guide["loan_limit"].split(".")[0] not in desc:
+            raise AssertionError(f"/libraries/{guide['key']} description should quote the loan rule: {desc}")
+    expected_titles = {
+        "yangcheon": "양천구 전자도서관 이용방법 - 대출 3권·14일, 교보문고·북큐브 앱 | Soulib",
+        "junggu": "서울 중구 전자도서관 이용방법 - 대출 5권·14일, 교보문고 앱 | Soulib",
+        "dongdaemun": "동대문구 전자도서관 이용방법 - 대출 5권·7일, 교보문고·YES24 앱 | Soulib",
+        "yeongdeungpo": "영등포구 전자도서관 이용방법 - 대출 3권·5일, 교보문고·YES24 앱 | Soulib",
+        # Temporary limit (3권, 임시 7권): no number in the title.
+        "seodaemun": "서대문구 전자도서관 이용방법 - 회원가입, 대출 권수, 전자책 앱 | Soulib",
+    }
+    for key, expected in expected_titles.items():
+        title, _ = _guide_meta(f"/libraries/{key}")
+        if html.unescape(title) != expected:
+            raise AssertionError(f"/libraries/{key} title: {title}")
+    _, sd_desc = _guide_meta("/libraries/seongdong")
+    if "회원가입과 이용 자격" in sd_desc:
+        raise AssertionError("a guide without researched rules should not claim to explain them")
 
     # Search detail pages for books that have a /books page point search engines there,
     # and must still render normally if that lookup fails.

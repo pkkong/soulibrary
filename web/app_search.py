@@ -1034,8 +1034,9 @@ def search_page():
         og_title=meta_title,
         og_description=meta_description,
         og_url=canonical_url,
-        # "대출 가능만" (&loan=1) is a view of the same search: keep it out of the index.
-        robots_meta="noindex,follow" if request.args.get("loan") == "1" else None,
+        # An empty search box and every result view (?q=, &loan=1) are not pages to land on
+        # from a search engine: keep them out of the index but let links be followed (GSC 12-16).
+        robots_meta="noindex,follow",
     )
 
 
@@ -1660,11 +1661,7 @@ def library_guides_index():
         app_groups = guides_by_app(guides)
     except Exception:
         app_groups = []
-    meta_title = "서울 전자도서관 비교 - 구별 대출 권수·기간·전자책 앱 한눈에 | Soulib"
-    meta_description = (
-        "서울 25개 구와 서울도서관, 서울시교육청 전자도서관의 대출 권수, 대출 기간, 연장 여부, "
-        "읽는 앱과 이용 자격을 한 표로 비교했습니다."
-    )
+    meta_title, meta_description = _guide_index_meta(compare_rows)
     return render_template(
         "library_guides.html",
         guides=guides,
@@ -1685,6 +1682,109 @@ def library_guides_index():
 
 _GUIDE_INTERNAL_PLATFORM_LABELS = {"자체 플랫폼", "여러 공급사", ""}
 
+
+def _guide_index_meta(compare_rows):
+    """Comparison page title/description. Numbers come from the table's own rows
+    (loan_summary of the official notices); without them the plain wording stays."""
+    by_key = {row["guide"]["key"]: row for row in compare_rows}
+    total = len(compare_rows)
+    districts = sum(1 for key in by_key if key not in {"seoul", "sen"})
+    examples = []
+    for key, label in (("seoul", "서울도서관"), ("sen", "서울시교육청"), ("gangnam", "강남구")):
+        row = by_key.get(key) or {}
+        if not (row.get("count") and row.get("days")):
+            examples = []
+            break
+        examples.append(f"{label} {row['count']}·{row['days']}")
+    if total and "seoul" in by_key and "sen" in by_key:
+        title = f"서울 전자도서관 {total}곳 대출 권수·기간 비교 - 서울도서관·교육청·{districts}개 구 | Soulib"
+    else:
+        title = "서울 전자도서관 비교 - 구별 대출 권수·기간·전자책 앱 한눈에 | Soulib"
+    if examples and total:
+        description = (
+            f"{', '.join(examples)}처럼 {total}곳의 대출 권수, 기간, 연장 여부, 읽는 앱을 한 표로 정리했습니다."
+            " 도서관을 누르면 이용 자격과 가입 방법이 나옵니다."
+        )
+    else:
+        description = (
+            "서울 25개 구와 서울도서관, 서울시교육청 전자도서관의 대출 권수, 대출 기간, 연장 여부, "
+            "읽는 앱을 한 표로 비교했습니다."
+        )
+    return title, description
+
+
+# Reader app names in the research file, shortened to the brand people search for.
+# Audiobook-only apps are left out of the title.
+_GUIDE_APP_BRANDS = (
+    ("교보", "교보문고"), ("예스24", "YES24"), ("yes24", "YES24"), ("북큐브", "북큐브"),
+    ("부커스", "부커스"), ("리브로피아", "리브로피아"), ("웅진북센", "웅진북센"), ("알라딘", "알라딘"),
+    ("우리전자책", "우리전자책"),
+)
+_GUIDE_AUDIO_ONLY_APPS = ("오디언",)
+
+
+def _guide_app_brands(guide):
+    brands = []
+    for app_name in guide.get("apps") or []:
+        lowered = app_name.lower()
+        if any(word in app_name for word in _GUIDE_AUDIO_ONLY_APPS):
+            continue
+        brand = next((label for needle, label in _GUIDE_APP_BRANDS if needle in lowered), app_name.strip())
+        if brand and brand not in brands:
+            brands.append(brand)
+    if not brands:
+        brands = [p for p in guide.get("platforms") or [] if p not in _GUIDE_INTERNAL_PLATFORM_LABELS]
+    return brands[:2]
+
+
+def _first_sentence(text):
+    text = (text or "").strip()
+    if not text:
+        return ""
+    first = re.split(r"(?<=[.])\s+", text)[0].strip()
+    return first if first.endswith(".") else f"{first}."
+
+
+def _guide_meta(guide):
+    """Search title and description for one guide page, from the official-notice facts.
+
+    Title: "{구} 전자도서관 이용방법 - 대출 N권·D일, {앱} 앱 | Soulib" when the notice gives
+    both numbers (and no temporary limit); otherwise the plain wording.
+    Description: who can join, then the loan rule, both as the notice says them.
+    """
+    title_name = guide["title_name"]
+    # 중구 exists in other cities too.
+    shown_name = f"서울 {title_name}" if guide.get("area") == "중구" else title_name
+    loan_limit = (guide.get("loan_limit") or "").strip()
+    summary = loan_summary(loan_limit)
+    brands = _guide_app_brands(guide)
+    app_part = f", {'·'.join(brands)} 앱" if brands else ""
+    if summary["count"] and summary["days"] and "임시" not in loan_limit:
+        title = f"{shown_name} 이용방법 - 대출 {summary['count']}·{summary['days']}{app_part} | Soulib"
+    else:
+        loan_label = "대출 권수" if loan_limit else "대출 안내"
+        title = f"{shown_name} 이용방법 - 회원가입, {loan_label}, 전자책 앱 | Soulib"
+    # "도서대출회원(정회원): 서울시 …" would read "이용 자격: …: …".
+    eligibility = _first_sentence(guide.get("eligibility")).replace(": ", " - ", 1)
+    loan = _first_sentence(loan_limit)
+    parts = []
+    if eligibility:
+        parts.append(f"이용 자격: {eligibility}")
+    if loan:
+        parts.append(f"대출: {loan}")
+    # Only what the page really shows.
+    covered = [label for label, present in (("회원가입", guide.get("signup")), ("앱 이용 방법", guide.get("apps"))) if present]
+    if covered:
+        parts.append(f"{'과 '.join(covered)}을 함께 정리했습니다.")
+    if eligibility or loan:
+        description = " ".join(parts)
+    else:
+        # The notice gave neither rule: say only what the page shows.
+        named = [p for p in guide["platforms"] if p not in _GUIDE_INTERNAL_PLATFORM_LABELS]
+        runs_on = f" {'·'.join(named)} 전자책으로 운영됩니다." if named else ""
+        description = f"{title_name}({guide['name']}) 이용 안내입니다.{runs_on} 공식 홈페이지로 바로 갈 수 있습니다."
+    return title, description
+
 # Hand-written search snippets for guides whose generic text was vague.
 # Facts come from web/data/library_guides_research.json (checked 2026-12-03);
 # smoke_test checks they still match that file.
@@ -1695,11 +1795,11 @@ _GUIDE_META_OVERRIDES = {
         " 대출은 통합 1인 10권·7일이고 예약·연장은 PC에서만 됩니다."
         " Soulib에서 은평구 전자도서관 책을 검색해 보세요.",
     ),
+    # "소장형" stays next to the numbers: 부커스 구독형 has its own (monthly) limit.
     "sen": (
-        "서울시교육청 전자도서관 이용방법 - 정회원 자격, 부커스 구독형 | Soulib",
-        "서울에 살거나 서울 소재 직장·학교에 다니는 사람의 정회원 등록 방법을 정리했습니다."
-        " 소장형 전자책과 부커스 앱 구독형 전자책·오디오북은 따로 운영됩니다."
-        " Soulib에서 교육청 전자도서관 책을 검색해 보세요.",
+        "서울시교육청 전자도서관 이용방법 - 정회원 가입, 소장형 10권·7일, 부커스 | Soulib",
+        "서울에 살거나 서울에서 일하거나 학교에 다니면 교육청 도서관 정회원이 될 수 있습니다."
+        " 소장형 전자책은 1인 10권, 7일, 1회 연장. 부커스 앱 구독형 전자책·오디오북은 따로 운영됩니다.",
     ),
 }
 
@@ -1716,23 +1816,7 @@ def library_guide_page(key):
         print(f"[guide availability skipped] {type(exc).__name__}")
         record = None
     books, book_total = _guide_book_list(guide, record)
-    loan_limit = (guide.get("loan_limit") or "").strip()
-    loan_label = "대출 권수" if loan_limit else "대출 안내"
-    meta_title = f"{guide['title_name']} 이용방법 - 회원가입, {loan_label}, 전자책 앱 | Soulib"
-    # "자체 플랫폼"/"여러 공급사" are internal config labels, not names people search for.
-    named_platforms = [p for p in guide["platforms"] if p not in _GUIDE_INTERNAL_PLATFORM_LABELS]
-    if named_platforms:
-        app_phrase = f"{'·'.join(named_platforms)} 전자책 앱"
-    elif guide["apps"]:
-        app_phrase = f"{'·'.join(guide['apps'][:2])} 앱"
-    else:
-        app_phrase = "전자책 이용 방법"
-    loan_first = loan_limit.split(".")[0].strip()
-    loan_phrase = f" 대출은 {loan_first}." if loan_first else ""
-    meta_description = (
-        f"{guide['title_name']}({guide['name']}) 회원가입과 이용 자격, {app_phrase}을 정리했습니다."
-        f"{loan_phrase} 지금 빌릴 수 있는 인기 전자책도 함께 확인하세요."
-    )
+    meta_title, meta_description = _guide_meta(guide)
     override = _GUIDE_META_OVERRIDES.get(key)
     if override:
         meta_title, meta_description = override
@@ -1951,7 +2035,6 @@ def sitemap_static():
     today = time.strftime("%Y-%m-%d")
     urls = [
         f"{base}/",
-        f"{base}/search",
         f"{base}/blog",
         f"{base}/books",
         f"{base}/libraries",
