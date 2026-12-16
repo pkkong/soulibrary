@@ -121225,7 +121225,15 @@
    "score": 64,
    "reason": "few_libraries",
    "rule": 2
+  },
+  {
+   "title": "듄: 익스포저",
+   "author": "조시 브롤린",
+   "checked_at": "2026-12-17",
+   "score": 64,
+   "reason": "few_libraries",
+   "rule": 2
   }
  ],
- "generated_at": "2026-12-16"
+ "generated_at": "2026-12-17"
 }
