@@ -2013,10 +2013,26 @@ body.has-topbar .search-top {
 .sheet-options { display:flex; flex-direction:column; gap:8px; max-height:46vh; overflow:auto; }
 .sheet-options label { display:flex; align-items:center; gap:8px; font-size:13px; }
 .sheet-options input { accent-color: var(--accent); }
-.sheet-remember { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 8px; font-size: 13px; color: var(--text-sub); }
-.sheet-remember[hidden], .library-scope[hidden], .library-preference-status[hidden], .detail-library-preference[hidden] { display: none; }
-.sheet-remember input { accent-color: var(--accent); }
-.library-scope, .library-preference-status { margin: 0 14px; color: var(--text-sub); font-size: 13px; line-height: 1.5; }
+.library-scope[hidden], .detail-library-preference[hidden], .sheet-note[hidden] { display: none; }
+.library-scope { margin: 0 14px; color: var(--text-sub); font-size: 13px; line-height: 1.5; }
+/* "내 도서관 강북·마포 · 바꾸기": with results only; long name lists end in "…", the button stays. */
+.my-library-row { display: flex; align-items: center; min-width: 0; }
+.my-library-row[hidden], .search-page:not(.has-results) .my-library-row { display: none; }
+.my-library-label { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.my-library-row > span[aria-hidden] { flex: 0 0 auto; white-space: pre; }
+.my-library-row button { flex: 0 0 auto; }
+.library-scope:not([hidden]) + .my-library-row { margin-top: -10px; }
+/* 내 도서관 sheet: the filter sheet without tabs. */
+.filter-sheet.is-mylib .sheet-left, .filter-sheet.is-mylib .sheet-label { display: none; }
+#sheet-title:focus { outline: none; }
+.sheet-note { margin: 0 0 8px; color: var(--text-sub); font-size: 13px; line-height: 1.5; }
+/* Library list (filter tab and 내 도서관): one row per place, 소장 and 구독 boxes. */
+.lib-pick-legend { margin: 0 0 4px; color: var(--text-sub); font-size: 12px; line-height: 1.5; }
+.lib-pick-head, .lib-pick-row { display: grid; grid-template-columns: 96px 40px 40px; align-items: center; }
+.lib-pick-head { color: var(--text-sub); font-size: 12px; line-height: 1.5; text-align: center; }
+.lib-pick-name { font-size: 14px; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sheet-options .lib-pick-cell { display: flex; align-items: center; justify-content: center; min-height: 44px; gap: 0; cursor: pointer; }
+.lib-pick-cell input { width: 18px; height: 18px; margin: 0; cursor: pointer; }
 .library-scope button { min-height: 44px; border: 0; padding: 0 4px; background: transparent; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .detail-library-preference { color: var(--text-sub); font-size: 12px; font-weight: var(--fw-plain); margin-left: auto; }
 .sheet-actions { display:flex; gap:8px; margin-top:10px; }
@@ -2534,9 +2550,14 @@ body.has-topbar .search-top {
     display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
 }
 .meta { display:flex; flex-direction:column; gap:3px; margin-top:7px; }
-.meta-author { font-size:14px; color: #3a3a3c; line-height:1.38; font-weight: var(--fw-plain); }
-.meta-publisher { font-size:13px; color: #8e8e93; line-height:1.38; font-weight: var(--fw-copy); }
-.meta-holdings { white-space: nowrap; }
+/* Card (12-17): title / 저자 · 출판사 / one availability line. Each line is one
+   line with "…", and the third line's place is held from the first render so a
+   later answer only changes its words. */
+.meta-byline { line-height:1.38; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta-author { font-size:14px; color: #3a3a3c; font-weight: var(--fw-plain); }
+.meta-publisher { font-size:13px; color: #8e8e93; font-weight: var(--fw-copy); }
+.meta-avail { min-height: 1.38em; font-size: 13px; line-height: 1.38; color: #8e8e93; font-weight: var(--fw-copy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta-avail.is-ok { color: #248a3d; font-weight: var(--fw-ui); }
 /* 2-3: early results. Placeholders match real card size so nothing jumps. */
 .card-skeleton {
     display: grid;
@@ -2550,15 +2571,14 @@ body.has-topbar .search-top {
 .skeleton-bar.is-title { width: 70%; height: 17px; }
 .skeleton-bar.is-author { width: 35%; }
 .skeleton-bar.is-publisher { width: 50%; }
-.meta-publisher[data-publisher] { min-height: 1.38em; }
 .more-pending { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; color: var(--text-sub); font-size: 13px; font-weight: var(--fw-copy); vertical-align: 1px; }
 .more-pending-dot { width: 6px; height: 6px; border-radius: 50%; background: #c7c7cc; animation: more-pending-pulse 1.2s ease-in-out infinite; }
-.js-book-card.is-new, .meta-publisher .is-fresh { animation: result-fade-in .4s ease-out both; }
+.js-book-card.is-new, .meta-avail .is-fresh { animation: result-fade-in .4s ease-out both; }
 .js-book-card[hidden] { display: none; }
 @keyframes more-pending-pulse { 50% { opacity: .3; } }
 @keyframes result-fade-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-    .more-pending-dot, .js-book-card.is-new, .meta-publisher .is-fresh { animation: none; }
+    .more-pending-dot, .js-book-card.is-new, .meta-avail .is-fresh { animation: none; }
 }
 .result-shelf-btn {
     position: absolute;
@@ -7274,13 +7294,6 @@ figure.blog-chart ol li::before { content: none; }
 /* A portrait (4:5) photo sits narrower at the post top instead of being cut to 3:2. */
 .page-blog .blog-post-hero .blog-post-photo.is-portrait img { width: min(100%, 360px); aspect-ratio: 4 / 5; }
 
-/* 2-5: saved-library availability under a search card. The line is reserved
-   from the first render, so a late answer never moves the card. */
-.my-avail { font-size: 13px; line-height: 1.38; min-height: 1.38em; margin-top: 2px; color: #8e8e93; }
-.my-avail.is-ok { color: #0b8e65; font-weight: var(--fw-ui); }
-.my-avail-text { animation: my-avail-in .4s ease-out both; }
-@keyframes my-avail-in { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .my-avail-text { animation: none; } }
 /* Detail: the reader's saved libraries in their own row; green text only where a copy can be borrowed now. */
 .detail-libs .lib-group-row[hidden] { display: none; }
 .detail-libs .lib-card.status-available .lib-status:not(.is-loading) { color: #0b8e65; }

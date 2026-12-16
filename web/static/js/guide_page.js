@@ -36,7 +36,7 @@
             remove.textContent = "빼기";
             remove.addEventListener("click", () => {
                 if (!prefs.remove(codes)) return;
-                track("my_library_save", {source: "guide_page", library: key, action: "remove"});
+                track("my_library_save", {source: "guide_page", library: key, action: "remove", count: prefs.read().length});
                 drawSave(holder, false);
                 holder.querySelector("button")?.focus();
             });
@@ -57,7 +57,7 @@
         button.innerHTML = `${BOOKMARK}<span>내 도서관으로 저장</span>`;
         button.addEventListener("click", () => {
             if (!prefs.add(codes)) return;
-            track("my_library_save", {source: "guide_page", library: key, action: "add"});
+            track("my_library_save", {source: "guide_page", library: key, action: "add", count: prefs.read().length});
             drawSave(holder, true);
             holder.querySelector(".guide-save-remove")?.focus();
         });

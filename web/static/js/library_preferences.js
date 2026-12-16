@@ -5,7 +5,7 @@
 
     function configure(values) {
         registry = (Array.isArray(values) ? values : []).filter(value => value && typeof value === "object")
-            .map(value => ({code: clean(value.code), name: clean(value.name)}))
+            .map(value => ({code: clean(value.code), name: clean(value.name), kind: value.kind === "subs" ? "subs" : "owned"}))
             .filter(value => value.code && value.name).slice(0, 100);
     }
 
@@ -21,11 +21,18 @@
 
     function names() { return [...new Set(read().map(item => item.name))]; }
 
+    // Library codes. An older link's name (libraries=강북) means every library
+    // of that name (강북 소장 and 구독); an unknown value is kept as it is.
+    function codesFor(values) {
+        return [...new Set(Array.from(values || []).map(clean).filter(Boolean).flatMap(value => {
+            if (registry.some(item => item.code === value)) return [value];
+            const named = registry.filter(item => item.name === value).map(item => item.code);
+            return named.length ? named : [value];
+        }))];
+    }
+
     function selection(params) {
-        if (params.has("libraries")) {
-            return [...new Set((params.get("libraries") || "").split(",").map(clean).filter(Boolean)
-                .map(value => registry.find(item => item.code === value)?.name || value))];
-        }
+        if (params.has("libraries")) return codesFor((params.get("libraries") || "").split(","));
         // 2026-12-17: the saved list is "my libraries" for display (card line,
         // detail group), not the search scope. Without libraries= in the link a
         // search always covers every library.
@@ -39,7 +46,7 @@
             else {
                 const libraries = selected.flatMap(name => {
                     const matching = registry.filter(item => item.name === name || item.code === name);
-                    return matching.length ? matching : [{code: "", name}];
+                    return matching.length ? matching.map(item => ({code: item.code, name: item.name})) : [{code: "", name}];
                 });
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({version: 1, libraries}));
             }
@@ -55,14 +62,42 @@
         try {
             if (!libraries.length) localStorage.removeItem(STORAGE_KEY);
             else localStorage.setItem(STORAGE_KEY, JSON.stringify({version: 1, libraries: libraries.slice(0, 100)}));
-            window.dispatchEvent(new CustomEvent("soulib:library-preferences-changed"));
-            return true;
         } catch (_) { return false; }
+        // Told after the save: a listener's own error never turns a saved list into "not saved".
+        try { window.dispatchEvent(new CustomEvent("soulib:library-preferences-changed")); } catch (_) { /* saved anyway */ }
+        return true;
+    }
+
+    // One row per place (가나다순) with its 소장 and 구독 codes, for the
+    // filter's library tab and the 내 도서관 sheet.
+    function rows() {
+        const byName = new Map();
+        registry.forEach(item => {
+            if (!byName.has(item.name)) byName.set(item.name, {name: item.name, owned: "", subs: ""});
+            const row = byName.get(item.name);
+            if (!row[item.kind]) row[item.kind] = item.code;
+        });
+        return [...byName.values()].sort((a, b) => a.name.localeCompare(b.name, "ko"));
+    }
+
+    function nameOf(code) {
+        return registry.find(item => item.code === code)?.name || code;
+    }
+
+    // The saved list's codes; an old name-only entry stands for every code of that name.
+    function savedCodes() {
+        return codesFor(read().map(item => item.code || item.name));
+    }
+
+    // 내 도서관 sheet: the checked codes become the whole list (empty clears it).
+    function replace(codes) {
+        return write(entriesFor(codes));
     }
 
     function entriesFor(codes) {
         const wanted = new Set(Array.from(codes || []).map(clean).filter(Boolean));
-        return registry.filter(item => wanted.has(item.code));
+        // Stored entries stay {code, name}, as every saved list so far.
+        return registry.filter(item => wanted.has(item.code)).map(item => ({code: item.code, name: item.name}));
     }
 
     function savedEntry(saved, entry) {
@@ -101,10 +136,12 @@
             ...Array.from(selected || []), ...names()].map(clean).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ko"));
     }
 
+    // A saved entry with a code matches that code only ('강북 구독' is not 강북 소장);
+    // only an old entry without a code matches by name.
     function matches(card) {
         const code = clean(card.dataset.libraryCode);
         const name = clean(card.dataset.libraryName) || clean(card.querySelector(".lib-badge-name")?.textContent);
-        return read().some(item => (code && item.code === code) || (name && item.name === name));
+        return read().some(item => (item.code ? code && item.code === code : name && item.name === name));
     }
 
     function compareCards(a, b) { return Number(matches(b)) - Number(matches(a)); }
@@ -115,5 +152,5 @@
         }
     });
     window.SoulibLibraryPreferences = {configure, read, names, selection, save, options, matches, compareCards,
-        add, remove, hasAll, storable};
+        add, remove, hasAll, storable, rows, nameOf, codesFor, savedCodes, replace};
 })();

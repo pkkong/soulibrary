@@ -42,15 +42,13 @@ let holdingsPending = false;
 let lastSuccessParams = "";
 let currentFilters = { providers: [], libraries: [] };
 let selectedProviders = new Set();
+// Library codes chosen in the filter: this search and its address only, never
+// remembered. "내 도서관" (saved list) is separate and never narrows a search.
 let selectedLibraries = new Set(libraryPreferences ? libraryPreferences.selection(SEARCH_PARAMS) : []);
 let librariesExplicit = SEARCH_PARAMS.has("libraries");
-let librariesFromLink = SEARCH_PARAMS.has("libraries") && !!libraryPreferences && (() => {
-    const saved = libraryPreferences.names();
-    return saved.length > 0 && !(saved.length === selectedLibraries.size && saved.every(name => selectedLibraries.has(name)));
-})();
-let tempRememberLibraries = false;
-let tempRememberInitial = false;
-let tempLibrariesDirty = false;
+let tempMyLibraries = new Set();
+// Private mode and the like: no "내 도서관" row at all, no failure notice.
+const myLibraryStorable = !!(libraryPreferences && libraryPreferences.storable());
 let selectedField = "title_author"; // search field: title+author
 let tempSelectedProviders = new Set();
 let tempSelectedLibraries = new Set();
@@ -548,6 +546,12 @@ function addProgressResults(page) {
         filteredResults = currentResults.slice();
         renderMore({limit: fitting.length, isNew: true});
     }
+    // Placed cards: only the words of the third line change ("도서관 3곳" → "대출 가능 4곳").
+    const books = booksByCardKey();
+    document.getElementById("results").querySelectorAll(".js-book-card[data-group-key]").forEach(card => {
+        const book = books.get(card.dataset.groupKey);
+        if (book) updateAvailLine(card, book);
+    });
     keepLoanCardsInPlace();
     showPendingLibraries(page.pending);
 }
@@ -561,14 +565,7 @@ function savedLibrariesAnswered(pending) {
 }
 
 function fillCardFromFinal(card, book) {
-    const holdingsSlot = card.querySelector(".meta-holdings-slot");
-    if (holdingsSlot) {
-        const label = holdingsLabel(book);
-        const publisherLine = holdingsSlot.parentElement;
-        holdingsSlot.outerHTML = label
-            ? `<span class="is-fresh">${publisherLine.dataset.publisher ? '<span class="meta-sep" aria-hidden="true"> · </span>' : ""}<span class="meta-holdings">${label}</span></span>`
-            : "";
-    }
+    updateAvailLine(card, book);
     // A coauthor card merged into another shows the book's main author, as the detail page does.
     const authorLine = card.querySelector(".meta-author");
     if (authorLine && book.author && authorLine.textContent !== String(book.author)) authorLine.textContent = String(book.author);
@@ -611,7 +608,7 @@ function mergeFinalIntoEarly(data) {
             card.dataset.groupKey = bookKey(finalBook);
             fillCardFromFinal(card, finalBook);
         }
-        else if (card) card.querySelector(".meta-holdings-slot")?.remove();
+        else if (card) updateAvailLine(card, book);
         if (finalBook) {
             const shelfButton = card && card.querySelector(".js-shelf-add");
             if (shelfButton) renderedBooksByShelfKey.set(shelfButton.getAttribute("data-shelf-key"), finalBook);
@@ -725,7 +722,8 @@ async function fetchSearch(query, refine) {
         if (holdingsPending) {
             // The early cards stay, but nothing claims they are complete.
             holdingsPending = false;
-            resultsDiv.querySelectorAll(".meta-holdings-slot").forEach(slot => slot.remove());
+            // Their counts were only partial: the third line is left empty (its place stays).
+            resultsDiv.querySelectorAll(".js-book-card").forEach(card => { if (!card.dataset.myAvailKind) setAvailLine(card, "", false); });
         } else if (!currentResults.length) {
             resultsDiv.replaceChildren();
         }
@@ -798,25 +796,21 @@ function renderMore(options = {}) {
         const publisher = String(book.publisher || "");
         const ariaLabel = `${title || "도서"} 상세로 이동`;
         const imgHtml = coverImageHtml(book);
-        const holdingsHtml = holdingsPending ? "" : holdingCountHtml(book);
-        // Early cards keep a slot for the count so filling it never moves the card.
-        const publisherLine = holdingsPending
-            ? `<div class="meta-publisher" data-publisher="${publisher ? "1" : ""}">${escapeHtml(publisher)}<span class="meta-holdings-slot"></span></div>`
-            : (publisher || holdingsHtml ? `<div class="meta-publisher">${escapeHtml(publisher)}${publisher && holdingsHtml ? '<span class="meta-sep" aria-hidden="true"> · </span>' : ""}${holdingsHtml}</div>` : "");
+        const availText = holdingsLabel(book);
         const groupKey = bookKey(book);
         const loanHidden = loanHides(book);
+        const cardLabel = availText ? `${ariaLabel}, ${availText}` : ariaLabel;
 
     const html = `
-        <div class="card js-book-card${options.isNew ? " is-new" : ""}"${loanHidden ? " hidden data-loan-hidden" : ""} role="link" tabindex="0" aria-label="${escapeAttr(ariaLabel)}" ${groupKey ? `data-group-key="${escapeAttr(groupKey)}"` : ""} ${bookId ? `data-book-id="${bookId}"` : ""} ${liveDetailUrl ? `data-live-detail-url="${escapeAttr(liveDetailUrl)}"` : ""} ${book.summary_url ? `data-summary-url="${escapeAttr(book.summary_url)}"` : ""}>
+        <div class="card js-book-card${options.isNew ? " is-new" : ""}"${loanHidden ? " hidden data-loan-hidden" : ""} role="link" tabindex="0" aria-label="${escapeAttr(cardLabel)}" data-aria-base="${escapeAttr(ariaLabel)}" ${groupKey ? `data-group-key="${escapeAttr(groupKey)}"` : ""} ${bookId ? `data-book-id="${bookId}"` : ""} ${liveDetailUrl ? `data-live-detail-url="${escapeAttr(liveDetailUrl)}"` : ""} ${book.summary_url ? `data-summary-url="${escapeAttr(book.summary_url)}"` : ""}>
             <div class="thumb-wrap">
                 <div class="thumb">${imgHtml}</div>
             </div>
             <div class="info">
                 <h3 class="title" title="${escapeAttr(title)}">${escapeHtml(title)}</h3>
                 <div class="meta">
-                    <div class="meta-author">${escapeHtml(author)}</div>
-                    ${publisherLine}
-                    ${myAvailabilityEnabled() ? '<div class="my-avail" data-my-avail aria-hidden="true"></div>' : ""}
+                    <div class="meta-byline"><span class="meta-author">${escapeHtml(author)}</span>${publisher ? `<span class="meta-publisher">${author ? " · " : ""}${escapeHtml(publisher)}</span>` : ""}</div>
+                    <div class="meta-avail" data-my-avail>${availText ? `<span class="meta-avail-text">${escapeHtml(availText)}</span>` : ""}</div>
                 </div>
             </div>
             ${shelfButtonHtml(book)}
@@ -953,30 +947,60 @@ function recheckMyAvailability() {
     });
 }
 
-function showMyAvailability(card, result) {
+// The card's third line: one text only, the words change in place (the card never moves).
+// Green only when a saved library can lend or read it now; everything else grey.
+function setAvailLine(card, text, ok) {
     const line = card.querySelector("[data-my-avail]");
     if (!line) return;
+    const current = line.querySelector(".meta-avail-text");
+    if ((current ? current.textContent : "") === text && line.classList.contains("is-ok") === !!ok) return;
+    if (text) {
+        const span = document.createElement("span");
+        span.className = "meta-avail-text is-fresh";
+        span.textContent = text;
+        line.replaceChildren(span);
+    } else line.replaceChildren();
+    line.classList.toggle("is-ok", !!ok);
+    const base = card.dataset.ariaBase || "";
+    if (base) card.setAttribute("aria-label", text ? `${base}, ${text}` : base);
+}
+
+// Numbers from the search answer, unless a saved library's answer is shown.
+function updateAvailLine(card, book) {
+    if (!book || card.dataset.myAvailKind) return;
+    setAvailLine(card, holdingsLabel(book), false);
+}
+
+function showMyAvailability(card, result) {
+    if (!card.querySelector("[data-my-avail]")) return;
     if (!result) {
-        // Asked again and no longer certain: the line goes back to empty.
+        // Asked again and no longer certain: back to the numbers.
         if (card.dataset.myAvailKind) {
-            line.replaceChildren();
-            line.classList.remove("is-ok");
             delete card.dataset.myAvailKind;
-            if (card.dataset.ariaBase) card.setAttribute("aria-label", card.dataset.ariaBase);
             if (myAvailabilityShown) myAvailabilityShown.delete(card.dataset.groupKey);
+            updateAvailLine(card, booksByCardKey().get(card.dataset.groupKey));
         }
         return;
     }
-    const span = document.createElement("span");
-    span.className = "my-avail-text";
-    span.textContent = result.text;
-    line.replaceChildren(span);
-    line.classList.toggle("is-ok", result.kind !== "wait");
     card.dataset.myAvailKind = result.kind;
-    const base = card.dataset.ariaBase || card.getAttribute("aria-label") || "";
-    card.dataset.ariaBase = base;
-    card.setAttribute("aria-label", `${base}, ${result.text}`);
+    setAvailLine(card, result.text, result.kind !== "wait");
     if (result.kind !== "wait" && myAvailabilityShown) myAvailabilityShown.set(card.dataset.groupKey, result.kind);
+}
+
+// 내 도서관 changed (this page's sheet, a guide page, another tab): ask the
+// cards on screen again for the new list, without searching again.
+function restartMyAvailability() {
+    stopMyAvailability();
+    mySavedLibraries = libraryPreferences ? libraryPreferences.read() : [];
+    const books = booksByCardKey();
+    document.querySelectorAll("#results .js-book-card[data-group-key]").forEach(card => {
+        delete card.dataset.myAvailAsked;
+        delete card.dataset.myAvailSent;
+        delete card.dataset.myAvailHoldings;
+        delete card.dataset.myAvailKind;
+        updateAvailLine(card, books.get(card.dataset.groupKey));
+    });
+    if (currentResults.length && !searchController && !holdingsPending) startMyAvailability();
 }
 
 function renderMoreButton() {
@@ -999,15 +1023,14 @@ function holdingLibraryCount(book) {
     return Number.isFinite(total) && total > 0 ? Math.floor(total) : 0;
 }
 
-function holdingCountHtml(book) {
-    const label = holdingsLabel(book);
-    return label ? `<span class="meta-holdings">${label}</span>` : "";
-}
-
-// "도서관 25곳", or with "대출 가능만" on and a library lending now, "대출 가능 12곳".
+// The numbers already in the search answer (2-7), the same with "대출 가능만"
+// on or off: "대출 가능 3곳", "모두 대출 중 · 도서관 2곳", or "도서관 5곳" when not known.
 function holdingsLabel(book) {
-    if (loanOnly && bookLoanState(book) === "yes") return `대출 가능 ${loanLibraryCount(book)}곳`;
     const count = holdingLibraryCount(book);
+    const state = bookLoanState(book);
+    if (state === "yes") return `대출 가능 ${loanLibraryCount(book)}곳`;
+    // While libraries are still answering (2-3b) one of them may still lend it.
+    if (state === "no" && count && !holdingsPending) return `모두 대출 중 · 도서관 ${count}곳`;
     return count ? `도서관 ${count}곳` : "";
 }
 
@@ -1102,9 +1125,7 @@ function booksByCardKey() {
 }
 
 function setCardHoldings(card, book) {
-    const holdings = card.querySelector(".meta-holdings");
-    const label = holdingsLabel(book);
-    if (holdings && label) holdings.textContent = label;
+    updateAvailLine(card, book);
 }
 
 // The switch was pressed: hide loaned cards where they are (or show them all
@@ -1134,7 +1155,7 @@ function keepLoanCardsInPlace() {
         card.hidden = false;
         card.removeAttribute("data-loan-hidden");
         card.classList.add("is-new");
-        if (!holdingsPending) setCardHoldings(card, book);
+        setCardHoldings(card, book);
         resultsDiv.appendChild(card);
     });
 }
@@ -1427,7 +1448,8 @@ document.getElementById("search-loan-off")?.addEventListener("click", () => setL
 
 
 // filter sheet
-let currentSheet = null; // field, provider, library
+let currentSheet = null; // field, provider, library, mylib
+let sheetTrigger = null;
 
 const SHEET_LABELS = {
     field: "검색 대상",
@@ -1435,39 +1457,44 @@ const SHEET_LABELS = {
     library: "도서관",
 };
 
+// One sheet, two uses: the filter (tabs, 확인) and 내 도서관 (no tabs, 저장).
+function showSheet(mode, trigger, initialFocus) {
+    const sheet = document.getElementById("filter-sheet");
+    const overlay = document.getElementById("sheet-overlay");
+    const mine = mode === "mylib";
+    sheet.classList.toggle("is-mylib", mine);
+    document.getElementById("sheet-title").textContent = mine ? "내 도서관" : "필터";
+    document.getElementById("sheet-note").hidden = !mine;
+    document.getElementById("sheet-confirm").textContent = mine ? "저장" : "확인";
+    document.querySelectorAll(".sheet-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.type === currentSheet);
+    });
+    renderSheetOptions(currentSheet);
+    overlay.classList.add("show");
+    sheet.classList.add("show");
+    sheet.setAttribute("aria-hidden", "false");
+    sheet.removeAttribute("inert");
+    if (trigger) trigger.setAttribute("aria-expanded", "true");
+    sheetTrigger = trigger;
+    if (window.SoulibDialog) window.SoulibDialog.open(sheet, {trigger, backdrop: overlay, onClose: closeSheet, initialFocus});
+}
+
 function openFilterSheet(type) {
     currentSheet = type || "field";
     tempSelectedProviders = new Set(selectedProviders);
     tempSelectedLibraries = new Set(selectedLibraries);
     tempSelectedField = selectedField;
-    // A link that picked other libraries starts with "remember" off so it
-    // cannot silently replace the saved list.
-    tempRememberLibraries = !!(libraryPreferences && libraryPreferences.names().length) && !librariesFromLink;
-    tempRememberInitial = tempRememberLibraries;
-    tempLibrariesDirty = false;
-    document.getElementById("remember-libraries").checked = tempRememberLibraries;
-    const titleEl = document.getElementById("sheet-title");
-    const labelEl = document.getElementById("sheet-label");
-    const optsEl = document.getElementById("sheet-options");
-    titleEl.textContent = "필터";
-    labelEl.textContent = SHEET_LABELS[currentSheet] || "";
-    optsEl.innerHTML = "";
-
-    document.querySelectorAll(".sheet-tab").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.type === currentSheet);
-    });
-
-    renderSheetOptions(currentSheet);
-
     // temp selection applies only on confirm
-    const overlay = document.getElementById("sheet-overlay");
-    const sheet = document.getElementById("filter-sheet");
-    overlay.classList.add("show");
-    sheet.classList.add("show");
-    sheet.setAttribute("aria-hidden", "false");
-    sheet.removeAttribute("inert");
-    if (filterSummary) filterSummary.setAttribute("aria-expanded", "true");
-    if (window.SoulibDialog) window.SoulibDialog.open(sheet, {trigger: filterSummary, backdrop: overlay, onClose: closeSheet});
+    showSheet("filter", filterSummary);
+}
+
+// 내 도서관: starts from the saved list; only 저장 changes it (취소, 닫기 and a
+// tap outside leave it as it is).
+function openMyLibrarySheet() {
+    if (!libraryPreferences) return;
+    currentSheet = "mylib";
+    tempMyLibraries = new Set(libraryPreferences.savedCodes());
+    showSheet("mylib", document.getElementById("my-library-edit"), document.getElementById("sheet-title"));
 }
 
 function closeSheet() {
@@ -1478,26 +1505,25 @@ function closeSheet() {
     sheet.setAttribute("aria-hidden", "true");
     sheet.setAttribute("inert", "");
     currentSheet = null;
-    if (filterSummary) filterSummary.setAttribute("aria-expanded", "false");
+    if (sheetTrigger) sheetTrigger.setAttribute("aria-expanded", "false");
     if (window.SoulibDialog) window.SoulibDialog.close(sheet);
+}
+
+function saveMyLibraries() {
+    const codes = [...tempMyLibraries];
+    const saved = libraryPreferences.replace(codes);
+    closeSheet();
+    // The change event redraws the row and asks the cards again.
+    if (saved) trackSearch("my_library_save", {source: "search_row", action: "set", count: codes.length});
 }
 
 function applySheet() {
     if (!currentSheet) return closeSheet();
+    if (currentSheet === "mylib") return saveMyLibraries();
     selectedField = tempSelectedField || "title_author";
     selectedProviders = new Set(tempSelectedProviders);
     selectedLibraries = new Set(tempSelectedLibraries);
     librariesExplicit = true;
-    // Started unchecked and left unchecked: leave the saved list as it is.
-    const writePreference = tempLibrariesDirty && (tempRememberLibraries || tempRememberInitial);
-    if (writePreference && libraryPreferences && !libraryPreferences.save(selectedLibraries, tempRememberLibraries)) {
-        const notice = document.getElementById("library-preference-status");
-        notice.hidden = false;
-        notice.textContent = "이 브라우저에서는 도서관 선택을 기억할 수 없습니다.";
-    } else {
-        if (writePreference) librariesFromLink = false;
-        document.getElementById("library-preference-status").hidden = true;
-    }
     closeSheet();
     updateLibraryScope();
     updateFilterSummary();
@@ -1516,7 +1542,6 @@ function renderSheetOptions(type) {
     const optsEl = document.getElementById("sheet-options");
     labelEl.textContent = SHEET_LABELS[type] || "";
     optsEl.innerHTML = "";
-    document.getElementById("sheet-remember").hidden = type !== "library";
     if (type === "field") {
         const options = [
             { value: "title_author", label: "제목+저자(기본)" },
@@ -1540,17 +1565,8 @@ function renderSheetOptions(type) {
                 <label><input type="checkbox" data-type="provider" value="${escapeAttr(val)}" ${checked} /> ${escapeHtml(val)}</label>
             `);
         });
-    } else if (type === "library") {
-        const available = [...Object.keys(LIB_URLS), ...currentFilters.libraries,
-            ...currentResults.flatMap(r => extractLibraries(r).map(l => l.short || l.name))];
-        const items = libraryPreferences ? libraryPreferences.options(available, tempSelectedLibraries)
-            : [...new Set([...available, ...tempSelectedLibraries])].sort();
-        items.forEach(val => {
-            const checked = tempSelectedLibraries.has(val) ? "checked" : "";
-            optsEl.insertAdjacentHTML("beforeend", `
-                <label><input type="checkbox" data-type="library" value="${escapeAttr(val)}" ${checked} /> ${escapeHtml(val)}</label>
-            `);
-        });
+    } else if (type === "library" || type === "mylib") {
+        optsEl.innerHTML = libraryPickHtml(type, type === "mylib" ? tempMyLibraries : tempSelectedLibraries);
     }
     optsEl.querySelectorAll("input").forEach(input => {
         input.addEventListener("change", (e) => {
@@ -1561,13 +1577,33 @@ function renderSheetOptions(type) {
             } else if (t === "provider") {
                 if (e.target.checked) tempSelectedProviders.add(value);
                 else tempSelectedProviders.delete(value);
-            } else if (t === "library") {
-                tempLibrariesDirty = true;
-                if (e.target.checked) tempSelectedLibraries.add(value);
-                else tempSelectedLibraries.delete(value);
+            } else if (t === "library" || t === "mylib") {
+                const set = t === "mylib" ? tempMyLibraries : tempSelectedLibraries;
+                if (e.target.checked) set.add(value);
+                else set.delete(value);
             }
         });
     });
+}
+
+// Both library lists: one row per place, a 소장 and a 구독 box (one library each).
+// Tapping a name does nothing; each box is its own 44px target.
+function libraryPickHtml(type, selected) {
+    const rows = libraryPreferences ? libraryPreferences.rows() : [];
+    const cell = (row, kind) => {
+        const code = row[kind];
+        if (!code) return '<span class="lib-pick-cell" aria-hidden="true"></span>';
+        const label = `${row.name} ${kind === "owned" ? "소장" : "구독"}`;
+        return `<label class="lib-pick-cell"><input type="checkbox" data-type="${type}" value="${escapeAttr(code)}" aria-label="${escapeAttr(label)}"${selected.has(code) ? " checked" : ""} /></label>`;
+    };
+    // A code from an older link that is not in the list still shows, so it can be unchecked.
+    const known = new Set(rows.flatMap(row => [row.owned, row.subs]).filter(Boolean));
+    const extra = [...selected].filter(code => !known.has(code)).map(code => ({name: code, owned: code, subs: ""}));
+    return `<p class="lib-pick-legend">소장 빌려서 읽기 · 구독 바로 읽기</p>
+        <div class="lib-pick" role="group" aria-label="${type === "mylib" ? "내 도서관" : "도서관"}">
+            <div class="lib-pick-head" aria-hidden="true"><span></span><span>소장</span><span>구독</span></div>
+            ${rows.concat(extra).map(row => `<div class="lib-pick-row"><span class="lib-pick-name">${escapeHtml(row.name)}</span>${cell(row, "owned")}${cell(row, "subs")}</div>`).join("")}
+        </div>`;
 }
 
 const searchTopForm = document.getElementById('search-top-form');
@@ -1595,20 +1631,34 @@ function updateFilterSummary() {
     filterSummary.setAttribute("aria-label", active ? "필터 (선택됨)" : "필터");
 }
 
+// "도서관 6곳 · 전체 보기": only for a search narrowed in the filter (counted by library code).
 function updateLibraryScope() {
     const row = document.getElementById("library-scope");
     row.hidden = !selectedLibraries.size;
     document.getElementById("library-scope-label").textContent = `도서관 ${selectedLibraries.size}곳`;
+    updateMyLibraryRow();
 }
 
-document.getElementById("remember-libraries").addEventListener("change", event => {
-    tempRememberLibraries = event.target.checked;
-    tempLibrariesDirty = true;
+// "내 도서관 · 정하기" / "내 도서관 강북·마포 · 바꾸기" (one name per place).
+// Shown with results only (CSS); hidden where the browser cannot save.
+function updateMyLibraryRow() {
+    const row = document.getElementById("my-library-row");
+    if (!row) return;
+    row.hidden = !myLibraryStorable;
+    if (!myLibraryStorable) return;
+    const names = libraryPreferences.names();
+    document.getElementById("my-library-label").textContent = names.length ? `내 도서관 ${names.join("·")}` : "내 도서관";
+    document.getElementById("my-library-edit").textContent = names.length ? "바꾸기" : "정하기";
+}
+
+document.getElementById("my-library-edit").addEventListener("click", openMyLibrarySheet);
+window.addEventListener("soulib:library-preferences-changed", () => {
+    updateMyLibraryRow();
+    restartMyAvailability();
 });
 document.getElementById("library-scope-all").addEventListener("click", () => {
     selectedLibraries = new Set();
     librariesExplicit = true;
-    librariesFromLink = false;
     updateLibraryScope();
     updateFilterSummary();
     syncSearchPageUrl(currentQueryText, refineQueryText);

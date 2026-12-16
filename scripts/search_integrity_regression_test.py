@@ -1024,7 +1024,8 @@ class LibraryRegistryContextTests(unittest.TestCase):
             captured.append((template.name, context))
 
         expected = [{"code": code, "name": app_search.LIBRARY_SHORT.get(
-            code, info.get("library_name") or info.get("name") or code)}
+            code, info.get("library_name") or info.get("name") or code),
+            "kind": "subs" if info.get("service_type") == "Subscription" else "owned"}
             for code, info in app_search.LIBRARIES.items()]
         with template_rendered.connected_to(capture, app_search.app), \
                 patch.object(app_search, "get_db", side_effect=AssertionError("Registry needs no DB")), \
@@ -1035,7 +1036,15 @@ class LibraryRegistryContextTests(unittest.TestCase):
         self.assertEqual([template for template, _context in captured], ["search.html", "live_book.html"])
         for _template, context in captured:
             self.assertEqual(context["library_registry"], expected)
-            self.assertTrue(all(set(entry) == {"code", "name"} for entry in context["library_registry"]))
+            self.assertTrue(all(set(entry) == {"code", "name", "kind"} for entry in context["library_registry"]))
+        # 12-17 library lists: 소장·구독 both for 7 places, 34 libraries in 27 rows.
+        kinds = {}
+        for entry in expected:
+            kinds.setdefault(entry["name"], set()).add(entry["kind"])
+        self.assertEqual(len(expected), 34)
+        self.assertEqual(len(kinds), 27)
+        self.assertEqual(sorted(name for name, found in kinds.items() if found == {"owned", "subs"}),
+                         sorted(["강동", "강북", "광진", "서대문", "서울교육청", "송파", "양천"]))
         self.assertEqual(captured[0][1]["lib_url_map"], {})
 
 

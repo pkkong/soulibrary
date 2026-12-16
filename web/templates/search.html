@@ -43,7 +43,7 @@
                 </label>
             </div>
             <p class="library-scope" id="library-scope" hidden><span id="library-scope-label"></span><span aria-hidden="true"> · </span><button type="button" id="library-scope-all">전체 보기</button></p>
-            <p class="library-preference-status" id="library-preference-status" role="status" aria-live="polite" hidden></p>
+            <p class="library-scope my-library-row" id="my-library-row" hidden><span class="my-library-label" id="my-library-label">내 도서관</span><span aria-hidden="true"> · </span><button type="button" id="my-library-edit" aria-haspopup="dialog" aria-controls="filter-sheet" aria-expanded="false">정하기</button></p>
         </div>
 
         <div class="summary-row">
@@ -78,9 +78,10 @@
 
 <div class="filter-sheet" id="filter-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true" inert>
     <div class="sheet-header">
-        <div id="sheet-title">필터</div>
+        <div id="sheet-title" tabindex="-1">필터</div>
         <button class="btn-link" onclick="closeSheet()">닫기</button>
     </div>
+    <p class="sheet-note" id="sheet-note" hidden>검색 결과에 이 도서관의 대출 상태가 먼저 표시됩니다.</p>
     <div class="sheet-body">
         <div class="sheet-left">
             <button class="sheet-tab" type="button" data-type="field">검색 대상</button>
@@ -90,12 +91,11 @@
         <div class="sheet-right">
             <div class="sheet-label" id="sheet-label"></div>
             <div class="sheet-options" id="sheet-options"></div>
-            <label class="sheet-remember" id="sheet-remember" hidden><input type="checkbox" id="remember-libraries">선택한 도서관 기억하기</label>
         </div>
     </div>
     <div class="sheet-actions">
         <button class="btn-secondary" onclick="closeSheet()">취소</button>
-        <button class="btn-primary" onclick="applySheet()">확인</button>
+        <button class="btn-primary" id="sheet-confirm" onclick="applySheet()">확인</button>
     </div>
 </div>
 <div class="overlay" id="sheet-overlay" onclick="closeSheet()"></div>
@@ -103,13 +103,13 @@
 <script>
     const LIB_URLS = {{ lib_url_map|tojson|safe }};
 </script>
-<script src="{{ url_for('static', filename='js/library_preferences.js', v='20261217b') }}"></script>
+<script src="{{ url_for('static', filename='js/library_preferences.js', v='20261217d') }}"></script>
 <script>window.SoulibLibraryPreferences.configure({{ library_registry|default([])|tojson|safe }});</script>
 <script src="{{ url_for('static', filename='js/library_status.js', v='20261216a') }}"></script>
 <script src="{{ url_for('static', filename='js/shelf_storage.js', v='20261208b') }}"></script>
 <script src="{{ url_for('static', filename='js/shelf_picker.js', v='20261214b') }}"></script>
-<script src="{{ url_for('static', filename='js/my_availability.js', v='20261216a') }}"></script>
-<script src="{{ url_for('static', filename='js/search.js', v='live20261216d') }}"></script>
+<script src="{{ url_for('static', filename='js/my_availability.js', v='20261217a') }}"></script>
+<script src="{{ url_for('static', filename='js/search.js', v='live20261217a') }}"></script>
 {% endblock %}
 
 {% block scripts %}

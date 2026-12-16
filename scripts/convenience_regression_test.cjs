@@ -22,6 +22,7 @@ function environment() {
     };
     const window = {crypto: webcrypto,
         addEventListener(name, callback) { if (!listeners.has(name)) listeners.set(name, []); listeners.get(name).push(callback); },
+        removeEventListener(name, callback) { listeners.set(name, (listeners.get(name) || []).filter(item => item !== callback)); },
         dispatchEvent(event) { (listeners.get(event.type) || []).forEach(callback => callback(event)); },
         SoulibAnalytics: {track() { io.analytics++; }},
     };
@@ -73,37 +74,33 @@ function copyFunction(text, name) {
 }
 
 async function main() {
+    // mylib-spec (12-17): the filter's libraries are this search only (codes in the
+    // address, never remembered); 내 도서관 is set in its own sheet and never narrows a search.
     const env = environment(), {prefs} = env;
     assert.deepEqual(plain(prefs.selection(new URLSearchParams())), []);
     const page = searchPage(env);
     page.run('openFilterSheet("library")');
     assert.match(page.get('sheet-options').innerHTML, /마포/);
-    assert.match(page.get('sheet-options').innerHTML, /송파/);
-    page.run('tempSelectedLibraries.add("마포"); tempRememberLibraries=true; tempLibrariesDirty=true; closeSheet();');
-    assert.equal(env.values.has(PREF_KEY), false, 'cancel does not save a draft');
-    page.run('openFilterSheet("library"); tempSelectedLibraries.add("마포"); tempRememberLibraries=true; tempLibrariesDirty=true; applySheet();');
-    assert.deepEqual(plain(prefs.names()), ['마포']);
+    assert.match(page.get('sheet-options').innerHTML, /value="songpa_owned"/);
+    assert.doesNotMatch(page.get('sheet-options').innerHTML, /기억/);
+    page.run('tempSelectedLibraries.add("mapo"); closeSheet();');
+    assert.equal(page.run('selectedLibraries.size'), 0, 'cancel keeps the filter as it was');
+    page.run('openFilterSheet("library"); tempSelectedLibraries.add("mapo"); applySheet();');
+    assert.equal(env.values.has(PREF_KEY), false, 'a filter choice is never saved');
+    assert.match(env.lastUrl, /libraries=mapo$/, 'the address carries the code');
     assert.equal(page.get('library-scope').hidden, false);
+    assert.equal(page.get('library-scope-label').textContent, '도서관 1곳');
     assert.equal(page.get('status').textContent, '', 'initial filter confirmation is not a zero-result search');
     assert.equal(page.get('search-feedback').hidden, true);
     assert.equal(page.get('search-empty-state').hidden, false);
-    assert.deepEqual(Object.keys(JSON.parse(env.values.get(PREF_KEY))).sort(), ['libraries', 'version']);
-    assert.deepEqual(Object.keys(JSON.parse(env.values.get(PREF_KEY)).libraries[0]).sort(), ['code', 'name']);
-    const remembered = env.values.get(PREF_KEY);
     page.get('library-scope-all').listeners.click();
     assert.match(env.lastUrl, /libraries=$/);
-    assert.equal(env.values.get(PREF_KEY), remembered, 'view all keeps the remembered list');
-    page.run('openFilterSheet("provider"); tempSelectedProviders.add("교보"); applySheet();');
-    assert.equal(env.values.get(PREF_KEY), remembered, 'provider-only confirm after view all preserves memory');
-    page.run('openFilterSheet("field"); tempSelectedField="author"; applySheet();');
-    assert.equal(env.values.get(PREF_KEY), remembered, 'field-only confirm preserves memory');
-    page.run('openFilterSheet("library");');
-    page.get('remember-libraries').listeners.change({target: {checked: false}});
-    page.run('applySheet();');
-    assert.equal(env.values.has(PREF_KEY), false, 'uncheck and confirm deletes memory');
     prefs.save(['송파'], true);
     assert.deepEqual(plain(prefs.selection(new URLSearchParams('libraries='))), []);
-    assert.deepEqual(plain(prefs.selection(new URLSearchParams('libraries=mapo'))), ['마포']);
+    assert.deepEqual(plain(prefs.selection(new URLSearchParams('libraries=mapo'))), ['mapo']);
+    // An older address with a name means every library of that name (송파 소장 and 구독).
+    assert.deepEqual(plain(prefs.selection(new URLSearchParams('libraries=송파'))), ['songpa_owned', 'songpa_subs']);
+    assert.deepEqual(plain(prefs.selection(new URLSearchParams('libraries=mapo,없는곳'))), ['mapo', '없는곳']);
     // My libraries are shown, not searched: with a saved list a plain search still covers all libraries.
     assert.deepEqual(plain(prefs.selection(new URLSearchParams())), [], 'saved list is not the search scope');
     {
@@ -113,42 +110,77 @@ async function main() {
         assert.equal(scopedPage.run('selectedLibraries.size'), 0, 'search page starts with every library');
         assert.deepEqual(plain(scoped.prefs.names()), ['송파'], 'saved list is still read for display');
     }
-    assert.deepEqual(plain(prefs.options([], ['결과없는 기관'])), ['결과없는 기관', '마포', '송파']);
     assert.equal(JSON.parse(env.values.get(PREF_KEY)).libraries.length, 2, 'one named institution includes owned/subscription codes');
     const reloaded = environment();
     reloaded.values.set(PREF_KEY, env.values.get(PREF_KEY));
     const reloadPage = searchPage(reloaded, '?libraries=송파');
     assert.equal(reloadPage.get('library-scope').hidden, false, 'explicit URL and reload retain visible scope');
-    assert.equal(reloadPage.get('library-scope-label').textContent, '도서관 1곳');
-    // A shared link with other libraries must not overwrite the saved list (2-4).
+    assert.equal(reloadPage.get('library-scope-label').textContent, '도서관 2곳', 'counted by library: 송파 소장 + 구독');
+    // A shared link's libraries never touch the saved list (2-4).
     const linked = environment();
-    linked.prefs.save(['마포', '강남'], true);
+    linked.prefs.save(['마포'], true);
     const savedBefore = linked.values.get(PREF_KEY);
     const linkPage = searchPage(linked, '?libraries=songpa_owned');
-    linkPage.run('openFilterSheet("library")');
-    assert.equal(linkPage.get('remember-libraries').checked, false, 'link with other libraries starts with remember off');
-    linkPage.run('tempSelectedLibraries.add("강남"); tempLibrariesDirty=true; applySheet();');
+    linkPage.run('openFilterSheet("library"); tempSelectedLibraries.add("mapo"); applySheet();');
     assert.equal(linked.values.get(PREF_KEY), savedBefore, 'changing a linked filter keeps the saved list');
-    assert.match(linked.lastUrl, /libraries=/);
-    linkPage.run('openFilterSheet("library"); tempSelectedLibraries.add("마포"); tempLibrariesDirty=true; applySheet();');
-    assert.equal(linked.values.get(PREF_KEY), savedBefore, 'a second change on the link page still keeps the saved list');
-    linkPage.run('openFilterSheet("library")');
-    linkPage.get('remember-libraries').listeners.change({target: {checked: true}});
-    linkPage.run('applySheet();');
-    assert.deepEqual(plain(linked.prefs.names()).sort(), ['강남', '마포', '송파'].sort(), 'explicit remember still saves the new list');
-    const own = environment();
-    own.prefs.save(['마포'], true);
-    const ownPage = searchPage(own, '?libraries=mapo');
-    ownPage.run('openFilterSheet("library")');
-    assert.equal(ownPage.get('remember-libraries').checked, true, 'own saved list in the URL keeps remember on');
-    ownPage.run('tempSelectedLibraries.add("송파"); tempLibrariesDirty=true; applySheet();');
-    assert.deepEqual(plain(own.prefs.names()).sort(), ['마포', '송파'].sort(), 'editing own list still updates memory');
-    const fresh = searchPage(environment());
-    fresh.run('openFilterSheet("library")');
-    assert.equal(fresh.get('remember-libraries').checked, false, 'no saved list keeps remember off');
+    assert.match(linked.lastUrl, /libraries=songpa_owned%2Cmapo$/);
     const blocked = environment(); blocked.io.blocked = true;
     assert.equal(blocked.prefs.save(['마포'], true), false);
     assert.deepEqual(plain(blocked.prefs.selection(new URLSearchParams())), []);
+    {
+        // 저장소가 막힌 브라우저: no 내 도서관 row, no error.
+        const blockedPage = searchPage(blocked);
+        assert.equal(blockedPage.get('my-library-row').hidden, true);
+    }
+    {
+        // 내 도서관 sheet: starts from the saved list; 저장 replaces it, 취소/닫기 change nothing, empty 저장 clears it.
+        const mine = environment();
+        mine.prefs.configure([{code: 'gangbuk', name: '강북', kind: 'owned'}, {code: 'gangbuk_subs', name: '강북', kind: 'subs'},
+            {code: 'mapo', name: '마포', kind: 'owned'}, {code: 'nowon', name: '노원', kind: 'owned'}]);
+        const sent = [];
+        mine.window.SoulibAnalytics = {track: (name, params) => sent.push([name, plain(params)])};
+        assert.deepEqual(plain(mine.prefs.rows()), [{name: '강북', owned: 'gangbuk', subs: 'gangbuk_subs'},
+            {name: '노원', owned: 'nowon', subs: ''}, {name: '마포', owned: 'mapo', subs: ''}], 'one row per place, 가나다순');
+        // Saved on the 노원 guide page: the row reads "내 도서관 노원 · 바꾸기", the search stays whole.
+        mine.prefs.add(['nowon']);
+        const minePage = searchPage(mine);
+        assert.equal(minePage.get('my-library-row').hidden, false);
+        assert.equal(minePage.get('my-library-label').textContent, '내 도서관 노원');
+        assert.equal(minePage.get('my-library-edit').textContent, '바꾸기');
+        assert.equal(minePage.run('selectedLibraries.size'), 0);
+        minePage.get('my-library-edit').listeners.click();
+        assert.equal(minePage.run('currentSheet'), 'mylib');
+        assert.equal(minePage.get('sheet-title').textContent, '내 도서관');
+        assert.equal(minePage.get('sheet-confirm').textContent, '저장');
+        assert.equal(minePage.get('sheet-note').hidden, false);
+        assert.deepEqual(plain(minePage.run('[...tempMyLibraries]')), ['nowon'], '노원 checked');
+        assert.match(minePage.get('sheet-options').innerHTML, /aria-label="강북 구독"/);
+        assert.match(minePage.get('sheet-options').innerHTML, /소장 빌려서 읽기 · 구독 바로 읽기/);
+        minePage.run('tempMyLibraries.add("gangbuk_subs"); closeSheet();');
+        assert.deepEqual(plain(mine.prefs.read()), [{code: 'nowon', name: '노원'}], '닫기 changes nothing');
+        minePage.get('my-library-edit').listeners.click();
+        minePage.run('tempMyLibraries.add("gangbuk_subs"); tempMyLibraries.add("mapo"); applySheet();');
+        assert.deepEqual(plain(mine.prefs.read()).map(item => item.code).sort(), ['gangbuk_subs', 'mapo', 'nowon']);
+        assert.deepEqual(Object.keys(JSON.parse(mine.values.get(PREF_KEY)).libraries[0]).sort(), ['code', 'name'], 'stored entries stay {code, name}');
+        assert.equal(minePage.run('currentSheet'), null, 'the sheet closes');
+        assert.equal(minePage.get('my-library-label').textContent, '내 도서관 강북·마포·노원');
+        assert.deepEqual(sent.at(-1), ['my_library_save', {source: 'search_row', action: 'set', count: 3}]);
+        assert.equal(mine.io.network, 0, 'saving does not search again');
+        minePage.get('my-library-edit').listeners.click();
+        minePage.run('tempMyLibraries.clear(); applySheet();');
+        assert.equal(mine.values.has(PREF_KEY), false, 'empty 저장 clears the list');
+        assert.equal(minePage.get('my-library-label').textContent, '내 도서관');
+        assert.equal(minePage.get('my-library-edit').textContent, '정하기');
+        assert.deepEqual(sent.at(-1), ['my_library_save', {source: 'search_row', action: 'set', count: 0}]);
+        // 2-5 and the detail group match by code: '강북 구독' saved is not 강북 소장.
+        mine.prefs.replace(['gangbuk_subs']);
+        const detailCard = (code, name) => ({dataset: {libraryCode: code, libraryName: name}, querySelector: () => null});
+        assert.equal(mine.prefs.matches(detailCard('gangbuk', '강북')), false);
+        assert.equal(mine.prefs.matches(detailCard('gangbuk_subs', '강북')), true);
+        mine.values.set(PREF_KEY, JSON.stringify({version: 1, libraries: [{code: '', name: '강북'}]}));
+        assert.equal(mine.prefs.matches(detailCard('gangbuk', '강북')), true, 'an old name-only entry matches by name');
+        assert.deepEqual(plain(mine.prefs.savedCodes()), ['gangbuk', 'gangbuk_subs'], 'and checks both boxes in the sheet');
+    }
 
     // Execute the actual detail comparator. Preferred cards retain provider groups.
     const card = (name, code, order, reserved = 0) => ({dataset: {libraryName: name, libraryCode: code, statusOrder: String(order), reserved: String(reserved)}, querySelector: () => ({textContent: name})});
@@ -488,8 +520,8 @@ main().catch(error => { console.error(error); process.exitCode = 1; });
     holder.querySelector('.guide-save-remove').listeners.click();
     assert.equal(holder.text, '내 도서관으로 저장', 'back to the button, note gone');
     assert.deepEqual(plain(prefs.names()), ['강남']);
-    assert.deepEqual(plain(sent), [['my_library_save', {source: 'guide_page', library: 'nowon', action: 'add'}],
-        ['my_library_save', {source: 'guide_page', library: 'nowon', action: 'remove'}]]);
+    assert.deepEqual(plain(sent), [['my_library_save', {source: 'guide_page', library: 'nowon', action: 'add', count: 2}],
+        ['my_library_save', {source: 'guide_page', library: 'nowon', action: 'remove', count: 1}]]);
     // Already saved on arrival: '저장됨 · 빼기' without the note.
     prefs.add(['nowon']);
     env.context.SoulibGuidePage = env.window.SoulibGuidePage;

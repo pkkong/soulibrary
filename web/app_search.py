@@ -66,7 +66,9 @@ app.register_blueprint(report_bp)
 @app.context_processor
 def library_registry_context():
     return {"library_registry": [
-        {"code": code, "name": LIBRARY_SHORT.get(code, info.get("library_name") or info.get("name") or code)}
+        {"code": code, "name": LIBRARY_SHORT.get(code, info.get("library_name") or info.get("name") or code),
+         # 소장(빌려서 읽기) / 구독(바로 읽기): one checkbox column each in the library lists.
+         "kind": "subs" if info.get("service_type") == "Subscription" else "owned"}
         for code, info in LIBRARIES.items()
     ]}
 

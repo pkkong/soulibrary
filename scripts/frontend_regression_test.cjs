@@ -180,6 +180,15 @@ production.analytics.track('my_library_save', {source: 'guide_page', library: 'n
 }
 production.analytics.track('my_library_save', {source: 'other', library: '노원 <x>', action: 'drop'});
 assert.deepEqual([production.events.at(-1)[2].source, production.events.at(-1)[2].library, production.events.at(-1)[2].action], ['guide_page', '', 'add']);
+// mylib-spec 3: the search row's sheet sets the whole list; count only, no names.
+production.analytics.track('my_library_save', {source: 'search_row', action: 'add', count: 4, library: 'nowon', names: '강북,마포'});
+{
+    const sent = production.events.at(-1)[2];
+    assert.deepEqual([sent.source, sent.action, sent.count, sent.library], ['search_row', 'set', 4, undefined]);
+    assert(!JSON.stringify(sent).includes('강북'));
+}
+production.analytics.track('my_library_save', {source: 'guide_page', library: 'nowon', action: 'remove', count: 2});
+assert.deepEqual([production.events.at(-1)[2].action, production.events.at(-1)[2].count], ['remove', 2]);
 production.analytics.track('guide_book_click', {library: 'seodaemun', book_index: 3, tag: 'live_available', book_title: 'PRIVATE_TITLE'});
 {
     const sent = production.events.at(-1)[2];
@@ -358,16 +367,16 @@ console.log('frontend status-copy regression: ok (complete zero, real failures, 
 // 2026-12-08: holdings count, status copy, shelf availability helper.
 {
     const searchSource = fs.readFileSync(path.join(__dirname, '../web/static/js/search.js'), 'utf8');
-    const ctx = vm.createContext({loanOnly: false});
-    vm.runInContext(['holdingLibraryCount', 'holdingCountHtml', 'holdingsLabel'].map(name => copyFunction(searchSource, name)).join('\n'), ctx);
+    const ctx = vm.createContext({loanOnly: false, holdingsPending: false, loanStatus: null});
+    vm.runInContext(['holdingLibraryCount', 'holdingsLabel', 'libraryLoanState', 'bookLoanState', 'loanLibraryCount'].map(name => copyFunction(searchSource, name)).join('\n'), ctx);
     assert.equal(ctx.holdingLibraryCount({libraries: [{code: 'gwanak'}, {code: 'mapo'}, {code: 'gwanak'}]}), 2);
     // Same district's owned and subscription libraries count separately; repeated codes once (matches /books).
     assert.equal(ctx.holdingLibraryCount({libraries: [{code: 'gangnam'}, {code: 'gangdong_owned'},
         {code: 'gangdong_subs'}, {code: 'gangnam'}]}), 3);
     assert.equal(ctx.holdingLibraryCount({libraries: [], counts: {total: 3}}), 3);
     assert.equal(ctx.holdingLibraryCount({}), 0);
-    assert.equal(ctx.holdingCountHtml({}), '');
-    assert.equal(ctx.holdingCountHtml({libraries: [{code: 'a'}]}), '<span class="meta-holdings">도서관 1곳</span>');
+    assert.equal(ctx.holdingsLabel({}), '');
+    assert.equal(ctx.holdingsLabel({libraries: [{code: 'a'}]}), '도서관 1곳');
 
     const detailSource = fs.readFileSync(path.join(__dirname, '../web/templates/live_book.html'), 'utf8');
     const fmt = vm.createContext({});
@@ -477,7 +486,7 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
 {
     const searchSource = fs.readFileSync(path.join(__dirname, '../web/static/js/search.js'), 'utf8');
     const statusSrc = fs.readFileSync(path.join(__dirname, '../web/static/js/library_status.js'), 'utf8');
-    const names = ['bookKey', 'holdingLibraryCount', 'holdingCountHtml', 'holdingsLabel', 'libraryLoanState', 'bookLoanState',
+    const names = ['bookKey', 'holdingLibraryCount', 'holdingsLabel', 'setAvailLine', 'updateAvailLine', 'libraryLoanState', 'bookLoanState',
         'loanLibraryCount', 'loanHides', 'loanVisibleCount', 'booksByCardKey', 'setCardHoldings', 'applyLoanToCards',
         'keepLoanCardsInPlace', 'loanRenderSpan', 'noteServerPage', 'loanListOffset', 'loanMoreOnServer'];
     // A tiny results list: cards in order, hidden flags, appendChild moves a card to the end.
@@ -522,12 +531,20 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     assert.equal(ctx.loanHides({libraries: [lib('a', out), lib('b')]}), false);
     assert.equal(ctx.loanHides({libraries: [lib('a')]}), false);
     assert.equal(ctx.loanHides({libraries: [lib('a', out)]}), true);
-    // Card wording: lending libraries counted once each; unknown and off keep "도서관 N곳".
-    ctx.holdingsPending = false;
-    assert.equal(ctx.holdingsLabel({libraries: [lib('a', free), lib('b', out), lib('c', null, 'Subscription'), lib('a', free)]}), '대출 가능 2곳');
-    assert.equal(ctx.holdingsLabel({libraries: [lib('a'), lib('b', out)]}), '도서관 2곳');
+    // Card third line (mylib-spec 1-4): the answer's numbers, the same with the switch on or off.
+    vm.runInContext('holdingsPending = false', ctx);
+    const wordings = () => [
+        ctx.holdingsLabel({libraries: [lib('a', free), lib('b', out), lib('c', null, 'Subscription'), lib('a', free)]}),
+        ctx.holdingsLabel({libraries: [lib('a', out), lib('b', waiting)]}),
+        ctx.holdingsLabel({libraries: [lib('a'), lib('b', out)]})];
+    assert.deepEqual(wordings(), ['대출 가능 2곳', '모두 대출 중 · 도서관 2곳', '도서관 2곳']);
     vm.runInContext('loanOnly = false', ctx);
-    assert.equal(ctx.holdingsLabel({libraries: [lib('a', free), lib('b', out)]}), '도서관 2곳', 'switch off: wording unchanged');
+    assert.deepEqual(wordings(), ['대출 가능 2곳', '모두 대출 중 · 도서관 2곳', '도서관 2곳'], 'switch off: wording unchanged');
+    // Still arriving (2-3b): never "모두 대출 중" (a library yet to answer may lend it).
+    vm.runInContext('holdingsPending = true', ctx);
+    assert.equal(ctx.holdingsLabel({libraries: [lib('a', out), lib('b', waiting)]}), '도서관 2곳');
+    assert.equal(ctx.holdingsLabel({libraries: [lib('a', free)]}), '대출 가능 1곳');
+    vm.runInContext('holdingsPending = false', ctx);
     assert.equal(ctx.loanHides({libraries: [lib('a', out)]}), false, 'switch off: nothing hidden');
 
     // Turned on while libraries are still answering: loaned cards hide in place,
@@ -644,13 +661,18 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
         vm.runInContext(['fallbackShelfKey', 'bookKey', 'addProgressResults'].map(name => copyFunction(src, name)).join('\n')
             + '\nvar currentResults = [{group_key: "a", n: 1}, {group_key: "b", n: 1}], filteredResults = [], rendered = [], shown = [];'
             + '\nfunction renderMore(options) { rendered.push(filteredResults.slice(-options.limit).map(book => book.group_key)); }'
-            + '\nfunction showPendingLibraries(pending) { shown.push(pending.length); }\nfunction keepLoanCardsInPlace() {}', progress);
+            + '\nfunction showPendingLibraries(pending) { shown.push(pending.length); }\nfunction keepLoanCardsInPlace() {}'
+            + '\nvar relabeled = [];\nfunction booksByCardKey() { return new Map(currentResults.map(book => [book.group_key, book])); }'
+            + '\nfunction updateAvailLine(card, book) { relabeled.push(card.dataset.groupKey); }'
+            + '\nvar document = {getElementById: () => ({querySelectorAll: () => [{dataset: {groupKey: "a"}}, {dataset: {groupKey: "b"}}]})};', progress);
         vm.runInContext(`addProgressResults({items: [{group_key: "c"}, {group_key: "a", n: 2}, {group_key: "d"}, {group_key: "e", group_aliases: ["b"]}], pending: [{code: "x"}]})`, progress);
         const state = JSON.parse(vm.runInContext('JSON.stringify({keys: currentResults.map(b => b.group_key), a: currentResults[0].n, rendered, shown})', progress));
         assert.deepEqual(state.keys, ['a', 'b', 'c'], 'order kept, one new book fills the page, the rest wait for the final answer');
         assert.equal(state.a, 2, 'a placed card gets the newer book data');
         assert.deepEqual(state.rendered, [['c']]);
         assert.deepEqual(state.shown, [1]);
+        assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(relabeled)', progress)), ['a', 'b'],
+            'placed cards get the newer numbers on their third line (words only)');
 
         // The saved-library line starts only once no saved library is still answering.
         const saved = vm.createContext({mySavedLibraries: [{code: '', name: '강남'}, {code: 'mapo', name: '마포'}]});
@@ -662,17 +684,34 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
         const onEarly = src.slice(src.indexOf('requestSearch(params, controller.signal, page => {'), src.indexOf('if (generation !== searchGeneration) return;\n        if (data.error)'));
         assert.match(onEarly, /if \(savedLibrariesAnswered\(page\.pending\)\) startMyAvailability\(\);/);
         assert.match(copyFunction(src, 'startMyAvailability'), /recheckMyAvailability\(\)/, 'the full answer asks again cards whose saved copies changed');
-        // Asked again and no answer now: the line goes back to empty instead of keeping a stale claim.
-        const lineEl = {children: ['x'], replaceChildren() { this.children = []; }, classList: {removed: [], remove(c) { this.removed.push(c); }}};
+        // Asked again and no answer now: the line goes back to the numbers instead of keeping a stale claim.
+        const lineEl = {children: [], className: '', replaceChildren(...items) { this.children = items; },
+            querySelector() { return this.children[0] || null; },
+            classList: {on: false, toggle(c, v) { lineEl.classList.on = !!v; }, contains: () => lineEl.classList.on}};
         const staleCard = {dataset: {myAvailKind: 'wait', ariaBase: '책 상세로 이동', groupKey: 'k'}, attrs: {},
             querySelector: () => lineEl, setAttribute(name, value) { this.attrs[name] = value; }};
-        const showContext = vm.createContext({myAvailabilityShown: new Map([['k', 'loan']])});
-        vm.runInContext(copyFunction(src, 'showMyAvailability'), showContext);
+        const showContext = vm.createContext({myAvailabilityShown: new Map([['k', 'loan']]),
+            document: {createElement: () => ({className: '', textContent: ''})},
+            booksByCardKey: () => new Map([['k', {}]]), holdingsLabel: () => '대출 가능 3곳'});
+        vm.runInContext(['setAvailLine', 'updateAvailLine', 'showMyAvailability'].map(name => copyFunction(src, name)).join('\n'), showContext);
         showContext.showMyAvailability(staleCard, null);
-        assert.equal(lineEl.children.length, 0);
+        assert.equal(lineEl.children[0].textContent, '대출 가능 3곳');
+        assert.equal(lineEl.classList.on, false, 'numbers are grey');
         assert.equal(staleCard.dataset.myAvailKind, undefined);
-        assert.equal(staleCard.attrs['aria-label'], '책 상세로 이동');
+        assert.equal(staleCard.attrs['aria-label'], '책 상세로 이동, 대출 가능 3곳');
         assert.equal(showContext.myAvailabilityShown.has('k'), false);
+        // A saved library's answer replaces the words in place: green for 대출 가능 / 바로 읽기, grey for 대출 중.
+        showContext.showMyAvailability(staleCard, {kind: 'read', text: '서대문 바로 읽기'});
+        assert.deepEqual([lineEl.children[0].textContent, lineEl.classList.on], ['서대문 바로 읽기', true]);
+        assert.equal(lineEl.children.length, 1, 'still one line');
+        showContext.showMyAvailability(staleCard, {kind: 'loan', text: '서대문 대출 가능'});
+        assert.deepEqual([lineEl.children[0].textContent, lineEl.classList.on], ['서대문 대출 가능', true]);
+        showContext.showMyAvailability(staleCard, {kind: 'wait', text: '마포 대출 중 · 대기 2명'});
+        assert.deepEqual([lineEl.children[0].textContent, lineEl.classList.on], ['마포 대출 중 · 대기 2명', false]);
+        assert.equal(staleCard.attrs['aria-label'], '책 상세로 이동, 마포 대출 중 · 대기 2명', 'the whole line is read');
+        // Numbers arriving later never overwrite a saved library's answer.
+        showContext.updateAvailLine(staleCard, {});
+        assert.equal(lineEl.children[0].textContent, '마포 대출 중 · 대기 2명');
     }
     assert.equal(context.bookKey({group_key: 'meta:책|가', live_detail_key: 'k'}), 'meta:책|가');
     assert.equal(context.bookKey({live_detail_key: 'k'}), 'k');
@@ -708,16 +747,13 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
 
         // The merged card takes the main author's name from the final answer.
         const fillContext = vm.createContext({Map, renderedBooksByShelfKey: new Map(),
-            holdingLibraryCount: book => book.counts.total, liveDetailUrlForBook: () => '/live_book?author=x',
-            coverImageHtml: () => ''});
-        vm.runInContext(copyFunction(src, 'fillCardFromFinal') + '\nvar loanOnly = false;\n' + copyFunction(src, 'holdingsLabel'), fillContext);
+            liveDetailUrlForBook: () => '/live_book?author=x', coverImageHtml: () => '', labeled: []});
+        vm.runInContext(copyFunction(src, 'fillCardFromFinal') + '\nfunction updateAvailLine(card, book) { labeled.push(book.counts.total); }', fillContext);
         const authorLine = {textContent: '장하준'};
-        const slotParent = {dataset: {publisher: '1'}};
-        const slot = {parentElement: slotParent, outerHTML: ''};
-        const filledCard = {dataset: {}, querySelector: selector => ({'.meta-author': authorLine, '.meta-holdings-slot': slot}[selector] || null)};
+        const filledCard = {dataset: {}, querySelector: selector => ({'.meta-author': authorLine}[selector] || null)};
         fillContext.fillCardFromFinal(filledCard, {author: '최재천', counts: {total: 17}});
         assert.equal(authorLine.textContent, '최재천');
-        assert.match(slot.outerHTML, /도서관 17곳/);
+        assert.deepEqual(fillContext.labeled, [17], 'the third line takes the final numbers');
         fillContext.fillCardFromFinal({dataset: {}, querySelector: selector => selector === '.meta-author' ? authorLine : null}, {author: '', counts: {total: 1}});
         assert.equal(authorLine.textContent, '최재천', 'an empty author never blanks the line');
         console.log('coauthor cards across early and final answers: ok');
@@ -835,9 +871,13 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
 
     // Subscription: no request at all.
     h = harness({});
-    result = await run(h, {title: 't', libraries: [{code: 'seodaemun_subs', short: '서대문', service_type: 'Subscription'}, kyobo('gangnam', '강남')]});
+    const subsBook = {title: 't', libraries: [{code: 'seodaemun_subs', short: '서대문', service_type: 'Subscription'}, kyobo('gangnam', '강남')]};
+    result = await run(h, subsBook, saved.concat([{code: 'seodaemun_subs', name: '서대문'}]));
     assert.equal(result.text, '서대문 바로 읽기');
     assert.equal(h.asked.length, 0);
+    // Only 서대문 소장 saved: its 구독 copy is not "내 도서관" (code match only).
+    h = harness({gangnam: status(1, 1, 0)});
+    assert.equal((await run(h, subsBook)).text, '강남 대출 중 · 대기 없음');
 
     // 서울도서관·교육청 '전자책(구독형)': the answer says subscription → "바로 읽기", also when reused (CEO 2026-12-16).
     {
@@ -862,12 +902,23 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     // Every saved library answered and none can lend: shortest wait, or "대기 없음".
     h = harness({gangnam: status(1, 1, 4), seodaemun_owned: status(2, 2, 2)});
     result = await run(h, {title: 't', libraries: [kyobo('gangnam', '강남'), kyobo('seodaemun_owned', '서대문')]});
-    assert.deepEqual([result.kind, result.text], ['wait', '대출 중 · 대기 2명']);
+    assert.deepEqual([result.kind, result.text], ['wait', '서대문 대출 중 · 대기 2명'], 'named after the shortest wait');
     h = harness({gangnam: status(1, 1, 0)});
-    assert.equal((await run(h, {title: 't', libraries: [kyobo('gangnam', '강남')]})).text, '대출 중 · 대기 없음');
+    assert.equal((await run(h, {title: 't', libraries: [kyobo('gangnam', '강남')]})).text, '강남 대출 중 · 대기 없음');
     // A free copy held for people waiting is "대출 중", as on the detail page.
     h = harness({gangnam: status(2, 1, 1)});
-    assert.equal((await run(h, {title: 't', libraries: [kyobo('gangnam', '강남')]})).text, '대출 중 · 대기 1명');
+    assert.equal((await run(h, {title: 't', libraries: [kyobo('gangnam', '강남')]})).text, '강남 대출 중 · 대기 1명');
+
+    // mylib-spec 2: a saved entry with a code matches that library only.
+    // '강북 구독' saved → 강북 소장's copy is not "내 도서관" (nothing asked, numbers stay).
+    h = harness({gangbuk: status(3, 0, 0)});
+    assert.equal(await run(h, {title: 't', libraries: [kyobo('gangbuk', '강북')]}, [{code: 'gangbuk_subs', name: '강북'}]), null);
+    assert.equal(h.asked.length, 0);
+    // An old name-only entry still matches by name.
+    assert.equal((await run(h, {title: 't', libraries: [kyobo('gangbuk', '강북')]}, [{code: '', name: '강북'}])).text, '강북 대출 가능');
+    // Counted by library code: 강북 소장 + 구독 = 2; an old name-only entry counts once.
+    assert.equal(api.savedLibraryCount([{code: 'gangbuk', name: '강북'}, {code: 'gangbuk_subs', name: '강북'}, {code: '', name: '마포'}]), 3);
+    assert.equal(api.savedLibraryCount([]), 0);
 
     // One saved library did not answer: never "대출 중", the line stays empty.
     h = harness({gangnam: status(1, 1, 0), seodaemun_owned: new Error('down')});
@@ -932,7 +983,10 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     assert.match(searchSrc, /mySavedLibraries\.length > 0/);
     assert.match(searchSrc, /loadMoreBtn\.onclick = loadMoreFromServer;\n\s*startMyAvailability\(\);/, 'starts only after the search finished');
     assert.doesNotMatch(copyFunction(searchSrc, 'showEarlyResults'), /startMyAvailability/, 'never during the early answer');
-    assert.match(copyFunction(searchSrc, 'renderMore'), /data-my-avail aria-hidden="true"/);
+    // Three-line card: the third line is always there (numbers first) and read by screen readers.
+    assert.match(copyFunction(searchSrc, 'renderMore'), /<div class="meta-avail" data-my-avail>/);
+    assert.doesNotMatch(copyFunction(searchSrc, 'renderMore'), /data-my-avail aria-hidden/);
+    assert.doesNotMatch(copyFunction(searchSrc, 'renderMore'), /myAvailabilityEnabled\(\)/, 'the line does not depend on a saved list');
     assert.match(copyFunction(searchSrc, 'renderMore'), /observeMyAvailability\(resultsDiv\)/, 'cards from 더 보기 are asked as they come into view');
 
     // Fast scroll: cards the observer never saw are asked shortly after scrolling, once each.
@@ -988,8 +1042,8 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     assert.equal((await run(h, {title: 't', libraries: [kyobo('jongno', '종로'), kyobo('gangnam', '강남')]}, [{code: 'jongno', name: '종로'}, {code: 'gangnam', name: '강남'}])).text, '강남 대출 가능');
     api.SKIP_CARD_STATUS.delete('jongno');
 
-    // Saved libraries are counted as libraries, not entries.
-    assert.equal(api.savedLibraryCount([{code: 'seodaemun_subs', name: '서대문'}, {code: 'seodaemun_owned', name: '서대문'}, {code: 'gangnam', name: '강남'}]), 2);
+    // Saved libraries are counted by library code (mylib-spec 2 곳 수): 서대문 소장 + 구독 = 2.
+    assert.equal(api.savedLibraryCount([{code: 'seodaemun_subs', name: '서대문'}, {code: 'seodaemun_owned', name: '서대문'}, {code: 'gangnam', name: '강남'}]), 3);
     assert.equal(api.savedLibraryCount([]), 0);
 
     // Analytics: one my_library_available per search with counts; clicks still one per click.

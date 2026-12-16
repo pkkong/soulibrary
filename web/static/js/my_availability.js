@@ -2,7 +2,7 @@
  * 2-5 "내 도서관에서 지금 빌릴 수 있음": one line under a search card, asked
  * only of the reader's saved libraries that hold the book, after the search
  * has finished. Five texts only: "<도서관> 대출 가능", "<도서관> 바로 읽기",
- * "대출 중 · 대기 N명", "대출 중 · 대기 없음", or nothing.
+ * "<도서관> 대출 중 · 대기 N명", "<도서관> 대출 중 · 대기 없음", or nothing.
  */
 (function () {
     const MAX_REQUESTS = 30;      // status requests per search
@@ -21,10 +21,12 @@
         return text(lib.short) || text(lib.name) || text(lib.code);
     }
 
+    // A saved entry with a code matches that library only: '강북 구독' saved
+    // does not make 강북 소장's copy "내 도서관". Old name-only entries match by name.
     function isSaved(lib, saved) {
         const code = text(lib && lib.code);
         const names = [text(lib && lib.short), text(lib && lib.name)].filter(Boolean);
-        return saved.some(item => (code && text(item.code) === code) || names.includes(text(item.name)));
+        return saved.some(item => (text(item.code) ? code && text(item.code) === code : names.includes(text(item.name))));
     }
 
     // The book's copies at the reader's saved libraries, one per library.
@@ -39,9 +41,10 @@
         });
     }
 
-    // Saved libraries, counted once each: 서대문 subscription and owned are one library.
+    // Saved libraries counted by library (code): 강북 소장 and 구독 are 2.
     function savedLibraryCount(saved) {
-        return new Set((Array.isArray(saved) ? saved : []).map(item => text(item && item.name) || text(item && item.code)).filter(Boolean)).size;
+        return new Set((Array.isArray(saved) ? saved : []).map(item => text(item && item.code) || `name:${text(item && item.name)}`)
+            .filter(id => id && id !== "name:")).size;
     }
 
     function createChecker(options = {}) {
@@ -115,6 +118,7 @@
             if (subscription) return {kind: "read", text: `${label(subscription)} 바로 읽기`};
             let answered = 0;
             let minWait = null;
+            let minWaitLib = null;
             for (const lib of holdings) {
                 if (!status.supported(lib) || SKIP_CARD_STATUS.has(text(lib.code))) continue;
                 const result = await ask(status.url(lib, book.title));
@@ -124,11 +128,15 @@
                 // 서울도서관·교육청 '전자책(구독형)' reads now, like a subscription library.
                 if (result.subscription) return {kind: "read", text: `${label(lib)} 바로 읽기`};
                 if (result.available) return {kind: "loan", text: `${label(lib)} 대출 가능`};
-                minWait = minWait === null ? result.reserved : Math.min(minWait, result.reserved);
+                if (minWait === null || result.reserved < minWait) {
+                    minWait = result.reserved;
+                    minWaitLib = lib;
+                }
             }
             // "대출 중" only when every saved library holding the book answered.
             if (answered !== holdings.length) return null;
-            return {kind: "wait", text: minWait > 0 ? `대출 중 · 대기 ${minWait}명` : "대출 중 · 대기 없음"};
+            // Named after the saved library with the shortest wait: "마포 대출 중 · 대기 2명".
+            return {kind: "wait", text: `${label(minWaitLib)} 대출 중 · ${minWait > 0 ? `대기 ${minWait}명` : "대기 없음"}`};
         }
 
         function pump() {

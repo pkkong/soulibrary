@@ -110,10 +110,12 @@
             clean.during_search = !!params.during_search;
         }
         else if (name === "my_library_save") {
-            // Saved-library change: where (guide page / search sheet), which guide page, add or remove.
-            clean.source = params.source === "search_sheet" ? "search_sheet" : "guide_page";
+            // 내 도서관 change: guide page button (add/remove one place) or the search
+            // row's sheet (set the whole list); count = libraries saved after it. No names.
+            clean.source = params.source === "search_row" ? "search_row" : "guide_page";
             if (clean.source === "guide_page") clean.library = /^[a-z_]{2,30}$/.test(String(params.library || "")) ? params.library : "";
-            clean.action = params.action === "remove" ? "remove" : "add";
+            clean.action = clean.source === "search_row" ? "set" : (params.action === "remove" ? "remove" : "add");
+            clean.count = Math.min(number(params.count), 100);
         }
         else if (name === "guide_book_click") {
             // Guide page book list: position (1-24) and the mark it carried. No titles.
