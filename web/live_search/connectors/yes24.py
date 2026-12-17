@@ -106,7 +106,9 @@ class Yes24Connector:
             # parsed books stay accepted to avoid restricting normal results.
             if use_relay or not parsed:
                 validate_search_document(response, lib_code, parsed)
-            pages = extra_pages(search_total(response.text), len(parsed)) if len(parsed) < limit else []
+            # The site's own total decides, not our per-library request size:
+            # live search asks for 10, the same as one full page.
+            pages = extra_pages(search_total(response.text), len(parsed))
             # Later pages share this library's time: a slow site keeps page 1
             # rather than losing everything to the search-wide deadline.
             left = timeout - (time.monotonic() - started)
@@ -114,6 +116,8 @@ class Yes24Connector:
                 page_timeout = left
                 parsed = parsed + self._more_pages(lib_code, config, base_url, query, srch_order, pages,
                                                    use_relay, deadline, page_timeout)
+                # Books from the later pages are kept, not cut back to the request size.
+                limit = max(limit, len(parsed))
             for result in parsed:
                 goods_id = (result.identifiers or {}).get("goods_id") or ""
                 key = goods_id or f"{result.title}|{result.author}|{result.publisher}"
