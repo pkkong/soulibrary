@@ -166,6 +166,10 @@ class KyoboNewConnector:
                 _text(node.xpath("string(.//div[contains(@class, 'img')]//img/@src)")),
                 base_url,
             )
+            if base_url.startswith("http://"):
+                # A plain-HTTP-only library (서대문 sam, port 81) serves covers
+                # that cannot load on our HTTPS pages; let other libraries' covers win.
+                image_url = ""
 
             ctts_dvsn_code = ""
             brcd = ""
