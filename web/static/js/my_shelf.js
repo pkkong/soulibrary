@@ -1,6 +1,7 @@
 const shelfItems = document.getElementById("shelf-items");
 const shelfEmpty = document.getElementById("shelf-empty");
 const shelfCount = document.getElementById("shelf-count");
+const shelfViewSwitch = document.querySelector(".shelf-view-switch");
 const shelfClear = document.getElementById("shelf-clear");
 const shelfListCount = document.getElementById("shelf-list-count");
 const shelfListTabs = document.getElementById("shelf-list-tabs");
@@ -232,6 +233,8 @@ function renderShelf() {
     shelfListTitle.textContent = "담은 책";
     shelfListDesc.textContent = activeList && activeList.description ? activeList.description : "";
     shelfCount.textContent = `${books.length.toLocaleString()}권`;
+    // Nothing to arrange yet: the 3열/2열/목록 switch shows once a book is in.
+    if (shelfViewSwitch) shelfViewSwitch.hidden = books.length === 0;
     shelfEmpty.hidden = books.length > 0;
     shelfClear.hidden = books.length === 0;
     shelfShare.disabled = books.length === 0;

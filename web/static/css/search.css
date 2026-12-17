@@ -7437,3 +7437,21 @@ figure.blog-chart ol li::before { content: none; }
 /* The note under the results starts at the same left edge as the '… 검색 결과 N권' line above it. */
 .search-feedback { margin-left: 6px; margin-right: 6px; }
 #results:not(:empty) ~ .search-feedback { margin-left: 6px; margin-right: 6px; }
+
+/* Line breaks in reading text (QA sweep 12-17): words stay whole and lines start
+   flush left. Justified Korean with whole words leaves wide gaps on a phone. */
+.blog-body p, .blog-body li,
+.page-blog .blog-body p, .page-blog .blog-body li,
+.book-story-body p { text-align: start; text-justify: auto; word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty; }
+/* Chart labels are short names, never spread letter by letter. */
+.page-blog .blog-body .blog-chart li, .blog-body .blog-chart li { text-align: start; word-break: keep-all; }
+/* Search result titles: whole words, still two lines at most. */
+.title { word-break: keep-all; overflow-wrap: anywhere; }
+/* Book detail tiles: '대출 중' over '대기 없음', no dot hanging at the end of a line. */
+.lib-status-part { display: block; }
+.lib-status-sep { display: none; }
+/* Blog end: the last related post's line and the comments' line were two lines 30px apart. */
+.page-blog .blog-related-list .blog-card:last-child { border-bottom: 0; }
+/* Empty shelf: '담은 책' sits on the same line as '0권'. */
+.shelf-section-head:has(.shelf-active-desc:empty) { align-items: center; }
+.shelf-view-switch[hidden] { display: none; }

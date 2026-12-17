@@ -406,7 +406,8 @@ console.log('frontend status-copy regression: ok (complete zero, real failures, 
         replaceChildren(...children) { this.children = children; }};
     wrap.setStatusText(holder, '대출 중 · 대기 1명');
     assert.equal(holder.textContent, '대출 중 · 대기 1명');
-    assert.deepEqual(holder.children.filter(child => child.className === 'lib-status-part').map(child => child.textContent), ['대출 중 ·', '대기 1명']);
+    assert.deepEqual(holder.children.filter(child => child.className === 'lib-status-part').map(child => child.textContent), ['대출 중', '대기 1명']);
+    assert.deepEqual(holder.children.filter(child => child.className === 'lib-status-sep').map(child => child.textContent), [' · ']);
     wrap.setStatusText(holder, '대출 가능 1/2권');
     assert.equal(holder.children.length, 1);
     assert.equal(holder.textContent, '대출 가능 1/2권');
