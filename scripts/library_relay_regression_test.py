@@ -6,6 +6,7 @@ import contextlib
 import io
 import json
 import os
+import re
 from pathlib import Path
 from urllib.parse import quote
 import subprocess
@@ -426,6 +427,26 @@ class RelayTests(unittest.TestCase):
         self.assertEqual(yes24.extra_pages(95, 10), [2, 3])
         self.assertEqual(yes24.extra_pages(10, 10), [])
         self.assertEqual(yes24.extra_pages(None, 10), [])
+        # Live search asks each library for 10: a full first page must still read page 2.
+        def page_html(page, titles, total=17):
+            books = "".join(f'<div class="bx"><p class="tit"><a href="/ebook/detail/?goods_id={page}{i}">{t}</a></p></div>'
+                            for i, t in enumerate(titles))
+            return f'<html><body><div class="total"><em>{total}</em></div><div class="ebook-list">{books}</div></body></html>'
+        pages = {"1": page_html(1, [f"책{i}" for i in range(10)]), "2": page_html(2, ["아몬드"] + [f"다른{i}" for i in range(6)])}
+        requested = []
+        class FakeSession:
+            def get(self, url, **_):
+                page = (re.search(r"page_num=([0-9]+)", url) or [None, "1"])[1]
+                requested.append(page)
+                result = MagicMock(text=pages[page], status_code=200)
+                result.raise_for_status = lambda: None
+                return result
+        with patch.object(yes24, "make_session", FakeSession), patch.dict(os.environ, {"LIBRARY_RELAY_ENABLED": "0"}):
+            found = yes24.Yes24Connector().search_library("gangseo", {"homepage_url": "https://ebook.gangseo.seoul.kr/"},
+                                                          "아몬드", "title_author", 10, 4.5)
+        self.assertEqual(sorted(requested), ["1", "2"])
+        self.assertIn("아몬드", [book.title for book in found])
+        self.assertEqual(len(found), 17)
         from config import live_config
         self.assertEqual(live_config("seongdong")["platform"], "Kyobo_New")
         self.assertEqual(status_api_routes.build_kyobo_detail_url("seongdong", {"brcd": "1"}),
