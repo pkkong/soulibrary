@@ -6,12 +6,16 @@ only through the sitemap and left many unindexed. This module picks:
 
 - every library guide: 서울도서관 and 서울시교육청 first, then the 25 districts
   in 가나다 order;
-- 12-20 book pages: books people already reach from search (a fixed list of
-  slugs in web/data/home_books.json, no numbers), then the books that the most
-  district libraries could lend in the daily loan record
-  (web/data/guide_availability.json, refreshed every morning and followed by a
-  deploy), most-held first on ties. Without a fresh record the most-held books
-  fill the list, as on /books.
+- 12-20 book pages: pinned slugs from web/data/home_books.json first (none
+  for now), then the books that the most district libraries could lend in the
+  daily loan record (web/data/guide_availability.json, refreshed every morning
+  and followed by a deploy), most-held first on ties. Without a fresh record the
+  most-held books fill the list, as on /books.
+
+Books Google already shows ("in_google" in the same file, from Search Console)
+are left out: the home link is there to get the other pages found and indexed,
+and the daily record turns the list over as loans change. The growth team
+refreshes "in_google" from Search Console.
 """
 
 from __future__ import annotations
@@ -36,14 +40,22 @@ def home_guides() -> list[dict]:
     return [{"key": guide["key"], "label": guide["area"]} for guide in first + rest]
 
 
-def _pinned_slugs(path: str = DATA_PATH) -> list[str]:
+def _slug_list(key: str, path: str = DATA_PATH) -> list[str]:
     try:
         with open(path, encoding="utf-8") as handle:
             data = json.load(handle)
     except (OSError, ValueError):
         return []
-    slugs = data.get("pinned") if isinstance(data, dict) else None
+    slugs = data.get(key) if isinstance(data, dict) else None
     return [slug for slug in slugs if isinstance(slug, str)] if isinstance(slugs, list) else []
+
+
+def _pinned_slugs(path: str = DATA_PATH) -> list[str]:
+    return _slug_list("pinned", path)
+
+
+def _in_google_slugs(path: str = DATA_PATH) -> list[str]:
+    return _slug_list("in_google", path)
 
 
 def _holding(book: dict) -> int:
@@ -61,8 +73,14 @@ def available_counts(records: list[dict]) -> dict[str, int]:
     return counts
 
 
-def pick_books(books: list[dict], pinned: list[str], counts: dict[str, int], limit: int = BOOK_LIMIT) -> list[dict]:
-    listed = [book for book in books if book.get("snapshot") and book.get("slug")]
+def pick_books(
+    books: list[dict],
+    pinned: list[str],
+    counts: dict[str, int],
+    limit: int = BOOK_LIMIT,
+    skip: frozenset[str] | set[str] = frozenset(),
+) -> list[dict]:
+    listed = [book for book in books if book.get("snapshot") and book.get("slug") and book["slug"] not in skip]
     by_slug = {book["slug"]: book for book in listed}
     picked, seen = [], set()
     for slug in pinned:
@@ -82,5 +100,7 @@ def pick_books(books: list[dict], pinned: list[str], counts: dict[str, int], lim
 def home_books(limit: int = BOOK_LIMIT) -> list[dict]:
     """[{slug, title}] for the home page's '많이 찾는 전자책'."""
     records = [record for record in (guide_record(guide) for guide in get_library_guides()) if record]
-    picked = pick_books(get_seo_books(), _pinned_slugs(), available_counts(records), limit)
+    picked = pick_books(
+        get_seo_books(), _pinned_slugs(), available_counts(records), limit, skip=set(_in_google_slugs())
+    )
     return [{"slug": book["slug"], "title": book["title"]} for book in picked]

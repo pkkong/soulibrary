@@ -1174,8 +1174,10 @@ def main():
     landing_body = landing.get_data(as_text=True)
     if "landing-shell" not in landing_body:
         raise AssertionError("landing page did not render expected markup")
-    if "<title>서울시 전자도서 통합검색 - 서울 전자도서관 한 번에 검색</title>" not in landing_body:
-        raise AssertionError("landing page title should lead with the service name, then the search keyword")
+    if "<title>전자책 검색·무료 대출 - 서울 전자도서관 통합검색 | Soulib</title>" not in landing_body:
+        raise AssertionError("landing page title should lead with 전자책 검색·무료 대출, then 전자도서관 통합검색")
+    if '<h1 class="landing-title">서울 전자도서관 통합검색</h1>' not in landing_body:
+        raise AssertionError("the visible home heading stays as it is; only the search title changed")
     # Links below the search (inflow-gaps 12-17): every guide, 서울도서관·교육청 first, then 가나다순,
     # and 12-20 book pages, all after the search form so the first screen stays the same.
     guide_links = re.findall(r'<li><a href="/libraries/([a-z]+)">([^<]+)</a></li>', landing_body)
@@ -1199,6 +1201,12 @@ def main():
         raise AssertionError(f"home book pick order changed: {picked}")
     if [book["slug"] for book in home_links.pick_books(fake_books, [], {}, limit=3)] != ["b0", "b1", "b2"]:
         raise AssertionError("without a fresh loan record the most-held books fill the home list")
+    # Books Google already shows are skipped, pinned or not: the links are for unindexed pages.
+    if [book["slug"] for book in home_links.pick_books(fake_books, ["b20"], {}, limit=3, skip={"b0", "b20"})] != ["b1", "b2", "b3"]:
+        raise AssertionError("home book pick should skip books listed as already in Google")
+    in_google = set(home_links._in_google_slugs())
+    if not in_google or in_google & set(book_links):
+        raise AssertionError(f"home should not link books already in Google: {sorted(in_google & set(book_links))}")
     if [guide["key"] for guide in home_links.home_guides()][:3] != ["seoul", "sen", "gangnam"]:
         raise AssertionError("home guide links: 서울도서관, 교육청, then 강남구 first in 가나다순")
     if "서울 전자도서관 통합검색" not in landing_body:
@@ -1223,7 +1231,7 @@ def main():
         if '<meta name="robots" content="noindex,follow">' not in client.get(path).get_data(as_text=True):
             raise AssertionError(f"{path} should be noindex,follow")
     home_body = client.get("/").get_data(as_text=True)
-    if '서울도서관 전자책이 대출 중이면 같은 책을 빌릴 수 있는 구 전자도서관을 보여 줍니다. 서울 전자도서관 27곳을 한 번에 검색합니다.' not in home_body:
+    if '서울 전자도서관 27곳의 전자책을 한 번에 검색하고, 무료로 빌릴 수 있는 도서관을 보여 줍니다. 서울도서관에서 대출 중인 책도 구 전자도서관에서 빌릴 수 있는지 바로 확인하세요.' not in home_body:
         raise AssertionError("home page should carry the agreed search description")
     if "search.js?v=live20261217c" not in search_body:
         raise AssertionError("search page should use the current search asset")
@@ -1950,6 +1958,16 @@ def main():
     for path in ("/libraries", "/libraries/gangnam", "/libraries/sen", "/books"):
         if path not in static_sitemap_body:
             raise AssertionError(f"static sitemap did not include {path}")
+    # lastmod is each page's own change day (seo-win-plan 12-17), not today for every URL.
+    if "<changefreq>" in static_sitemap_body:
+        raise AssertionError("static sitemap should not claim a change frequency")
+    static_lastmods = dict(re.findall(r"<loc>https?://[^/<]+(/[^<]*)</loc><lastmod>([^<]+)</lastmod>", static_sitemap_body))
+    from blog_posts import get_blog_posts as _sitemap_posts
+    for post in _sitemap_posts()[:5]:
+        if static_lastmods.get(f"/blog/{post['slug']}") != post["date"][:10]:
+            raise AssertionError(f"blog post lastmod should be its date: {post['slug']}")
+    if static_lastmods.get("/ebook-search") != "2026-12-12" or len(set(static_lastmods.values())) < 3:
+        raise AssertionError(f"static sitemap lastmod should follow each page's change day: {sorted(set(static_lastmods.values()))[:5]}")
     if "/sitemap-ebooks.xml" not in sitemap_body:
         raise AssertionError("sitemap index did not include the e-book page sitemap")
     ebooks_sitemap = assert_response(client, "/sitemap-ebooks.xml").get_data(as_text=True)
@@ -1966,7 +1984,7 @@ def main():
     import library_guides as guides_module
     index_title = re.search(r"<title>(.*?)</title>", guides_index, re.S).group(1).strip()
     index_desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', guides_index).group(1))
-    if index_title != "서울 전자도서관 27곳 대출 권수·기간 비교 - 서울도서관·교육청·25개 구 | Soulib":
+    if index_title != "서울 도서관 전자책 대출 27곳 비교 - 권수·기간·가입 방법 | Soulib":
         raise AssertionError(f"/libraries title changed: {index_title}")
     for key, label in (("seoul", "서울도서관"), ("sen", "서울시교육청"), ("gangnam", "강남구")):
         facts = guides_module.loan_summary(guides_module.get_library_guide(key)["loan_limit"])

@@ -998,11 +998,14 @@ if "기타" not in PROVIDER_LABEL_TO_PLATFORMS:
 @app.route('/')
 def index():
     canonical_url = _public_url("/")
-    # 서비스명을 앞에 두고, 실제 검색어(서울 전자도서관, 전자도서관 검색)를 뒤에 붙인다.
-    meta_title = "서울시 전자도서 통합검색 - 서울 전자도서관 한 번에 검색"
+    # '전자책 검색'(구글 2면 맨 위, 12-17)과 '무료 대출'을 앞에 두고, 이미 1면인
+    # '전자도서관 통합검색'·'전자도서관 검색'은 뒤에 남긴다. 화면 제목(h1)과 구조화 데이터의
+    # 서비스명 '서울시 전자도서 통합검색'(구글 AI 개요가 이 이름으로 추천)은 그대로 둔다.
+    # 12-31 무렵 두 검색어가 2위 넘게 떨어지면 옛 제목으로 되돌린다(seo-win-plan, 성장팀).
+    meta_title = "전자책 검색·무료 대출 - 서울 전자도서관 통합검색 | Soulib"
     meta_description = (
-        "서울도서관 전자책이 대출 중이면 같은 책을 빌릴 수 있는 구 전자도서관을 보여 줍니다. "
-        "서울 전자도서관 27곳을 한 번에 검색합니다."
+        "서울 전자도서관 27곳의 전자책을 한 번에 검색하고, 무료로 빌릴 수 있는 도서관을 보여 줍니다. "
+        "서울도서관에서 대출 중인 책도 구 전자도서관에서 빌릴 수 있는지 바로 확인하세요."
     )
     return render_template(
         "index.html",
@@ -1714,7 +1717,7 @@ def _guide_index_meta(compare_rows):
             break
         examples.append(f"{label} {row['count']}·{row['days']}")
     if total and "seoul" in by_key and "sen" in by_key:
-        title = f"서울 전자도서관 {total}곳 대출 권수·기간 비교 - 서울도서관·교육청·{districts}개 구 | Soulib"
+        title = f"서울 도서관 전자책 대출 {total}곳 비교 - 권수·기간·가입 방법 | Soulib"
     else:
         title = "서울 전자도서관 비교 - 구별 대출 권수·기간·전자책 앱 한눈에 | Soulib"
     if examples and total:
@@ -2069,29 +2072,68 @@ def sitemap_index():
     return Response(xml, mimetype="application/xml")
 
 
+# Static sitemap lastmod is the day the page's content last changed, not today: when every
+# URL claims a change every day, Google stops trusting lastmod and is slower to pick up new
+# and changed pages (seo-win-plan 12-17). The home page and guides change with the morning
+# loan record; the rest follow their own data. Bump HOME_CONTENT_UPDATED and a landing page's
+# "updated" when their text changes.
+HOME_CONTENT_UPDATED = "2026-12-17"
+SEO_LANDING_UPDATED = {
+    "ebook-search": "2026-12-12",
+    "digital-library-search": "2026-12-12",
+    "seoul-ebook-library-search": "2026-12-17",
+}
+
+
+def _day(value) -> str:
+    """YYYY-MM-DD from a date, datetime or ISO string; "" when there is none."""
+    if isinstance(value, (date, datetime)):
+        return value.strftime("%Y-%m-%d")
+    text = str(value or "").strip()
+    return text[:10] if re.match(r"\d{4}-\d{2}-\d{2}", text) else ""
+
+
+def _guide_lastmod(guide) -> str:
+    record = guide_availability.guide_record(guide)
+    if record:
+        return _day(record["checked_at"])
+    return max(_day(guide.get("checked_at")), _day(guide.get("subscription_checked_at")))
+
+
+def _static_sitemap_entries():
+    """[(path, lastmod)] for the static sitemap; lastmod may be "" (left out)."""
+    guides = get_library_guides()
+    guide_days = {guide["key"]: _guide_lastmod(guide) for guide in guides}
+    newest_guide = max(guide_days.values(), default="")
+    posts = get_blog_posts()
+    newest_post = max((_day(post.get("date")) for post in posts), default="")
+    entries = [
+        ("/", max(HOME_CONTENT_UPDATED, newest_guide)),
+        ("/blog", newest_post),
+        ("/books", _day(catalog_generated_at())),
+        ("/libraries", newest_guide),
+    ]
+    entries.extend(
+        (page["path"], SEO_LANDING_UPDATED.get(slug, "")) for slug, page in SEO_LANDING_PAGES.items()
+    )
+    entries.extend((f"/libraries/{guide['key']}", guide_days[guide["key"]]) for guide in guides)
+    entries.extend(
+        (f"/blog/category/{topic['slug']}", _day((topic.get("latest") or {}).get("date")))
+        for topic in get_blog_categories(posts)
+        if topic["count"]
+    )
+    entries.extend((f"/blog/{post['slug']}", _day(post.get("date"))) for post in posts)
+    return entries
+
+
 @app.route("/sitemap-static.xml")
 def sitemap_static():
     base = _sitemap_base_url()
-    today = time.strftime("%Y-%m-%d")
-    urls = [
-        f"{base}/",
-        f"{base}/blog",
-        f"{base}/books",
-        f"{base}/libraries",
-        *(f"{base}{page['path']}" for page in SEO_LANDING_PAGES.values()),
-    ]
-    urls.extend(f"{base}/libraries/{guide['key']}" for guide in get_library_guides())
-    blog_posts_for_sitemap = get_blog_posts()
-    urls.extend(
-        f"{base}/blog/category/{topic['slug']}"
-        for topic in get_blog_categories(blog_posts_for_sitemap)
-        if topic["count"]
-    )
-    urls.extend(f"{base}/blog/{post['slug']}" for post in blog_posts_for_sitemap)
     parts = ['<?xml version="1.0" encoding="UTF-8"?>']
     parts.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
-    for url in urls:
-        parts.append(f"<url><loc>{url}</loc><lastmod>{today}</lastmod><changefreq>daily</changefreq></url>")
+    for path, lastmod in _static_sitemap_entries():
+        loc = f"<loc>{base}{path}</loc>"
+        parts.append(f"<url>{loc}<lastmod>{lastmod}</lastmod></url>" if lastmod else f"<url>{loc}</url>")
     parts.append("</urlset>")
     xml = "\n".join(parts)
     return Response(xml, mimetype="application/xml")
