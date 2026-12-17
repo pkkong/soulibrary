@@ -43,7 +43,11 @@
                 </label>
             </div>
             <p class="library-scope" id="library-scope" hidden><span id="library-scope-label"></span><span aria-hidden="true"> · </span><button type="button" id="library-scope-all">전체 보기</button></p>
-            <p class="library-scope my-library-row" id="my-library-row" hidden><span class="my-library-label" id="my-library-label">내 도서관</span><span aria-hidden="true"> · </span><button type="button" id="my-library-edit" aria-haspopup="dialog" aria-controls="filter-sheet" aria-expanded="false">정하기</button></p>
+            <div class="notice-box my-library-row" id="my-library-row" hidden>
+                <svg class="notice-box-mark" viewBox="0 0 16 20" width="14" height="18" aria-hidden="true"><path d="M2 1.5h12a.5.5 0 0 1 .5.5v16.2a.4.4 0 0 1-.65.3L8 14.4l-5.85 4.1a.4.4 0 0 1-.65-.3V2a.5.5 0 0 1 .5-.5Z" fill="currentColor"></path><path d="M8 4.2v6.6M8 6.4 5.6 4.6M8 6.4l2.4-1.8M8 8.8 5.4 7M8 8.8 10.6 7" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" fill="none"></path></svg>
+                <p class="notice-box-text" id="my-library-label">내 도서관</p>
+                <button type="button" class="notice-box-action" id="my-library-edit" aria-haspopup="dialog" aria-controls="filter-sheet" aria-expanded="false">정하기</button>
+            </div>
         </div>
 
         <div class="summary-row">
@@ -109,7 +113,7 @@
 <script src="{{ url_for('static', filename='js/shelf_storage.js', v='20261208b') }}"></script>
 <script src="{{ url_for('static', filename='js/shelf_picker.js', v='20261214b') }}"></script>
 <script src="{{ url_for('static', filename='js/my_availability.js', v='20261217a') }}"></script>
-<script src="{{ url_for('static', filename='js/search.js', v='live20261217c') }}"></script>
+<script src="{{ url_for('static', filename='js/search.js', v='live20261217m1') }}"></script>
 {% endblock %}
 
 {% block scripts %}

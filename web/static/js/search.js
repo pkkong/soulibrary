@@ -1,6 +1,5 @@
 const PAGE_SIZE = 20;
 const MY_LIBRARY_INVITE = "내 도서관을 정하면 대출 상태가 먼저 표시됩니다";
-const MY_LIBRARY_INVITE_SHORT = "내 도서관 대출 상태를 먼저 보기";
 const SEARCH_PARAMS = new URLSearchParams(window.location.search);
 const SEARCH_API_ENDPOINT = "/api/live_search";
 const libraryPreferences = window.SoulibLibraryPreferences;
@@ -1662,8 +1661,9 @@ function updateLibraryScope() {
     updateMyLibraryRow();
 }
 
-// "내 도서관 · 정하기" / "내 도서관 강북·마포 · 바꾸기" (one name per place).
-// Shown with results only (CSS); hidden where the browser cannot save.
+// 내 도서관 notice box: "내 도서관을 정하면 … · 정하기" before, "내 도서관 강북·마포 · 바꾸기"
+// after (one name per place). Shown with results only (CSS); hidden where the browser cannot
+// save. The sentence wraps to two lines on narrow phones, never cut short or swapped.
 function updateMyLibraryRow() {
     const row = document.getElementById("my-library-row");
     if (!row) return;
@@ -1671,23 +1671,8 @@ function updateMyLibraryRow() {
     if (!myLibraryStorable) return;
     const names = libraryPreferences.names().slice().sort((a, b) => a.localeCompare(b, "ko"));
     const label = document.getElementById("my-library-label");
-    label.dataset.invite = names.length ? "" : "1";
     label.textContent = names.length ? `내 도서관 ${names.join("·")}` : MY_LIBRARY_INVITE;
     document.getElementById("my-library-edit").textContent = names.length ? "바꾸기" : "정하기";
-    fitMyLibraryLabel();
-}
-
-// Before saving, the row says what 내 도서관 does, on one line: the shorter
-// sentence only where the full one would not fit (360-wide phones).
-function fitMyLibraryLabel() {
-    const label = document.getElementById("my-library-label");
-    if (!label || label.dataset.invite !== "1") return;
-    label.textContent = MY_LIBRARY_INVITE;
-    if (label.clientWidth > 0 && label.scrollWidth > label.clientWidth + 1) label.textContent = MY_LIBRARY_INVITE_SHORT;
-}
-if (typeof ResizeObserver === "function" && document.getElementById("my-library-row")) {
-    // Also runs when the row first appears with the results.
-    new ResizeObserver(fitMyLibraryLabel).observe(document.getElementById("my-library-row"));
 }
 
 document.getElementById("my-library-edit").addEventListener("click", openMyLibrarySheet);

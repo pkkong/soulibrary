@@ -2041,14 +2041,6 @@ body.has-topbar .search-top {
 .sheet-options input { accent-color: var(--accent); }
 .library-scope[hidden], .detail-library-preference[hidden], .sheet-note[hidden] { display: none; }
 .library-scope { margin: 0 14px; color: var(--text-sub); font-size: 13px; line-height: 1.5; }
-/* "내 도서관 강북·마포 · 바꾸기": with results only; long name lists end in "…", the button stays. */
-.my-library-row { display: flex; align-items: center; min-width: 0; color: var(--ink-2); }
-.my-library-row button { color: var(--text-main); font-weight: var(--fw-ui); }
-.my-library-row[hidden], .search-page:not(.has-results) .my-library-row { display: none; }
-.my-library-label { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.my-library-row > span[aria-hidden] { flex: 0 0 auto; white-space: pre; }
-.my-library-row button { flex: 0 0 auto; }
-.library-scope:not([hidden]) + .my-library-row { margin-top: -10px; }
 /* 내 도서관 sheet: the filter sheet without tabs. */
 .filter-sheet.is-mylib .sheet-left, .filter-sheet.is-mylib .sheet-label { display: none; }
 #sheet-title:focus { outline: none; }
@@ -7608,3 +7600,34 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
     .today-book-list { columns: 2; column-gap: 24px; }
     .today-book-list li { break-inside: avoid; border-top: 1px solid var(--line); }
 }
+
+/* Search screen: one left line and one rhythm (12-17). The search bar, toggles, notice box,
+   result count and cards all start 16px from the screen edge. 12px between blocks in a group
+   (bar · toggles · notice box; count · cards), 20px from the search group to the results. */
+.search-page .search-top { padding-left: 16px; padding-right: 16px; padding-bottom: 12px; }
+.search-page.has-results .refine-toggle { margin-top: 12px; }
+.search-page .library-scope { margin: 8px 0 0; }
+.search-page .summary-row { margin: 0; padding: 8px 16px 0; }
+.search-page.has-results .content { padding-top: 12px; }
+.search-page #status { padding-left: 0; }
+.search-page .content { padding-left: 16px; padding-right: 16px; }
+
+/* Notice box: a one-line note with one text button, as wide as the result cards.
+   Pine bookmark, 15/400 --ink-2 text, the button in pine text 600 with a 44px touch area. */
+.notice-box {
+    display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 12px 16px;
+    border-radius: var(--r-button); background: var(--fill); box-shadow: none;
+}
+.notice-box[hidden], .search-page:not(.has-results) .my-library-row { display: none; }
+.notice-box-mark { flex: none; color: var(--pine); }
+.notice-box-text {
+    flex: 1 1 auto; min-width: 0; margin: 0; color: var(--ink-2);
+    font-size: 15px; line-height: 1.45; font-weight: 400; word-break: keep-all; overflow-wrap: break-word;
+}
+.notice-box-action {
+    flex: none; align-self: center; min-width: 44px; min-height: 44px; margin: -12px -8px -12px 0; padding: 0 8px;
+    border: 0; background: transparent; color: var(--pine-text);
+    font: inherit; font-size: 15px; line-height: 1.2; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer;
+}
+.notice-box-action:hover { text-decoration: underline; text-underline-offset: 3px; }
+.notice-box-action:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 8px; }

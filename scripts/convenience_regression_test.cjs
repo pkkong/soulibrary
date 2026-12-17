@@ -171,24 +171,11 @@ async function main() {
         assert.equal(mine.values.has(PREF_KEY), false, 'empty 저장 clears the list');
         assert.equal(minePage.get('my-library-label').textContent, '내 도서관을 정하면 대출 상태가 먼저 표시됩니다', 'says what it is for');
         assert.equal(minePage.get('my-library-edit').textContent, '정하기');
-        {
-            // One line: the shorter sentence only where the full one does not fit.
-            const label = minePage.get('my-library-label');
-            Object.assign(label, {clientWidth: 240, scrollWidth: 330});
-            minePage.run('fitMyLibraryLabel()');
-            assert.equal(label.textContent, '내 도서관 대출 상태를 먼저 보기');
-            Object.assign(label, {clientWidth: 330, scrollWidth: 330});
-            minePage.run('fitMyLibraryLabel()');
-            assert.equal(label.textContent, '내 도서관을 정하면 대출 상태가 먼저 표시됩니다');
-            delete label.clientWidth; delete label.scrollWidth;
-        }
         // Saved names read 가나다순, whatever order they were saved in.
         mine.values.set(PREF_KEY, JSON.stringify({version: 1, libraries: [{code: 'nowon', name: '노원'}, {code: 'mapo', name: '마포'}, {code: 'gangbuk', name: '강북'}]}));
         minePage.run('updateMyLibraryRow()');
         assert.equal(minePage.get('my-library-label').textContent, '내 도서관 강북·노원·마포');
         assert.equal(minePage.get('my-library-edit').textContent, '바꾸기');
-        minePage.run('fitMyLibraryLabel()');
-        assert.equal(minePage.get('my-library-label').textContent, '내 도서관 강북·노원·마포', 'saved names are never swapped for the invitation');
         assert.deepEqual(sent.at(-1), ['my_library_save', {source: 'search_row', action: 'set', count: 0}]);
         // 2-5 and the detail group match by code: '강북 구독' saved is not 강북 소장.
         mine.prefs.replace(['gangbuk_subs']);
