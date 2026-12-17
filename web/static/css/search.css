@@ -7423,3 +7423,17 @@ figure.blog-chart ol li::before { content: none; }
 .page-blog .blog-guide-links .link-grid a {
     font-size: 15px;
 }
+
+/* Spacing and line-break polish (12-17).
+   The note under the guide book list stood right on the last row of books. */
+.page-library-guide .seo-landing-section .guide-source { margin-top: 20px; padding-bottom: 0; }
+/* A word left alone on the last line: headings even out, short texts avoid it.
+   Browsers without text-wrap keep the old breaks. */
+.guide-head h1 { text-wrap: balance; }
+.guide-who-text, .page-library-guide .guide-source, .guide-text, .guide-block p { text-wrap: pretty; }
+.page-blog .blog-related-list .blog-card strong { word-break: keep-all; text-wrap: pretty; }
+/* '다시 검색' keeps its 44px touch area without pushing its line apart from the line above. */
+.search-feedback-actions { margin-top: -12px; margin-bottom: -12px; }
+/* The note under the results starts at the same left edge as the '… 검색 결과 N권' line above it. */
+.search-feedback { margin-left: 6px; margin-right: 6px; }
+#results:not(:empty) ~ .search-feedback { margin-left: 6px; margin-right: 6px; }
