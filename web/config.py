@@ -153,6 +153,14 @@ LIBRARIES = {
         "homepage_url": "https://ebook.sdlib.or.kr/",
         "platform": "Bookcube",
         "service_type": "Owned",
+        # Live search and loan status read the library's Kyobo e-library: the
+        # Bookcube front answers cloud servers with a non-search page. Stored
+        # book pages keep the Bookcube data above.
+        "live_search": {
+            "platform": "Kyobo_New",
+            "homepage_url": "https://ebook.sdlib.or.kr:444/",
+            "total_count_url": "https://ebook.sdlib.or.kr:444/elibrary-front/content/contentList.ink?cttsDvsnCode=001&contentAll=Y&selViewCnt=20&recordCount=20&pageIndex=1",
+        },
     },
     "gangdong_owned": {
         "name": "강동구 (YES24)",
@@ -496,3 +504,10 @@ def library_notice_name(code: str) -> str:
     if code in LIBRARY_SHORT and info.get("service_type") == "Subscription":
         return f"{name} 구독"
     return name
+
+
+def live_config(code):
+    """A library's settings as live search and status lookup use them."""
+    cfg = dict(LIBRARIES[code])
+    cfg.update(cfg.pop("live_search", None) or {})
+    return cfg

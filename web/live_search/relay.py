@@ -33,7 +33,12 @@ ORIGINS = {
     "yeongdeungpo": "https://ebook.ydplib.or.kr",
     "songpa_owned": "https://ebook.splib.or.kr",
     "gangseo": "https://ebook.gangseo.seoul.kr",
+    # Seongdong's Kyobo e-library; its Bookcube front returns a non-search page
+    # to cloud servers in both iad1 and icn1 (checked 2026-12-17).
+    "seongdong": "https://ebook.sdlib.or.kr:444",
 }
+# Libraries whose relayed pages are Kyobo e-library pages; the rest are YES24.
+KYOBO_CODES = frozenset({"seongbuk", "seongdong"})
 ERRORS = frozenset({
     "configuration", "authentication", "invalid_request", "budget_exhausted",
     "transport_error", "upstream_http", "redirect", "body_too_large",
@@ -122,7 +127,7 @@ def page_recipe(payload):
     if not isinstance(code, str) or code not in ORIGINS or not isinstance(operation, str):
         raise RelayError("invalid_request")
     origin = ORIGINS[code]
-    if code == "seongbuk" and operation == "kyobo_search":
+    if code in KYOBO_CODES and operation == "kyobo_search":
         _keys(params, ("query", "field", "limit"))
         query = _string(params["query"], 500)
         if params["field"] not in ("ctts", "autr", "pbcm"):
@@ -132,7 +137,7 @@ def page_recipe(payload):
         path = "/elibrary-front/search/searchList.ink"
         values = {"schTxt": query, "schClst": params["field"], "pageIndex": "1",
                   "recordCount": str(params["limit"]), "dvsnCheck": "001"}
-    elif code == "seongbuk" and operation == "kyobo_detail":
+    elif code in KYOBO_CODES and operation == "kyobo_detail":
         _keys(params, ("brcd", "ctts_dvsn_code", "ctgr_id", "sntn_auth_code"))
         values = {}
         for source, target, maximum in (("brcd", "brcd", 80), ("ctts_dvsn_code", "cttsDvsnCode", 16),
@@ -141,16 +146,16 @@ def page_recipe(payload):
             if value or source != "sntn_auth_code":
                 values[target] = value
         path = "/elibrary-front/content/contentView.ink"
-    elif code != "seongbuk" and operation == "yes24_search":
+    elif code not in KYOBO_CODES and operation == "yes24_search":
         _keys(params, ("query", "field"))
         query = _string(params["query"], 500)
         if params["field"] not in ("total", "title", "author", "publisher"):
             raise RelayError("invalid_request")
         path, values = "/search/", {"srch_order": params["field"], "src_key": query}
-    elif code != "seongbuk" and operation == "yes24_detail":
+    elif code not in KYOBO_CODES and operation == "yes24_detail":
         _keys(params, ("goods_id",))
         path, values = "/ebook/detail/", {"goods_id": _string(params["goods_id"], 32, r"[0-9]+")}
-    elif code != "seongbuk" and operation == "yes24_list":
+    elif code not in KYOBO_CODES and operation == "yes24_list":
         _keys(params, ())
         path, values = "/ebook/", {"mode": "total", "sort": "pubdt", "cate_id": "", "page_num": "1"}
     else:
@@ -244,7 +249,7 @@ def validate_search_document(response, library_code, results, kyobo=False):
     validate_document(response)
     try:
         doc = lxml_html.fromstring(response.text)
-        if kyobo or library_code == "seongbuk":
+        if kyobo or library_code in KYOBO_CODES:
             summary = doc.xpath("//*[contains(concat(' ',normalize-space(@class),' '),' book_resultTxt ')]")
             summary_text = " ".join(summary[0].itertext()) if summary else ""
             if results:
