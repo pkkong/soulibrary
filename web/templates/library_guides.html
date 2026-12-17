@@ -175,6 +175,16 @@
         <p class="guide-source">공식 안내에서 앱을 확인한 지역만 모았어요. 도서관마다 쓰는 앱이 달라서, 여러 지역에 가입했다면 앱을 따로 설치해야 할 수 있어요.</p>
     </section>
     {% endif %}
+    {% if today_books %}
+    <section class="guide-block guide-today-books" aria-labelledby="guide-today-books-title">
+        <h2 id="guide-today-books-title">오늘 빌리기 좋은 전자책</h2>
+        <ul class="today-book-list">
+            {% for book in today_books %}
+            <li><a href="/books/{{ book.slug }}">{{ book.title }}</a></li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
     <section class="guide-block" aria-labelledby="guide-books-link-title">
         <h2 id="guide-books-link-title">어디서 빌릴 수 있는지 궁금하다면</h2>
         <p class="guide-text">책 제목으로 검색하면 소장 도서관과 대출 상태를 함께 볼 수 있어요. <a href="/books">인기 전자책 모아보기</a></p>

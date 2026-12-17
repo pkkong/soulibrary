@@ -7590,3 +7590,18 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
     .district-grid .district-grid-pair { grid-column: 1 / -1; }
 }
 .bottom-nav-app > .nav-item-search { min-width: 46px; }
+
+/* /libraries: 오늘 빌리기 좋은 전자책 (the home page's daily book list, moved here). Rows with one
+   line between them, ink text, whole words; two columns from 640px. */
+.today-book-list { margin: 0; padding: 0; list-style: none; }
+.today-book-list li + li { border-top: 1px solid var(--line); }
+.today-book-list a {
+    display: flex; align-items: center; min-height: 48px; padding: 10px 0;
+    color: var(--ink); font: var(--t-body); text-decoration: none; word-break: keep-all; overflow-wrap: anywhere;
+}
+.today-book-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.today-book-list a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+@media (min-width: 640px) {
+    .today-book-list { columns: 2; column-gap: 24px; }
+    .today-book-list li { break-inside: avoid; border-top: 1px solid var(--line); }
+}

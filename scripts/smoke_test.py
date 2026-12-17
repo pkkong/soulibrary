@@ -1228,9 +1228,19 @@ def main():
     # Books Google already shows are skipped, pinned or not: the links are for unindexed pages.
     if [book["slug"] for book in home_links.pick_books(fake_books, ["b20"], {}, limit=3, skip={"b0", "b20"})] != ["b1", "b2", "b3"]:
         raise AssertionError("home book pick should skip books listed as already in Google")
+    # The daily book list lives on /libraries now (design phase 2 ①): the same pick, as real links in
+    # the HTML the server sends (not folded away, not loaded by a script), 12-20 distinct books, none
+    # that Google already shows.
+    libraries_body = assert_response(client, "/libraries").get_data(as_text=True)
+    today_section = libraries_body.split('id="guide-today-books-title"', 1)[1].split("</section>", 1)[0] if 'id="guide-today-books-title"' in libraries_body else ""
+    book_links = re.findall(r'<li><a href="/books/([^"]+)">', today_section)
+    if "<details" in today_section or " hidden" in today_section or book_links != [book["slug"] for book in home_links.home_books()]:
+        raise AssertionError(f"/libraries should link the daily book list as plain links: {book_links[:3]}")
+    if not 12 <= len(book_links) <= 20 or len(set(book_links)) != len(book_links):
+        raise AssertionError(f"/libraries should link 12-20 distinct book pages: {len(book_links)}")
     in_google = set(home_links._in_google_slugs())
     if not in_google or in_google & set(book_links):
-        raise AssertionError(f"home should not link books already in Google: {sorted(in_google & set(book_links))}")
+        raise AssertionError(f"/libraries should not link books already in Google: {sorted(in_google & set(book_links))}")
     if [guide["key"] for guide in home_links.home_guides()][:3] != ["seoul", "sen", "gangnam"]:
         raise AssertionError("home guide links: 서울도서관, 교육청, then 강남구 first in 가나다순")
     if "서울 전자도서관 통합검색" not in landing_body:
