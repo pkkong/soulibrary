@@ -642,6 +642,8 @@ def _resolve_crawl_command(lib_code: str, mode: str):
         return [sys.executable, str(script_path), "--lib", lib_code], None
 
     cmd = lib_config["cmd"]
+    if not cmd:
+        raise ValueError(f"live search only, no crawl: {lib_code}")
     return _prepare_atomic_output_command(cmd, lib_code)
 
 
