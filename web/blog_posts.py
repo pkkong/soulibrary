@@ -338,6 +338,11 @@ BLOG_SEARCH_CARD_COVERS = {
     "동물농장": "/static/img/blog/book-covers/animal-farm-orwell.jpg",
     "침묵의 봄": "/static/img/blog/book-covers/silent-spring-carson.jpg",
     "인간의 대지": "/static/img/blog/book-covers/terre-des-hommes-saint-exupery.jpg",
+    "그들이 사는 세상 1": "/static/img/blog/book-covers/worlds-within-1-noh-heekyung.jpg",
+    "세상에서 가장 아름다운 이별": "/static/img/blog/book-covers/most-beautiful-goodbye-noh-heekyung.jpg",
+    "우리들의 블루스 1": "/static/img/blog/book-covers/our-blues-1-noh-heekyung.jpg",
+    "지금 사랑하지 않는 자, 모두 유죄": "/static/img/blog/book-covers/noh-heekyung-guilty-not-loving-now.jpg",
+    "겨울 가면 봄이 오듯, 사랑은 또 온다": "/static/img/blog/book-covers/noh-heekyung-love-comes-again-like-spring.jpg",
 }
 CATEGORY_ALIASES = {
     "이용 안내": "guide",
