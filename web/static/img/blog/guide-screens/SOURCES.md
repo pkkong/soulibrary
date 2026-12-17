@@ -5,3 +5,4 @@
 - `soulib-error-report.png`: captured from the current local Soulib report page on 2026-05-28. Purpose: guide article error-report UI example.
 
 These files are local Soulib screen captures made for guide articles. They are not stock images, random search images, hotlinked images, generated diagrams, or reused recommendation-post screenshots.
+- `soulib-libraries-compare.png`: captured from the local Soulib `/libraries` page (same code as production `origin/main` 3d73af5) on 2026-12-17, the "대출 권수·기간 비교" table only, cropped to the library, count, days and renewal columns (2x capture, 470px wide). Purpose: free e-book loan guide, comparing loan counts and days across the 27 Seoul e-libraries.
