@@ -86923,6 +86923,77 @@
    "checked_at": "2026-12-03"
   },
   {
+   "title": "우리들의 블루스",
+   "author": "노희경",
+   "publisher": "북로그컴퍼니",
+   "matched_title": "우리들의 블루스 1",
+   "image_url": "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/337/4801168030337/L4801168030337.jpg",
+   "library_count": 9,
+   "counts": {
+    "kyobo": 7,
+    "yes24": 1,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "gangseo",
+     "short": "강서",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "guro",
+     "short": "구로",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "mapo",
+     "short": "마포",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "sen_owned",
+     "short": "서울교육청",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "seongdong",
+     "short": "성동",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seodaemun_subs",
+     "short": "서대문",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seocho_subs",
+     "short": "서초",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "songpa_subs",
+     "short": "송파",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "yangcheon_subs",
+     "short": "양천",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 77,
+   "checked_at": "2026-12-18"
+  },
+  {
    "title": "웃는 남자",
    "author": "빅토르 위고",
    "publisher": "더클래식",
@@ -88791,6 +88862,71 @@
    ],
    "score": 77,
    "checked_at": "2026-12-03"
+  },
+  {
+   "title": "겨울 가면 봄이 오듯, 사랑은 또 온다",
+   "author": "노희경",
+   "publisher": "북로그컴퍼니",
+   "matched_title": "겨울 가면 봄이 오듯, 사랑은 또 온다",
+   "image_url": "https://image.yes24.com/goods/23789653/M",
+   "library_count": 8,
+   "counts": {
+    "kyobo": 5,
+    "yes24": 2,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "교보전자책"
+    },
+    {
+     "code": "gangdong_owned",
+     "short": "강동",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "gangbuk",
+     "short": "강북",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "gangseo",
+     "short": "강서",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "gwangjin",
+     "short": "광진",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seodaemun_owned",
+     "short": "서대문",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "junggu",
+     "short": "중구",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 92,
+   "checked_at": "2026-12-18"
   },
   {
    "title": "고령화 가족",
@@ -90931,6 +91067,77 @@
    ],
    "score": 92,
    "checked_at": "2026-12-03"
+  },
+  {
+   "title": "세상에서 가장 아름다운 이별",
+   "author": "노희경",
+   "publisher": "북로그컴퍼니",
+   "matched_title": "세상에서 가장 아름다운 이별",
+   "image_url": "https://e-lib.sen.go.kr:8095/upload/20785/content/ebook/480KB8994197081/L480KB8994197081.jpg",
+   "library_count": 8,
+   "counts": {
+    "kyobo": 8,
+    "yes24": 0,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "gangbuk",
+     "short": "강북",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "guro",
+     "short": "구로",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "mapo",
+     "short": "마포",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "sen_owned",
+     "short": "서울교육청",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seodaemun_subs",
+     "short": "서대문",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seocho_subs",
+     "short": "서초",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "songpa_subs",
+     "short": "송파",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "yangcheon_subs",
+     "short": "양천",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 92,
+   "checked_at": "2026-12-18"
   },
   {
    "title": "소년이로",
@@ -98575,6 +98782,71 @@
    ],
    "score": 92,
    "checked_at": "2026-12-03"
+  },
+  {
+   "title": "그들이 사는 세상",
+   "author": "노희경",
+   "publisher": "북로그컴퍼니",
+   "matched_title": "그들이 사는 세상. 1",
+   "image_url": "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/742/4808996261742/L4808996261742.jpg",
+   "library_count": 6,
+   "counts": {
+    "kyobo": 7,
+    "yes24": 0,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "guro",
+     "short": "구로",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seodaemun_owned",
+     "short": "서대문",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "sen_owned",
+     "short": "서울교육청",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seodaemun_subs",
+     "short": "서대문",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seocho_subs",
+     "short": "서초",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "songpa_subs",
+     "short": "송파",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "yangcheon_subs",
+     "short": "양천",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 77,
+   "checked_at": "2026-12-18"
   },
   {
    "title": "그해 겨울은 따뜻했네",
@@ -106377,6 +106649,53 @@
    ],
    "score": 82,
    "checked_at": "2026-12-03"
+  },
+  {
+   "title": "지금 사랑하지 않는 자, 모두 유죄",
+   "author": "노희경",
+   "publisher": "북로그컴퍼니",
+   "matched_title": "지금 사랑하지 않는 자, 모두 유죄",
+   "image_url": "https://image.yes24.com/goods/23024632/M",
+   "library_count": 5,
+   "counts": {
+    "kyobo": 4,
+    "yes24": 1,
+    "other": 0
+   },
+   "libraries": [
+    {
+     "code": "gangbuk",
+     "short": "강북",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "gangseo",
+     "short": "강서",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "guro",
+     "short": "구로",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "dobong",
+     "short": "도봉",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 92,
+   "checked_at": "2026-12-18"
   },
   {
    "title": "최고의 교육",
@@ -121235,5 +121554,5 @@
    "rule": 2
   }
  ],
- "generated_at": "2026-12-17"
+ "generated_at": "2026-12-18"
 }
