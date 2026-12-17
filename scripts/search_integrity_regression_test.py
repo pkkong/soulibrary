@@ -1914,7 +1914,7 @@ class GuidePageRecordTests(unittest.TestCase):
         links = re.findall(r'href="/books/([^"]+)" data-guide-book="(\d+)" data-tag="([a-z_]+)"', html)
         self.assertEqual([slug for slug, _i, _t in links[:2]], [self.slugs[2], self.slugs[5]], "lendable books first")
         self.assertEqual([tag for _s, _i, tag in links[:3]], ["morning_available", "morning_available", "none"])
-        self.assertEqual(html.count(">아침 확인 때 대출 가능</span>"), 2)
+        self.assertEqual(html.count(">아침 기준 대출 가능</span>"), 2)
         self.assertNotIn("대출 중", re.search(r'guide-books.*?</ul>', html, re.S).group(0), "no negative mark")
         self.assertEqual(html.count("data-status-lib="), 8, "only the first 8 books are asked again")
         self.assertNotIn("private_note", html, "only status fields reach the page")
@@ -1926,7 +1926,7 @@ class GuidePageRecordTests(unittest.TestCase):
     def test_afternoon_record_does_not_say_morning(self):
         html = self.page(self.data(checked_at="2026-12-16T18:37+09:00"))
         self.assertIn("하루 한 번 대출 가능 여부를 확인해요. 12월 16일 오후 6:37 확인.", html)
-        self.assertIn(">확인 때 대출 가능</span>", html)
+        self.assertIn(">확인 당시 대출 가능</span>", html)
         self.assertNotIn("아침", re.search(r'guide-books-title.*?</section>', html, re.S).group(0))
 
     def test_old_missing_or_broken_records_show_the_page_as_before(self):

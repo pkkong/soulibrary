@@ -85,7 +85,7 @@
     <section class="seo-landing-section" aria-labelledby="guide-books-title">
         <h2 id="guide-books-title">{{ guide.area }} 전자도서관에 있는 인기 전자책</h2>
         {% if guide_check %}
-        {% set mark = "아침 확인 때 대출 가능" if guide_check.morning else "확인 때 대출 가능" %}
+        {% set mark = "아침 기준 대출 가능" if guide_check.morning else "확인 당시 대출 가능" %}
         <p class="guide-checked">{% if guide_check.morning %}매일 아침{% else %}하루 한 번{% endif %} 대출 가능 여부를 확인해요. {{ guide_check.label }} 확인.</p>
         {% endif %}
         <ul class="seo-book-related-grid guide-books{% if guide_check %} has-marks{% endif %}">
