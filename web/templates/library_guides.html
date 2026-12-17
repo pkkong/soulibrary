@@ -177,7 +177,7 @@
     {% endif %}
     {% if today_books %}
     <section class="guide-block guide-today-books" aria-labelledby="guide-today-books-title">
-        <h2 id="guide-today-books-title">오늘 빌리기 좋은 전자책</h2>
+        <h2 id="guide-today-books-title">{{ today_books_title }}</h2>
         <ul class="today-book-list">
             {% for book in today_books %}
             <li><a href="/books/{{ book.slug }}">{{ book.title }}</a></li>

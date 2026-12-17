@@ -18,7 +18,7 @@ from config import LIBRARIES, PLATFORM_LABELS, LIBRARY_SHORT
 from seo_books import catalog_generated_at, find_seo_book, get_related_seo_books, get_seo_book_by_slug, get_seo_books, library_guide_key
 from library_guides import get_library_guide, get_library_guides, guides_by_app, loan_summary
 import guide_availability
-from home_links import home_books, home_guides
+from home_links import daily_books, home_guides
 from book_stories import get_book_story
 from live_search_routes import live_search_bp
 from report_routes import report_bp
@@ -1721,14 +1721,17 @@ def library_guides_index():
     meta_title, meta_description = _guide_index_meta(compare_rows)
     # The home page's daily book list (home_links.home_books, the growth team's pick) moved here
     # in design phase 2: real links that help Google find book pages, under the library list.
+    # Without a fresh morning record (older than 48 hours) the list is the most-held books, so its
+    # title drops '오늘'.
     try:
-        today_books = home_books()
+        today_books, books_fresh = daily_books()
     except Exception:  # the list is extra; the guide list must still render
-        today_books = []
+        today_books, books_fresh = [], False
     return render_template(
         "library_guides.html",
         guides=guides,
         today_books=today_books,
+        today_books_title="오늘 빌리기 좋은 전자책" if books_fresh else "빌리기 좋은 전자책",
         compare_rows=compare_rows,
         app_groups=app_groups,
         guide=None,

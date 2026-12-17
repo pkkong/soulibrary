@@ -97,10 +97,18 @@ def pick_books(
     return picked
 
 
-def home_books(limit: int = BOOK_LIMIT) -> list[dict]:
-    """[{slug, title}] for the home page's '많이 찾는 전자책'."""
+def daily_books(limit: int = BOOK_LIMIT) -> tuple[list[dict], bool]:
+    """([{slug, title}], fresh): the book list, and whether a fresh daily loan record ordered it.
+
+    Not fresh means every record is older than 48 hours (or missing) and the list fell back to
+    the most-held books, so the page must not call it today's list.
+    """
     records = [record for record in (guide_record(guide) for guide in get_library_guides()) if record]
-    picked = pick_books(
-        get_seo_books(), _pinned_slugs(), available_counts(records), limit, skip=set(_in_google_slugs())
-    )
-    return [{"slug": book["slug"], "title": book["title"]} for book in picked]
+    counts = available_counts(records)
+    picked = pick_books(get_seo_books(), _pinned_slugs(), counts, limit, skip=set(_in_google_slugs()))
+    return [{"slug": book["slug"], "title": book["title"]} for book in picked], bool(counts)
+
+
+def home_books(limit: int = BOOK_LIMIT) -> list[dict]:
+    """[{slug, title}]: the daily book list (shown on /libraries since design phase 2)."""
+    return daily_books(limit)[0]

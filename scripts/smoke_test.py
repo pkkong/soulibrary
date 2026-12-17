@@ -1238,6 +1238,15 @@ def main():
         raise AssertionError(f"/libraries should link the daily book list as plain links: {book_links[:3]}")
     if not 12 <= len(book_links) <= 20 or len(set(book_links)) != len(book_links):
         raise AssertionError(f"/libraries should link 12-20 distinct book pages: {len(book_links)}")
+    fresh = home_links.daily_books()[1]
+    if (">오늘 빌리기 좋은 전자책</h2>" in libraries_body) != fresh or ">빌리기 좋은 전자책</h2>" not in libraries_body.replace(">오늘 빌리기", ">빌리기"):
+        raise AssertionError("the book list says 오늘 only while the morning loan record is fresh")
+    import app_search as _app_search
+    from unittest import mock as _mock
+    with _mock.patch.object(_app_search, "daily_books", return_value=([{"slug": "x", "title": "엑스"}], False)):
+        stale = assert_response(client, "/libraries").get_data(as_text=True)
+    if '<h2 id="guide-today-books-title">빌리기 좋은 전자책</h2>' not in stale:
+        raise AssertionError("an old loan record should drop 오늘 from the book list title")
     in_google = set(home_links._in_google_slugs())
     if not in_google or in_google & set(book_links):
         raise AssertionError(f"/libraries should not link books already in Google: {sorted(in_google & set(book_links))}")
