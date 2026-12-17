@@ -1630,12 +1630,13 @@ GUIDE_LIVE_CHECK_BOOKS = 8  # books whose status the page asks again once it ope
 def _guide_book_list(guide, record, limit=24):
     """Books for the guide page plus what the daily record says about each.
 
-    Each item is a copy of the catalog book with "guide_available" (the record
-    said it could be borrowed) and, for the first GUIDE_LIVE_CHECK_BOOKS with a
-    known book number, "guide_status_lib" for asking its status again."""
+    Each item is a copy of the catalog book with "guide_state" ("available" or
+    "loaned" as the record said, None when the record does not have the book) and,
+    for the first GUIDE_LIVE_CHECK_BOOKS with a known book number,
+    "guide_status_lib" for asking its status again."""
     usual, total = _guide_books(guide, limit=limit)
     if not record:
-        return [dict(book, guide_available=False, guide_status_lib=None) for book in usual], total
+        return [dict(book, guide_state=None, guide_status_lib=None) for book in usual], total
     codes = set(guide["codes"])
     by_slug = {}
     for slug in record["order"]:
@@ -1647,7 +1648,8 @@ def _guide_book_list(guide, record, limit=24):
     books = []
     for index, book in enumerate(guide_availability.order_books(record, by_slug, usual, limit=limit)):
         lib = record["ids"].get(book.get("slug")) if index < GUIDE_LIVE_CHECK_BOOKS else None
-        books.append(dict(book, guide_available=record["status"].get(book.get("slug")) == "available",
+        state = record["status"].get(book.get("slug"))
+        books.append(dict(book, guide_state=state if state in ("available", "loaned") else None,
                           guide_status_lib=lib))
     return books, total
 
@@ -1838,6 +1840,13 @@ def library_guide_page(key):
         print(f"[guide availability skipped] {type(exc).__name__}")
         record = None
     books, book_total = _guide_book_list(guide, record)
+    guide_check = None
+    if record:
+        # The headline counts the books on the page as the record found them; the
+        # page's own later checks change the marks only, never these numbers.
+        checked = [book for book in books if book["guide_state"]]
+        guide_check = {"label": record["label"], "total": len(checked),
+                       "available": sum(1 for book in checked if book["guide_state"] == "available")}
     meta_title, meta_description = _guide_meta(guide)
     override = _GUIDE_META_OVERRIDES.get(key)
     if override:
@@ -1867,7 +1876,7 @@ def library_guide_page(key):
         guide=guide,
         guide_books=books,
         guide_book_total=book_total,
-        guide_check=({"label": record["label"], "morning": record["morning"]} if record else None),
+        guide_check=guide_check,
         show_topbar=False,
         topbar_desc="",
         active_tab="home",

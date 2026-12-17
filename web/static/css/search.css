@@ -6889,10 +6889,11 @@ body.page-blog {
 .guide-save-button:focus-visible, .guide-save-remove:focus-visible { outline: 2px solid #1d1d1f; outline-offset: 2px; }
 .guide-save-note { margin: 8px 0 0; color: #6e6e73; font-size: 13px; line-height: 1.5; word-break: keep-all; }
 /* Daily loan marks on the guide book list. The line is held from the start so the list never moves. */
+/* The mark sits between cover and title, so the three marks of a row line up whatever the title length. */
 .page-library-guide .guide-checked { margin: -2px 0 14px; color: #6e6e73; font-size: 13px; line-height: 1.5; word-break: keep-all; }
-.guide-book-mark { display: block; min-height: 16px; color: #0b8e65; font-size: 12px; line-height: 16px; font-weight: var(--fw-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.guide-book-mark.is-live { animation: result-fade-in .4s ease-out both; }
-@media (prefers-reduced-motion: reduce) { .guide-book-mark.is-live { animation: none; } }
+.guide-checked-time, .guide-checked-end { white-space: nowrap; }
+.guide-book-mark { display: block; min-height: 16px; margin-top: 2px; color: #0b8e65; font-size: 12px; line-height: 16px; font-weight: var(--fw-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.guide-book-mark.is-loaned { color: #8e8e93; font-weight: 400; }
 .guide-first-step { margin: 6px 0 0; font-size: 14px; line-height: 1.4; }
 .guide-first-step a { display: inline-flex; align-items: center; min-height: 44px; }
 .guide-search { margin-top: 10px; }

@@ -68,7 +68,7 @@ def time_label(checked: datetime) -> str:
 def guide_record(guide: dict, now: datetime | None = None, data: dict | None = None) -> dict | None:
     """The guide's fresh daily record, or None (no record, unreadable, or older than 48 hours).
 
-    {"code", "checked_at", "label", "morning", "status": {slug: "available"|...}, "ids": {slug: fields}}
+    {"code", "checked_at", "label", "status": {slug: "available"|...}, "ids": {slug: fields}}
     """
     data = _load() if data is None else data
     if not isinstance(data, dict) or data.get("version") != 1:
@@ -100,14 +100,10 @@ def guide_record(guide: dict, now: datetime | None = None, data: dict | None = N
                 ids[slug] = {key: str(fields[key]) for key in STATUS_FIELDS if fields.get(key)}
                 if fields.get("title"):
                     ids[slug]["title"] = str(fields["title"])
-        local_hour = checked.astimezone(KST).hour
         return {
             "code": code,
             "checked_at": checked,
             "label": time_label(checked),
-            # The job is scheduled for the morning but GitHub can start it hours late:
-            # say "아침" only when the check really ran in the morning.
-            "morning": 5 <= local_hour < 12,
             "status": status,
             "order": [slug for slug in status],
             "ids": ids,

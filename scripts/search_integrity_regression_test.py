@@ -1907,15 +1907,29 @@ class GuidePageRecordTests(unittest.TestCase):
             fake_datetime.fromisoformat = self.ga.datetime.fromisoformat
             return app.test_client().get("/libraries/nowon").get_data(as_text=True)
 
-    def test_fresh_morning_record_marks_lendable_books_first(self):
+    def headline(self, html):
+        found = re.search(r'<p class="guide-checked">(.*?)</p>', html, re.S)
+        return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", found.group(1))).strip() if found else None
+
+    def marks(self, html):
+        return re.findall(r'<span class="guide-book-mark( is-loaned)?"[^>]*>([^<]*)</span>', html)
+
+    def test_fresh_record_marks_lendable_books_first(self):
         html = self.page(self.data())
-        self.assertIn('<p class="guide-checked">매일 아침 대출 가능 여부를 확인해요. 12월 17일 오전 6:40 확인.</p>', html)
+        # Of the 24 books shown, the record has all; 2 could be borrowed.
+        self.assertEqual(self.headline(html), "12월 17일 오전 6:40에 확인했을 때 24권 중 2권을 빌릴 수 있었어요.")
+        self.assertIn('<span class="guide-checked-time">12월 17일 오전 6:40에 확인했을 때</span>', html)
+        self.assertIn('<span class="guide-checked-end">빌릴 수 있었어요.</span>', html)
         self.assertIn("노원구 전자도서관에 있는 인기 전자책", html, "the list title stays")
         links = re.findall(r'href="/books/([^"]+)" data-guide-book="(\d+)" data-tag="([a-z_]+)"', html)
         self.assertEqual([slug for slug, _i, _t in links[:2]], [self.slugs[2], self.slugs[5]], "lendable books first")
         self.assertEqual([tag for _s, _i, tag in links[:3]], ["morning_available", "morning_available", "none"])
-        self.assertEqual(html.count(">아침 기준 대출 가능</span>"), 2)
-        self.assertNotIn("대출 중", re.search(r'guide-books.*?</ul>', html, re.S).group(0), "no negative mark")
+        marks = self.marks(html)
+        self.assertEqual(len(marks), 24, "every book has its mark line")
+        self.assertEqual(marks[:3], [("", "대출 가능"), ("", "대출 가능"), (" is-loaned", "대출 중")])
+        self.assertEqual(sum(1 for _c, text in marks if text == "대출 중"), 22, "no empty mark for a recorded book")
+        # The mark sits between the cover and the title.
+        self.assertRegex(html, r'seo-book-related-cover">.*?</span>\s*<span class="guide-book-mark[^"]*"[^>]*>[^<]*</span>\s*<span class="seo-book-related-title"')
         self.assertEqual(html.count("data-status-lib="), 8, "only the first 8 books are asked again")
         self.assertNotIn("private_note", html, "only status fields reach the page")
         self.assertIn("지금 상태는 바뀌었을 수 있어요. 책을 누르면 도서관별 대출 상태가 나와요.", html)
@@ -1923,11 +1937,26 @@ class GuidePageRecordTests(unittest.TestCase):
         self.assertIn('<div class="guide-save" id="guide-save" data-guide-key="nowon" data-codes="nowon"></div>', html)
         self.assertNotIn("내 도서관으로 저장", html)
 
-    def test_afternoon_record_does_not_say_morning(self):
-        html = self.page(self.data(checked_at="2026-12-16T18:37+09:00"))
-        self.assertIn("하루 한 번 대출 가능 여부를 확인해요. 12월 16일 오후 6:37 확인.", html)
-        self.assertIn(">확인 당시 대출 가능</span>", html)
-        self.assertNotIn("아침", re.search(r'guide-books-title.*?</section>', html, re.S).group(0))
+    def test_headline_all_and_none(self):
+        everything = self.page(self.data(checked_at="2026-12-16T18:37+09:00", available=range(100)))
+        self.assertEqual(self.headline(everything), "12월 16일 오후 6:37에 확인했을 때 24권 모두 빌릴 수 있었어요.")
+        self.assertEqual({text for _c, text in self.marks(everything)}, {"대출 가능"})
+        nothing = self.page(self.data(available=()))
+        self.assertEqual(self.headline(nothing), "12월 17일 오전 6:40에 확인했을 때 24권 모두 대출 중이었어요.")
+        self.assertEqual({(c, text) for c, text in self.marks(nothing)}, {(" is-loaned", "대출 중")})
+        for html in (everything, nothing, self.page(self.data())):
+            section = re.search(r'guide-books-title.*?</section>', html, re.S).group(0)
+            for word in ("아침", "지금 대출 가능", "확인 당시", "is-live"):
+                self.assertNotIn(word, section)
+
+    def test_books_the_record_does_not_have_keep_an_empty_line(self):
+        data = self.data()
+        data["libraries"]["nowon"]["books"] = data["libraries"]["nowon"]["books"][:20]
+        html = self.page(data)
+        self.assertEqual(self.headline(html), "12월 17일 오전 6:40에 확인했을 때 20권 중 2권을 빌릴 수 있었어요.")
+        marks = self.marks(html)
+        self.assertEqual(len(marks), 24)
+        self.assertEqual(sum(1 for _c, text in marks if text == ""), 4)
 
     def test_old_missing_or_broken_records_show_the_page_as_before(self):
         before = self.page({})

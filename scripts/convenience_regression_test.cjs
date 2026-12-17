@@ -552,16 +552,18 @@ main().catch(error => { console.error(error); process.exitCode = 1; });
     assert.equal(holder.text, '내 도서관에 저장됨 빼기 검색 결과에 강북·노원·마포·서울도서관 대출 상태가 먼저 표시됩니다.');
     console.log('guide page save button: ok');
 
-    // Marks: lendable now → '지금 대출 가능'; out since the check → mark removed; no answer → kept.
+    // Marks: lendable now → words stay '대출 가능'; out since the check → grey '대출 중'; no answer → kept.
     const mark = el('span');
+    const classes = new Set();
+    mark.classList = {add(name) { classes.add(name); }, remove(name) { classes.delete(name); }};
     const link = {dataset: {tag: 'morning_available'}};
     mark.closest = () => link;
-    mark.textContent = '아침 기준 대출 가능';
+    mark.textContent = '대출 가능';
     env.window.SoulibGuidePage.show(mark, null);
-    assert.deepEqual([mark.textContent, link.dataset.tag], ['아침 기준 대출 가능', 'morning_available']);
+    assert.deepEqual([mark.textContent, link.dataset.tag, classes.size], ['대출 가능', 'morning_available', 0]);
     env.window.SoulibGuidePage.show(mark, {available: true});
-    assert.deepEqual([mark.textContent, link.dataset.tag], ['지금 대출 가능', 'live_available']);
+    assert.deepEqual([mark.textContent, link.dataset.tag, classes.size], ['대출 가능', 'live_available', 0]);
     env.window.SoulibGuidePage.show(mark, {available: false});
-    assert.deepEqual([mark.textContent, link.dataset.tag], ['', 'loaned']);
+    assert.deepEqual([mark.textContent, link.dataset.tag, [...classes]], ['대출 중', 'loaned', ['is-loaned']]);
     console.log('guide page marks: ok');
 }

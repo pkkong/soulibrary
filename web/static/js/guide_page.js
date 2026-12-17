@@ -81,7 +81,7 @@
         });
     }
 
-    // ---- 지금 대출 가능 (front books, asked again once the page opens) ----
+    // ---- Loan marks of the front books, asked again once the page opens ----
     function reused() {
         try {
             const stored = JSON.parse(sessionStorage.getItem(REUSE_KEY) || "{}");
@@ -115,12 +115,13 @@
         const link = mark.closest("a");
         if (!result) return;  // failed or no answer: the daily mark stays
         if (result.available) {
-            mark.textContent = "지금 대출 가능";
-            mark.classList.add("is-live");
+            // Still (or again) lendable: the words stay '대출 가능', only the tag says it was asked.
+            mark.textContent = "대출 가능";
+            mark.classList.remove("is-loaned");
             link.dataset.tag = "live_available";
         } else {
-            // Out on loan since the check: the mark goes, nothing negative is shown.
-            mark.textContent = "";
+            mark.textContent = "대출 중";
+            mark.classList.add("is-loaned");
             link.dataset.tag = "loaned";
         }
     }

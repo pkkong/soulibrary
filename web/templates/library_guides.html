@@ -85,17 +85,21 @@
     <section class="seo-landing-section" aria-labelledby="guide-books-title">
         <h2 id="guide-books-title">{{ guide.area }} 전자도서관에 있는 인기 전자책</h2>
         {% if guide_check %}
-        {% set mark = "아침 기준 대출 가능" if guide_check.morning else "확인 당시 대출 가능" %}
-        <p class="guide-checked">{% if guide_check.morning %}매일 아침{% else %}하루 한 번{% endif %} 대출 가능 여부를 확인해요. {{ guide_check.label }} 확인.</p>
+        {% if guide_check.total %}
+        <p class="guide-checked"><span class="guide-checked-time">{{ guide_check.label }}에 확인했을 때</span>
+            {% if guide_check.available == guide_check.total %}{{ guide_check.total }}권 모두 <span class="guide-checked-end">빌릴 수 있었어요.</span>
+            {%- elif guide_check.available %}{{ guide_check.total }}권 중 {{ guide_check.available }}권을 <span class="guide-checked-end">빌릴 수 있었어요.</span>
+            {%- else %}{{ guide_check.total }}권 모두 <span class="guide-checked-end">대출 중이었어요.</span>{% endif %}</p>
+        {% endif %}
         {% endif %}
         <ul class="seo-book-related-grid guide-books{% if guide_check %} has-marks{% endif %}">
             {% for book in guide_books %}
             <li>
-                <a href="/books/{{ book.slug }}" data-guide-book="{{ loop.index }}" data-tag="{{ 'morning_available' if guide_check and book.guide_available else 'none' }}">
+                <a href="/books/{{ book.slug }}" data-guide-book="{{ loop.index }}" data-tag="{{ 'morning_available' if guide_check and book.guide_state == 'available' else 'none' }}">
                     <span class="seo-book-related-cover"><img src="{{ book.snapshot.image_url }}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+                    {% if guide_check %}<span class="guide-book-mark{% if book.guide_state == 'loaned' %} is-loaned{% endif %}"{% if book.guide_status_lib %} data-status-lib="{{ book.guide_status_lib|tojson|forceescape }}"{% endif %}>{% if book.guide_state == 'available' %}대출 가능{% elif book.guide_state == 'loaned' %}대출 중{% endif %}</span>{% endif %}
                     <span class="seo-book-related-title">{{ book.title }}</span>
                     {% if book.author %}<span class="seo-book-related-author">{{ book.author }}</span>{% endif %}
-                    {% if guide_check %}<span class="guide-book-mark"{% if book.guide_status_lib %} data-status-lib="{{ book.guide_status_lib|tojson|forceescape }}"{% endif %}>{% if book.guide_available %}{{ mark }}{% endif %}</span>{% endif %}
                 </a>
             </li>
             {% endfor %}
@@ -184,6 +188,6 @@
 <script src="{{ url_for('static', filename='js/library_preferences.js', v='20261217d') }}"></script>
 <script>window.SoulibLibraryPreferences.configure({{ library_registry|default([])|tojson|safe }});</script>
 <script src="{{ url_for('static', filename='js/library_status.js', v='20261216a') }}"></script>
-<script src="{{ url_for('static', filename='js/guide_page.js', v='20261217e') }}"></script>
+<script src="{{ url_for('static', filename='js/guide_page.js', v='20261217f') }}"></script>
 {% endif %}
 {% endblock %}
