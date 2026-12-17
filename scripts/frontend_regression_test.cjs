@@ -1185,3 +1185,28 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     assert.match(holdingsSrc, /실시간 소장 정보를 불러오지 못했습니다\./);
     console.log('book holdings block: ok');
 }
+
+{
+    // Bottom menu and 더보기 rows (design phase 2 ①): tab or row name plus the page kind, nothing else.
+    const navPage = page('https://www.soulib.kr/blog/some-post?q=PRIVATE', '');
+    const tap = (selector, dataset) => navPage.listeners.click({defaultPrevented: false,
+        target: {closest: s => s === selector ? {dataset, href: 'https://www.soulib.kr/x'} : null}});
+    tap('.bottom-nav a[data-nav-tab]', {navTab: 'libraries'});
+    let sent = navPage.events.at(-1);
+    assert.equal(sent[1], 'nav_tab_click');
+    assert.equal(sent[2].tab, 'libraries');
+    assert.equal(sent[2].from_page, 'blog');
+    assert(!JSON.stringify(sent).includes('PRIVATE'));
+    tap('.bottom-nav a[data-nav-tab]', {navTab: 'somewhere-else'});
+    assert.equal(navPage.events.at(-1)[2].tab, 'home', 'unknown tabs fold into a fixed value');
+    const morePage = page('https://www.soulib.kr/more', '');
+    morePage.listeners.click({defaultPrevented: false,
+        target: {closest: s => s === 'a[data-more-item]' ? {dataset: {moreItem: 'reports'}} : null}});
+    sent = morePage.events.at(-1);
+    assert.deepEqual([sent[1], sent[2].more_item, sent[2].from_page, sent[2].page_location], ['more_item_click', 'reports', 'more', 'https://www.soulib.kr/more']);
+    const before = morePage.events.length;
+    morePage.listeners.auxclick({button: 1, defaultPrevented: false,
+        target: {closest: s => s === 'a[data-more-item]' ? {dataset: {moreItem: 'blog'}} : null}});
+    assert.equal(morePage.events.length, before, 'middle-button opens are not counted as menu taps');
+    console.log('nav tabs and more rows: ok');
+}

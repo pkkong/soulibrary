@@ -2,7 +2,9 @@
     const MEASUREMENT_ID = "G-WS1N5XY56P";
     const OPT_OUT_KEY = "soulib.analytics.optOut";
     const PRODUCTION_HOSTS = new Set(["soulib.kr", "www.soulib.kr"]);
-    const EVENTS = new Set(["search_start", "search_result", "search_error", "detail_open", "library_outbound", "library_outbound_aux", "shelf_save", "report_success", "blog_book_click", "blog_book_click_aux", "my_library_available", "my_library_available_click", "loan_filter", "my_library_save", "guide_book_click"]);
+    const EVENTS = new Set(["search_start", "search_result", "search_error", "detail_open", "library_outbound", "library_outbound_aux", "shelf_save", "report_success", "blog_book_click", "blog_book_click_aux", "my_library_available", "my_library_available_click", "loan_filter", "my_library_save", "guide_book_click", "nav_tab_click", "more_item_click"]);
+    const NAV_TABS = new Set(["home", "shelf", "search", "libraries", "more"]);
+    const MORE_ITEMS = new Set(["how_to", "libraries", "blog", "books", "reports"]);
     const FIELDS = new Set(["title_author", "title", "author", "publisher"]);
     const ERRORS = new Set(["http", "api", "network", "invalid_response", "unknown"]);
     let initialized = false;
@@ -22,6 +24,7 @@
         if (/^\/my-shelf\/?$/.test(path)) return "shelf";
         if (/^\/shelf(?:\/|$)/.test(path)) return "shared_shelf";
         if (/^\/reports\/?$/.test(path)) return "reports";
+        if (/^\/more\/?$/.test(path)) return "more";
         if (/^\/blog(?:\/|$)/.test(path)) return "blog";
         return "guide";
     }
@@ -32,7 +35,7 @@
         if (type === "book_page") return /^\/books(?:\/[^/?#]+)?\/?$/.test(path) ? path : "/books";
         if (type === "library_guide") return /^\/libraries(?:\/[a-z0-9_-]+)?\/?$/.test(path) ? path : "/libraries";
         if (new Set(["/ebook-search", "/digital-library-search", "/seoul-ebook-library-search"]).has(path)) return path;
-        return {home: "/", search: "/search", detail: "/live_book", shelf: "/my-shelf", shared_shelf: "/shelf/shared", reports: "/reports", guide: "/"}[type];
+        return {home: "/", search: "/search", detail: "/live_book", shelf: "/my-shelf", shared_shelf: "/shelf/shared", reports: "/reports", more: "/more", guide: "/"}[type];
     }
 
     function referrerUrl() {
@@ -108,6 +111,15 @@
             if (params.book_index) clean.book_index = number(params.book_index);
         }
         else if (name === "report_success") clean.success = true;
+        else if (name === "nav_tab_click") {
+            // Bottom menu: which tab, from which kind of page. No search words or full address.
+            clean.tab = NAV_TABS.has(params.tab) ? params.tab : "home";
+            clean.from_page = clean.page_type;
+        }
+        else if (name === "more_item_click") {
+            clean.more_item = MORE_ITEMS.has(params.more_item) ? params.more_item : "how_to";
+            clean.from_page = clean.page_type;
+        }
         else if (name === "my_library_available") {
             // Once per search: cards that said a saved library can lend ("loan") or read by subscription ("read").
             clean.available_count = number(params.available_count);
@@ -201,6 +213,17 @@
     // A middle-button click opens the link in a new tab without a click event.
     // It is recorded under its own "_aux" name so the existing counts keep their meaning.
     function onLinkActivate(event, suffix) {
+        // Bottom menu tabs and 더보기 rows (design phase 2): plain clicks only.
+        const navLink = suffix === "" && event.target.closest && event.target.closest(".bottom-nav a[data-nav-tab]");
+        if (navLink) {
+            track("nav_tab_click", {tab: navLink.dataset.navTab});
+            return;
+        }
+        const moreLink = suffix === "" && event.target.closest && event.target.closest("a[data-more-item]");
+        if (moreLink) {
+            track("more_item_click", {more_item: moreLink.dataset.moreItem});
+            return;
+        }
         // 블로그 글의 책 카드 → 책 페이지/검색으로 넘어간 클릭. 책 제목은 공개 글에 실린 정보다.
         const card = event.target.closest && event.target.closest("a.blog-search-card");
         if (card && !event.defaultPrevented) {

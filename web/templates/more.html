@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block body_class %}page-more{% endblock %}
+
+{% block content %}
+<div class="more-page">
+    <h1 class="more-title">더보기</h1>
+    {% for group, rows in menu %}
+    <section class="more-group" aria-labelledby="more-group-{{ loop.index }}">
+        <h2 class="more-group-name" id="more-group-{{ loop.index }}">{{ group }}</h2>
+        <ul class="more-list">
+            {% for row in rows %}
+            <li><a class="more-row" href="{{ row.href }}" data-more-item="{{ row.item }}">
+                <span class="more-row-text"><span class="more-row-label">{{ row.label }}</span>{% if row.note %}<span class="more-row-note">{{ row.note }}</span>{% endif %}</span>
+                <svg class="more-row-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+            </a></li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endfor %}
+    <footer class="more-about">
+        <img src="{{ url_for('static', filename='img/icon.png') }}" alt="" width="32" height="32">
+        <p><strong>Soulib</strong><span>Seoul, my soul + library. 서울 전자도서관을 한 번에.</span></p>
+    </footer>
+</div>
+{% endblock %}

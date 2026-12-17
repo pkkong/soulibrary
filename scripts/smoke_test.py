@@ -1178,19 +1178,43 @@ def main():
         raise AssertionError("landing page title should lead with 전자책 검색·무료 대출, then 전자도서관 통합검색")
     if '<h1 class="landing-title">서울 전자도서관 통합검색</h1>' not in landing_body:
         raise AssertionError("the visible home heading stays as it is; only the search title changed")
-    # Links below the search (inflow-gaps 12-17): every guide, 서울도서관·교육청 first, then 가나다순,
-    # and 12-20 book pages, all after the search form so the first screen stays the same.
-    guide_links = re.findall(r'<li><a href="/libraries/([a-z]+)">([^<]+)</a></li>', landing_body)
-    if len(guide_links) != 27 or [key for key, _ in guide_links[:2]] != ["seoul", "sen"]:
-        raise AssertionError(f"home should link all 27 guides, 서울도서관·교육청 first: {guide_links[:3]}")
-    district_labels = [label for _, label in guide_links[2:]]
-    if district_labels != sorted(district_labels):
-        raise AssertionError(f"home district links should be in 가나다 order: {district_labels}")
-    book_links = re.findall(r'<li><a href="/books/([^"]+)">', landing_body)
-    if not 12 <= len(book_links) <= 20 or len(set(book_links)) != len(book_links):
-        raise AssertionError(f"home should link 12-20 distinct book pages: {len(book_links)}")
+    # Below the first screen (design phase 2 ①, 12-17): one '우리 구 전자도서관' section whose tiles are
+    # real links to all 27 guides — 25 districts in 가나다순, then 서울도서관 · 교육청 in one tile —
+    # and the old three small links and the book list are gone (the books stay reachable from /books).
+    directory = landing_body[landing_body.index('class="home-directory"'):]
+    guide_links = re.findall(r'<a href="/libraries/([a-z]+)">([^<]+)</a>', directory)
+    if len(guide_links) != 27 or [key for key, _ in guide_links[-2:]] != ["seoul", "sen"]:
+        raise AssertionError(f"home should link all 27 guides, 서울도서관·교육청 last: {guide_links[-3:]}")
+    district_keys = [key for key, _ in guide_links[:25]]
+    import home_links as _home_links
+    expected_keys = [guide["key"] for guide in _home_links.home_guides() if guide["key"] not in ("seoul", "sen")]
+    if district_keys != expected_keys or guide_links[0][1] != "강남" or dict(guide_links)["junggu"] != "중구":
+        raise AssertionError(f"home district tiles should be in 가나다 order with short names: {guide_links[:3]}")
+    if "우리 구 전자도서관" not in directory or 'href="/digital-library-search"' not in directory:
+        raise AssertionError("home section should keep its title and the '처음이라면' text button")
+    if re.search(r'href="/books/', landing_body) or "landing-guide-link" in landing_body:
+        raise AssertionError("home should no longer carry the three small links or the book list")
     if landing_body.index('class="landing-search"') > landing_body.index('class="home-directory"'):
         raise AssertionError("home links should sit below the search form")
+    # Bottom menu: 홈 · 서재 · [검색] · 도서관 · 더보기, real links, with the tab named for analytics.
+    nav = landing_body[landing_body.index('<nav class="bottom-nav'):]
+    nav = nav[:nav.index("</nav>")]
+    if re.findall(r'href="([^"]+)" aria-label="[^"]+" data-nav-tab="([a-z]+)"', nav) != [
+            ("/", "home"), ("/my-shelf", "shelf"), ("/search", "search"), ("/libraries", "libraries"), ("/more", "more")]:
+        raise AssertionError("bottom menu should be 홈 · 서재 · 검색 · 도서관 · 더보기")
+    for path, tab in (("/libraries", "libraries"), ("/libraries/gangnam", "libraries"), ("/blog", "more"),
+                      ("/reports", "more"), ("/digital-library-search", "more"), ("/books", "home"), ("/search", "search")):
+        page_nav = assert_response(client, path).get_data(as_text=True)
+        if not re.search(rf'nav-item-{tab} is-active"', page_nav):
+            raise AssertionError(f"{path} should light the {tab} tab")
+    more = assert_response(client, "/more").get_data(as_text=True)
+    if 'content="noindex,follow"' not in more or 'nav-item-more is-active' not in more:
+        raise AssertionError("/more should be noindex and light the 더보기 tab")
+    if re.findall(r'<a class="more-row" href="([^"]+)" data-more-item="([a-z_]+)"', more) != [
+            ("/digital-library-search", "how_to"), ("/libraries", "libraries"), ("/blog", "blog"), ("/books", "books"), ("/reports", "reports")]:
+        raise AssertionError("더보기 rows changed")
+    if "/about" in more or "/privacy" in more:
+        raise AssertionError("더보기 should not link pages that do not exist")
     import home_links
     fake_books = [{"slug": f"b{i}", "title": f"책{i}", "snapshot": {"holding_count": 30 - i}} for i in range(30)]
     fake_books.append({"slug": "no-snapshot", "title": "x"})
@@ -1951,6 +1975,8 @@ def main():
     for path in seo_landing_paths:
         if path not in static_sitemap_body:
             raise AssertionError(f"static sitemap did not include {path}")
+    if "/more" in static_sitemap_body:
+        raise AssertionError("static sitemap should not include /more (noindex)")
     if "/reports" in static_sitemap_body:
         raise AssertionError("static sitemap should not include /reports")
     if "/search<" in static_sitemap_body:

@@ -18,7 +18,7 @@ from config import LIBRARIES, PLATFORM_LABELS, LIBRARY_SHORT
 from seo_books import catalog_generated_at, find_seo_book, get_related_seo_books, get_seo_book_by_slug, get_seo_books, library_guide_key
 from library_guides import get_library_guide, get_library_guides, guides_by_app, loan_summary
 import guide_availability
-from home_links import home_books, home_guides
+from home_links import home_guides
 from book_stories import get_book_story
 from live_search_routes import live_search_bp
 from report_routes import report_bp
@@ -1020,7 +1020,6 @@ def index():
         og_url=canonical_url,
         structured_data=_home_structured_data(canonical_url),
         home_guides=home_guides(),
-        home_books=home_books(),
     )
 
 
@@ -1080,6 +1079,44 @@ def seo_landing_page():
         og_description=page["description"],
         og_url=canonical_url,
         structured_data=_seo_landing_structured_data(page, canonical_url),
+    )
+
+
+# 더보기 (design phase 2, 12-17): one list drives the page; a new menu is one more row here.
+# `item` is the value sent with more_item_click. Rows need a real page: 서비스 소개 and
+# 개인정보 처리방침 come back when /about and /privacy exist.
+MORE_MENU = (
+    ("처음이라면", (
+        {"item": "how_to", "label": "전자도서관 이용 방법", "note": "가입부터 앱에서 읽기까지", "href": "/digital-library-search"},
+        {"item": "libraries", "label": "우리 구 전자도서관 가입 방법", "note": "25개 구와 서울도서관·교육청", "href": "/libraries"},
+    )),
+    ("읽을거리", (
+        {"item": "blog", "label": "블로그", "note": "주제별 전자책 추천", "href": "/blog"},
+        {"item": "books", "label": "많이 찾는 전자책", "note": "", "href": "/books"},
+    )),
+    ("도움", (
+        {"item": "reports", "label": "오류 신고", "note": "검색이 안 되거나 정보가 틀릴 때", "href": "/reports"},
+    )),
+)
+
+
+@app.route("/more")
+def more_page():
+    meta_title = "더보기 | Soulib"
+    meta_description = "전자도서관 이용 방법, 우리 구 전자도서관 가입 방법, 블로그, 많이 찾는 전자책, 오류 신고."
+    return render_template(
+        "more.html",
+        menu=MORE_MENU,
+        show_topbar=False,
+        topbar_desc="",
+        active_tab="more",
+        canonical_url="",
+        meta_title=meta_title,
+        meta_description=meta_description,
+        og_title=meta_title,
+        og_description=meta_description,
+        og_url=_public_url("/more"),
+        robots_meta="noindex,follow",
     )
 
 
