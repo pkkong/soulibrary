@@ -1,4 +1,7 @@
+import math
 import re
+import time
+from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlencode
 
 from lxml import html as lxml_html
@@ -43,6 +46,30 @@ def normalize_provider(raw: str) -> str:
     return raw.strip() if raw else "YES24"
 
 
+# A YES24 e-library lists 10 books per search page, sorted by title, so an
+# exact title can sit on page 2 behind longer titles that contain it. Read up
+# to this many pages when the page reports more books than it shows.
+MAX_SEARCH_PAGES = 3
+MIN_PAGE_SECONDS = 1.0
+
+
+def search_total(html: str):
+    """The '총 N' count a YES24 search page reports, or None."""
+    try:
+        doc = lxml_html.fromstring(html)
+    except (ValueError, TypeError):
+        return None
+    total = doc.xpath("//div[contains(concat(' ', normalize-space(@class), ' '), ' total ')]/em")
+    value = "".join(total[0].itertext()).strip().replace(",", "") if total else ""
+    return int(value) if value.isdigit() else None
+
+
+def extra_pages(total, shown: int) -> list:
+    if not total or not shown or total <= shown:
+        return []
+    return list(range(2, min(MAX_SEARCH_PAGES, math.ceil(total / shown)) + 1))
+
+
 class Yes24Connector:
     platform = "YES24"
 
@@ -51,6 +78,7 @@ class Yes24Connector:
         if not base_url:
             return []
 
+        started = time.monotonic()
         use_relay = relay_enabled(lib_code)
         deadline = operation_deadline(timeout) if use_relay else None
         session = None if use_relay else make_session()
@@ -78,6 +106,14 @@ class Yes24Connector:
             # parsed books stay accepted to avoid restricting normal results.
             if use_relay or not parsed:
                 validate_search_document(response, lib_code, parsed)
+            pages = extra_pages(search_total(response.text), len(parsed)) if len(parsed) < limit else []
+            # Later pages share this library's time: a slow site keeps page 1
+            # rather than losing everything to the search-wide deadline.
+            left = timeout - (time.monotonic() - started)
+            if pages and left >= MIN_PAGE_SECONDS:
+                page_timeout = left
+                parsed = parsed + self._more_pages(lib_code, config, base_url, query, srch_order, pages,
+                                                   use_relay, deadline, page_timeout)
             for result in parsed:
                 goods_id = (result.identifiers or {}).get("goods_id") or ""
                 key = goods_id or f"{result.title}|{result.author}|{result.publisher}"
@@ -88,6 +124,29 @@ class Yes24Connector:
                 if len(results) >= limit:
                     return results
         return results
+
+    def _more_pages(self, lib_code, config, base_url, query, srch_order, pages, use_relay, deadline, timeout):
+        """Later pages only add books; a failed page keeps what page 1 found."""
+        def fetch(page):
+            try:
+                if use_relay:
+                    response = fetch_page(lib_code, "yes24_search",
+                                          {"query": query, "field": srch_order, "page": page}, deadline)
+                else:
+                    params = {"srch_order": srch_order, "src_key": query, "sort": "title",
+                              "cate_id": "", "page_num": str(page)}
+                    response = make_session().get(f"{base_url}/search/?{urlencode(params)}",
+                                                  headers=request_headers(base_url), timeout=timeout, verify=False)
+                response.raise_for_status()
+                return self._parse_results(response.text, base_url, lib_code, config)
+            except Exception:
+                return []
+        if use_relay:  # The relay shares one budget, so it stays sequential.
+            pages_found = [fetch(page) for page in pages]
+        else:
+            with ThreadPoolExecutor(max_workers=len(pages)) as pool:
+                pages_found = list(pool.map(fetch, pages))
+        return [result for found in pages_found for result in found]
 
     def _parse_results(self, html: str, base_url: str, lib_code: str, config: dict):
         doc = lxml_html.fromstring(html)
