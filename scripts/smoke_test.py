@@ -1904,6 +1904,17 @@ def main():
         if 'class="landing-search seo-landing-search"' not in body or 'action="/search"' not in body or 'name="q"' not in body:
             raise AssertionError(f"{path} did not render search form")
 
+    seoul_ebook = assert_response(client, "/seoul-ebook-library-search").get_data(as_text=True)
+    if "<title>서울 전자책 무료로 빌려 보기 - 서울 전자도서관 27곳 한 번에 검색</title>" not in seoul_ebook:
+        raise AssertionError("/seoul-ebook-library-search title should lead with 서울 전자책")
+    if "서울 전자책은 서울도서관, 서울시교육청, 25개 구 전자도서관에서 무료로 빌릴 수 있습니다." not in seoul_ebook:
+        raise AssertionError("/seoul-ebook-library-search description should name the 27 libraries")
+    import library_guides as guides_module
+    if len(guides_module.get_library_guides()) != 27 or sum(
+        1 for guide in guides_module.get_library_guides() if guide["key"] not in {"seoul", "sen"}
+    ) != 25:
+        raise AssertionError("/seoul-ebook-library-search says 27곳 (서울도서관, 교육청, 25개 구): guide count changed")
+
     static_sitemap = assert_response(client, "/sitemap-static.xml")
     static_sitemap_body = static_sitemap.get_data(as_text=True)
     for path in seo_landing_paths:
@@ -2045,6 +2056,8 @@ def main():
     expected_meta = {
         "eunpyeong": (("리브로피아", "10권·7일", "| Soulib"), ("리브로피아", "10권·7일", "PC에서 은평구립전자도서관에 로그인")),
         "sen": (("정회원 가입", "소장형 10권·7일", "부커스", "| Soulib"), ("서울에 살거나 서울에서 일하거나 학교에 다니면", "정회원", "소장형 전자책은 1인 10권, 7일, 1회 연장", "부커스 앱 구독형", "따로")),
+        # Matches the searches "서울도서관 전자책 (이용 방법)", "서울도서관 정회원".
+        "seoul": (("서울도서관 전자책 이용방법", "정회원 가입", "소장형 20권·15일", "| Soulib"), ("서울도서관 정회원", "전자책", "비대면 자격인증", "1인 20권, 15일, 1회 7일 연장", "대출 수 제한 없이")),
     }
     for key, (title_markers, desc_markers) in expected_meta.items():
         title, desc = _guide_meta(f"/libraries/{key}")
@@ -2076,13 +2089,21 @@ def main():
         or "한 번 연장" not in (sen_row["loan_limit"] or "")
     ):
         raise AssertionError("sen meta override no longer matches library_guides_research.json")
+    seoul_row = guide_research["seoul"]
+    if (
+        "서울 소재 직장·학교" not in (seoul_row["eligibility"] or "")
+        or "비대면 자격인증" not in (seoul_row["signup"] or "")
+        or "국내 전자책·오디오북 통합 1인 20권(예약 5권 포함), 15일, 1회 7일 연장" not in (seoul_row["loan_limit"] or "")
+        or "대출 수 제한 없이" not in (seoul_row["subscription"] or "")
+    ):
+        raise AssertionError("seoul meta override no longer matches library_guides_research.json")
     # One template for every district (title-fix-8, 3-5): numbers only from the notice.
     for guide in guides_module.get_library_guides():
         title, desc = _guide_meta(f"/libraries/{guide['key']}")
         title, desc = html.unescape(title), html.unescape(desc)
         if "지금 빌릴 수 있는" in desc:
             raise AssertionError(f"/libraries/{guide['key']} description should not promise current availability")
-        if guide["key"] in {"eunpyeong", "sen"}:
+        if guide["key"] in {"eunpyeong", "sen", "seoul"}:
             continue
         facts = guides_module.loan_summary(guide["loan_limit"])
         numbers = re.search(r"(대출|소장형) (\d+권)·(\d+일)", title)
