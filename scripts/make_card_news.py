@@ -156,7 +156,7 @@ body {{ font-family:'Pretendard', -apple-system, 'Noto Sans KR', sans-serif; col
 .card {{ position:relative; width:{W}px; height:{H}px; padding:96px 88px; display:flex; flex-direction:column; }}
 .brand {{ font-size:30px; font-weight:600; letter-spacing:-0.01em; color:{INK}; }}
 .foot {{ position:absolute; left:88px; right:88px; bottom:72px; display:flex; justify-content:space-between;
-        font-size:26px; color:{FAINT}; }}
+        font-size:34px; color:{SUB}; }}
 img.cover {{ display:block; border-radius:14px; box-shadow:0 2px 18px rgba(0,0,0,.10); }}
 """
 
@@ -168,15 +168,15 @@ def page(inner: str, extra_css: str = "") -> str:
 def cover_card(spec: dict, covers: list[Path], poster: Path | None, total: int, poster_caption: str = "") -> str:
     if poster:
         art = f'<figure><img class="cover poster" src="{data_uri(poster)}"><figcaption>{esc(poster_caption)}</figcaption></figure>'
-        art_css = f".art img.poster {{ height:560px; width:auto; }} .art figcaption {{ margin-top:16px; font-size:24px; color:{FAINT}; text-align:center; }}"
+        art_css = f".art img.poster {{ height:640px; width:auto; }} .art figcaption {{ margin-top:16px; font-size:24px; color:{FAINT}; text-align:center; }}"
     else:
         shown = covers[:5]
         art = "".join(f'<img class="cover" src="{data_uri(p)}" style="z-index:{10 - i}">' for i, p in enumerate(shown))
-        art_css = ".art img { height:360px; width:auto; margin-left:-96px; } .art img:first-child { margin-left:0; }"
+        art_css = ".art img { height:450px; width:auto; margin-left:-170px; } .art img:first-child { margin-left:0; }"
     css = f"""
     .head {{ margin-top:96px; font-size:84px; line-height:1.22; font-weight:700; letter-spacing:-0.035em; }}
     .sub {{ margin-top:32px; font-size:40px; line-height:1.4; color:{SUB}; font-weight:500; letter-spacing:-0.02em; }}
-    .art {{ margin-top:auto; margin-bottom:64px; display:flex; justify-content:center; align-items:flex-end; }}
+    .art {{ margin-top:auto; margin-bottom:auto; padding-bottom:40px; display:flex; justify-content:center; align-items:center; }}
     {art_css}
     """
     inner = f"""<div class="card"><div class="brand">soulib</div>
@@ -189,13 +189,13 @@ def cover_card(spec: dict, covers: list[Path], poster: Path | None, total: int, 
 
 def book_card(book: dict, author: str, cover: Path | None, count: dict, index: int, total: int, as_of: str) -> str:
     css = f"""
-    .art {{ margin-top:40px; height:640px; display:flex; justify-content:center; align-items:center; }}
-    .art img {{ height:600px; width:auto; max-width:520px; object-fit:contain; }}
+    .art {{ margin-top:36px; height:580px; display:flex; justify-content:center; align-items:center; }}
+    .art img {{ height:560px; width:auto; max-width:500px; object-fit:contain; }}
     .title {{ margin-top:40px; font-size:58px; line-height:1.25; font-weight:700; letter-spacing:-0.03em; text-align:center; }}
     .author {{ margin-top:12px; font-size:32px; color:{SUB}; text-align:center; }}
     .line {{ margin-top:30px; font-size:42px; line-height:1.4; font-weight:500; letter-spacing:-0.02em; text-align:center; }}
-    .loan {{ align-self:center; margin-top:36px; padding:18px 34px; border-radius:999px; background:{TINT};
-             font-size:34px; font-weight:600; letter-spacing:-0.02em; }}
+    .loan {{ align-self:center; margin-top:36px; padding:22px 42px; border-radius:999px; background:#ebe6df;
+             font-size:40px; font-weight:700; letter-spacing:-0.02em; color:{INK}; }}
     """
     art = f'<img class="cover" src="{data_uri(cover)}">' if cover else ""
     name = book.get("short") or book["title"]
