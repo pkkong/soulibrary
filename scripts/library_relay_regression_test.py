@@ -411,6 +411,26 @@ class RelayTests(unittest.TestCase):
         self.assertNotIn("CANARY", out.getvalue())
         status_api_routes.STATUS_CACHE.clear()
 
+    def test_seongdong_kyobo_and_yes24_later_pages(self):
+        url, _ = relay.page_recipe(payload("seongdong", "kyobo_search"))
+        self.assertTrue(url.startswith("https://ebook.sdlib.or.kr:444/elibrary-front/search/searchList.ink?"))
+        with self.assertRaises(relay.RelayError):
+            relay.page_recipe(payload("seongdong", "yes24_search", {"query": "검증", "field": "title"}))
+        url, _ = relay.page_recipe(payload("gangseo", "yes24_search", {"query": "검증", "field": "total", "page": 2}))
+        self.assertIn("&page_num=2", url)
+        for page in (1, 4, "2", True):
+            with self.assertRaises(relay.RelayError):
+                relay.page_recipe(payload("gangseo", "yes24_search", {"query": "검증", "field": "total", "page": page}))
+        from live_search.connectors import yes24
+        self.assertEqual(yes24.extra_pages(17, 10), [2])
+        self.assertEqual(yes24.extra_pages(95, 10), [2, 3])
+        self.assertEqual(yes24.extra_pages(10, 10), [])
+        self.assertEqual(yes24.extra_pages(None, 10), [])
+        from config import live_config
+        self.assertEqual(live_config("seongdong")["platform"], "Kyobo_New")
+        self.assertEqual(status_api_routes.build_kyobo_detail_url("seongdong", {"brcd": "1"}),
+                         "https://ebook.sdlib.or.kr:444/elibrary-front/content/contentView.ink?brcd=1")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

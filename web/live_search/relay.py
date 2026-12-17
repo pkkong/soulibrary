@@ -147,11 +147,16 @@ def page_recipe(payload):
                 values[target] = value
         path = "/elibrary-front/content/contentView.ink"
     elif code not in KYOBO_CODES and operation == "yes24_search":
-        _keys(params, ("query", "field"))
+        _keys(params, ("query", "field", "page") if isinstance(params, dict) and "page" in params else ("query", "field"))
         query = _string(params["query"], 500)
         if params["field"] not in ("total", "title", "author", "publisher"):
             raise RelayError("invalid_request")
         path, values = "/search/", {"srch_order": params["field"], "src_key": query}
+        if "page" in params:
+            # Later result pages of the same search (see yes24.MAX_SEARCH_PAGES).
+            if type(params["page"]) is not int or not 2 <= params["page"] <= 3:
+                raise RelayError("invalid_request")
+            values.update({"sort": "title", "cate_id": "", "page_num": str(params["page"])})
     elif code not in KYOBO_CODES and operation == "yes24_detail":
         _keys(params, ("goods_id",))
         path, values = "/ebook/detail/", {"goods_id": _string(params["goods_id"], 32, r"[0-9]+")}
