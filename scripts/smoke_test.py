@@ -1308,7 +1308,11 @@ def main():
     if [card["href"] for card in blog_primary_cards(books_only)] != book_hrefs or 'class="blog-discoveries"' in books_only or 'class="blog-recent-heading"' in books_only:
         raise AssertionError("legacy recommendations should keep the original chronological books-only list")
     assert_response(client, "/blog/category/not-a-topic", expected_status=404)
-    from blog_posts import _render_chart, _render_video
+    from blog_posts import _render_chart, _render_video, keep_particles
+    # A closing bracket keeps its particle on the same line (word joiner), never inside a tag.
+    if keep_particles('<p>「파반느」로 <a href="/b/『x』가">『요절』과</a> (2021)부터 』 가</p>') != (
+            '<p>「파반느」\u2060로 <a href="/b/『x』가">『요절』\u2060과</a> (2021)\u2060부터 』 가</p>'):
+        raise AssertionError("keep_particles should join closing brackets to the following Hangul, in text only")
     video = _render_video("[[youtube:dQw4w9WgXcQ|공식 예고편]]") or ""
     if 'data-youtube-id="dQw4w9WgXcQ"' not in video or "<iframe" in video or 'src="https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg"' not in video:
         raise AssertionError("youtube token should render a tap-to-play card with the YouTube thumbnail, without loading the player")

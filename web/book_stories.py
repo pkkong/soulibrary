@@ -16,7 +16,7 @@ import os
 import re
 from functools import lru_cache
 
-from blog_posts import _inline, _parse_frontmatter
+from blog_posts import _inline, _parse_frontmatter, keep_particles
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORY_DIR = os.path.join(ROOT_DIR, "content", "books")
@@ -44,7 +44,7 @@ def _load(path, mtime):
     return {
         "heading": meta.get("heading") or "",
         "updated": meta.get("updated") or "",
-        "html": html,
+        "html": keep_particles(html),
         # Plain text: Jinja escapes it again on output, so decode entities here.
         "text": html_lib.unescape(re.sub(r"<[^>]+>", "", html)),
     }

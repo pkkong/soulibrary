@@ -7455,3 +7455,16 @@ figure.blog-chart ol li::before { content: none; }
 /* Empty shelf: '담은 책' sits on the same line as '0권'. */
 .shelf-section-head:has(.shelf-active-desc:empty) { align-items: center; }
 .shelf-view-switch[hidden] { display: none; }
+
+/* QA round 2 (12-17). An external-link arrow travels with the link's last word:
+   drawn as text, joined to it by a word joiner, so '↗.' never starts a line alone. */
+.page-blog .blog-body a[href^="http"]:not(.blog-search-card):not([href*="soulib.kr"])::after,
+.book-story-body a::after { display: inline; content: "\2060↗"; }
+/* Titles and short notes: whole words, lines of even length. */
+.page-blog .blog-body h2, .page-blog .blog-body h3, .blog-body h2, .blog-body h3,
+.page-blog .blog-post-head h1, .blog-comment-note, .page-blog .blog-post-cta p,
+.page-blog .blog-search-card-note, .blog-search-card-note,
+.book-posts-list a { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+/* Chart: every row as tall as the tallest label, and the source line apart from the last bar. */
+.blog-chart ol { grid-auto-rows: 1fr; }
+figure.blog-chart .blog-chart-source { margin-top: 12px; }

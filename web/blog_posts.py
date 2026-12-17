@@ -819,6 +819,17 @@ def _render_advice_paragraph(line):
     )
 
 
+# A closing bracket and the particle after it stay on one line: "『요절』과", not "『요절』 / 과".
+# Browsers allow a line break right after a closing bracket even with word-break: keep-all,
+# so an invisible word joiner (U+2060) goes between them, in the text only, never inside tags.
+_CLOSE_THEN_HANGUL = re.compile(r"([」』〉》)\]’”])(?=[가-힣])")
+
+
+def keep_particles(rendered):
+    parts = re.split(r"(<[^>]+>)", rendered or "")
+    return "".join(part if part.startswith("<") else _CLOSE_THEN_HANGUL.sub("\\1\u2060", part) for part in parts)
+
+
 def _render_heading(level, text):
     anchor = ""
     match = re.search(r"\s+\{#([0-9A-Za-z_-]+)\}$", text)
@@ -887,7 +898,7 @@ def _render_body(body):
             blocks.append(f"<p>{_inline(line)}</p>")
     flush_list()
     flush_search_cards()
-    return "\n".join(_feature_book_sections(blocks))
+    return keep_particles("\n".join(_feature_book_sections(blocks)))
 
 
 def _compact_label(value):
