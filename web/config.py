@@ -45,7 +45,7 @@ LIBRARY_SHORT = {
     "jongno": "종로",
     "songpa_subs": "송파",
     "songpa_owned": "송파",
-    "songpa_bookmuseum": "송파책박물관",
+    "songpa_bookmuseum": "송파 책박물관",
     "seocho_subs": "서초",
     "seodaemun_sam": "서대문 sam",
     "geumcheon": "금천",
