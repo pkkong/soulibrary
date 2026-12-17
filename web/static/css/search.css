@@ -2416,7 +2416,7 @@ body.has-topbar .search-top {
 .lib-card.status-available { border-color:#111827; color:#111827; background:#ffffff; box-shadow:0 2px 6px rgba(17, 24, 39, 0.08); }
 .lib-card.status-reserved { border-color:#e5e7eb; color:#9ca3af; background:#f8fafc; }
 .lib-card.status-unknown { border-color:#e5e7eb; color:#9ca3af; background:#f8fafc; }
-.lib-badge-name { font-weight: var(--fw-ui); font-size:13px; line-height:1.2; }
+.lib-badge-name { font-weight: var(--fw-ui); font-size:13px; line-height:1.2; word-break:keep-all; }
 .lib-status { font-size:10.5px; color:inherit; white-space:normal; min-height:14px; line-height:1.25; word-break:keep-all; overflow-wrap:anywhere; }
 .lib-status-part { display:inline-block; }
 .lib-status.is-loading { color: transparent; }
