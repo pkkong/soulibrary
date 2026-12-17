@@ -45,6 +45,9 @@ LIBRARY_SHORT = {
     "jongno": "종로",
     "songpa_subs": "송파",
     "songpa_owned": "송파",
+    "songpa_bookmuseum": "송파",
+    "seocho_subs": "서초",
+    "seodaemun_sam": "서대문",
     "geumcheon": "금천",
     "yangcheon_subs": "양천",
     "yangcheon_owned": "양천",
@@ -225,6 +228,19 @@ LIBRARIES = {
         "platform": "Kyobo_New",
         "service_type": "Owned",
     },
+    "seodaemun_sam": {
+        "name": "서대문구 (sam)",
+        # Live search only: no stored crawl, so no total_count_url or cmd.
+        "type": "live",
+        "db_file": os.path.join(DATA_DIR, "seodaemun_sam_db.csv"),
+        "cmd": None,
+        "url_prefix": None,
+        "library_name": "서대문구립도서관 (sam)",
+        # The site answers on plain HTTP only (port 81).
+        "homepage_url": "http://ebook.sdm.or.kr:81/elibrary-front/main.ink",
+        "platform": "Kyobo_New",
+        "service_type": "Owned",
+    },
     "junggu": {
         "name": "중구 (교보)",
         "type": "scrapy",
@@ -321,6 +337,19 @@ LIBRARIES = {
         "platform": "Kyobo_New",
         "service_type": "Owned",
     },
+    "seocho_subs": {
+        "name": "서초구 (구독)",
+        # Live search only: no stored crawl, so no total_count_url or cmd.
+        "type": "live",
+        "db_file": os.path.join(DATA_DIR, "seocho_subs_db.csv"),
+        "cmd": None,
+        "url_prefix": None,
+        "library_name": "서초구립도서관 (구독)",
+        "homepage_url": "https://seocholib.dkyobobook.co.kr/",
+        "content_path": "/content/contentView.ink",
+        "platform": "Kyobo_New",
+        "service_type": "Subscription",
+    },
     "seongbuk": {
         "name": "성북구 (교보 신버전)",
         "type": "scrapy",
@@ -356,6 +385,18 @@ LIBRARIES = {
         "library_name": "송파구 도서관 (소장)",
         "homepage_url": "https://ebook.splib.or.kr/",
         "platform": "YES24",
+        "service_type": "Owned",
+    },
+    "songpa_bookmuseum": {
+        "name": "송파책박물관",
+        # Live search only: no stored crawl, so no total_count_url or cmd.
+        "type": "live",
+        "db_file": os.path.join(DATA_DIR, "songpa_bookmuseum_db.csv"),
+        "cmd": None,
+        "url_prefix": None,
+        "library_name": "송파책박물관 전자도서관",
+        "homepage_url": "https://ebook-bookmuseum.mlss.co.kr/elibrary-front/main.ink",
+        "platform": "Kyobo_New",
         "service_type": "Owned",
     },
     "yeongdeungpo": {

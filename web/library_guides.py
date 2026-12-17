@@ -41,10 +41,16 @@ _LOCK = threading.Lock()
 _CACHE = {"mtime": None, "research": {}, "checked_at": ""}
 
 
+# Collections whose code does not end in _owned/_subs.
+EXTRA_COLLECTION_GUIDES = {"songpa_bookmuseum": "songpa", "seodaemun_sam": "seodaemun"}
+
+
 def guide_key_for_code(code):
     code = (code or "").strip()
     if code in {"sen_owned", "sen_subs"}:
         return "sen"
+    if code in EXTRA_COLLECTION_GUIDES:
+        return EXTRA_COLLECTION_GUIDES[code]
     for suffix in ("_owned", "_subs"):
         if code.endswith(suffix):
             return code[: -len(suffix)]
