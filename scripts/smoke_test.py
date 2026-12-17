@@ -1654,6 +1654,11 @@ def main():
     linked = blog_posts._inline("[그의 '말'](https://example.com/read?a=1&b=2)")
     if linked != '<a href="https://example.com/read?a=1&amp;b=2" target="_blank" rel="noopener"><span class="link-text">그의 &#x27;말&#x27;</span></a>':
         raise AssertionError(f"link text and address must be escaped once: {linked}")
+    site_linked = blog_posts._inline("[27곳 비교](/libraries/gangnam)")
+    if site_linked != '<a href="/libraries/gangnam"><span class="link-text">27곳 비교</span></a>':
+        raise AssertionError(f"same-site blog links must open in the same tab: {site_linked}")
+    if blog_posts._inline("[x](//evil.example/a)") != "x":
+        raise AssertionError("protocol-relative links must not render as site links")
 
     catalog_tmp = ROOT_DIR / "web" / "data" / "_tmp_smoke_catalog.json"
     catalog_tmp.write_text(json.dumps({

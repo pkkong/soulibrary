@@ -506,6 +506,9 @@ def _parse_frontmatter(text):
     return meta, body
 
 
+SITE_PATH_RE = re.compile(r"^/(?!/)[^\s]*$")
+
+
 def _inline(text):
     escaped = html.escape(text)
 
@@ -513,6 +516,9 @@ def _inline(text):
         # The whole line is already escaped; escaping again would show '&#x27;'.
         label = match.group(1)
         url = match.group(2)
+        if SITE_PATH_RE.match(url):
+            # A page on this site (/libraries, /blog/<slug>) opens in the same tab.
+            return f'<a href="{url}"><span class="link-text">{label}</span></a>'
         if not re.match(r"^https?://", url):
             return label
         return f'<a href="{url}" target="_blank" rel="noopener"><span class="link-text">{label}</span></a>'

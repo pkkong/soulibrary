@@ -29,6 +29,7 @@ def humanized_slugs() -> set[str]:
     return {line.split("\t", 1)[0] for line in HUMANIZE_LOG.read_text(encoding="utf-8").splitlines()[1:] if line.strip()}
 REQUIRED_FRONTMATTER = ("title", "description", "category", "category_slug", "date")
 SUPPORTED_BODY_LINK_SCHEMES = ("http://", "https://")
+SITE_PATH_RE = re.compile(r"^/(?!/)[^\s]*$")  # same-site page links open in the same tab
 STRICT_MIN_BODY_CHARS = 1800  # thinness guard, not a target to pad to (see content/blog/_README.md)
 BASELINE_MIN_BODY_CHARS = 800
 SOULIB_SEARCH_BLOCK_RE = re.compile(r"^\[\[soulib-search:([^\]]+)\]\]$", flags=re.MULTILINE)
@@ -627,9 +628,12 @@ def validate_post(path: Path, strict: bool, all_paths: list[Path]) -> list[str]:
         errors.append(f"{label}: use inline reference links in body copy instead of a bottom reference/source section")
 
     links = markdown_links(body)
-    if strict and meta.get("category_slug") == "guide" and len(links) < 2:
+    source_links = [url for _text, url in links if not SITE_PATH_RE.match(url)]
+    if strict and meta.get("category_slug") == "guide" and len(source_links) < 2:
         errors.append(f"{label}: strict guide posts need at least two official http(s) source links")
     for _text, url in links:
+        if SITE_PATH_RE.match(url):
+            continue  # a page on this site, e.g. /libraries or /blog/<slug>
         if not url.startswith(SUPPORTED_BODY_LINK_SCHEMES):
             errors.append(f"{label}: markdown links must use http(s), got `{url}`")
         if url.startswith(("http://www.soulib.kr/blog/", "https://www.soulib.kr/blog/")):

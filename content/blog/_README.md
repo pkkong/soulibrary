@@ -171,7 +171,7 @@ date: 2026-05-21
 - frontmatter의 `title`, `description`, `category`, `category_slug`, `date`가 모두 있어야 합니다.
 - `category_slug`는 `guide` 또는 `recommendations`만 사용합니다. `recommendations`면 `topic:`(trending/awards/celebrity/themes)이 반드시 있어야 합니다.
 - 이미지가 있으면 실제 파일이 존재해야 하고, `image_alt`와 본문 alt/caption이 구체적이어야 합니다.
-- 내부 링크가 필요하면 `/blog/<slug>` 상대경로 대신 `https://www.soulib.kr/blog/<slug>` 형식을 씁니다.
+- Soulib 안 페이지는 `/libraries`, `/libraries/gangnam`, `/blog/<slug>`처럼 `/`로 시작하는 사이트 안 주소로 씁니다. 같은 탭에서 열립니다(2026-12-17~). `https://` 주소는 새 탭으로 열리니 바깥 출처에만 씁니다.
 - 자동 발행 글은 `##` 섹션 5개 이상, 구체적 행동을 표시한 `**굵게**`, 중요한 오해 방지를 표시한 `==형광펜==`을 포함해야 합니다.
 - 이용 안내 글은 공식 `https://` 출처 링크를 2개 이상 포함해야 합니다.
 - 하단 `## 참고한 자료`, `## 출처`, `## References` 섹션은 만들지 않습니다. 필요한 reference는 본문 흐름 안에서 인라인 링크로 처리합니다.
