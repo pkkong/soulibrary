@@ -42,7 +42,10 @@
                     <span class="toggle-label">대출 가능만</span>
                 </label>
             </div>
-            <p class="library-scope" id="library-scope" hidden><span id="library-scope-label"></span><span aria-hidden="true"> · </span><button type="button" id="library-scope-all">전체 보기</button></p>
+            <div class="notice-box library-scope" id="library-scope" hidden>
+                <p class="notice-box-text" id="library-scope-label"></p>
+                <button type="button" class="notice-box-action" id="library-scope-all">전체 보기</button>
+            </div>
             <div class="notice-box my-library-row" id="my-library-row" hidden>
                 <svg class="notice-box-mark" viewBox="0 0 16 20" width="14" height="18" aria-hidden="true"><path d="M2 1.5h12a.5.5 0 0 1 .5.5v16.2a.4.4 0 0 1-.65.3L8 14.4l-5.85 4.1a.4.4 0 0 1-.65-.3V2a.5.5 0 0 1 .5-.5Z" fill="currentColor"></path><path d="M8 4.2v6.6M8 6.4 5.6 4.6M8 6.4l2.4-1.8M8 8.8 5.4 7M8 8.8 10.6 7" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" fill="none"></path></svg>
                 <p class="notice-box-text" id="my-library-label">내 도서관</p>
@@ -69,11 +72,23 @@
             <div id="results" class="grid"></div>
             <button id="load-more" onclick="renderMore()">더 보기</button>
             <div class="search-feedback" id="search-feedback" role="status" aria-live="polite" hidden>
-                <p id="search-feedback-text"></p>
-                <div class="search-feedback-actions">
-                    <button type="button" id="search-retry" hidden>다시 검색</button>
-                    <button type="button" id="search-reset-filters" hidden>필터 해제</button>
-                    <button type="button" id="search-loan-off" hidden></button>
+                <div class="search-zero-state" id="search-zero-state" hidden>
+                    <div class="search-empty-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path d="M21 21l-4.3-4.3"></path>
+                        </svg>
+                    </div>
+                    <p class="search-zero-title">검색 결과가 없어요</p>
+                    <p class="search-zero-desc">제목을 줄이거나 저자로 검색해보세요.</p>
+                </div>
+                <div class="notice-box search-feedback-box" id="search-feedback-box">
+                    <p class="notice-box-text" id="search-feedback-text"></p>
+                    <div class="notice-box-actions search-feedback-actions">
+                        <button type="button" class="notice-box-action" id="search-retry" hidden>다시 검색</button>
+                        <button type="button" class="notice-box-action" id="search-reset-filters" hidden>필터 해제</button>
+                        <button type="button" class="notice-box-action" id="search-loan-off" hidden></button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -113,7 +128,7 @@
 <script src="{{ url_for('static', filename='js/shelf_storage.js', v='20261208b') }}"></script>
 <script src="{{ url_for('static', filename='js/shelf_picker.js', v='20261214b') }}"></script>
 <script src="{{ url_for('static', filename='js/my_availability.js', v='20261217a') }}"></script>
-<script src="{{ url_for('static', filename='js/search.js', v='live20261217m1') }}"></script>
+<script src="{{ url_for('static', filename='js/search.js', v='live20261218s1') }}"></script>
 {% endblock %}
 
 {% block scripts %}

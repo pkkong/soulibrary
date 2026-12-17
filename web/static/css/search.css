@@ -21,6 +21,12 @@
     --r-tile: 12px;
     --r-cover: 4px;
     --r-round: 999px;
+    /* Spacing standard (12-18): screen sides on app screens, and the vertical rhythm.
+       12 between blocks of one group, 16 from controls to the note under them, 24 between groups. */
+    --page-x: 16px;
+    --gap-in: 12px;
+    --gap-near: 16px;
+    --gap-group: 24px;
     --bg: #ffffff;
     --panel: #ffffff;
     --border: var(--line);
@@ -2040,19 +2046,16 @@ body.has-topbar .search-top {
 .sheet-options label { display:flex; align-items:center; gap:8px; font-size:13px; }
 .sheet-options input { accent-color: var(--accent); }
 .library-scope[hidden], .detail-library-preference[hidden], .sheet-note[hidden] { display: none; }
-.library-scope { margin: 0 14px; color: var(--text-sub); font-size: 13px; line-height: 1.5; }
 /* 내 도서관 sheet: the filter sheet without tabs. */
 .filter-sheet.is-mylib .sheet-left, .filter-sheet.is-mylib .sheet-label { display: none; }
 #sheet-title:focus { outline: none; }
 .sheet-note { margin: 0 0 8px; color: var(--text-sub); font-size: 13px; line-height: 1.5; }
 /* Library list (filter tab and 내 도서관): one row per place, 소장 and 구독 boxes. */
-.lib-pick-legend { margin: 0 0 4px; color: var(--text-sub); font-size: 12px; line-height: 1.5; }
 .lib-pick-head, .lib-pick-row { display: grid; grid-template-columns: 96px 40px 40px; align-items: center; }
 .lib-pick-head { color: var(--text-sub); font-size: 12px; line-height: 1.5; text-align: center; }
 .lib-pick-name { font-size: 14px; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sheet-options .lib-pick-cell { display: flex; align-items: center; justify-content: center; min-height: 44px; gap: 0; cursor: pointer; }
 .lib-pick-cell input { width: 18px; height: 18px; margin: 0; cursor: pointer; }
-.library-scope button { min-height: 44px; border: 0; padding: 0 4px; background: transparent; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .detail-library-preference { color: var(--text-sub); font-size: 12px; font-weight: var(--fw-plain); margin-left: auto; }
 .sheet-actions { display:flex; gap:8px; margin-top:10px; }
 .overlay {
@@ -2140,31 +2143,6 @@ body.has-topbar .search-top {
 .result-message.error { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
 .result-message.empty { background: var(--fill); border-color: var(--line); color: var(--ink-2); }
 
-.search-feedback {
-    margin: 10px 14px 18px;
-    color: var(--text-sub);
-    font-size: 14px;
-    line-height: 1.55;
-    word-break: keep-all;
-    text-wrap: pretty;
-}
-.search-feedback p { display: inline; margin: 0; }
-.search-feedback-keep { white-space: nowrap; }
-.search-feedback-actions { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; margin-left: 12px; }
-.search-feedback-actions button,
-.search-feedback-actions a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--text-main);
-    font: inherit;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    cursor: pointer;
-}
 .filter-summary.has-filters { background: var(--line); }
 .report-public-notice { margin: 0; color: var(--text-sub); font-size: 14px; line-height: 1.55; }
 .detail-status-note { margin: 0 0 14px; color: var(--text-sub); font-size: 13px; line-height: 1.55; word-break: keep-all; text-wrap: pretty; }
@@ -2172,7 +2150,7 @@ body.has-topbar .search-top {
 .shelf-picker-sheet :focus-visible,
 .quick-search-overlay :focus-visible,
 .js-book-card:focus-visible,
-.search-feedback-actions :focus-visible { outline: 2px solid var(--text-main); outline-offset: 3px; }
+.search-feedback-actions :focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 8px; }
 .shelf-picker-list:has(input:focus-visible) { outline: 2px solid var(--text-main); outline-offset: 3px; }
 
 .detail-hero {
@@ -6836,8 +6814,6 @@ body.page-blog {
 .book-posts-list small { flex: none; color: var(--hint); font-size: 12px; }
 
 /* Partial-failure notes sit under the results, small, so working results come first (2026-12-03). */
-#results:not(:empty) ~ .search-feedback { margin: 20px 16px 8px; font-size: 13px; color: var(--hint); }
-#results:not(:empty) ~ .search-feedback .search-feedback-actions button { color: var(--sub); }
 .detail-libs .detail-status-note { margin: 14px 0 0; font-size: 12px; color: var(--hint); }
 
 .not-found { max-width: 420px; margin: 0 auto; padding: 96px 24px calc(var(--bottom-nav-h) + 40px); text-align: center; }
@@ -7444,11 +7420,6 @@ figure.blog-chart ol li::before { content: none; }
 .guide-head h1 { text-wrap: balance; }
 .guide-who-text, .page-library-guide .guide-source, .guide-text, .guide-block p { text-wrap: pretty; }
 .page-blog .blog-related-list .blog-card strong { word-break: keep-all; text-wrap: pretty; }
-/* '다시 검색' keeps its 44px touch area without pushing its line apart from the line above. */
-.search-feedback-actions { margin-top: -12px; margin-bottom: -12px; }
-/* The note under the results starts at the same left edge as the '… 검색 결과 N권' line above it. */
-.search-feedback { margin-left: 6px; margin-right: 6px; }
-#results:not(:empty) ~ .search-feedback { margin-left: 6px; margin-right: 6px; }
 
 /* Line breaks in reading text (QA sweep 12-17): words stay whole and lines start
    flush left. Justified Korean with whole words leaves wide gaps on a phone. */
@@ -7595,21 +7566,26 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
     .today-book-list li { break-inside: avoid; border-top: 1px solid var(--line); }
 }
 
-/* Search screen: one left line and one rhythm (12-17). The search bar, toggles, notice box,
-   result count and cards all start 16px from the screen edge. 12px between blocks in a group
-   (bar · toggles · notice box; count · cards), 20px from the search group to the results. */
-.search-page .search-top { padding-left: 16px; padding-right: 16px; padding-bottom: 12px; }
-.search-page.has-results .refine-toggle { margin-top: 12px; }
-.search-page .library-scope { margin: 8px 0 0; }
-.search-page .summary-row { margin: 0; padding: 8px 16px 0; }
-.search-page.has-results .content { padding-top: 12px; }
+/* Search screen (12-18): one line 16px from both screen edges for the search bar, toggles,
+   notice boxes, result count, cards and the note under them, at every phone width. Vertical
+   rhythm from the shared values: bar→toggles 12, toggles→notice 16, notice→count 24,
+   count→first card 12, card↔card 12, last card→note 24. */
+.search-page .search-top { padding-left: var(--page-x); padding-right: var(--page-x); padding-bottom: var(--gap-in); }
+.search-page.has-results .refine-toggle { margin-top: var(--gap-in); }
+.search-page .summary-row { margin: 0; padding: var(--gap-in) var(--page-x) 0; }
 .search-page #status { padding-left: 0; }
-.search-page .content { padding-left: 16px; padding-right: 16px; }
+.search-page .content { padding-left: var(--page-x); padding-right: var(--page-x); }
+.search-page.has-results .content { padding-top: var(--gap-in); }
+.search-page #results.grid { gap: var(--gap-in); }
+.search-page #load-more { margin-top: var(--gap-group); }
+.search-page .search-top > .notice-box:not([hidden]) { margin-top: var(--gap-near); }
+.search-page .search-top > .notice-box:not([hidden]) ~ .notice-box:not([hidden]) { margin-top: var(--gap-in); }
 
-/* Notice box: a one-line note with one text button, as wide as the result cards.
-   Pine bookmark, 15/400 --ink-2 text, the button in pine text 600 with a 44px touch area. */
+/* Notice box: a sentence on light grey with one or two text buttons on the right; the only
+   shape for "do it here" (정하기, 바꾸기, 전체 보기, 다시 검색, 필터 해제). Going somewhere else
+   is text with a chevron; underlined links are for blog text only. */
 .notice-box {
-    display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px; margin: 0; padding: 12px 16px;
     border-radius: var(--r-button); background: var(--fill); box-shadow: none;
 }
 .notice-box[hidden], .search-page:not(.has-results) .my-library-row { display: none; }
@@ -7618,10 +7594,32 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
     flex: 1 1 auto; min-width: 0; margin: 0; color: var(--ink-2);
     font-size: 15px; line-height: 1.45; font-weight: 400; word-break: keep-all; overflow-wrap: break-word;
 }
+.notice-box-actions { display: flex; flex: none; align-items: center; gap: 4px; }
 .notice-box-action {
     flex: none; align-self: center; min-width: 44px; min-height: 44px; margin: -12px -8px -12px 0; padding: 0 8px;
-    border: 0; background: transparent; color: var(--pine-text);
+    border: 0; border-radius: 8px; background: transparent; color: var(--pine-text);
     font: inherit; font-size: 15px; line-height: 1.2; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer;
 }
-.notice-box-action:hover { text-decoration: underline; text-underline-offset: 3px; }
-.notice-box-action:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 8px; }
+.notice-box-actions .notice-box-action { margin-right: 0; }
+.notice-box-actions .notice-box-action:not([hidden]):last-of-type { margin-right: -8px; }
+.notice-box-action[hidden] { display: none; }
+.notice-box-action:hover { background: rgba(0, 122, 79, 0.08); }
+.notice-box-action:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+
+/* Under the results (일부 도서관 실패, 대출 가능 0권) and on the zero screen. */
+.search-feedback { margin: var(--gap-group) 0 0; word-break: keep-all; text-wrap: pretty; }
+.search-feedback[hidden] { display: none; }
+.search-feedback-keep { white-space: nowrap; }
+/* Zero results: the empty search screen's look, then the note with 다시 검색 under it. */
+.search-zero-state {
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    padding: 12vh 20px var(--gap-group); text-align: center;
+}
+.search-zero-state[hidden] { display: none; }
+.search-zero-title { margin: 0; color: var(--ink); font-size: 16px; line-height: 1.4; font-weight: 600; }
+.search-zero-desc { margin: -6px 0 0; color: var(--sub); font-size: 15px; line-height: 1.45; word-break: keep-all; }
+
+/* Library choice: '빌려서 읽기' and '바로 읽기' sit under their column heads. */
+.lib-pick-head, .lib-pick-row { grid-template-columns: 96px 76px 76px; }
+.lib-pick-head > span { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--ink-2); font-size: 13px; font-weight: 600; }
+.lib-pick-head small { color: var(--sub); font-size: 13px; line-height: 1.3; font-weight: 400; }

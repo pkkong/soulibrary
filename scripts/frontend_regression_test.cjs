@@ -238,7 +238,7 @@ const searchHelpers = ['setFeedbackText', 'showSearchFeedback', 'hasSearchFilter
     .map(name => copyFunction(searchSource, name)).join('\n');
 function searchCopy(meta, resultCount, filters = []) {
     const records = Object.fromEntries(['status', 'search-feedback', 'search-feedback-text', 'search-retry',
-        'search-reset-filters'].map(id => [id, {textContent: '', hidden: true}]));
+        'search-reset-filters', 'search-zero-state', 'search-feedback-box'].map(id => [id, {textContent: '', hidden: true}]));
     records.status.textContent = `검색 결과 ${resultCount}권`;
     const text = records['search-feedback-text'];
     text.children = [];
@@ -258,11 +258,16 @@ for (const meta of [{}, {scope_limited: true}, {partial: false, failed_libraries
     assert.equal(records['search-retry'].hidden, true);
 }
 let records = searchCopy({partial: false}, 0);
-assert.match(records['search-feedback-text'].textContent, /검색 결과가 없습니다/);
+// Zero results: the empty-screen look (icon, '검색 결과가 없어요', hint), no notice box without filters.
+assert.equal(records['search-zero-state'].hidden, false);
+assert.equal(records['search-feedback'].hidden, false);
+assert.equal(records['search-feedback-box'].hidden, true);
 assert.equal(records.status.textContent, '검색 결과 0권');
 assert.equal(records['search-reset-filters'].hidden, true);
 records = searchCopy({scope_limited: true}, 0, ['교보']);
 assert.equal(records['search-reset-filters'].hidden, false);
+assert.equal(records['search-feedback-text'].textContent, '필터를 적용한 결과입니다.');
+assert.equal(records['search-feedback-box'].hidden, false);
 // Few libraries answered (filter picked 3, 2 failed): case 3/6, counts only.
 const failures = {partial: true, failed_libraries: ['mapo', 'seongbuk'], searched_libraries: 3, successful_libraries: 1,
     failed_library_names: ['마포', '성북']};
@@ -273,6 +278,7 @@ assert.equal(records['search-retry'].hidden, false);
 records = searchCopy(failures, 0);
 assert.equal(records.status.textContent, '', 'an unsure zero must not claim a completed zero');
 assert.equal(records['search-feedback-text'].textContent, '확인한 도서관 1곳에는 없습니다. 나머지 2곳은 확인하지 못했습니다.');
+assert.equal(records['search-zero-state'].hidden, true, 'an unsure zero shows no zero screen');
 assert.equal(records['search-retry'].hidden, false);
 // Case 4: nobody answered.
 records = searchCopy({partial: true, searched_libraries: 3, successful_libraries: 0, failed_libraries: []}, 0);
@@ -299,24 +305,26 @@ const twelveRecords = searchCopy({...knownGap, failed_libraries: twelve.map((_, 
 const twelveParts = twelveRecords['search-feedback-text'].children;
 assert.equal(twelveParts.filter(child => child.tag === 'wbr').length, 11);
 assert.deepEqual(twelveParts.filter(child => child.className === 'search-feedback-keep').map(child => child.textContent), ['도서관12)은']);
-assert.equal(twelveRecords['search-feedback-text'].textContent, `검색 결과가 없습니다. 현재 연결되지 않는 도서관(${twelve.join('·')})은 확인하지 못했습니다.`);
+assert.equal(twelveRecords['search-feedback-text'].textContent, `현재 연결되지 않는 도서관(${twelve.join('·')})은 확인하지 못했습니다.`);
 // One name in brackets stays whole: "(송파)은".
 const oneRecords = searchCopy({...knownGap, failed_libraries: ['songpa_owned'], unavailable_libraries: ['songpa_owned'], unavailable_library_names: ['송파']}, 0);
 assert.deepEqual(oneRecords['search-feedback-text'].children.filter(child => child.className === 'search-feedback-keep').map(child => child.textContent), ['(송파)은']);
 assert.equal(records['search-retry'].hidden, true);
 assert.equal(records.status.textContent, '검색 결과 2권');
 records = searchCopy(knownGap, 0);
-assert.equal(records['search-feedback-text'].textContent, '검색 결과가 없습니다. 현재 연결되지 않는 도서관(송파·성동)은 확인하지 못했습니다.');
+assert.equal(records['search-feedback-text'].textContent, '현재 연결되지 않는 도서관(송파·성동)은 확인하지 못했습니다.');
+assert.equal(records['search-zero-state'].hidden, false);
 assert.equal(records['search-retry'].hidden, true);
 assert.equal(records.status.textContent, '검색 결과 0권');
 // Case 2: zero books, a few real failures: say there are none, name what was not checked, offer retry.
 const someFail = {...knownGap, failed_libraries: ['yeongdeungpo', 'seongbuk', 'songpa_owned', 'seongdong'], successful_libraries: 30,
     failed_library_names: ['영등포', '성북']};
 records = searchCopy(someFail, 0);
-assert.equal(records['search-feedback-text'].textContent, '검색 결과가 없습니다. 도서관 4곳(영등포·성북·송파·성동)은 확인하지 못했습니다.');
+assert.equal(records['search-feedback-text'].textContent, '도서관 4곳(영등포·성북·송파·성동)은 확인하지 못했습니다.');
+assert.equal(records['search-zero-state'].hidden, false, 'named gaps: the zero screen, then the note with 다시 검색');
 // Only the last name, ")" and the particle are kept together; the list can wrap after each "·".
 assert.deepEqual(records['search-feedback-text'].children.map(child => child.tag === 'wbr' ? '|' : child.textContent),
-    ['검색 결과가 없습니다. 도서관 4곳', '(영등포·', '|', '성북·', '|', '송파·', '|', '성동)은', ' 확인하지 못했습니다.']);
+    ['도서관 4곳', '(영등포·', '|', '성북·', '|', '송파·', '|', '성동)은', ' 확인하지 못했습니다.']);
 assert.deepEqual(records['search-feedback-text'].children.filter(child => child.className === 'search-feedback-keep').map(child => child.textContent),
     ['성동)은'], 'the particle never starts a line alone');
 assert.equal(records.status.textContent, '검색 결과 0권', 'the result line stays');

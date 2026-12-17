@@ -89,7 +89,7 @@ async function main() {
     assert.equal(env.values.has(PREF_KEY), false, 'a filter choice is never saved');
     assert.match(env.lastUrl, /libraries=mapo$/, 'the address carries the code');
     assert.equal(page.get('library-scope').hidden, false);
-    assert.equal(page.get('library-scope-label').textContent, '도서관 1곳');
+    assert.equal(page.get('library-scope-label').textContent, '고른 도서관 1곳에서 찾은 결과');
     assert.equal(page.get('status').textContent, '', 'initial filter confirmation is not a zero-result search');
     assert.equal(page.get('search-feedback').hidden, true);
     assert.equal(page.get('search-empty-state').hidden, false);
@@ -115,7 +115,7 @@ async function main() {
     reloaded.values.set(PREF_KEY, env.values.get(PREF_KEY));
     const reloadPage = searchPage(reloaded, '?libraries=송파');
     assert.equal(reloadPage.get('library-scope').hidden, false, 'explicit URL and reload retain visible scope');
-    assert.equal(reloadPage.get('library-scope-label').textContent, '도서관 2곳', 'counted by library: 송파 소장 + 구독');
+    assert.equal(reloadPage.get('library-scope-label').textContent, '고른 도서관 2곳에서 찾은 결과', 'counted by library: 송파 소장 + 구독');
     // A shared link's libraries never touch the saved list (2-4).
     const linked = environment();
     linked.prefs.save(['마포'], true);
@@ -155,7 +155,7 @@ async function main() {
         assert.equal(minePage.get('sheet-note').hidden, false);
         assert.deepEqual(plain(minePage.run('[...tempMyLibraries]')), ['nowon'], '노원 checked');
         assert.match(minePage.get('sheet-options').innerHTML, /aria-label="강북 구독"/);
-        assert.match(minePage.get('sheet-options').innerHTML, /소장 빌려서 읽기 · 구독 바로 읽기/);
+        assert.match(minePage.get('sheet-options').innerHTML, /소장<small>빌려서 읽기<\/small>.*구독<small>바로 읽기<\/small>/);
         minePage.run('tempMyLibraries.add("gangbuk_subs"); closeSheet();');
         assert.deepEqual(plain(mine.prefs.read()), [{code: 'nowon', name: '노원'}], '닫기 changes nothing');
         minePage.get('my-library-edit').listeners.click();

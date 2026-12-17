@@ -122,7 +122,13 @@ function showSearchFeedback(text, options = {}) {
         loanOffButton.hidden = !options.loanOff;
         if (options.loanOff) loanOffButton.textContent = `대출 중 ${options.loanOff}권 보기`;
     }
-    feedback.hidden = !text;
+    // Zero results look like the empty search screen: icon, one title line, one hint line.
+    // What the reader can still do (다시 검색, 필터 해제) sits under it in a notice box.
+    const zero = document.getElementById("search-zero-state");
+    if (zero) zero.hidden = !options.zero;
+    const box = document.getElementById("search-feedback-box");
+    if (box) box.hidden = !text;
+    feedback.hidden = !text && !options.zero;
 }
 
 function hasSearchFilters() {
@@ -175,23 +181,27 @@ function showSearchOutcome() {
         showSearchFeedback("검색 결과를 불러오지 못했습니다.", {retry: true});
         return;
     }
+    const zero = !currentResults.length;
+    // With filters on and nothing found, the notice box offers to clear them.
+    const filterNote = zero && reset ? "필터를 적용한 결과입니다." : "";
     if (!meta.partial || !missed) {
-        showSearchFeedback(currentResults.length ? "" : "검색 결과가 없습니다. 제목을 줄이거나 저자로 검색해보세요.", {reset: !currentResults.length && reset});
+        showSearchFeedback(filterNote, {reset: !!filterNote, zero});
         return;
     }
     if (!realFailedLibraryCount()) {
         const note = unavailableLibraryNote();
-        showSearchFeedback(currentResults.length ? note : `검색 결과가 없습니다. ${note}`, {reset: !currentResults.length && reset});
+        showSearchFeedback(note || filterNote, {reset: zero && reset, zero});
         return;
     }
     const names = [...(meta.failed_library_names || []), ...(meta.unavailable_library_names || [])].filter(Boolean);
     const named = missed <= 4 && names.length === missed && answered > missed;
     const gap = named ? `도서관 ${missed}곳(${names.join("·")})은 확인하지 못했습니다.` : `${missed}곳은 확인하지 못했습니다.`;
-    if (currentResults.length) {
+    if (!zero) {
         showSearchFeedback(named ? gap : `도서관 ${gap}`, {retry: true});
     } else if (named) {
-        showSearchFeedback(`검색 결과가 없습니다. ${gap}`, {retry: true, reset});
+        showSearchFeedback(gap, {retry: true, reset, zero});
     } else {
+        // Too many libraries unchecked to say "결과가 없어요": no zero screen, only the note.
         document.getElementById("status").textContent = "";
         showSearchFeedback(`확인한 도서관 ${answered}곳에는 없습니다. 나머지 ${gap}`, {retry: true, reset});
     }
@@ -1621,9 +1631,8 @@ function libraryPickHtml(type, selected) {
     // A code from an older link that is not in the list still shows, so it can be unchecked.
     const known = new Set(rows.flatMap(row => [row.owned, row.subs]).filter(Boolean));
     const extra = [...selected].filter(code => !known.has(code)).map(code => ({name: code, owned: code, subs: ""}));
-    return `<p class="lib-pick-legend">소장 빌려서 읽기 · 구독 바로 읽기</p>
-        <div class="lib-pick" role="group" aria-label="${type === "mylib" ? "내 도서관" : "도서관"}">
-            <div class="lib-pick-head" aria-hidden="true"><span></span><span>소장</span><span>구독</span></div>
+    return `<div class="lib-pick" role="group" aria-label="${type === "mylib" ? "내 도서관" : "도서관"}">
+            <div class="lib-pick-head" aria-hidden="true"><span></span><span>소장<small>빌려서 읽기</small></span><span>구독<small>바로 읽기</small></span></div>
             ${rows.concat(extra).map(row => `<div class="lib-pick-row"><span class="lib-pick-name">${escapeHtml(row.name)}</span>${cell(row, "owned")}${cell(row, "subs")}</div>`).join("")}
         </div>`;
 }
@@ -1657,7 +1666,7 @@ function updateFilterSummary() {
 function updateLibraryScope() {
     const row = document.getElementById("library-scope");
     row.hidden = !selectedLibraries.size;
-    document.getElementById("library-scope-label").textContent = `도서관 ${selectedLibraries.size}곳`;
+    document.getElementById("library-scope-label").textContent = `고른 도서관 ${selectedLibraries.size}곳에서 찾은 결과`;
     updateMyLibraryRow();
 }
 
