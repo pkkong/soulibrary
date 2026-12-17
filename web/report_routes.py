@@ -169,7 +169,8 @@ def _prefill_page_path(path: str) -> str:
         return "/my-shelf"
     if re.match(r"^/shelf(?:/|$)", path):
         return "/shelf/shared"
-    if re.match(r"^/reports/?$", path):
+    if re.match(r"^/(?:reports|more)/?$", path):
+        # 더보기 is a menu, not the page with the problem: leave the address blank.
         return ""
     return "/"
 

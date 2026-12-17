@@ -1092,7 +1092,7 @@ MORE_MENU = (
     )),
     ("읽을거리", (
         {"item": "blog", "label": "블로그", "note": "주제별 전자책 추천", "href": "/blog"},
-        {"item": "books", "label": "많이 찾는 전자책", "note": "", "href": "/books"},
+        {"item": "books", "label": "많이 찾는 전자책", "note": "서울 전자도서관에 많이 있는 책", "href": "/books"},
     )),
     ("도움", (
         {"item": "reports", "label": "오류 신고", "note": "검색이 안 되거나 정보가 틀릴 때", "href": "/reports"},

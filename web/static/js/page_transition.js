@@ -2,6 +2,7 @@
     const DEFAULT_LOADING_TEXT = "불러오는 중";
     const DETAIL_PATHS = ["/book/", "/books/", "/live_book"];
     const REPORT_PATH = "/reports";
+    const MORE_PATH = "/more";
     const SEARCH_PATH = "/search";
     const QUICK_SEARCH_ID = "quick-search-overlay";
 
@@ -34,11 +35,26 @@
         }
     }
 
+    // On 더보기 the problem is on the page the reader came from: this site's page before /more,
+    // or nothing (the report page then leaves the address blank).
+    function reportSourcePath() {
+        const here = window.location.pathname;
+        if (here !== MORE_PATH) return here;
+        try {
+            const from = new URL(document.referrer);
+            if (from.origin !== window.location.origin) return "";
+            return [MORE_PATH, REPORT_PATH].includes(from.pathname.replace(/\/$/, "")) ? "" : from.pathname;
+        } catch (err) {
+            return "";
+        }
+    }
+
     function currentReportUrl() {
         const target = new URL(REPORT_PATH, window.location.origin);
-        if (window.location.pathname !== REPORT_PATH) {
+        const source = window.location.pathname === REPORT_PATH ? "" : reportSourcePath();
+        if (source) {
             // Page kind only: search words and shelf links stay out of the report.
-            const path = /^\/shelf\/./.test(window.location.pathname) ? "/shelf/shared" : window.location.pathname;
+            const path = /^\/shelf\/./.test(source) ? "/shelf/shared" : source;
             target.searchParams.set("url", `${window.location.origin}${path}`);
         }
         return `${target.pathname}${target.search}`;

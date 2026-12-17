@@ -1203,7 +1203,7 @@ def main():
             ("/", "home"), ("/my-shelf", "shelf"), ("/search", "search"), ("/libraries", "libraries"), ("/more", "more")]:
         raise AssertionError("bottom menu should be 홈 · 서재 · 검색 · 도서관 · 더보기")
     for path, tab in (("/libraries", "libraries"), ("/libraries/gangnam", "libraries"), ("/blog", "more"),
-                      ("/reports", "more"), ("/digital-library-search", "more"), ("/books", "home"), ("/search", "search")):
+                      ("/reports", "more"), ("/digital-library-search", "more"), ("/books", "more"), ("/search", "search")):
         page_nav = assert_response(client, path).get_data(as_text=True)
         if not re.search(rf'nav-item-{tab} is-active"', page_nav):
             raise AssertionError(f"{path} should light the {tab} tab")

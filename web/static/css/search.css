@@ -7586,6 +7586,9 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
    edges, and the district tiles go to two columns. */
 .bottom-nav-app > .nav-item { flex: 0 1 64px; min-width: 0; }
 @media (max-width: 320px) {
+    /* 200% zoom: '홈' and '더보기' keep a margin from the screen edges. */
+    .bottom-nav-app { padding-left: 8px; padding-right: 8px; gap: 2px; box-sizing: border-box; }
+    .bottom-nav-app > .nav-item .nav-label { font-size: 10px; letter-spacing: -0.02em; }
     .district-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .district-grid .district-grid-pair { grid-column: 1 / -1; }
 }

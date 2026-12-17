@@ -361,6 +361,7 @@ class ReportIntegrityTests(unittest.TestCase):
             ("https://www.soulib.kr/blog/topic-post", "https://www.soulib.kr/blog/topic-post"),
             ("https://www.soulib.kr/unknown/path?token=SECRET", "https://www.soulib.kr/"),
             ("https://www.soulib.kr/reports", ""),
+            ("https://www.soulib.kr/more", ""),
             ("https://evil.example.com/search?q=SECRET", ""),
             ("javascript:alert(1)", ""),
         )
