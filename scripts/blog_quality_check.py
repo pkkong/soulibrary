@@ -257,6 +257,67 @@ BODY_PHOTO_LICENSE_RE = re.compile(
 BODY_PHOTO_CREDIT_RE = re.compile(r"사진\s*[:：]\s*\S")
 
 
+# Official posters (owner decision 2026-12-17; rules: content/blog/_README.md).
+# Only on posts about a film or drama release/original (`topic: trending`), one per post, in the
+# body where the work is introduced. The file must have a row in posters/SOURCES.md taken from an
+# official route (KOBIS or the distributor/producer's own site or press release), and the caption
+# must read `「작품명」 공식 포스터 — 제공: 배급사명`. Stills, actor photos and pictorials stay banned.
+POSTER_PREFIX = "/static/img/blog/posters/"
+POSTER_SOURCES_MD = WEB_DIR / "static" / "img" / "blog" / "posters" / "SOURCES.md"
+POSTER_KIND = "공식 포스터"
+POSTER_CAPTION_RE = re.compile(r"「(?P<work>[^」]+)」 공식 포스터 — 제공: (?P<by>\S.*)")
+# Official routes. Add a distributor's own domain here when a poster comes from its site.
+POSTER_OFFICIAL_HOSTS = (
+    "www.kobis.or.kr", "kobis.or.kr",
+    "www.warnerbros.co.kr", "warnerbros.co.kr",
+    "www.cjenm.com", "www.lotteent.com", "www.showbox.co.kr", "www.its-new.co.kr",
+    "www.disney.co.kr", "www.sonypictures.co.kr", "www.upi.co.kr",
+)
+
+
+def poster_sources() -> dict[str, dict[str, str]]:
+    """file name -> row of posters/SOURCES.md (| file | 작품 | 종류 | 제공 | 공식 경로 | 원본 파일 |)."""
+    try:
+        lines = POSTER_SOURCES_MD.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return {}
+    rows = {}
+    for line in lines:
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) < 6 or not cells[0].startswith("`"):
+            continue
+        rows[cells[0].strip("`")] = dict(zip(("work", "kind", "by", "page", "original"), cells[1:6]))
+    return rows
+
+
+def poster_errors(label: object, meta: dict, body: str, alt: str, url: str) -> list[str]:
+    name = Path(url).name
+    row = poster_sources().get(name)
+    if row is None:
+        return [f"{label}: poster `{name}` needs a row in posters/SOURCES.md with its official route"]
+    errors = []
+    if meta.get("topic") != "trending":
+        errors.append(f"{label}: official posters are only for film/drama release or original posts (`topic: trending`)")
+    if row["kind"] != POSTER_KIND:
+        errors.append(f"{label}: posters/SOURCES.md kind for `{name}` must be `{POSTER_KIND}`; stills and actor photos are not allowed")
+    for key in ("page", "original"):
+        host = re.sub(r"^https?://", "", row[key]).split("/", 1)[0].lower()
+        if host not in POSTER_OFFICIAL_HOSTS:
+            errors.append(f"{label}: poster `{name}` {key} `{row[key]}` is not an official distributor/KOBIS route")
+    caption = POSTER_CAPTION_RE.fullmatch(alt.strip())
+    if not caption:
+        errors.append(f"{label}: poster caption must read `「작품명」 공식 포스터 — 제공: 배급사명`, got `{alt}`")
+    else:
+        if caption["work"] != row["work"]:
+            errors.append(f"{label}: poster caption work `{caption['work']}` does not match SOURCES.md `{row['work']}`")
+        if caption["by"].strip() != row["by"]:
+            errors.append(f"{label}: poster caption distributor `{caption['by']}` does not match SOURCES.md `{row['by']}`")
+    work = row["work"]
+    if work not in meta.get("title", "") or f"「{work}」" not in body.replace(alt, ""):
+        errors.append(f"{label}: poster of `{work}` only goes in a post whose title and body introduce that work")
+    return errors
+
+
 def body_photo_sources() -> dict[str, tuple[str, str, str]]:
     """file name -> (source page, credit, licence) from photos/SOURCES.md."""
     try:
@@ -588,6 +649,14 @@ def validate_post(path: Path, strict: bool, all_paths: list[Path]) -> list[str]:
         errors.extend(featured_photo_errors(label, photo_url))
 
     images = markdown_images(body)
+    posters = [(alt, url) for alt, url in images if url.startswith(POSTER_PREFIX)]
+    images = [(alt, url) for alt, url in images if not url.startswith(POSTER_PREFIX)]
+    for alt, url in posters:
+        if not static_path_exists(url):
+            errors.append(f"{label}: poster must be an existing /static/ asset, got `{url}`")
+        errors.extend(poster_errors(label, meta, body, alt, url))
+    if len(posters) > 1:
+        errors.append(f"{label}: one official poster per post at most")
     for alt, url in images:
         if not static_path_exists(url):
             errors.append(f"{label}: body image must be an existing /static/ asset, got `{url}`")
