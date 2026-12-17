@@ -2057,7 +2057,7 @@ def main():
         "eunpyeong": (("리브로피아", "10권·7일", "| Soulib"), ("리브로피아", "10권·7일", "PC에서 은평구립전자도서관에 로그인")),
         "sen": (("정회원 가입", "소장형 10권·7일", "부커스", "| Soulib"), ("서울에 살거나 서울에서 일하거나 학교에 다니면", "정회원", "소장형 전자책은 1인 10권, 7일, 1회 연장", "부커스 앱 구독형", "따로")),
         # Matches the searches "서울도서관 전자책 (이용 방법)", "서울도서관 정회원".
-        "seoul": (("서울도서관 전자책 이용방법", "정회원 가입", "소장형 20권·15일", "| Soulib"), ("서울도서관 정회원", "전자책", "비대면 자격인증", "1인 20권, 15일, 1회 7일 연장", "대출 수 제한 없이")),
+        "seoul": (("서울도서관 전자책 이용방법", "정회원 가입", "소장형 20권(오디오북 포함)·15일", "| Soulib"), ("서울도서관 정회원", "전자책", "비대면 자격확인", "1인 20권, 15일, 1회 7일 연장", "대출 수 제한 없이")),
     }
     for key, (title_markers, desc_markers) in expected_meta.items():
         title, desc = _guide_meta(f"/libraries/{key}")
@@ -2092,7 +2092,7 @@ def main():
     seoul_row = guide_research["seoul"]
     if (
         "서울 소재 직장·학교" not in (seoul_row["eligibility"] or "")
-        or "비대면 자격인증" not in (seoul_row["signup"] or "")
+        or "비대면 자격확인" not in (seoul_row["signup"] or "")
         or "국내 전자책·오디오북 통합 1인 20권(예약 5권 포함), 15일, 1회 7일 연장" not in (seoul_row["loan_limit"] or "")
         or "대출 수 제한 없이" not in (seoul_row["subscription"] or "")
     ):
