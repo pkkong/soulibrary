@@ -1179,7 +1179,7 @@ def main():
     if '<h1 class="landing-title">서울 전자도서관 통합검색</h1>' not in landing_body:
         raise AssertionError("the visible home heading stays as it is; only the search title changed")
     # Below the first screen (design phase 2 ①, 12-17): one '우리 구 전자도서관' section whose tiles are
-    # real links to all 27 guides — 25 districts in 가나다순, then 서울도서관 · 교육청 in one tile —
+    # real links to all 27 guides — 25 districts in 가나다순, then 서울도서관 and 교육청, one tile each —
     # and the old three small links and the book list are gone (the books stay reachable from /books).
     directory = landing_body[landing_body.index('class="home-directory"'):]
     guide_links = re.findall(r'<a href="/libraries/([a-z]+)">([^<]+)</a>', directory)

@@ -44,7 +44,9 @@
             <li><a href="/libraries/{{ guide.key }}">{{ guide.label[:-1] if guide.label|length > 2 and guide.label.endswith("구") else guide.label }}</a></li>
             {% endfor %}
             {% if first_guides %}
-            <li class="district-grid-pair">{% for guide in first_guides %}{% if not loop.first %}<span aria-hidden="true">·</span>{% endif %}<a href="/libraries/{{ guide.key }}">{{ "교육청" if guide.key == "sen" else guide.label }}</a>{% endfor %}</li>
+            {% for guide in first_guides %}
+            <li><a href="/libraries/{{ guide.key }}">{{ "교육청" if guide.key == "sen" else guide.label }}</a></li>
+            {% endfor %}
             {% endif %}
         </ul>
         <a class="text-button" href="/digital-library-search">전자도서관이 처음이라면</a>

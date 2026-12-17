@@ -7534,14 +7534,6 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
 }
 .district-grid a:hover { background: var(--line); }
 .district-grid a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-/* 서울도서관 · 교육청: one tile, two real links. */
-.district-grid .district-grid-pair {
-    grid-column: span 2; display: flex; align-items: center; border-radius: var(--r-tile); background: var(--fill);
-}
-.district-grid .district-grid-pair { justify-content: center; }
-.district-grid-pair a { flex: 0 1 auto; min-width: 44px; padding: 0 10px; background: none; }
-.district-grid-pair a:hover { background: var(--line); }
-.district-grid-pair span { color: var(--hint); font-size: 15px; }
 @media (max-width: 360px) {
     .home-directory { padding-left: 16px; padding-right: 16px; }
     .district-grid a { font-size: 14px; }
@@ -7582,7 +7574,6 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
     .bottom-nav-app { padding-left: 8px; padding-right: 8px; gap: 2px; box-sizing: border-box; }
     .bottom-nav-app > .nav-item .nav-label { font-size: 10px; letter-spacing: -0.02em; }
     .district-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .district-grid .district-grid-pair { grid-column: 1 / -1; }
 }
 .bottom-nav-app > .nav-item-search { min-width: 46px; }
 
@@ -7594,7 +7585,10 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
     display: flex; align-items: center; min-height: 48px; padding: 10px 0;
     color: var(--ink); font: var(--t-body); text-decoration: none; word-break: keep-all; overflow-wrap: anywhere;
 }
-.today-book-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.today-book-list a { justify-content: space-between; gap: 12px; }
+.today-book-title { min-width: 0; }
+.today-book-chevron { flex: none; color: var(--hint); }
+.today-book-list a:hover .today-book-title { text-decoration: underline; text-underline-offset: 3px; }
 .today-book-list a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
 @media (min-width: 640px) {
     .today-book-list { columns: 2; column-gap: 24px; }

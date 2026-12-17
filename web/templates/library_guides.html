@@ -180,7 +180,7 @@
         <h2 id="guide-today-books-title">{{ today_books_title }}</h2>
         <ul class="today-book-list">
             {% for book in today_books %}
-            <li><a href="/books/{{ book.slug }}">{{ book.title }}</a></li>
+            <li><a href="/books/{{ book.slug }}"><span class="today-book-title">{{ book.title }}</span><svg class="today-book-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a></li>
             {% endfor %}
         </ul>
     </section>
