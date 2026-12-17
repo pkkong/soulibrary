@@ -7582,3 +7582,11 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
 @media (max-width: 360px) {
     .more-page { padding-left: 16px; padding-right: 16px; }
 }
+/* Large text (200% zoom ≈ 188px wide): five menu tabs share the width instead of falling off the
+   edges, and the district tiles go to two columns. */
+.bottom-nav-app > .nav-item { flex: 0 1 64px; min-width: 0; }
+@media (max-width: 320px) {
+    .district-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .district-grid .district-grid-pair { grid-column: 1 / -1; }
+}
+.bottom-nav-app > .nav-item-search { min-width: 46px; }
