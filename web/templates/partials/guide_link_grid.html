@@ -1,0 +1,5 @@
+<ul class="link-grid link-grid-guides">
+    {% for guide in guides %}
+    <li><a href="/libraries/{{ guide.key }}">{{ guide.label }}</a></li>
+    {% endfor %}
+</ul>

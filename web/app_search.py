@@ -17,6 +17,7 @@ from config import LIBRARIES, PLATFORM_LABELS, LIBRARY_SHORT
 from seo_books import catalog_generated_at, find_seo_book, get_related_seo_books, get_seo_book_by_slug, get_seo_books, library_guide_key
 from library_guides import get_library_guide, get_library_guides, guides_by_app, loan_summary
 import guide_availability
+from home_links import home_books, home_guides
 from book_stories import get_book_story
 from live_search_routes import live_search_bp
 from report_routes import report_bp
@@ -1006,6 +1007,8 @@ def index():
         og_description=meta_description,
         og_url=canonical_url,
         structured_data=_home_structured_data(canonical_url),
+        home_guides=home_guides(),
+        home_books=home_books(),
     )
 
 
@@ -1215,6 +1218,7 @@ def _blog_post_response(post, comment_error="", saved_comment=None, status_code=
         active_category_title="",
         active_category_info=None,
         related_posts=related_posts,
+        guide_links=home_guides() if post.get("category_slug") == "guide" else [],
         comments=comments,
         comments_unavailable=comments_unavailable,
         comments_notice=comments_notice,

@@ -1175,6 +1175,31 @@ def main():
         raise AssertionError("landing page did not render expected markup")
     if "<title>서울시 전자도서 통합검색 - 서울 전자도서관 한 번에 검색</title>" not in landing_body:
         raise AssertionError("landing page title should lead with the service name, then the search keyword")
+    # Links below the search (inflow-gaps 12-17): every guide, 서울도서관·교육청 first, then 가나다순,
+    # and 12-20 book pages, all after the search form so the first screen stays the same.
+    guide_links = re.findall(r'<li><a href="/libraries/([a-z]+)">([^<]+)</a></li>', landing_body)
+    if len(guide_links) != 27 or [key for key, _ in guide_links[:2]] != ["seoul", "sen"]:
+        raise AssertionError(f"home should link all 27 guides, 서울도서관·교육청 first: {guide_links[:3]}")
+    district_labels = [label for _, label in guide_links[2:]]
+    if district_labels != sorted(district_labels):
+        raise AssertionError(f"home district links should be in 가나다 order: {district_labels}")
+    book_links = re.findall(r'<li><a href="/books/([^"]+)">', landing_body)
+    if not 12 <= len(book_links) <= 20 or len(set(book_links)) != len(book_links):
+        raise AssertionError(f"home should link 12-20 distinct book pages: {len(book_links)}")
+    if landing_body.index('class="landing-search"') > landing_body.index('class="home-directory"'):
+        raise AssertionError("home links should sit below the search form")
+    import home_links
+    fake_books = [{"slug": f"b{i}", "title": f"책{i}", "snapshot": {"holding_count": 30 - i}} for i in range(30)]
+    fake_books.append({"slug": "no-snapshot", "title": "x"})
+    picked = [book["slug"] for book in home_links.pick_books(
+        fake_books, ["b20", "missing", "no-snapshot", "b21", "b20"], {"b25": 3, "b26": 3, "b5": 1}, limit=16)]
+    # Searched-for books first (up to half), then today's lendable count, ties by holdings.
+    if picked[:5] != ["b20", "b21", "b25", "b26", "b5"] or len(picked) != 16 or len(set(picked)) != 16:
+        raise AssertionError(f"home book pick order changed: {picked}")
+    if [book["slug"] for book in home_links.pick_books(fake_books, [], {}, limit=3)] != ["b0", "b1", "b2"]:
+        raise AssertionError("without a fresh loan record the most-held books fill the home list")
+    if [guide["key"] for guide in home_links.home_guides()][:3] != ["seoul", "sen", "gangnam"]:
+        raise AssertionError("home guide links: 서울도서관, 교육청, then 강남구 first in 가나다순")
     if "서울 전자도서관 통합검색" not in landing_body:
         raise AssertionError("landing page should keep the original visible headline")
     if "Soulib - 전자도서관 검색" in landing_body:

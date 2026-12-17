@@ -39,4 +39,26 @@
         </div>
     </div>
 </section>
+
+<section class="home-directory" aria-label="바로 가기">
+    <div class="home-directory-inner">
+        {% if home_guides %}
+        <section class="home-directory-group" aria-labelledby="home-guides-title">
+            <h2 id="home-guides-title">구별 전자도서관 이용방법</h2>
+            {% with guides=home_guides %}{% include "partials/guide_link_grid.html" %}{% endwith %}
+        </section>
+        {% endif %}
+        {% if home_books %}
+        <section class="home-directory-group" aria-labelledby="home-books-title">
+            <h2 id="home-books-title">많이 찾는 전자책</h2>
+            <ul class="link-grid link-grid-books">
+                {% for book in home_books %}
+                <li><a href="/books/{{ book.slug }}">{{ book.title }}</a></li>
+                {% endfor %}
+            </ul>
+            <p class="home-directory-more"><a href="/books">전자책 더 보기</a></p>
+        </section>
+        {% endif %}
+    </div>
+</section>
 {% endblock %}

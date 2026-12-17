@@ -70,6 +70,13 @@
     </aside>
     {% endif %}
 
+    {% if guide_links %}
+    <section class="blog-guide-links" aria-labelledby="blog-guide-links-title">
+        <h2 id="blog-guide-links-title">도서관별 이용방법</h2>
+        {% with guides=guide_links %}{% include "partials/guide_link_grid.html" %}{% endwith %}
+    </section>
+    {% endif %}
+
     {% if related_posts %}
     <section class="blog-related" aria-labelledby="blog-related-title">
         <div class="blog-comments-head">
