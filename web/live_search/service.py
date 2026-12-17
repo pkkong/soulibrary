@@ -10,7 +10,7 @@ from urllib.parse import urlencode
 
 import requests
 
-from config import LIBRARIES, LIBRARY_SHORT, library_notice_name
+from config import LIBRARIES, LIBRARY_SHORT, library_notice_name, live_config
 from live_search.cache import TTLMemoryCache
 from live_search.connectors.bookers import BookersConnector
 from live_search.connectors.bookcube import BookcubeConnector, BookcubeSearchDocumentError
@@ -78,10 +78,12 @@ def log_lines_to(sink):
 # Libraries already verified as unreachable from production start "open" on
 # every instance so a fresh instance does not make users wait for them again.
 # They are still probed once per cooldown and close on the first success.
-# Verified 2026-12-08: songpa_owned (TCP connect timeout), seongdong (non-search
-# page from the overseas region). Set LIVE_SEARCH_KNOWN_UNAVAILABLE="" to clear.
+# Verified 2026-12-08 and again 2026-12-17 from icn1: songpa_owned (TCP connect
+# timeout on both its YES24 and Kyobo hosts). Seongdong is searched through its
+# Kyobo e-library instead (config "live_search"), so it is no longer seeded.
+# Set LIVE_SEARCH_KNOWN_UNAVAILABLE="" to clear.
 LIVE_SEARCH_KNOWN_UNAVAILABLE = [
-    code.strip() for code in os.environ.get("LIVE_SEARCH_KNOWN_UNAVAILABLE", "songpa_owned,seongdong").split(",")
+    code.strip() for code in os.environ.get("LIVE_SEARCH_KNOWN_UNAVAILABLE", "songpa_owned").split(",")
     if code.strip()
 ]
 
@@ -551,7 +553,7 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
     errors = []
     tasks = []
     for code in library_codes:
-        cfg = dict(LIBRARIES[code])
+        cfg = live_config(code)
         if not _library_may_match_providers(code, cfg, provider_labels):
             continue
         cfg["short_name"] = LIBRARY_SHORT.get(code, cfg.get("library_name") or code)

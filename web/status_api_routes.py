@@ -20,7 +20,7 @@ from adapters.status_parsers import (
     parse_sen_xml_status,
     parse_yes24_status,
 )
-from config import LIBRARIES
+from config import LIBRARIES, live_config
 from live_search.cache import TTLMemoryCache
 from live_search.relay import fetch_page, operation_deadline, relay_enabled, yes24_status_html
 from utils.http import DEFAULT_HEADERS, DOBONG_HEADERS, get_status_session
@@ -35,9 +35,9 @@ DOBONG_STATUS_ATTEMPT_TIMEOUT = max(0.1, float(os.environ.get("DOBONG_STATUS_ATT
 
 
 def _kyobo_base_url(library_code: str) -> str:
-    info = LIBRARIES.get(library_code)
-    if not info:
+    if library_code not in LIBRARIES:
         return ""
+    info = live_config(library_code)
     raw_url = info.get("homepage_url") or info.get("url_prefix") or info.get("total_count_url")
     if not raw_url:
         return ""
@@ -51,7 +51,7 @@ def build_kyobo_detail_url(library_code: str, params: dict) -> str:
     base_url = _kyobo_base_url(library_code)
     if not base_url:
         return ""
-    info = LIBRARIES.get(library_code) or {}
+    info = live_config(library_code)
     content_path = info.get("content_path") or "/elibrary-front/content/contentView.ink"
     if not content_path.startswith("/"):
         content_path = "/" + content_path
