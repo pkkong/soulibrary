@@ -39,8 +39,8 @@
                         {% endif %}
                         <span class="blog-feature-copy">
                             <span class="blog-feature-label">{% if loop.first %}최신 글{% else %}{{ post.category }}{% endif %}</span>
-                            <strong class="blog-feature-title">{{ post.title }}</strong>
-                            {% if post.description %}<span class="blog-feature-desc">{{ post.description }}</span>{% endif %}
+                            <strong class="blog-feature-title">{{ post.title|keep_particles }}</strong>
+                            {% if post.description %}<span class="blog-feature-desc">{{ post.description|keep_particles }}</span>{% endif %}
                         </span>
                         <span class="blog-feature-foot">
                             <span class="blog-row-meta">
@@ -91,7 +91,7 @@
                 <a class="blog-discovery" href="/blog/{{ post.slug }}">
                     <span class="blog-discovery-copy">
                         <span class="blog-discovery-topic">{{ post.category }}</span>
-                        <strong class="blog-discovery-title">{{ post.title }}</strong>
+                        <strong class="blog-discovery-title">{{ post.title|keep_particles }}</strong>
                     </span>
                     {% if post.photo and not (post.topic == "awards" and book) %}
                     <img class="blog-discovery-thumb is-photo" src="{{ post.photo.file_small }}" alt="" width="72" height="64" style="object-position: {{ post.photo.focus }}" loading="lazy" decoding="async">
@@ -111,7 +111,7 @@
         <ul class="blog-awards" aria-label="수상작·베스트셀러 글">
             {% for post in list_posts %}
             <li>
-                <h2 class="blog-award-title" id="award-{{ post.slug }}"><a class="blog-award-card" href="/blog/{{ post.slug }}">{{ post.title }}</a></h2>
+                <h2 class="blog-award-title" id="award-{{ post.slug }}"><a class="blog-award-card" href="/blog/{{ post.slug }}">{{ post.title|keep_particles }}</a></h2>
                 {% if post.date_label %}<time datetime="{{ post.date }}">{{ post.date_label }}</time>{% endif %}
                 {% if post.books %}
                 <div class="blog-award-strip" role="region" aria-labelledby="award-{{ post.slug }}" tabindex="0">
@@ -154,8 +154,8 @@
                     </span>
                     {% endif %}
                     <span class="blog-issue-copy">
-                        <strong class="blog-issue-title">{{ post.title }}</strong>
-                        {% if post.description %}<span class="blog-issue-desc">{{ post.description }}</span>{% endif %}
+                        <strong class="blog-issue-title">{{ post.title|keep_particles }}</strong>
+                        {% if post.description %}<span class="blog-issue-desc">{{ post.description|keep_particles }}</span>{% endif %}
                         {% if post.date_label %}<time class="blog-issue-date" datetime="{{ post.date }}">{{ post.date_label }}</time>{% endif %}
                     </span>
                 </a>
@@ -171,7 +171,7 @@
                     {% if post.photo %}
                     <img class="blog-person-portrait" src="{{ post.photo.file_thumb }}" alt="" width="640" height="800" style="object-position: {{ post.photo.focus }}"{% if loop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
                     {% endif %}
-                    <strong class="blog-person-title">{{ post.title }}</strong>
+                    <strong class="blog-person-title">{{ post.title|keep_particles }}</strong>
                 </a>
             </li>
             {% endfor %}
@@ -191,12 +191,12 @@
             <li>
                 <a class="blog-row" href="/blog/{{ post.slug }}">
                     <span class="blog-row-copy">
-                        <strong class="blog-row-title">{{ post.title }}</strong>
+                        <strong class="blog-row-title">{{ post.title|keep_particles }}</strong>
                         <span class="blog-row-meta">
                             {% if post.date_label %}<time datetime="{{ post.date }}">{{ post.date_label }}</time>{% endif %}
                             {% if not active_category_info and not show_discovery %}<span>{{ post.category }}</span>{% endif %}
                         </span>
-                        {% if post.description and not show_discovery %}<span class="blog-row-desc">{{ post.description }}</span>{% endif %}
+                        {% if post.description and not show_discovery %}<span class="blog-row-desc">{{ post.description|keep_particles }}</span>{% endif %}
                     </span>
                     {% if post.photo %}
                     <span class="blog-row-media is-photo">

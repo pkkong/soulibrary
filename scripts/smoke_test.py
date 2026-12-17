@@ -317,10 +317,11 @@ def assert_blog_topic_formats(client, posts):
         raise AssertionError("awards list should skip subtitles and ranking boards")
     if re.findall(r'<a class="blog-award-card" href="/blog/([^"]+)"', body) != [post["slug"] for post in awards]:
         raise AssertionError("awards should list every awards post (rankings included) once, newest first")
+    from blog_posts import keep_particles
     for post in awards:
         slug = post["slug"]
         title_id = f"award-{slug}"
-        heading = f'<h2 class="blog-award-title" id="{title_id}"><a class="blog-award-card" href="/blog/{slug}">{escape(post["title"])}</a></h2>'
+        heading = f'<h2 class="blog-award-title" id="{title_id}"><a class="blog-award-card" href="/blog/{slug}">{keep_particles(str(escape(post["title"])))}</a></h2>'
         if heading not in body:
             raise AssertionError(f"awards item for {slug} should link to its post from the exact article title")
         item = body.split(heading, 1)[1].split('class="blog-award-title"', 1)[0].lstrip()
@@ -1309,10 +1310,23 @@ def main():
         raise AssertionError("legacy recommendations should keep the original chronological books-only list")
     assert_response(client, "/blog/category/not-a-topic", expected_status=404)
     from blog_posts import _render_chart, _render_video, keep_particles
-    # A closing bracket keeps its particle on the same line (word joiner), never inside a tag.
+    # A closing bracket keeps its particle on the same line (one no-wrap span), never inside a tag,
+    # and no invisible characters anywhere: copying and the blog search see the words as written.
     if keep_particles('<p>「파반느」로 <a href="/b/『x』가">『요절』과</a> (2021)부터 』 가</p>') != (
-            '<p>「파반느」\u2060로 <a href="/b/『x』가">『요절』\u2060과</a> (2021)\u2060부터 』 가</p>'):
-        raise AssertionError("keep_particles should join closing brackets to the following Hangul, in text only")
+            '<p><span class="keep-together">「파반느」로</span> <a href="/b/『x』가">'
+            '<span class="keep-together">『요절』과</span></a> <span class="keep-together">(2021)부터</span> 』 가</p>'):
+        raise AssertionError("keep_particles should wrap closing brackets with the following Hangul, in text only")
+    import book_stories
+    for _post in get_blog_posts():
+        if "\u2060" in _post["html"]:
+            raise AssertionError(f"blog post {_post['slug']} carries an invisible word joiner")
+    for _slug in book_stories.story_slugs():
+        _story = book_stories.get_book_story(_slug)
+        if _story and "\u2060" in _story["html"]:
+            raise AssertionError(f"book story {_slug} carries an invisible word joiner")
+    for _query in ("파반느」로", "영화 「파반느」로 옮겨졌고"):
+        if "/blog/park-jungmin-recommended-books" not in assert_response(client, "/blog?blog_q=" + quote(_query)).get_data(as_text=True):
+            raise AssertionError(f"blog search should still find words around a bracket: {_query}")
     video = _render_video("[[youtube:dQw4w9WgXcQ|공식 예고편]]") or ""
     if 'data-youtube-id="dQw4w9WgXcQ"' not in video or "<iframe" in video or 'src="https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg"' not in video:
         raise AssertionError("youtube token should render a tap-to-play card with the YouTube thumbnail, without loading the player")
@@ -1638,7 +1652,7 @@ def main():
         raise AssertionError("book story description must escape quotes once, not show entity text")
     import blog_posts
     linked = blog_posts._inline("[그의 '말'](https://example.com/read?a=1&b=2)")
-    if linked != '<a href="https://example.com/read?a=1&amp;b=2" target="_blank" rel="noopener">그의 &#x27;말&#x27;</a>':
+    if linked != '<a href="https://example.com/read?a=1&amp;b=2" target="_blank" rel="noopener"><span class="link-text">그의 &#x27;말&#x27;</span></a>':
         raise AssertionError(f"link text and address must be escaped once: {linked}")
 
     catalog_tmp = ROOT_DIR / "web" / "data" / "_tmp_smoke_catalog.json"

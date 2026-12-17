@@ -7459,7 +7459,22 @@ figure.blog-chart ol li::before { content: none; }
 /* QA round 2 (12-17). An external-link arrow travels with the link's last word:
    drawn as text, joined to it by a word joiner, so '↗.' never starts a line alone. */
 .page-blog .blog-body a[href^="http"]:not(.blog-search-card):not([href*="soulib.kr"])::after,
-.book-story-body a::after { display: inline; content: "\2060↗"; }
+.book-story-body a::after { display: inline; content: "\2060↗\2060"; text-decoration: none; }
+/* QA round 3: the underline sits on the link's words only, so the arrow carries none; the word
+   joiners live in the drawn arrow (never copied or searched) and keep both neighbours on its line:
+   '관계↗에서', '탔다↗.'. A closing bracket and its particle share one no-wrap span. */
+.page-blog .blog-body a[href^="http"]:not(.blog-search-card):not([href*="soulib.kr"]),
+.book-story-body a { text-decoration: none; }
+.page-blog .blog-body a[href^="http"]:not(.blog-search-card):not([href*="soulib.kr"]) > .link-text {
+    text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-skip-ink: none;
+    text-decoration-color: color-mix(in srgb, var(--blog-tint) 55%, transparent);
+}
+.page-blog .blog-body a[href^="http"]:not(.blog-search-card):not([href*="soulib.kr"]):hover > .link-text { text-decoration-color: var(--blog-tint); }
+.book-story-body a > .link-text {
+    text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px;
+    text-decoration-color: rgba(0, 113, 227, 0.45);
+}
+.keep-together { white-space: nowrap; }
 /* Titles and short notes: whole words, lines of even length. */
 .page-blog .blog-body h2, .page-blog .blog-body h3, .blog-body h2, .blog-body h3,
 .page-blog .blog-post-head h1, .blog-comment-note, .page-blog .blog-post-cta p,

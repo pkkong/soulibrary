@@ -515,7 +515,7 @@ def _inline(text):
         url = match.group(2)
         if not re.match(r"^https?://", url):
             return label
-        return f'<a href="{url}" target="_blank" rel="noopener">{label}</a>'
+        return f'<a href="{url}" target="_blank" rel="noopener"><span class="link-text">{label}</span></a>'
 
     rendered = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", replace_link, escaped)
     rendered = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", rendered)
@@ -674,7 +674,7 @@ def _render_chart(line):
     )
     source = html.escape(_clean(source_name))
     if source_url:
-        source = f'<a href="{html.escape(source_url, quote=True)}" target="_blank" rel="noopener">{source}</a>'
+        source = f'<a href="{html.escape(source_url, quote=True)}" target="_blank" rel="noopener"><span class="link-text">{source}</span></a>'
     return (
         f'<figure class="blog-chart"><figcaption class="blog-chart-title">{html.escape(_clean(title))}</figcaption>'
         f'<ol>{bars}</ol><p class="blog-chart-source">출처: {source}</p></figure>'
@@ -821,13 +821,17 @@ def _render_advice_paragraph(line):
 
 # A closing bracket and the particle after it stay on one line: "『요절』과", not "『요절』 / 과".
 # Browsers allow a line break right after a closing bracket even with word-break: keep-all,
-# so an invisible word joiner (U+2060) goes between them, in the text only, never inside tags.
-_CLOSE_THEN_HANGUL = re.compile(r"([」』〉》)\]’”])(?=[가-힣])")
+# so the word with its bracket and the particle go in one no-wrap span. Text only, never inside tags, and no
+# invisible characters: copying and the blog search see the words as written.
+_CLOSE_THEN_HANGUL = re.compile(r"([^\s<>]*[」』〉》)\]’”])([가-힣]+)")
 
 
 def keep_particles(rendered):
     parts = re.split(r"(<[^>]+>)", rendered or "")
-    return "".join(part if part.startswith("<") else _CLOSE_THEN_HANGUL.sub("\\1\u2060", part) for part in parts)
+    return "".join(
+        part if part.startswith("<") else _CLOSE_THEN_HANGUL.sub(r'<span class="keep-together">\1\2</span>', part)
+        for part in parts
+    )
 
 
 def _render_heading(level, text):

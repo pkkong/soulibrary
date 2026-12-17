@@ -18,8 +18,8 @@
             {% if post.context %}
             <p class="blog-post-kicker"><strong>{{ post.context }}</strong></p>
             {% endif %}
-            <h1>{{ post.title }}</h1>
-            {% if post.description %}<p class="blog-post-dek">{{ post.description }}</p>{% endif %}
+            <h1>{{ post.title|keep_particles }}</h1>
+            {% if post.description %}<p class="blog-post-dek">{{ post.description|keep_particles }}</p>{% endif %}
         </div>
         {% if post.photo %}
         <figure class="blog-post-photo{% if post.photo.is_portrait %} is-portrait{% endif %}" id="photo-credit">
@@ -93,8 +93,8 @@
                     <span>{{ item.category }}</span>
                     {% if item.date_label %}<time datetime="{{ item.date }}">{{ item.date_label }}</time>{% endif %}
                 </span>
-                <strong>{{ item.title }}</strong>
-                {% if item.description %}<small>{{ item.description }}</small>{% endif %}
+                <strong>{{ item.title|keep_particles }}</strong>
+                {% if item.description %}<small>{{ item.description|keep_particles }}</small>{% endif %}
                 </span>
             </a>
             {% endfor %}

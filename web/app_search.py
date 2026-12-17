@@ -12,7 +12,8 @@ from db import get_db, using_postgres
 from flask import Flask, render_template, request, jsonify, send_from_directory, Response, abort, url_for, redirect
 from werkzeug.middleware.proxy_fix import ProxyFix
 from blog_comments import create_blog_comment, get_blog_comments
-from blog_posts import get_blog_categories, get_blog_post, get_blog_posts
+from markupsafe import Markup, escape
+from blog_posts import get_blog_categories, get_blog_post, get_blog_posts, keep_particles
 from config import LIBRARIES, PLATFORM_LABELS, LIBRARY_SHORT
 from seo_books import catalog_generated_at, find_seo_book, get_related_seo_books, get_seo_book_by_slug, get_seo_books, library_guide_key
 from library_guides import get_library_guide, get_library_guides, guides_by_app, loan_summary
@@ -30,6 +31,12 @@ from status_api_routes import (
 )
 
 app = Flask(__name__)
+
+
+@app.template_filter("keep_particles")
+def keep_particles_filter(text):
+    """Escaped text with each closing bracket held to its particle (see blog_posts.keep_particles)."""
+    return Markup(keep_particles(str(escape(text or ""))))
 app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 
 
@@ -1152,6 +1159,8 @@ def blog_page(path_topic=""):
                 re.sub(r"<[^>]+>", " ", post.get("html") or ""),
             ]
         ).casefold()
+        # Tags became spaces above; one space between words, as in the query.
+        haystack = " ".join(haystack.split())
         if query_norm and query_norm not in haystack:
             continue
         posts.append(post)
