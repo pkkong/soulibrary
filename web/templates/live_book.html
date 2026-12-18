@@ -30,11 +30,40 @@
             <button class="detail-icon-btn detail-shelf-btn" type="button" data-detail-shelf aria-label="내 서재에 담기"></button>
         </div>
 
+        <script>
+            // Defined before the cover so its error handler exists even when the first address fails at once.
+            function soulibDetailCoverFailed(img) {
+                var list = [];
+                try { list = JSON.parse(img.getAttribute("data-cover-candidates") || "[]"); } catch (err) { list = []; }
+                var next = Number(img.getAttribute("data-cover-index") || 0) + 1;
+                var bg = document.querySelector(".detail-hero .detail-bg");
+                if (list[next]) {
+                    img.setAttribute("data-cover-index", String(next));
+                    img.src = list[next];
+                    if (bg) bg.style.backgroundImage = 'url("' + String(list[next]).replace(/"/g, "%22") + '")';
+                    return;
+                }
+                var cover = img.parentNode;
+                img.remove();
+                if (cover && !cover.querySelector(".no-img")) {
+                    var box = document.createElement("div");
+                    box.className = "no-img";
+                    box.textContent = "이미지 없음";
+                    cover.appendChild(box);
+                }
+                if (bg) { bg.style.backgroundImage = ""; bg.classList.add("detail-bg-fallback"); }
+            }
+        </script>
         <div class="detail-cover-wrap">
             <div class="detail-cover" data-detail-cover>
                 {% if book.image_url %}
-                    {# A cover address that fails (404) turns into the same "이미지 없음" box as a book without one. #}
-                    <img src="{{ book.image_url }}" loading="lazy" alt="커버" onerror="var c=this.parentNode,b=document.querySelector('.detail-hero .detail-bg');this.remove();if(c&amp;&amp;!c.querySelector('.no-img')){var d=document.createElement('div');d.className='no-img';d.textContent='이미지 없음';c.appendChild(d);}if(b){b.style.backgroundImage='';b.classList.add('detail-bg-fallback');}">
+                    {# A cover address that fails tries the book's next one, as search and the shelf do; when none is left it turns into "이미지 없음". #}
+                    {% set cover_ns = namespace(urls=[book.image_url]) %}
+                    {% for candidate in book.image_candidates or [] %}
+                        {% set candidate_url = candidate.url if candidate is mapping else candidate %}
+                        {% if candidate_url and candidate_url not in cover_ns.urls %}{% set cover_ns.urls = cover_ns.urls + [candidate_url] %}{% endif %}
+                    {% endfor %}
+                    <img src="{{ book.image_url }}" loading="lazy" alt="커버" data-cover-candidates='{{ cover_ns.urls|tojson }}' data-cover-index="0" onerror="soulibDetailCoverFailed(this)">
                 {% elif detail_hydrate_url %}
                     <div class="detail-cover-loading" aria-label="표지 조회 중">
                         <span class="detail-inline-spinner" aria-hidden="true"></span>
@@ -676,22 +705,17 @@
             }
             if (cover && !cover.querySelector("img")) {
                 const img = document.createElement("img");
+                const urls = [imageUrl];
+                (Array.isArray(book.image_candidates) ? book.image_candidates : []).forEach(candidate => {
+                    const url = String(typeof candidate === "string" ? candidate : (candidate && (candidate.url || candidate.image_url)) || "").trim();
+                    if (url && !urls.includes(url)) urls.push(url);
+                });
+                img.setAttribute("data-cover-candidates", JSON.stringify(urls));
+                img.setAttribute("data-cover-index", "0");
                 img.src = imageUrl;
                 img.loading = "lazy";
                 img.alt = "커버";
-                img.onerror = () => {
-                    img.remove();
-                    if (bg) {
-                        bg.style.backgroundImage = "";
-                        bg.classList.add("detail-bg-fallback");
-                    }
-                    if (!cover.querySelector(".no-img")) {
-                        const fallback = document.createElement("div");
-                        fallback.className = "no-img";
-                        fallback.textContent = "이미지 없음";
-                        cover.appendChild(fallback);
-                    }
-                };
+                img.onerror = () => soulibDetailCoverFailed(img);
                 cover.replaceChildren(img);
             }
         }

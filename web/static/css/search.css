@@ -8232,5 +8232,5 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
 /* 200% on a phone: the cover sits above the title, so the title breaks between words, not letters. */
 @media (max-width: 300px) {
     .page-detail .detail-hero { grid-template-columns: minmax(0, 1fr); row-gap: var(--gap-near); }
-    .page-detail .detail-cover-wrap { align-items: flex-start; }
+    .page-detail .detail-cover-wrap { height: auto; }
 }
