@@ -26,7 +26,7 @@
     --page-x: 16px;
     --gap-in: 12px;
     --gap-near: 16px;
-    --gap-group: 24px;
+    --gap-group: 24px; --gap-section: 40px;
     --bg: #ffffff;
     --panel: #ffffff;
     --border: var(--line);
@@ -6802,8 +6802,8 @@ body.page-blog {
 .book-story-body p { margin: 0 0 14px; color: #2c2c2e; font-size: 15.5px; line-height: 1.78; text-align: start; word-break: keep-all; }
 .book-story-body h3 { margin: 20px 0 8px; font-size: 15px; font-weight: var(--fw-title); color: var(--ink); }
 .book-story-body strong { color: var(--ink); font-weight: var(--fw-title); }
-.book-story-body a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; text-decoration-color: rgba(0, 113, 227, 0.45); }
-.book-story-body a::after { content: "↗"; font-size: 0.72em; margin-left: 1px; color: #0071e3; vertical-align: super; }
+.book-story-body a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--hint); }
+.book-story-body a::after { content: "↗"; font-size: 0.72em; margin-left: 1px; color: var(--sub); vertical-align: super; }
 .book-story-meta { margin: 2px 0 0; color: var(--hint); font-size: 12px; }
 .seo-book-related .detail-section-title { margin: 2px 0 10px; }
 .seo-book-related .seo-book-related-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 10px; }
@@ -7454,8 +7454,8 @@ figure.blog-chart ol li::before { content: none; }
 }
 .page-blog .blog-body a[href^="http"]:not(.blog-search-card):not([href*="soulib.kr"]):hover > .link-text { text-decoration-color: var(--blog-tint); }
 .book-story-body a > .link-text {
-    text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px;
-    text-decoration-color: rgba(0, 113, 227, 0.45);
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+    text-decoration-color: var(--hint);
 }
 .keep-together { white-space: nowrap; }
 /* Titles and short notes: whole words, lines of even length. */
@@ -7646,3 +7646,145 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
 .lib-pick-head, .lib-pick-row { grid-template-columns: 96px 76px 76px; }
 .lib-pick-head > span { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--ink-2); font-size: 13px; font-weight: 600; }
 .lib-pick-head small { color: var(--sub); font-size: 13px; line-height: 1.3; font-weight: 400; }
+
+/* Book page (design ②, 12-18): white head, cover 104 beside the title, one 16px line on both
+   sides, a summary sentence with one ink button, provider tabs over one list where only the
+   libraries that lend now are rows and the rest fold into one line. Sections 40 apart. */
+.page-detail .detail-hero {
+    position: static; height: auto; overflow: visible; width: auto; max-width: var(--app-shell-w);
+    margin: 0 auto; padding: 0 var(--page-x);
+    display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: var(--gap-near); align-items: end;
+}
+.page-detail .detail-bg { display: none; }
+.page-detail .detail-topbar {
+    position: static; grid-column: 1 / -1; padding: 4px 0 var(--gap-in);
+    display: flex; justify-content: space-between; align-items: center;
+}
+.page-detail .detail-icon-btn,
+.page-detail .detail-shelf-btn.is-saved {
+    width: 44px; height: 44px; margin: 0 -16px; border-radius: var(--r-round);
+    background: transparent; color: var(--ink); backdrop-filter: none;
+}
+.page-detail .detail-shelf-btn.is-saved { color: var(--pine); }
+.page-detail .detail-icon-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.page-detail .detail-cover-wrap { position: static; transform: none; display: block; padding: 0; height: auto; }
+.page-detail .detail-cover {
+    width: 104px; height: auto; min-height: 140px; border: 1px solid var(--line); border-radius: var(--r-cover);
+    overflow: hidden; background: var(--fill);
+}
+.page-detail .detail-cover img { width: 100%; height: auto; display: block; }
+.page-detail .detail-cover .no-img,
+.page-detail .detail-cover-loading {
+    display: flex; align-items: center; justify-content: center; height: 150px; padding: 8px;
+    color: var(--sub); font-size: 13px; line-height: 1.4; background: var(--fill); backdrop-filter: none;
+}
+.page-detail .detail-desktop-summary { display: block; min-width: 0; padding-bottom: 2px; }
+.page-detail .detail-desktop-summary .detail-title { margin: 0 0 4px; font: var(--t-title); color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.page-detail .detail-desktop-summary .detail-meta { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0; margin: 0; }
+.page-detail .detail-desktop-summary .detail-meta-row { display: inline; }
+.page-detail .detail-desktop-summary .detail-meta-k {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.page-detail .detail-desktop-summary .detail-meta-v,
+.page-detail .detail-desktop-summary .detail-meta-text { color: var(--sub); font: var(--t-sub); }
+.page-detail .detail-desktop-summary .detail-meta-v-link { gap: 2px; }
+.page-detail .detail-desktop-summary .detail-meta-chevron { color: var(--hint); font-size: 15px; }
+.page-detail .detail-desktop-summary .detail-meta-row + .detail-meta-row::before { content: "·"; margin: 0 6px 0 4px; color: var(--hint); }
+.page-detail .detail-info { display: none; }
+
+.page-detail .detail-sheet { margin: 0 auto; }
+.page-detail .detail-inner { padding: 0 var(--page-x); }
+.page-detail .detail-panel { padding: 0; margin-top: var(--gap-section); }
+.page-detail .detail-panel + .detail-panel { border-top: 0; }
+.page-detail .detail-panel.detail-libs { margin-top: var(--gap-group); }
+.page-detail .detail-section-head { margin: 0; }
+.page-detail .detail-libs .detail-section-head {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.page-detail .detail-section-title { margin: 0 0 var(--gap-near); font: var(--t-section); color: var(--ink); }
+
+.detail-summary[hidden], .detail-primary[hidden], .lib-tabs[hidden], .lib-fold[hidden] { display: none; }
+.detail-summary-line { margin: 0; color: var(--ink); font-size: 18px; line-height: 1.35; font-weight: 600; word-break: keep-all; }
+.detail-summary-line em { font-style: normal; color: var(--pine-text); }
+.detail-summary-sub { margin: 4px 0 0; color: var(--sub); font: var(--t-label); }
+.detail-primary {
+    display: flex; align-items: center; justify-content: center; min-height: 52px; margin-top: var(--gap-near); padding: 0 16px;
+    border-radius: var(--r-button); background: var(--ink); color: #fff; font-size: 16px; font-weight: 600;
+    text-decoration: none; text-align: center; word-break: keep-all;
+}
+.detail-primary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.lib-tabs { display: flex; gap: 20px; margin-top: var(--gap-group); overflow-x: auto; scrollbar-width: none; }
+.lib-tab {
+    flex: none; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--sub);
+    font: inherit; font-size: 15px; font-weight: 400; cursor: pointer; box-shadow: inset 0 -2px 0 transparent;
+}
+.lib-tab.is-active { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+.lib-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 6px; }
+
+.page-detail .lib-groups { display: flex; flex-direction: column; gap: 0; margin-top: var(--gap-in); }
+.page-detail .lib-group-row, .page-detail .lib-grid { display: contents; }
+.page-detail .lib-group-title, .page-detail .lib-loading { display: none; }
+.page-detail .lib-card,
+.page-detail .lib-card.status-available,
+.page-detail .lib-card.status-reserved,
+.page-detail .lib-card.status-unknown {
+    order: 3; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px;
+    min-height: 56px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+    background: transparent; color: var(--ink); text-align: left; transform: none; transition: none;
+}
+.page-detail .lib-card.status-available { order: 1; }
+.page-detail .lib-card:has(.lib-status.is-loading) { order: 2; }
+.page-detail .lib-card.status-reserved { order: 5; display: none; }
+.page-detail .lib-groups.is-fold-open .lib-card.status-reserved:not(.is-off-tab) { display: flex; }
+.page-detail .lib-groups .lib-card.is-off-tab { display: none; }
+.page-detail .lib-card:hover { transform: none; background: transparent; }
+.page-detail .lib-card:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 8px; }
+.page-detail .lib-badge-name {
+    display: inline-flex; align-items: center; gap: 6px; min-width: 0;
+    color: var(--ink); font-size: 16px; line-height: 1.4; font-weight: 400;
+}
+.page-detail [data-my-library-row] .lib-badge-name::before {
+    content: ""; flex: none; width: 14px; height: 18px; background: var(--pine);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M2 1.5h12a.5.5 0 0 1 .5.5v16.2a.4.4 0 0 1-.65.3L8 14.4l-5.85 4.1a.4.4 0 0 1-.65-.3V2a.5.5 0 0 1 .5-.5Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M2 1.5h12a.5.5 0 0 1 .5.5v16.2a.4.4 0 0 1-.65.3L8 14.4l-5.85 4.1a.4.4 0 0 1-.65-.3V2a.5.5 0 0 1 .5-.5Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.page-detail [data-my-library-row] .lib-badge-name::after { content: "내 도서관"; color: var(--sub); font: var(--t-label); }
+.page-detail .lib-status,
+.page-detail .lib-status.is-muted {
+    flex: none; min-height: 0; color: var(--sub); font-size: 15px; line-height: 1.4; font-weight: 400; text-align: right; white-space: nowrap;
+}
+.page-detail .lib-card.status-available .lib-status:not(.is-loading) { color: var(--pine-text); font-weight: 600; }
+.page-detail .lib-status.is-loading { color: var(--hint); justify-content: flex-end; }
+.page-detail .lib-status-sep { display: inline; }
+.page-detail .lib-status:not(.is-loading) { display: block; }
+.page-detail .lib-status-part { display: inline; }
+.lib-fold {
+    order: 4; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
+    min-height: 56px; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent;
+    color: var(--ink-2); font: inherit; text-align: left; cursor: pointer;
+}
+.lib-fold-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.lib-fold-head { font-size: 15px; line-height: 1.4; }
+.lib-fold-names { color: var(--sub); font: var(--t-label); word-break: keep-all; }
+.lib-fold-action { flex: none; color: var(--pine-text); font-size: 15px; font-weight: 600; }
+.lib-fold:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 8px; }
+.page-detail .lib-groups-placeholder { order: 0; }
+.page-detail .book-holdings-head { color: var(--ink); font-size: 15px; font-weight: 600; }
+.page-detail .book-holdings-names { color: var(--sub); }
+.page-detail .detail-note { margin-top: var(--gap-near); }
+.page-detail .detail-note:has(> [data-detail-status-note][hidden]) { display: none; }
+.page-detail .detail-note .detail-status-note { margin: 0; color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+
+/* Sections under the list: titles 18/600, no boxes or rules, 40 apart. */
+.page-detail .book-story-body { color: var(--ink-2); font: var(--t-body); line-height: 1.7; }
+.page-detail .book-story-meta { color: var(--sub); font: var(--t-label); }
+.page-detail .book-posts-list a { min-height: 56px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 16px; align-items: center; }
+.page-detail .book-posts-list li:first-child a { border-top: 0; }
+.page-detail .book-posts-list small { color: var(--sub); font-size: 13px; }
+.page-detail .seo-book-related-cover { border: 1px solid var(--line); border-radius: var(--r-cover); }
+.page-detail .book-guide-links .guide-other-links { gap: 8px 16px; }
+.page-detail .book-guide-links .guide-other-links a { color: var(--ink); font-size: 15px; }
+@media (min-width: 720px) {
+    /* A full 860px black bar is heavier than the summary it belongs to. */
+    .detail-primary { width: max-content; min-width: 320px; max-width: 100%; }
+}

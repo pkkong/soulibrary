@@ -26,7 +26,7 @@
         {% endif %}
 
         <div class="detail-topbar">
-            <button class="detail-icon-btn" type="button" aria-label="검색 결과로 돌아가기" onclick="history.length > 1 ? history.back() : (location.href='/search')">✕</button>
+            <button class="detail-icon-btn" type="button" aria-label="검색 결과로 돌아가기" onclick="history.length > 1 ? history.back() : (location.href='/search')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
             <button class="detail-icon-btn detail-shelf-btn" type="button" data-detail-shelf aria-label="내 서재에 담기"></button>
         </div>
 
@@ -44,7 +44,7 @@
             </div>
         </div>
 
-        <div class="detail-desktop-summary" aria-hidden="true">
+        <div class="detail-desktop-summary">
             <h1 class="detail-title">{{ book.title }}</h1>
             <div class="detail-meta">
                 {% if book.author %}
@@ -64,7 +64,7 @@
     </div>
 
     <div class="detail-sheet">
-        <section class="detail-panel detail-info">
+        <section class="detail-panel detail-info" aria-hidden="true">
             <div class="detail-inner">
                 <h1 class="detail-title">{{ book.title }}</h1>
                 <div class="detail-meta">
@@ -89,8 +89,17 @@
                 <div class="detail-section-head">
                     <div class="detail-section-title">소장 도서관</div>
                 </div>
+                <div class="detail-summary" data-detail-summary hidden>
+                    <p class="detail-summary-line" data-summary-line role="status" aria-live="polite"></p>
+                    <p class="detail-summary-sub" data-summary-sub></p>
+                    <a class="detail-primary" data-detail-primary href="#" target="_blank" rel="noopener noreferrer" hidden></a>
+                </div>
+                <div class="lib-tabs" role="tablist" aria-label="공급사" data-lib-tabs hidden></div>
                 {% include "partials/live_library_groups.html" %}
-                <p class="detail-status-note" data-detail-status-note role="status" aria-live="polite" hidden></p>
+                <div class="notice-box detail-note">
+                    <svg class="notice-box-mark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.5h.01"></path></svg>
+                    <p class="notice-box-text detail-status-note" data-detail-status-note role="status" aria-live="polite" hidden></p>
+                </div>
             </div>
         </section>
         {% if seo_book %}
@@ -128,12 +137,11 @@
             const loaned = Number(status.loaned || 0);
             const total = Number(status.total ?? status.owned ?? 0);
             const reserved = Number(status.reserved || 0);
-            if (total > loaned && reserved === 0) {
-                return `대출 가능 ${Math.max(total - loaned, 0)}/${total}권`;
-            }
+            // No fractions on screen (design ②): the counts stay in the data.
+            if (total > loaned && reserved === 0) return "대출 가능";
             // Returned copies are held for people already waiting.
             if (total > loaned) return `예약 대기 ${reserved}명`;
-            return reserved > 0 ? `대출 중 · 대기 ${reserved}명` : "대출 중 · 대기 없음";
+            return reserved > 0 ? `대출 중 · 대기 ${reserved}명` : "대출 중";
         }
 
         // "대출 중 · 대기 1명" shows as two lines, "대출 중" over "대기 1명", in the narrow tiles:
@@ -234,6 +242,170 @@
         function refreshPreferredLibraries() {
             placeMyLibraries();
             document.querySelectorAll("[data-lib-group]").forEach(sortGroup);
+            scheduleListUpdate();
+        }
+
+        // Design ②: one list. Libraries that lend now are rows; the ones on loan fold into one
+        // line that opens in place (no new requests); 교보·YES24·기타 become tabs over the list.
+        const LIST = {tab: "all", open: false, checkedAt: null, frame: 0};
+
+        function cardState(card) {
+            if (card.querySelector(".lib-status.is-loading")) return "pending";
+            if (card.classList.contains("status-available")) return "available";
+            if (card.classList.contains("status-reserved")) return "reserved";
+            return "unknown";
+        }
+
+        function libraryPlace(name) {
+            const value = String(name || "").trim();
+            if (/^[가-힣]{1,4}$/.test(value)) return `${value}${value.endsWith("구") ? "" : "구"} 전자도서관`;
+            if (value === "서울교육청") return "서울교육청 전자도서관";
+            return value;
+        }
+
+        function checkedLabel(date) {
+            const hours = date.getHours();
+            const minutes = String(date.getMinutes()).padStart(2, "0");
+            return `${date.getMonth() + 1}월 ${date.getDate()}일 ${hours < 12 ? "오전" : "오후"} ${hours % 12 || 12}:${minutes}`;
+        }
+
+        function uniqueNames(cards) {
+            return Array.from(new Set(cards.map(cardName).filter(Boolean)));
+        }
+
+        function updateSummary(cards) {
+            const box = document.querySelector("[data-detail-summary]");
+            if (!box) return;
+            const rank = {available: 0, pending: 1, unknown: 2, reserved: 3};
+            const best = new Map();
+            cards.forEach((card) => {
+                const name = cardName(card);
+                const state = cardState(card);
+                if (!best.has(name) || rank[state] < rank[best.get(name)]) best.set(name, state);
+            });
+            box.hidden = !best.size;
+            if (!best.size) return;
+            const states = Array.from(best.values());
+            const lend = states.filter((state) => state === "available").length;
+            const pending = states.includes("pending");
+            if (pending) LIST.checkedAt = null;
+            else if (!LIST.checkedAt) LIST.checkedAt = new Date();
+            const line = box.querySelector("[data-summary-line]");
+            if (lend) {
+                const count = document.createElement("em");
+                count.textContent = `${lend}곳`;
+                line.replaceChildren(count, document.createTextNode("에서 지금 빌릴 수 있어요"));
+            } else if (pending) {
+                line.textContent = "빌릴 수 있는 곳을 찾고 있어요";
+            } else if (states.includes("unknown")) {
+                line.textContent = "대출 상태는 도서관에서 확인해 주세요";
+            } else {
+                line.textContent = "지금은 모두 대출 중이에요";
+            }
+            box.querySelector("[data-summary-sub]").textContent =
+                `소장 ${best.size}곳${LIST.checkedAt ? ` · ${checkedLabel(LIST.checkedAt)} 확인` : ""}`;
+            // The one button: a saved library that lends now, else the first one that lends now.
+            const primary = box.querySelector("[data-detail-primary]");
+            const pick = cards.find((card) => cardState(card) === "available" && (card.getAttribute("href") || "#") !== "#");
+            primary.hidden = !pick;
+            if (pick) {
+                primary.href = pick.href;
+                primary.dataset.analyticsProvider = pick.dataset.analyticsProvider || "";
+                primary.textContent = `${libraryPlace(cardName(pick))}에서 빌리기`;
+            }
+        }
+
+        function updateTabs(root, cards) {
+            const tabs = document.querySelector("[data-lib-tabs]");
+            const providers = Array.from(root.querySelectorAll(".lib-group-row:not([data-my-library-row]) .lib-group-title"))
+                .map((title) => title.textContent.trim()).filter(Boolean);
+            if (LIST.tab !== "all" && !providers.includes(LIST.tab)) LIST.tab = "all";
+            if (!tabs) return;
+            tabs.hidden = providers.length < 2;
+            const keys = ["all", ...providers];
+            if (tabs.dataset.keys !== keys.join("|")) {
+                tabs.dataset.keys = keys.join("|");
+                tabs.replaceChildren(...keys.map((key) => {
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.className = "lib-tab";
+                    button.setAttribute("role", "tab");
+                    button.dataset.tab = key;
+                    const label = document.createElement("span");
+                    label.textContent = key === "all" ? "전체" : key;
+                    const count = document.createElement("span");
+                    count.className = "lib-tab-count";
+                    button.append(label, document.createTextNode(" "), count);
+                    button.addEventListener("click", () => {
+                        LIST.tab = key;
+                        updateLibraryList();
+                    });
+                    return button;
+                }));
+            }
+            tabs.querySelectorAll("[data-tab]").forEach((button) => {
+                const key = button.dataset.tab;
+                const selected = key === LIST.tab;
+                button.setAttribute("aria-selected", String(selected));
+                button.classList.toggle("is-active", selected);
+                const count = key === "all" ? cards.length : cards.filter((card) => card.dataset.analyticsProvider === key).length;
+                button.querySelector(".lib-tab-count").textContent = String(count);
+            });
+        }
+
+        function updateFold(root, shown) {
+            const loaned = shown.filter((card) => cardState(card) === "reserved");
+            let fold = root.querySelector("[data-lib-fold]");
+            if (!fold) {
+                fold = document.createElement("button");
+                fold.type = "button";
+                fold.className = "lib-fold";
+                fold.dataset.libFold = "";
+                const text = document.createElement("span");
+                text.className = "lib-fold-text";
+                const head = document.createElement("span");
+                head.className = "lib-fold-head";
+                const names = document.createElement("span");
+                names.className = "lib-fold-names";
+                text.append(head, names);
+                const action = document.createElement("span");
+                action.className = "lib-fold-action";
+                fold.append(text, action);
+                fold.addEventListener("click", () => {
+                    LIST.open = !LIST.open;
+                    updateLibraryList();
+                });
+                root.appendChild(fold);
+            }
+            fold.hidden = !loaned.length;
+            const names = uniqueNames(loaned);
+            const waiting = uniqueNames(loaned.filter((card) => Number(card.dataset.reserved || 0) > 0));
+            fold.querySelector(".lib-fold-head").textContent =
+                `대출 중 ${names.length}곳${waiting.length ? ` · 대기 있는 곳 ${waiting.length}곳` : ""}`;
+            const listed = names.slice(0, 6).join("·");
+            fold.querySelector(".lib-fold-names").textContent = names.length > 6 ? `${listed} 외 ${names.length - 6}곳` : listed;
+            fold.querySelector(".lib-fold-action").textContent = LIST.open ? "접기" : "펼치기";
+            fold.setAttribute("aria-expanded", String(LIST.open));
+            root.classList.toggle("is-fold-open", LIST.open);
+        }
+
+        function updateLibraryList() {
+            const root = document.querySelector("[data-live-library-groups]");
+            if (!root) return;
+            const cards = Array.from(root.querySelectorAll(".lib-card"));
+            updateTabs(root, cards);
+            cards.forEach((card) => card.classList.toggle("is-off-tab", LIST.tab !== "all" && card.dataset.analyticsProvider !== LIST.tab));
+            updateFold(root, cards.filter((card) => !card.classList.contains("is-off-tab")));
+            updateSummary(cards);
+        }
+
+        function scheduleListUpdate() {
+            if (LIST.frame) return;
+            // A timer, not a frame: frames pause in background tabs and the list would go stale.
+            LIST.frame = window.setTimeout(() => {
+                LIST.frame = 0;
+                updateLibraryList();
+            }, 0);
         }
         window.addEventListener("soulib:library-preferences-changed", refreshPreferredLibraries);
 
@@ -363,6 +535,7 @@
         }
 
         function resolveGroup(card) {
+            scheduleListUpdate();
             const group = card.closest("[data-lib-group]");
             if (!group) return;
             const left = Math.max(Number(group.dataset.pendingCount || 1) - 1, 0);
@@ -384,6 +557,7 @@
                 group.dataset.pendingCount = String(group.querySelectorAll("[data-live-status]").length);
             });
             document.querySelectorAll("[data-lib-group]").forEach(sortGroup);
+            updateLibraryList();
             runStatusQueue(cards);
         }
 
@@ -451,11 +625,11 @@
             const names = Array.isArray(unavailableNames) ? unavailableNames.filter(Boolean) : [];
             let text = "";
             if (failed) {
-                text = "일부 도서관의 소장 정보를 불러오지 못했습니다.";
+                text = "일부 도서관의 소장 정보를 불러오지 못했어요.";
             } else if (list.includes("library_unavailable")) {
                 text = names.length
-                    ? `현재 연결되지 않는 도서관(${names.join("·")})의 소장 여부는 확인하지 못했습니다.`
-                    : "현재 연결되지 않는 일부 도서관의 소장 여부는 확인하지 못했습니다.";
+                    ? `현재 연결되지 않는 도서관(${names.join("·")})의 소장 여부는 확인하지 못했어요.`
+                    : "현재 연결되지 않는 일부 도서관의 소장 여부는 확인하지 못했어요.";
             }
             note.hidden = !text;
             note.textContent = text;
@@ -490,19 +664,19 @@
                     placeholder.classList.add("is-error");
                     if (note) {
                         note.hidden = false;
-                        note.textContent = "실시간 소장 정보를 불러오지 못했습니다.";
+                        note.textContent = "실시간 소장 정보를 불러오지 못했어요.";
                     }
                 } else if (hasExistingGroups || !placeholder) {
                     if (note) {
                         note.hidden = false;
-                        note.textContent = hasExistingGroups ? "일부 도서관의 소장 정보를 불러오지 못했습니다." : "소장 정보를 불러오지 못했습니다.";
+                        note.textContent = hasExistingGroups ? "일부 도서관의 소장 정보를 불러오지 못했어요." : "소장 정보를 불러오지 못했어요.";
                     }
                 } else {
                     if (note) { note.hidden = true; note.textContent = ""; }
                     placeholder.classList.remove("is-loading");
                     placeholder.classList.add("is-error");
                     placeholder.removeAttribute("aria-hidden");
-                    placeholder.textContent = "소장 정보를 불러오지 못했습니다.";
+                    placeholder.textContent = "소장 정보를 불러오지 못했어요.";
                 }
                 applyHydratedBook({}, true);
                 return false;

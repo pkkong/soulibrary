@@ -337,10 +337,10 @@ function availabilitySummary(books, total) {
     if (!answered) {
         return legacy === books.length
             ? "예전에 담은 책은 여기서 바로 확인할 수 없어요. 상세 페이지에서 확인해 주세요."
-            : "대출 상태를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.";
+            : "대출 상태를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.";
     }
     const scope = total > books.length ? `앞의 ${books.length}권 중 ` : "";
-    const head = available ? `${scope}${available}권은 지금 빌릴 수 있습니다.` : `${scope}지금 바로 빌릴 수 있는 책이 없습니다.`;
+    const head = available ? `${scope}${available}권은 지금 빌릴 수 있어요.` : `${scope}지금 바로 빌릴 수 있는 책이 없어요.`;
     return unknown ? `${head} ${unknown}권은 상세에서 확인해 주세요.` : head;
 }
 
@@ -398,11 +398,11 @@ async function copyShareUrl() {
     if (!url) return;
     try {
         await navigator.clipboard.writeText(url);
-        shelfShareStatus.textContent = "링크를 복사했습니다.";
+        shelfShareStatus.textContent = "링크를 복사했어요.";
     } catch (err) {
         shelfShareUrl.focus();
         shelfShareUrl.select();
-        shelfShareStatus.textContent = "링크를 선택했습니다.";
+        shelfShareStatus.textContent = "링크를 선택했어요.";
     }
 }
 
@@ -439,21 +439,21 @@ async function shareActiveList() {
         const data = await response.json();
         if (!response.ok || data.error) throw new Error(data.error || "share_failed");
         shelfShareUrl.value = data.url || "";
-        shelfShareStatus.textContent = "공유 링크를 만들었습니다.";
+        shelfShareStatus.textContent = "공유 링크를 만들었어요.";
         await copyShareUrl();
         const sharedCount = Array.isArray(data.shelf && data.shelf.books) ? data.shelf.books.length : books.length;
         if (sharedCount < allBooks.length) {
-            shelfShareStatus.textContent += ` ${allBooks.length.toLocaleString()}권 중 ${sharedCount.toLocaleString()}권이 담겼습니다.`;
+            shelfShareStatus.textContent += ` ${allBooks.length.toLocaleString()}권 중 ${sharedCount.toLocaleString()}권이 담겼어요.`;
         }
     } catch (err) {
         console.error(err);
-        shelfShareStatus.textContent = "공유 링크를 만들지 못했습니다. 다시 시도해주세요.";
+        shelfShareStatus.textContent = "공유 링크를 만들지 못했어요. 다시 시도해 주세요.";
     } finally {
         shelfShare.disabled = false;
     }
 }
 
-const SHELF_CREATE_FAILED = "서재를 저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.";
+const SHELF_CREATE_FAILED = "서재를 저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.";
 
 shelfCreateForm.addEventListener("submit", event => {
     event.preventDefault();
@@ -557,9 +557,9 @@ function createShelfBackup() {
         document.body.appendChild(link);
         link.click();
         link.remove();
-        shelfBackupStatus.textContent = "백업 파일을 만들었습니다.";
+        shelfBackupStatus.textContent = "백업 파일을 만들었어요.";
     } catch (_) {
-        shelfBackupStatus.textContent = "백업 파일을 만들지 못했습니다. 다시 시도해주세요.";
+        shelfBackupStatus.textContent = "백업 파일을 만들지 못했어요. 다시 시도해 주세요.";
     } finally {
         if (objectUrl) window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
     }
@@ -573,15 +573,15 @@ async function restoreShelfFile(file) {
         if (file.size > shelf.BACKUP_MAX_BYTES) throw new Error("backup_invalid");
         const plan = await shelf.prepareRestore(await file.text());
         if (plan.duplicate) {
-            shelfBackupStatus.textContent = "이미 가져온 서재입니다.";
+            shelfBackupStatus.textContent = "이미 가져온 서재예요.";
             return;
         }
         if (!window.confirm(`서재 ${plan.listCount}개, 책 ${plan.bookCount}권을 추가할까요? 기존 서재는 그대로 유지됩니다.`)) return;
         const result = shelf.restoreBackup(plan);
-        shelfBackupStatus.textContent = result.status === "duplicate" ? "이미 가져온 서재입니다." : `서재 ${result.listCount}개를 추가했습니다.`;
+        shelfBackupStatus.textContent = result.status === "duplicate" ? "이미 가져온 서재예요." : `서재 ${result.listCount}개를 추가했어요.`;
     } catch (error) {
         shelfBackupStatus.textContent = error.message === "backup_save_failed"
-            ? "서재를 저장하지 못했습니다. 기존 서재는 그대로입니다."
+            ? "서재를 저장하지 못했어요. 기존 서재는 그대로예요."
             : "Soulib에서 저장한 백업 파일을 선택해주세요.";
     } finally {
         shelfRestore.disabled = false;
