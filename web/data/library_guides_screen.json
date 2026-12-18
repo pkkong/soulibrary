@@ -156,7 +156,10 @@
  },
  "_source_labels": {
   "https://lib.jongno.go.kr/menu/subpage/subpage_05/sub08.php": "전자도서관 안내",
+  "https://www.junggulib.or.kr/SJGL/menu/10024/contents/40001/contents.do": "전자책도서관 안내",
   "https://ebook.junggulib.or.kr/elibrary-front/helpDesk/mobileGuide.ink": "모바일 이용 안내",
+  "https://www.yslibrary.or.kr/intro/menu/10040/contents/40013/contents.do": "전자도서관 이용 안내",
+  "https://www.yslibrary.or.kr/intro/menu/10030/contents/40005/contents.do": "비대면 회원가입 안내",
   "https://ebook.yslibrary.or.kr/elibrary-front/helpDesk/mobileGuide.ink": "모바일 이용 안내",
   "https://gwangjinlib.seoul.kr/gjinfo/menu/10079/contents/40019/contents.do": "전자책 이용 규정",
   "https://www.gwangjinlib.seoul.kr/mobile/contents/eBook.do": "모바일 전자책 이용 안내",
@@ -211,6 +214,7 @@
   "https://elib.seoul.go.kr/service-guide/info": "전자도서관 이용 안내",
   "https://mediahub.seoul.go.kr/archives/2018670": "전자도서관 이용 방법(내 손안에 서울)",
   "https://e-lib.sen.go.kr/contents/guide": "이용 안내",
-  "https://e-lib.sen.go.kr/contents/rule": "이용 규정"
+  "https://e-lib.sen.go.kr/contents/rule": "이용 규정",
+  "https://e-lib.sen.go.kr/contents/bookInf": "구독형 전자책 이용 안내"
  }
 }
