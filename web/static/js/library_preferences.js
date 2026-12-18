@@ -136,12 +136,18 @@
             ...Array.from(selected || []), ...names()].map(clean).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ko"));
     }
 
-    // A saved entry with a code matches that code only ('강북 구독' is not 강북 소장);
-    // only an old entry without a code matches by name.
+    // One library, however many ways it lends: seocho and seocho_subs, gangdong_owned and
+    // gangdong_subs are one place (12-18 CEO: "한 도서관은 한 줄"). seodaemun_sam stays its own.
+    function placeOf(code) {
+        return clean(code).replace(/_(owned|subs)$/, "");
+    }
+
+    // A saved entry with a code matches every code of the same library (서초 saved also
+    // marks 서초 구독형); only an old entry without a code matches by name.
     function matches(card) {
-        const code = clean(card.dataset.libraryCode);
+        const place = placeOf(card.dataset.libraryCode);
         const name = clean(card.dataset.libraryName) || clean(card.querySelector(".lib-badge-name")?.textContent);
-        return read().some(item => (item.code ? code && item.code === code : name && item.name === name));
+        return read().some(item => (item.code ? place && placeOf(item.code) === place : name && item.name === name));
     }
 
     function compareCards(a, b) { return Number(matches(b)) - Number(matches(a)); }
@@ -152,5 +158,5 @@
         }
     });
     window.SoulibLibraryPreferences = {configure, read, names, selection, save, options, matches, compareCards,
-        add, remove, hasAll, storable, rows, nameOf, codesFor, savedCodes, replace};
+        add, remove, hasAll, storable, rows, nameOf, codesFor, savedCodes, replace, placeOf};
 })();

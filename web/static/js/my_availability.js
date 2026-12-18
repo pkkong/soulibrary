@@ -21,12 +21,18 @@
         return text(lib.short) || text(lib.name) || text(lib.code);
     }
 
-    // A saved entry with a code matches that library only: '강북 구독' saved
-    // does not make 강북 소장's copy "내 도서관". Old name-only entries match by name.
+    // One library, however many ways it lends: seocho and seocho_subs are one place
+    // (same rule as SoulibLibraryPreferences.placeOf and the book page).
+    function placeOf(code) {
+        return text(code).replace(/_(owned|subs)$/, "");
+    }
+
+    // A saved entry with a code matches every code of that library: 서초 saved also
+    // makes 서초 구독형's copy "내 도서관". Old name-only entries match by name.
     function isSaved(lib, saved) {
-        const code = text(lib && lib.code);
+        const place = placeOf(lib && lib.code);
         const names = [text(lib && lib.short), text(lib && lib.name)].filter(Boolean);
-        return saved.some(item => (text(item.code) ? code && text(item.code) === code : names.includes(text(item.name))));
+        return saved.some(item => (text(item.code) ? place && placeOf(item.code) === place : names.includes(text(item.name))));
     }
 
     // The book's copies at the reader's saved libraries, one per library.
@@ -41,9 +47,9 @@
         });
     }
 
-    // Saved libraries counted by library (code): 강북 소장 and 구독 are 2.
+    // Saved libraries counted by library: 강북 소장 and 구독 are 1.
     function savedLibraryCount(saved) {
-        return new Set((Array.isArray(saved) ? saved : []).map(item => text(item && item.code) || `name:${text(item && item.name)}`)
+        return new Set((Array.isArray(saved) ? saved : []).map(item => placeOf(item && item.code) || `name:${text(item && item.name)}`)
             .filter(id => id && id !== "name:")).size;
     }
 

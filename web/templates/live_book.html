@@ -48,13 +48,8 @@
             <h1 class="detail-title">{{ book.title }}</h1>
             <div class="detail-meta">
                 {% if book.author %}
-                <a class="detail-meta-row detail-meta-link" href="/search?q={{ book.author|urlencode }}&field=author">
-                    <span class="detail-meta-k">저자</span>
-                    <span class="detail-meta-v detail-meta-v-link">
-                        <span class="detail-meta-text">{{ book.author }}</span>
-                        <span class="detail-meta-chevron">›</span>
-                    </span>
-                </a>
+                {# Plain text here; the author's link is the '…의 다른 책' line under the libraries. #}
+                <div class="detail-meta-row"><span class="detail-meta-k">저자</span><span class="detail-meta-v">{{ book.author }}</span></div>
                 {% endif %}
                 {% if book.publisher %}
                     <div class="detail-meta-row"><span class="detail-meta-k">출판</span><span class="detail-meta-v">{{ book.publisher }}</span></div>
@@ -92,7 +87,7 @@
                 <div class="detail-summary" data-detail-summary hidden>
                     <p class="detail-summary-line" data-summary-line role="status" aria-live="polite"></p>
                     <p class="detail-summary-sub" data-summary-sub></p>
-                    <a class="detail-primary" data-detail-primary href="#" target="_blank" rel="noopener noreferrer" hidden></a>
+                    <a class="detail-primary" data-detail-primary target="_blank" rel="noopener noreferrer" hidden></a>
                 </div>
                 <div class="lib-tabs" role="tablist" aria-label="공급사" data-lib-tabs hidden></div>
                 {% include "partials/live_library_groups.html" %}
@@ -102,6 +97,16 @@
                 </div>
             </div>
         </section>
+        {% if book.author %}
+        <section class="detail-panel detail-author-more">
+            <div class="detail-inner">
+                <a class="detail-more-link" href="/search?q={{ book.author|urlencode }}&field=author">
+                    <span>{{ book.author }}의 다른 책</span>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+                </a>
+            </div>
+        </section>
+        {% endif %}
         {% if seo_book %}
         {% include "partials/seo_book_extra.html" %}
         {% endif %}
@@ -111,7 +116,7 @@
 
 {% block scripts %}
 {% if book %}
-<script src="{{ url_for('static', filename='js/library_preferences.js', v='20261217d') }}"></script>
+<script src="{{ url_for('static', filename='js/library_preferences.js', v='20261218b2') }}"></script>
 <script>window.SoulibLibraryPreferences.configure({{ library_registry|default([])|tojson|safe }});</script>
 <script src="{{ url_for('static', filename='js/library_status.js', v='20261216a') }}"></script>
 <script src="{{ url_for('static', filename='js/shelf_storage.js', v='20261208b') }}"></script>
@@ -123,7 +128,7 @@
         const INITIAL_PARTIAL_REASONS = {{ (book.counts_partial_reasons or [])|tojson }};
         const TEXT = {
             checkLibrary: "도서관에서 확인",
-            subscription: "구독형"
+            subscription: "대출 가능"  // 12-18: the row says it lends; "구독형" is the small line under the name
         };
 
         function applyKind(card, kind, reserved) {
@@ -256,6 +261,48 @@
             return "unknown";
         }
 
+        function stateRank(card) {
+            return {available: 0, pending: 1, unknown: 2, reserved: 3}[cardState(card)];
+        }
+
+        // One library, however many ways it lends (12-18 CEO): seocho + seocho_subs,
+        // gangdong_owned + gangdong_subs, a district on both 교보 and YES24. Same rule as
+        // SoulibLibraryPreferences.placeOf and the search card's count.
+        function cardPlace(card) {
+            const code = String(card.dataset.libraryCode || "").trim().replace(/_(owned|subs)$/, "");
+            return code || `name:${cardName(card)}`;
+        }
+
+        // The library's best way to read it now: lends now, then still checking, then
+        // "check the library", then on loan (the shorter wait first).
+        function bestCard(cards) {
+            return cards.reduce((best, card) => {
+                const diff = stateRank(card) - stateRank(best);
+                if (diff) return diff < 0 ? card : best;
+                return Number(card.dataset.reserved || 0) < Number(best.dataset.reserved || 0) ? card : best;
+            });
+        }
+
+        function groupPlaces(cards) {
+            const places = new Map();
+            cards.forEach((card) => {
+                const key = cardPlace(card);
+                if (!places.has(key)) places.set(key, []);
+                places.get(key).push(card);
+            });
+            return places;
+        }
+
+        // What the one row stands for, under the name: '구독형', '소장·구독형', '교보·YES24'.
+        function placeKinds(cards) {
+            const subs = cards.some((card) => card.dataset.serviceType === "Subscription");
+            const owned = cards.filter((card) => card.dataset.serviceType !== "Subscription");
+            const providers = Array.from(new Set(owned.map((card) => card.dataset.analyticsProvider || ""))).filter(Boolean);
+            const parts = providers.length > 1 ? providers : (owned.length && subs ? ["소장"] : []);
+            if (subs) parts.push("구독형");
+            return parts.join("·");
+        }
+
         function libraryPlace(name) {
             const value = String(name || "").trim();
             if (/^[가-힣]{1,4}$/.test(value)) return `${value}${value.endsWith("구") ? "" : "구"} 전자도서관`;
@@ -273,19 +320,14 @@
             return Array.from(new Set(cards.map(cardName).filter(Boolean)));
         }
 
+        // Counted by library, every provider together.
         function updateSummary(cards) {
             const box = document.querySelector("[data-detail-summary]");
             if (!box) return;
-            const rank = {available: 0, pending: 1, unknown: 2, reserved: 3};
-            const best = new Map();
-            cards.forEach((card) => {
-                const name = cardName(card);
-                const state = cardState(card);
-                if (!best.has(name) || rank[state] < rank[best.get(name)]) best.set(name, state);
-            });
-            box.hidden = !best.size;
-            if (!best.size) return;
-            const states = Array.from(best.values());
+            const leads = Array.from(groupPlaces(cards).values()).map(bestCard);
+            box.hidden = !leads.length;
+            if (!leads.length) return;
+            const states = leads.map(cardState);
             const lend = states.filter((state) => state === "available").length;
             const pending = states.includes("pending");
             if (pending) LIST.checkedAt = null;
@@ -303,8 +345,8 @@
                 line.textContent = "지금은 모두 대출 중이에요";
             }
             box.querySelector("[data-summary-sub]").textContent =
-                `소장 ${best.size}곳${LIST.checkedAt ? ` · ${checkedLabel(LIST.checkedAt)} 확인` : ""}`;
-            // The one button: a saved library that lends now, else the first one that lends now.
+                `소장 ${leads.length}곳${LIST.checkedAt ? ` · ${checkedLabel(LIST.checkedAt)} 확인` : ""}`;
+            // The one button: a saved library that lends now (its row comes first), else the first that does.
             const primary = box.querySelector("[data-detail-primary]");
             const pick = cards.find((card) => cardState(card) === "available" && (card.getAttribute("href") || "#") !== "#");
             primary.hidden = !pick;
@@ -312,6 +354,8 @@
                 primary.href = pick.href;
                 primary.dataset.analyticsProvider = pick.dataset.analyticsProvider || "";
                 primary.textContent = `${libraryPlace(cardName(pick))}에서 빌리기`;
+            } else {
+                primary.removeAttribute("href");
             }
         }
 
@@ -348,13 +392,15 @@
                 const selected = key === LIST.tab;
                 button.setAttribute("aria-selected", String(selected));
                 button.classList.toggle("is-active", selected);
-                const count = key === "all" ? cards.length : cards.filter((card) => card.dataset.analyticsProvider === key).length;
-                button.querySelector(".lib-tab-count").textContent = String(count);
+                // Libraries, not tiles: 서초 소장 and 구독형 are one.
+                const inTab = key === "all" ? cards : cards.filter((card) => card.dataset.analyticsProvider === key);
+                button.querySelector(".lib-tab-count").textContent = String(groupPlaces(inTab).size);
             });
         }
 
-        function updateFold(root, shown) {
-            const loaned = shown.filter((card) => cardState(card) === "reserved");
+        // Only libraries where nothing lends now: a library whose 구독형 reads now is a row, not here.
+        function updateFold(root, leads) {
+            const loaned = leads.filter((card) => cardState(card) === "reserved");
             let fold = root.querySelector("[data-lib-fold]");
             if (!fold) {
                 fold = document.createElement("button");
@@ -379,9 +425,9 @@
             }
             fold.hidden = !loaned.length;
             const names = uniqueNames(loaned);
-            const waiting = uniqueNames(loaned.filter((card) => Number(card.dataset.reserved || 0) > 0));
+            const waiting = loaned.filter((card) => Number(card.dataset.reserved || 0) > 0).length;
             fold.querySelector(".lib-fold-head").textContent =
-                `대출 중 ${names.length}곳${waiting.length ? ` · 대기 있는 곳 ${waiting.length}곳` : ""}`;
+                `대출 중 ${loaned.length}곳${waiting ? ` · 대기 있는 곳 ${waiting}곳` : ""}`;
             const listed = names.slice(0, 6).join("·");
             fold.querySelector(".lib-fold-names").textContent = names.length > 6 ? `${listed} 외 ${names.length - 6}곳` : listed;
             fold.querySelector(".lib-fold-action").textContent = LIST.open ? "접기" : "펼치기";
@@ -389,13 +435,40 @@
             root.classList.toggle("is-fold-open", LIST.open);
         }
 
+        function setRowKinds(card, text) {
+            let sub = card.querySelector(".lib-row-sub");
+            if (!sub && !text) return;
+            if (!sub) {
+                sub = document.createElement("span");
+                sub.className = "lib-row-sub";
+                card.querySelector(".lib-badge-name")?.after(sub);
+            }
+            sub.textContent = text;
+            sub.hidden = !text;
+        }
+
         function updateLibraryList() {
             const root = document.querySelector("[data-live-library-groups]");
             if (!root) return;
             const cards = Array.from(root.querySelectorAll(".lib-card"));
             updateTabs(root, cards);
-            cards.forEach((card) => card.classList.toggle("is-off-tab", LIST.tab !== "all" && card.dataset.analyticsProvider !== LIST.tab));
-            updateFold(root, cards.filter((card) => !card.classList.contains("is-off-tab")));
+            const inTab = (card) => LIST.tab === "all" || card.dataset.analyticsProvider === LIST.tab;
+            const leads = [];
+            // One row per library: its best tile in this tab stands for it, the others step aside.
+            groupPlaces(cards.filter(inTab)).forEach((group) => {
+                const lead = bestCard(group);
+                leads.push(lead);
+                group.forEach((card) => {
+                    card.classList.toggle("is-merged", card !== lead);
+                    setRowKinds(card, card === lead ? placeKinds(group) : "");
+                });
+            });
+            cards.forEach((card) => {
+                const off = !inTab(card);
+                card.classList.toggle("is-off-tab", off);
+                if (off) card.classList.remove("is-merged");
+            });
+            updateFold(root, leads);
             updateSummary(cards);
         }
 

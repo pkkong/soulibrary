@@ -1061,9 +1061,14 @@ function renderMoreButton() {
 
 // Number of libraries in this answer that hold the book. It comes with the
 // search response, so showing it costs no extra request.
+// One library, however many ways it lends (seocho + seocho_subs = 서초 1곳), as on the book page.
+function placeKey(code) {
+    return String(code || "").trim().replace(/_(owned|subs)$/, "");
+}
+
 function holdingLibraryCount(book) {
     const libraries = Array.isArray(book && book.libraries) ? book.libraries : [];
-    const codes = new Set(libraries.map(lib => lib && (lib.code || lib.library_code)).filter(Boolean));
+    const codes = new Set(libraries.map(lib => lib && placeKey(lib.code || lib.library_code)).filter(Boolean));
     if (codes.size) return codes.size;
     const total = Number(book && book.counts && book.counts.total);
     return Number.isFinite(total) && total > 0 ? Math.floor(total) : 0;
@@ -1101,7 +1106,7 @@ function bookLoanState(book) {
 
 function loanLibraryCount(book) {
     const libraries = Array.isArray(book && book.libraries) ? book.libraries : [];
-    return new Set(libraries.filter(lib => libraryLoanState(lib) === "yes").map(lib => lib.code || lib.short)).size;
+    return new Set(libraries.filter(lib => libraryLoanState(lib) === "yes").map(lib => placeKey(lib.code) || lib.short)).size;
 }
 
 // Only books confirmed out everywhere are hidden; unknown ones always stay.

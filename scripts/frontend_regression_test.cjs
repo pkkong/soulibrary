@@ -393,7 +393,7 @@ for (const [reasons, names, text] of [
     assert.equal(ctx.libraryPlace('중구'), '중구 전자도서관');
     assert.equal(ctx.libraryPlace('서울도서관'), '서울도서관');
     assert.equal(ctx.libraryPlace('서울교육청'), '서울교육청 전자도서관');
-    const el = () => ({hidden: false, textContent: '', dataset: {}, children: [], replaceChildren(...c) { this.children = c; this.textContent = c.map(x => x.textContent).join(''); }});
+    const el = () => ({hidden: false, textContent: '', dataset: {}, children: [], removeAttribute() {}, replaceChildren(...c) { this.children = c; this.textContent = c.map(x => x.textContent).join(''); }});
     const parts = {line: el(), sub: el(), primary: el()};
     const box = {hidden: true, querySelector: s => (s.includes('line') ? parts.line : s.includes('sub') ? parts.sub : parts.primary)};
     const card = (name, state, href = 'https://lib.example/' + name) => ({href, dataset: {analyticsProvider: '교보'},
@@ -401,7 +401,7 @@ for (const [reasons, names, text] of [
         classList: {contains: c => c === 'status-' + state}});
     const sctx = vm.createContext({document: {querySelector: () => box, createElement: () => ({textContent: ''}), createTextNode: text => ({textContent: text})},
         LIST: {checkedAt: null}, Date, Map, Array, String, Set});
-    vm.runInContext(['cardName', 'cardState', 'libraryPlace', 'checkedLabel', 'updateSummary'].map(name => copyFunction(detailSource, name)).join('\n'), sctx);
+    vm.runInContext(['cardName', 'cardState', 'stateRank', 'cardPlace', 'bestCard', 'groupPlaces', 'libraryPlace', 'checkedLabel', 'updateSummary'].map(name => copyFunction(detailSource, name)).join('\n'), sctx);
     sctx.updateSummary([card('양천', 'reserved'), card('양천', 'available'), card('동작', 'available'), card('광진', 'reserved')]);
     assert.equal(parts.line.textContent, '2곳에서 지금 빌릴 수 있어요', 'one library with two tiles counts once');
     assert.match(parts.sub.textContent, /^소장 3곳 · \d+월 \d+일 오[전후] \d+:\d\d 확인$/);
@@ -413,6 +413,25 @@ for (const [reasons, names, text] of [
     assert.equal(parts.primary.hidden, true);
     sctx.updateSummary([card('광진', 'pending'), card('구로', 'reserved')]);
     assert.equal(parts.sub.textContent, '소장 2곳', 'no checked time while a library is still answering');
+    // 12-18 CEO: one library is one place. 서초 소장 on loan + 서초 구독형 = 서초 lends now, counted once.
+    const coded = (name, code, state, extra = {}) => Object.assign(card(name, state), {dataset: Object.assign({analyticsProvider: '교보', libraryCode: code, reserved: '0'}, extra)});
+    const seocho = coded('서초', 'seocho', 'reserved', {reserved: '4'});
+    const seochoSubs = coded('서초', 'seocho_subs', 'available', {serviceType: 'Subscription'});
+    const gangdong = coded('강동', 'gangdong_owned', 'reserved', {reserved: '1'});
+    sctx.LIST.checkedAt = null;
+    sctx.updateSummary([seocho, seochoSubs, gangdong]);
+    assert.equal(parts.line.textContent, '1곳에서 지금 빌릴 수 있어요');
+    assert.match(parts.sub.textContent, /^소장 2곳 · /);
+    assert.equal(sctx.bestCard([seocho, seochoSubs]), seochoSubs, 'the row stands for the way that lends now');
+    const waitA = coded('도봉', 'dobong', 'reserved', {reserved: '3'});
+    const waitB = coded('도봉', 'dobong', 'reserved', {reserved: '1', analyticsProvider: 'YES24'});
+    assert.equal(sctx.bestCard([waitA, waitB]), waitB, 'on loan everywhere: the shorter wait');
+    assert.equal(sctx.groupPlaces([seocho, seochoSubs, gangdong, waitA, waitB]).size, 3);
+    vm.runInContext(copyFunction(detailSource, 'placeKinds'), sctx);
+    assert.equal(sctx.placeKinds([seochoSubs]), '구독형');
+    assert.equal(sctx.placeKinds([seocho, seochoSubs]), '소장·구독형');
+    assert.equal(sctx.placeKinds([waitA, waitB]), '교보·YES24');
+    assert.equal(sctx.placeKinds([seocho]), '', 'one plain way needs no note');
 }
 console.log('frontend status-copy regression: ok (complete zero, real failures, diagnostic compatibility, scope/pending, detail provenance, known unavailable libraries)');
 
@@ -421,11 +440,12 @@ console.log('frontend status-copy regression: ok (complete zero, real failures, 
 {
     const searchSource = fs.readFileSync(path.join(__dirname, '../web/static/js/search.js'), 'utf8');
     const ctx = vm.createContext({loanOnly: false, holdingsPending: false, loanStatus: null});
-    vm.runInContext(['holdingLibraryCount', 'holdingsLabel', 'libraryLoanState', 'bookLoanState', 'loanLibraryCount'].map(name => copyFunction(searchSource, name)).join('\n'), ctx);
+    vm.runInContext(['placeKey', 'holdingLibraryCount', 'holdingsLabel', 'libraryLoanState', 'bookLoanState', 'loanLibraryCount'].map(name => copyFunction(searchSource, name)).join('\n'), ctx);
     assert.equal(ctx.holdingLibraryCount({libraries: [{code: 'gwanak'}, {code: 'mapo'}, {code: 'gwanak'}]}), 2);
-    // Same district's owned and subscription libraries count separately; repeated codes once (matches /books).
+    // 12-18 CEO: one library is one place, as on the book page: 강동 소장 + 구독 = 1, repeated codes once.
     assert.equal(ctx.holdingLibraryCount({libraries: [{code: 'gangnam'}, {code: 'gangdong_owned'},
-        {code: 'gangdong_subs'}, {code: 'gangnam'}]}), 3);
+        {code: 'gangdong_subs'}, {code: 'gangnam'}]}), 2);
+    assert.equal(ctx.holdingLibraryCount({libraries: [{code: 'seodaemun_owned'}, {code: 'seodaemun_sam'}]}), 2, 'a separate library stays apart');
     assert.equal(ctx.holdingLibraryCount({libraries: [], counts: {total: 3}}), 3);
     assert.equal(ctx.holdingLibraryCount({}), 0);
     assert.equal(ctx.holdingsLabel({}), '');
@@ -540,7 +560,7 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
 {
     const searchSource = fs.readFileSync(path.join(__dirname, '../web/static/js/search.js'), 'utf8');
     const statusSrc = fs.readFileSync(path.join(__dirname, '../web/static/js/library_status.js'), 'utf8');
-    const names = ['bookKey', 'holdingLibraryCount', 'holdingsLabel', 'setAvailLine', 'updateAvailLine', 'libraryLoanState', 'bookLoanState',
+    const names = ['bookKey', 'placeKey', 'holdingLibraryCount', 'holdingsLabel', 'setAvailLine', 'updateAvailLine', 'libraryLoanState', 'bookLoanState',
         'loanLibraryCount', 'loanHides', 'loanVisibleCount', 'booksByCardKey', 'setCardHoldings', 'applyLoanToCards',
         'keepLoanCardsInPlace', 'loanRenderSpan', 'noteServerPage', 'loanListOffset', 'loanMoreOnServer'];
     // A tiny results list: cards in order, hidden flags, appendChild moves a card to the end.
@@ -929,9 +949,10 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     result = await run(h, subsBook, saved.concat([{code: 'seodaemun_subs', name: '서대문'}]));
     assert.equal(result.text, '서대문 바로 읽기');
     assert.equal(h.asked.length, 0);
-    // Only 서대문 소장 saved: its 구독 copy is not "내 도서관" (code match only).
+    // 12-18 CEO: only 서대문 소장 saved still makes its 구독형 copy "내 도서관" (one library, one place).
     h = harness({gangnam: status(1, 1, 0)});
-    assert.equal((await run(h, subsBook)).text, '강남 대출 중 · 대기 없음');
+    assert.equal((await run(h, subsBook)).text, '서대문 바로 읽기');
+    assert.equal(h.asked.length, 0);
 
     // 서울도서관·교육청 '전자책(구독형)': the answer says subscription → "바로 읽기", also when reused (CEO 2026-12-16).
     {
@@ -963,15 +984,16 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     h = harness({gangnam: status(2, 1, 1)});
     assert.equal((await run(h, {title: 't', libraries: [kyobo('gangnam', '강남')]})).text, '강남 대출 중 · 대기 1명');
 
-    // mylib-spec 2: a saved entry with a code matches that library only.
-    // '강북 구독' saved → 강북 소장's copy is not "내 도서관" (nothing asked, numbers stay).
+    // 12-18 CEO (replaces mylib-spec 2): a saved code stands for its whole library.
+    // '강북 구독' saved → 강북 소장's copy is "내 도서관" too; another library is not.
     h = harness({gangbuk: status(3, 0, 0)});
-    assert.equal(await run(h, {title: 't', libraries: [kyobo('gangbuk', '강북')]}, [{code: 'gangbuk_subs', name: '강북'}]), null);
-    assert.equal(h.asked.length, 0);
+    assert.equal((await run(h, {title: 't', libraries: [kyobo('gangbuk', '강북')]}, [{code: 'gangbuk_subs', name: '강북'}])).text, '강북 대출 가능');
+    assert.equal(h.asked.length, 1);
+    assert.equal(await run(h, {title: 't', libraries: [kyobo('gangseo', '강서')]}, [{code: 'gangbuk_subs', name: '강북'}]), null);
     // An old name-only entry still matches by name.
     assert.equal((await run(h, {title: 't', libraries: [kyobo('gangbuk', '강북')]}, [{code: '', name: '강북'}])).text, '강북 대출 가능');
-    // Counted by library code: 강북 소장 + 구독 = 2; an old name-only entry counts once.
-    assert.equal(api.savedLibraryCount([{code: 'gangbuk', name: '강북'}, {code: 'gangbuk_subs', name: '강북'}, {code: '', name: '마포'}]), 3);
+    // Counted by library: 강북 소장 + 구독 = 1; an old name-only entry counts once.
+    assert.equal(api.savedLibraryCount([{code: 'gangbuk', name: '강북'}, {code: 'gangbuk_subs', name: '강북'}, {code: '', name: '마포'}]), 2, '강북 소장 and 구독 are one library');
     assert.equal(api.savedLibraryCount([]), 0);
 
     // One saved library did not answer: never "대출 중", the line stays empty.
@@ -1097,7 +1119,7 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     api.SKIP_CARD_STATUS.delete('jongno');
 
     // Saved libraries are counted by library code (mylib-spec 2 곳 수): 서대문 소장 + 구독 = 2.
-    assert.equal(api.savedLibraryCount([{code: 'seodaemun_subs', name: '서대문'}, {code: 'seodaemun_owned', name: '서대문'}, {code: 'gangnam', name: '강남'}]), 3);
+    assert.equal(api.savedLibraryCount([{code: 'seodaemun_subs', name: '서대문'}, {code: 'seodaemun_owned', name: '서대문'}, {code: 'gangnam', name: '강남'}]), 2);
     assert.equal(api.savedLibraryCount([]), 0);
 
     // Analytics: one my_library_available per search, sent when the full answer is in and the
