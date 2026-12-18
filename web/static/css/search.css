@@ -8256,3 +8256,14 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
 /* '미르북스 외 N개 판' is its own line under the author, so a wrapped line never starts with '·'. */
 .page-detail .detail-desktop-summary .detail-meta-row.is-editions { flex-basis: 100%; }
 .page-detail .detail-desktop-summary .detail-meta-row.is-editions::before { content: none; }
+
+/* 200% phones (12-18): search cards and my shelf's list view. Beside a 72 cover and the 44 bookmark the card's text column was 6 wide and the
+   title broke letter by letter. Below 300 the cover sits on top and the text takes the full width under
+   it, like the book page; the bookmark stays on the right, level with the cover's middle. */
+@media (max-width: 300px) {
+    .js-book-card, .card-skeleton { grid-template-columns: minmax(0, 1fr); align-items: start; padding: 10px; }
+    .js-book-card .result-shelf-btn { top: 62px; }
+    /* My shelf's list view is the same card. */
+    .page-my-shelf .shelf-items.is-list .shelf-item-link { grid-template-columns: minmax(0, 1fr); align-items: start; padding: 10px; }
+    .page-my-shelf .shelf-items.is-list .shelf-remove-button { top: 62px; }
+}
