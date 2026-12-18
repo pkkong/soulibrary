@@ -605,7 +605,11 @@ function fillCardFromFinal(card, book) {
     const placed = renderedBooksByShelfKey.get(card.querySelector(".js-shelf-add")?.getAttribute("data-shelf-key"));
     if (placed && (book.image_url || "") !== (placed.image_url || "")) {
         const thumb = card.querySelector(".thumb");
-        if (thumb) thumb.innerHTML = coverImageHtml(book);
+        if (thumb) {
+            thumb.innerHTML = coverImageHtml(book);
+            // The new cover gets the same next-address and '이미지 없음' handling as the first one.
+            bindCoverUpgrades(thumb);
+        }
     }
 }
 

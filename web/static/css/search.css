@@ -8218,3 +8218,12 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
 .page-blog .blog-body .blog-figure:has(img[src*="/soulib-guide/"], img[src*="/guide-screens/"]) { margin-left: 0; margin-right: 0; }
 .page-blog .blog-body .blog-figure:has(img[src*="/soulib-guide/"], img[src*="/guide-screens/"]) img { margin-left: 0; margin-right: 0; }
 .page-blog .blog-body .blog-figure:has(img[src*="/soulib-guide/"], img[src*="/guide-screens/"]) figcaption { text-align: left; }
+/* Book page cover (12-18): a fixed 104 x 152 box like the search card's, the picture filling it,
+   so a short or wide cover leaves no grey band under it. */
+.page-detail .detail-cover { box-sizing: border-box; height: 152px; min-height: 0; }
+.page-detail .detail-cover img { height: 100%; object-fit: cover; object-position: center; }
+.page-detail .detail-cover .no-img, .page-detail .detail-cover-loading { height: 100%; }
+/* 200% on a phone: the cover sits above the title, so the title breaks between words, not letters. */
+@media (max-width: 300px) {
+    .page-detail .detail-hero { grid-template-columns: minmax(0, 1fr); row-gap: var(--gap-near); }
+}

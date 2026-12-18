@@ -23,10 +23,10 @@ function escapeAttr(value) {
 
 function coverHtml(book, className) {
     const imageUrl = cleanText(book.image_url);
-    if (!imageUrl) return `<div class="${className} shelf-no-cover">표지 없음</div>`;
+    if (!imageUrl) return `<div class="${className} shelf-no-cover">이미지 없음</div>`;
     return `
         <div class="${className}">
-            <img src="${escapeAttr(imageUrl)}" alt="" loading="lazy" onerror="var p=this.parentElement; this.remove(); if (p) { p.classList.add('shelf-no-cover'); p.textContent='표지 없음'; }">
+            <img src="${escapeAttr(imageUrl)}" alt="" loading="lazy" onerror="var p=this.parentElement; this.remove(); if (p) { p.classList.add('shelf-no-cover'); p.textContent='이미지 없음'; }">
         </div>
     `;
 }

@@ -89,7 +89,7 @@ function coverCandidateUrls(book) {
 
 function coverHtml(book, className) {
     const urls = coverCandidateUrls(book);
-    if (!urls.length) return `<div class="${className} shelf-no-cover">표지 없음</div>`;
+    if (!urls.length) return `<div class="${className} shelf-no-cover">이미지 없음</div>`;
     return `
         <div class="${className}">
             <img src="${escapeAttr(urls[0])}" alt="" loading="lazy" data-cover-candidates="${escapeAttr(JSON.stringify(urls))}" data-cover-index="0" data-shelf-cover-key="${escapeAttr(book.key)}">
@@ -117,7 +117,7 @@ function coverFallback(img) {
     if (!parent) return;
     img.remove();
     parent.classList.add("shelf-no-cover");
-    parent.textContent = "표지 없음";
+    parent.textContent = "이미지 없음";
 }
 
 function persistLoadedCover(img) {

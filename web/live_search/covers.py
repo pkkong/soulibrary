@@ -130,7 +130,8 @@ def compact_cover_candidates(candidates: list[dict], limit: int = 8) -> list[dic
         prev = by_url.get(url)
         if not prev or int(parsed.get("score") or 0) > int(prev.get("score") or 0):
             by_url[url] = parsed
-    ranked = sorted(by_url.values(), key=lambda item: int(item.get("score") or 0), reverse=True)
+    # Equal scores fall back to the address, so the same book picks the same cover whichever library answers first.
+    ranked = sorted(by_url.values(), key=lambda item: (-int(item.get("score") or 0), item["url"]))
     compacted = []
     for item in ranked[:limit]:
         compacted.append(
