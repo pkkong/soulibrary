@@ -332,6 +332,16 @@ function liveDetailUrlForBook(book) {
     return `/live_book?${params.toString()}`;
 }
 
+// The cover a card is showing goes with it to the book page, so one book shows one cover on every screen.
+function handOffCover(url, img) {
+    try {
+        if (!url || !img || !img.complete || !(img.naturalWidth > 0)) return;
+        const params = new URL(url, window.location.origin).searchParams;
+        const id = [params.get("title"), params.get("author"), params.get("publisher")].map(v => String(v || "").trim()).join("|");
+        sessionStorage.setItem("soulib.coverHandoff", JSON.stringify({id, src: img.currentSrc || img.src}));
+    } catch (err) { /* private mode: the book page picks its own cover */ }
+}
+
 function navigateToDetail(url) {
     if (!url) return;
     window.location.href = url;
@@ -1408,6 +1418,7 @@ document.addEventListener("click", (event) => {
     }
     const liveUrl = card.getAttribute("data-live-detail-url");
     if (liveUrl) {
+        handOffCover(liveUrl, card.querySelector(".thumb img"));
         navigateToDetail(liveUrl);
         return;
     }

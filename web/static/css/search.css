@@ -8234,3 +8234,9 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
     .page-detail .detail-hero { grid-template-columns: minmax(0, 1fr); row-gap: var(--gap-near); }
     .page-detail .detail-cover-wrap { height: auto; }
 }
+/* Shelf grid views: a cover's height snaps to a whole pixel, so a cover and an '이미지 없음' box in
+   neighbouring columns (102.33 / 102.34 wide) end on the same line. Browsers without round() keep 2:3. */
+.page-my-shelf .shelf-items.is-card .shelf-item-link { container-type: inline-size; }
+@supports (height: round(down, 10px, 1px)) {
+    .page-my-shelf .shelf-items.is-card .shelf-item-cover { height: round(down, 150cqw, 1px); }
+}

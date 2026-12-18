@@ -53,6 +53,27 @@
                 }
                 if (bg) { bg.style.backgroundImage = ""; bg.classList.add("detail-bg-fallback"); }
             }
+            // The cover the search card or shelf was showing for this book comes first, so both screens match.
+            function soulibHandedCover() {
+                try {
+                    var handed = JSON.parse(sessionStorage.getItem("soulib.coverHandoff") || "null");
+                    var params = new URLSearchParams(window.location.search);
+                    var id = [params.get("title"), params.get("author"), params.get("publisher")].map(function (v) { return String(v || "").trim(); }).join("|");
+                    return handed && handed.id === id && /^https?:\/\//.test(handed.src || "") ? handed.src : "";
+                } catch (err) { return ""; }
+            }
+            function soulibUseHandedCover(img) {
+                var handed = soulibHandedCover();
+                if (!img || !handed) return;
+                var list = [];
+                try { list = JSON.parse(img.getAttribute("data-cover-candidates") || "[]"); } catch (err) { list = []; }
+                list = [handed].concat(list.filter(function (url) { return url !== handed; }));
+                img.setAttribute("data-cover-candidates", JSON.stringify(list));
+                img.setAttribute("data-cover-index", "0");
+                if (img.getAttribute("src") !== handed) img.src = handed;
+                var bg = document.querySelector(".detail-hero .detail-bg");
+                if (bg) { bg.classList.remove("detail-bg-fallback"); bg.style.backgroundImage = 'url("' + handed.replace(/"/g, "%22") + '")'; }
+            }
         </script>
         <div class="detail-cover-wrap">
             <div class="detail-cover" data-detail-cover>
@@ -64,6 +85,7 @@
                         {% if candidate_url and candidate_url not in cover_ns.urls %}{% set cover_ns.urls = cover_ns.urls + [candidate_url] %}{% endif %}
                     {% endfor %}
                     <img src="{{ book.image_url }}" loading="lazy" alt="커버" data-cover-candidates='{{ cover_ns.urls|tojson }}' data-cover-index="0" onerror="soulibDetailCoverFailed(this)">
+                    <script>soulibUseHandedCover(document.currentScript.previousElementSibling);</script>
                 {% elif detail_hydrate_url %}
                     <div class="detail-cover-loading" aria-label="표지 조회 중">
                         <span class="detail-inline-spinner" aria-hidden="true"></span>
@@ -716,6 +738,7 @@
                 img.loading = "lazy";
                 img.alt = "커버";
                 img.onerror = () => soulibDetailCoverFailed(img);
+                soulibUseHandedCover(img);
                 cover.replaceChildren(img);
             }
         }
