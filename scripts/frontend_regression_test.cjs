@@ -238,7 +238,7 @@ const searchHelpers = ['setFeedbackText', 'showSearchFeedback', 'hasSearchFilter
     .map(name => copyFunction(searchSource, name)).join('\n');
 function searchCopy(meta, resultCount, filters = []) {
     const records = Object.fromEntries(['status', 'search-feedback', 'search-feedback-text', 'search-retry',
-        'search-reset-filters', 'search-zero-state', 'search-feedback-box'].map(id => [id, {textContent: '', hidden: true}]));
+        'search-reset-filters', 'search-zero-state', 'search-feedback-box', 'search-zero-title', 'search-zero-desc'].map(id => [id, {textContent: '', hidden: true}]));
     records.status.textContent = `검색 결과 ${resultCount}권`;
     const text = records['search-feedback-text'];
     text.children = [];
@@ -262,6 +262,8 @@ let records = searchCopy({partial: false}, 0);
 assert.equal(records['search-zero-state'].hidden, false);
 assert.equal(records['search-feedback'].hidden, false);
 assert.equal(records['search-feedback-box'].hidden, true);
+assert.equal(records['search-zero-title'].textContent, '검색 결과가 없어요');
+assert.equal(records['search-zero-desc'].hidden, false);
 assert.equal(records.status.textContent, '검색 결과 0권');
 assert.equal(records['search-reset-filters'].hidden, true);
 records = searchCopy({scope_limited: true}, 0, ['교보']);
@@ -278,7 +280,9 @@ assert.equal(records['search-retry'].hidden, false);
 records = searchCopy(failures, 0);
 assert.equal(records.status.textContent, '', 'an unsure zero must not claim a completed zero');
 assert.equal(records['search-feedback-text'].textContent, '확인한 도서관 1곳에는 없습니다. 나머지 2곳은 확인하지 못했습니다.');
-assert.equal(records['search-zero-state'].hidden, true, 'an unsure zero shows no zero screen');
+assert.equal(records['search-zero-state'].hidden, false, 'an unsure zero gets the zero screen titled 아직 다 찾지 못했어요');
+assert.equal(records['search-zero-title'].textContent, '아직 다 찾지 못했어요');
+assert.equal(records['search-zero-desc'].hidden, true);
 assert.equal(records['search-retry'].hidden, false);
 // Case 4: nobody answered.
 records = searchCopy({partial: true, searched_libraries: 3, successful_libraries: 0, failed_libraries: []}, 0);

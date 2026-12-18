@@ -124,10 +124,23 @@ function showSearchFeedback(text, options = {}) {
     }
     // Zero results look like the empty search screen: icon, one title line, one hint line.
     // What the reader can still do (다시 검색, 필터 해제) sits under it in a notice box.
+    // When too many libraries went unanswered to say "없어요", the same screen says so plainly.
     const zero = document.getElementById("search-zero-state");
-    if (zero) zero.hidden = !options.zero;
+    const unsure = options.zero === "unsure";
+    if (zero) {
+        zero.hidden = !options.zero;
+        if (zero.classList) zero.classList.toggle("is-unsure", unsure);
+        const title = document.getElementById("search-zero-title");
+        if (title) title.textContent = unsure ? "아직 다 찾지 못했어요" : "검색 결과가 없어요";
+        const desc = document.getElementById("search-zero-desc");
+        if (desc) desc.hidden = unsure;
+    }
     const box = document.getElementById("search-feedback-box");
-    if (box) box.hidden = !text;
+    if (box) {
+        box.hidden = !text;
+        // One grey mark per note, in the same slot as the 내 도서관 bookmark: retry, filter, or plain note.
+        if (box.dataset) box.dataset.icon = options.retry ? "retry" : (options.reset || options.loanOff) ? "filter" : "info";
+    }
     feedback.hidden = !text && !options.zero;
 }
 
@@ -178,7 +191,7 @@ function showSearchOutcome() {
     const missed = failedSearchLibraryCount();
     if (meta.partial && searched > 0 && answered === 0) {
         if (!currentResults.length) document.getElementById("status").textContent = "";
-        showSearchFeedback("검색 결과를 불러오지 못했습니다.", {retry: true});
+        showSearchFeedback("검색 결과를 불러오지 못했습니다.", {retry: true, zero: currentResults.length ? false : "unsure"});
         return;
     }
     const zero = !currentResults.length;
@@ -201,9 +214,9 @@ function showSearchOutcome() {
     } else if (named) {
         showSearchFeedback(gap, {retry: true, reset, zero});
     } else {
-        // Too many libraries unchecked to say "결과가 없어요": no zero screen, only the note.
+        // Too many libraries unchecked to say "결과가 없어요": the zero screen says "아직 다 찾지 못했어요".
         document.getElementById("status").textContent = "";
-        showSearchFeedback(`확인한 도서관 ${answered}곳에는 없습니다. 나머지 ${gap}`, {retry: true, reset});
+        showSearchFeedback(`확인한 도서관 ${answered}곳에는 없습니다. 나머지 ${gap}`, {retry: true, reset, zero: "unsure"});
     }
 }
 

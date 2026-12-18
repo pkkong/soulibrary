@@ -45,7 +45,7 @@
             {% endfor %}
             {% if first_guides %}
             {% for guide in first_guides %}
-            <li><a href="/libraries/{{ guide.key }}">{{ "교육청" if guide.key == "sen" else guide.label }}</a></li>
+            <li{% if guide.key == "seoul" %} class="district-wide"{% endif %}><a href="/libraries/{{ guide.key }}">{{ "교육청" if guide.key == "sen" else guide.label }}</a></li>
             {% endfor %}
             {% endif %}
         </ul>
