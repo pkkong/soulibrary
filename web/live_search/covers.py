@@ -14,6 +14,8 @@ LARGE_HINT_RE = re.compile(
     r"(covermsize|coverm|large|big|origin|original|[?&](?:w|width|h|height)=(?:2[4-9][0-9]|[3-9][0-9]{2,})(?:&|$))",
     re.IGNORECASE,
 )
+# YES24 serves every size of a cover at /goods/<id>/<size>; S, M and L are thumbnails of the same picture.
+YES24_SIZE_RE = re.compile(r"^(https?://image\.yes24\.com/goods/\d+)/(?:S|M|L)/?$", re.IGNORECASE)
 URL_SIZE_RE = re.compile(r"(?:^|[?&_/=-])(?:w|width|h|height)?(?:=|_)?([1-9][0-9]{2,3})(?:[&_.-/]|$)", re.IGNORECASE)
 
 PLATFORM_SCORE = {
@@ -36,7 +38,9 @@ def clean_cover_url(value: str) -> str:
         return "https:" + url
     if not (url.startswith("http://") or url.startswith("https://")):
         return ""
-    return url
+    # One address per picture, at its biggest size, so a library answering with M and another with XL
+    # give the same cover (12-18: direct-opened book pages showed the small one).
+    return YES24_SIZE_RE.sub(r"\1/XL", url)
 
 
 def _candidate_score(candidate: dict) -> int:
@@ -62,7 +66,7 @@ def _candidate_score(candidate: dict) -> int:
     if "primary" in hint:
         score += 4
 
-    if LARGE_HINT_RE.search(url):
+    if LARGE_HINT_RE.search(url) or url.endswith("/XL"):
         score += 16
     if SMALL_HINT_RE.search(url):
         score -= 10

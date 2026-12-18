@@ -53,6 +53,18 @@
                 }
                 if (bg) { bg.style.backgroundImage = ""; bg.classList.add("detail-bg-fallback"); }
             }
+            // Same rule as search and the shelf: a picture under 170 wide is a thumbnail, so the next address is tried.
+            function soulibDetailCoverLoaded(img) {
+                if (!(img.naturalWidth > 0) || img.naturalWidth >= 170) return;
+                var list = [];
+                try { list = JSON.parse(img.getAttribute("data-cover-candidates") || "[]"); } catch (err) { list = []; }
+                var next = Number(img.getAttribute("data-cover-index") || 0) + 1;
+                if (!list[next]) return;
+                img.setAttribute("data-cover-index", String(next));
+                img.src = list[next];
+                var bg = document.querySelector(".detail-hero .detail-bg");
+                if (bg) bg.style.backgroundImage = 'url("' + String(list[next]).replace(/"/g, "%22") + '")';
+            }
             // The cover the search card or shelf was showing for this book comes first, so both screens match.
             function soulibHandedCover() {
                 try {
@@ -84,7 +96,7 @@
                         {% set candidate_url = candidate.url if candidate is mapping else candidate %}
                         {% if candidate_url and candidate_url not in cover_ns.urls %}{% set cover_ns.urls = cover_ns.urls + [candidate_url] %}{% endif %}
                     {% endfor %}
-                    <img src="{{ book.image_url }}" loading="lazy" alt="커버" data-cover-candidates='{{ cover_ns.urls|tojson }}' data-cover-index="0" onerror="soulibDetailCoverFailed(this)">
+                    <img src="{{ book.image_url }}" loading="lazy" alt="커버" data-cover-candidates='{{ cover_ns.urls|tojson }}' data-cover-index="0" onerror="soulibDetailCoverFailed(this)" onload="soulibDetailCoverLoaded(this)">
                     <script>soulibUseHandedCover(document.currentScript.previousElementSibling);</script>
                 {% elif detail_hydrate_url %}
                     <div class="detail-cover-loading" aria-label="표지 조회 중">
@@ -738,6 +750,7 @@
                 img.loading = "lazy";
                 img.alt = "커버";
                 img.onerror = () => soulibDetailCoverFailed(img);
+                img.onload = () => soulibDetailCoverLoaded(img);
                 soulibUseHandedCover(img);
                 cover.replaceChildren(img);
             }
