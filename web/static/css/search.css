@@ -7835,16 +7835,9 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
 .guide-compare-more svg { flex: none; color: var(--hint); }
 .guide-compare-more:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 8px; }
 
-/* 앱별로 보기: each app, then its districts as round chips. */
+
 .page-library-guide .guide-apps { display: grid; gap: var(--gap-near); margin: 0; }
 .page-library-guide .guide-apps dt { margin: 0 0 8px; color: var(--sub); font: var(--t-label); }
-.page-library-guide .guide-apps dd { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
-.page-library-guide .guide-apps dd a {
-    display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: var(--r-round);
-    background: var(--fill); color: var(--ink); font-size: 15px; text-decoration: none; white-space: nowrap;
-}
-.page-library-guide .guide-apps dd a:hover { background: var(--line); }
-.page-library-guide .guide-apps dd a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .page-library-guide .guide-today-books { padding: 0; border: 0; }
 @media (min-width: 720px) {
     .guide-primary { width: max-content; min-width: 320px; max-width: 100%; }
@@ -7884,8 +7877,6 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
 .page-library-guide .guide-source-links li + li a { border-top: 1px solid var(--line); }
 .page-library-guide .guide-books .seo-book-related-title { text-wrap: balance; }
 .page-library-guide .guide-app-grid { margin: 0; }
-.page-library-guide .guide-apps dd { display: block; }
-.page-library-guide .guide-apps dd .guide-app-grid a { min-height: 44px; padding: 0 4px; border-radius: var(--r-tile); font: var(--t-sub); white-space: nowrap; }
 @media (min-width: 760px) {
     .page-library-guide .guide-books { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
@@ -7904,17 +7895,25 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
     .guide-stats { grid-template-columns: minmax(0, 1fr); }
     .guide-facts > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
     .guide-title-row { flex-wrap: wrap; }
-    .page-library-guide .guide-apps dd .guide-app-grid a { font-size: 14px; }
 }
-.page-library-guide .guide-app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (min-width: 560px) { .page-library-guide .guide-app-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-@media (min-width: 760px) { .page-library-guide .guide-app-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
-@media (max-width: 320px) { .page-library-guide .guide-app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 320px) {
     /* 200%: the whole placeholder fits; the keyboard's search key sends it. */
-    .page-library-guide .guide-search-field button { display: none; }
-    .page-library-guide .guide-search-field { padding: 0 12px; }
     .page-library-guide .guide-books { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 /* A bracket in the '이용 대상' list stays on one line where there is room (not at 200%). */
 @media (min-width: 321px) { .guide-keep { white-space: nowrap; } }
+
+/* 앱별로 보기: the same tiles as 지역 선택 above (district-grid), each app as its own grid. */
+.page-library-guide .guide-apps dd { margin: 0; }
+.page-library-guide .guide-app-grid { margin: 0; }
+
+/* QA r3 (12-18): no word left alone on the last line of a guide paragraph, here and on search
+   and book pages. Browsers without text-wrap keep their usual breaks. */
+p, dd, .notice-box, .result-message { text-wrap: pretty; }
+
+/* 200%: the search button stays; the hint gets smaller so both fit. */
+@media (max-width: 320px) {
+    .page-library-guide .guide-search-field { padding: 0 4px 0 10px; gap: 4px; }
+    .page-library-guide .guide-search-field input::placeholder { font-size: 12px; }
+    .page-library-guide .guide-search-field button { flex-basis: 36px; width: 36px; height: 36px; }
+}

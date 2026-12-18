@@ -151,7 +151,7 @@
             {% if guide.checked_at %}{{ guide.checked_at|kdate }} 공식 안내 기준이에요. {% if guide.subscription_checked_at %}구독형 전자책은 {{ guide.subscription_checked_at|kdate }}에 확인했어요. {% endif %}{% endif %}{% if not guide.checked %}공식 안내에서 확인한 항목만 적었어요. 나머지 조건은 공식 사이트에서 확인할 수 있어요.{% else %}규정은 바뀔 수 있으니 대출 전에 <span class="guide-nowrap">한 번</span> 더 확인해 주세요.{% endif %}
         </p>
         <ul class="guide-other-open guide-source-links">
-            {% for url in guide.sources %}<li><a href="{{ url }}" target="_blank" rel="noopener"><span class="guide-other-text">공식 안내{% if guide.sources|length > 1 %} {{ loop.index }}{% endif %}<span class="sr-only">(새 창)</span></span>{{ chevron() }}</a></li>{% else %}<li><a href="{{ guide.homepage_url }}" target="_blank" rel="noopener"><span class="guide-other-text">{{ guide.name }} 공식 사이트<span class="sr-only">(새 창)</span></span>{{ chevron() }}</a></li>{% endfor %}
+            {% for link in guide.source_links %}<li><a href="{{ link.url }}" target="_blank" rel="noopener"><span class="guide-other-text">{{ link.label }}<span class="sr-only">(새 창)</span></span>{{ chevron() }}</a></li>{% else %}<li><a href="{{ guide.homepage_url }}" target="_blank" rel="noopener"><span class="guide-other-text">{{ guide.name }} 공식 사이트<span class="sr-only">(새 창)</span></span>{{ chevron() }}</a></li>{% endfor %}
         </ul>
     </section>
 
@@ -180,7 +180,7 @@
         <div class="guide-compare-head" aria-hidden="true"><span>지역</span><span>권수</span><span>기간</span></div>
         <ol class="guide-compare-list" data-guide-compare>
             {% for row in compare_rows %}
-            <li data-count="{{ row.count_n }}" data-days="{{ row.days_n }}" data-name="{{ row.guide.area }}"><a href="/libraries/{{ row.guide.key }}">{% set renew_text = ("연장 " ~ row.renew_times) if row.renew_times else (("연장 " ~ row.renew) if row.renew else "") %}<span class="guide-compare-name">{{ row.guide.area }}</span> <span class="guide-compare-num{% if not row.count %} is-none{% endif %}">{{ row.count or "안내 확인" }}</span> <span class="guide-compare-num{% if not row.days %} is-none{% endif %}">{{ row.days or "안내 확인" }}</span> <span class="guide-compare-sub">{% if renew_text %}{{ renew_text }}{% endif %}{% if renew_text and row.guide.apps %} · {% endif %}{% for app in row.guide.screen_apps or row.guide.apps %}<span class="guide-nowrap">{{ app }}</span>{% if not loop.last %}, {% endif %}{% endfor %}{% if not renew_text and not row.guide.apps %}연장·읽는 앱 안내 확인{% endif %}</span></a></li>
+            <li data-count="{{ row.count_n }}" data-days="{{ row.days_n }}" data-name="{{ row.guide.area }}"><a href="/libraries/{{ row.guide.key }}">{% set renew_text = ("연장 " ~ row.renew_times) if row.renew_times else (("연장 " ~ row.renew) if row.renew else "") %}<span class="guide-compare-name">{{ row.guide.area }}</span> <span class="guide-compare-num{% if not row.count %} is-none{% endif %}">{{ row.count or "안내 확인" }}</span> <span class="guide-compare-num{% if not row.days %} is-none{% endif %}">{{ row.days or "안내 확인" }}</span> <span class="guide-compare-sub">{% if not renew_text and not row.guide.apps %}연장·읽는 앱 안내 확인{% else %}{{ renew_text or "연장 안내 확인" }} · {% if row.guide.apps %}{% for app in row.guide.screen_apps or row.guide.apps %}<span class="guide-nowrap">{{ app }}</span>{% if not loop.last %}, {% endif %}{% endfor %}{% else %}읽는 앱 안내 확인{% endif %}{% endif %}</span></a></li>
             {% endfor %}
         </ol>
         <button type="button" class="guide-compare-more" data-guide-more hidden><span>{{ compare_rows|length }}곳 모두 보기</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
@@ -192,7 +192,7 @@
         <h2 id="guide-apps-title" class="guide-section-title">앱별로 보기</h2>
         <dl class="guide-apps">
             {% for group in app_groups %}
-            <div><dt>{{ group.label }}</dt><dd><ul class="district-grid guide-app-grid">{% for item in group.guides %}<li><a href="/libraries/{{ item.key }}">{{ item.area }}</a></li>{% endfor %}</ul></dd></div>
+            <div><dt>{{ group.label }}</dt><dd><ul class="district-grid guide-app-grid">{% for item in group.guides %}{% set short = "교육청" if item.key == "sen" else (item.area[:-1] if item.area|length > 2 and item.area.endswith("구") else item.area) %}<li{% if item.key == "seoul" %} class="district-wide"{% endif %}><a href="/libraries/{{ item.key }}">{{ short }}</a></li>{% endfor %}</ul></dd></div>
             {% endfor %}
         </dl>
         <p class="guide-note">공식 안내에서 앱을 확인한 지역만 모았어요. 도서관마다 쓰는 앱이 달라서, 여러 지역에 가입했다면 앱을 따로 설치해야 할 수 있어요.</p>

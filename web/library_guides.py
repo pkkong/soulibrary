@@ -93,7 +93,7 @@ def _screen_text():
                     data = json.load(f)
             except Exception:
                 data = {}
-            _SCREEN_CACHE.update({"mtime": mtime, "rows": {k: v for k, v in data.items() if isinstance(v, dict)}})
+            _SCREEN_CACHE.update({"mtime": mtime, "rows": {k: v for k, v in data.items() if isinstance(v, dict)}})  # includes _source_labels
         return _SCREEN_CACHE["rows"]
 
 
@@ -186,6 +186,18 @@ def get_library_guides():
             }
         )
         guides[-1]["screen_apps"] = screen_apps(guides[-1]["apps"])
+        # Bottom links carry what each page is; unknown ones stay '공식 안내' (numbered if several).
+        labels = _screen_text().get("_source_labels") or {}
+        named = [(url, labels.get(url) or "") for url in guides[-1]["sources"]]
+        blanks = sum(1 for _, label in named if not label)
+        n = 0
+        source_links = []
+        for url, label in named:
+            if not label:
+                n += 1
+                label = f"공식 안내 {n}" if blanks > 1 else "공식 안내"
+            source_links.append({"url": url, "label": label})
+        guides[-1]["source_links"] = source_links
         # What the page shows: the '-어요' wording where there is one, else the research text.
         screen_row = _screen_text().get(key) or {}
         guides[-1]["screen"] = {

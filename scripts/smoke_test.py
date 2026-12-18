@@ -2048,6 +2048,14 @@ def main():
         if f"login.do?requestOrgName=" not in page or f"requestCode={code}" not in page or 'href="https://www.bookers.life/login.do"' in page:
             raise AssertionError(f"/libraries/{key} 구독형 button should carry the Bookers library name and code {code}")
     gwangjin_page = assert_response(client, "/libraries/gwangjin").get_data(as_text=True)
+    # Bottom official links say what each page is (QA r3).
+    if ">대출 정책<" not in assert_response(client, "/libraries/seocho").get_data(as_text=True):
+        raise AssertionError("/libraries/seocho official links should be named ('대출 정책')")
+    # Compare list second line: one way of saying 'not known'.
+    compare_index = assert_response(client, "/libraries").get_data(as_text=True)
+    subs = [re.sub(r"<[^>]+>", "", sub) for sub in re.findall(r'<span class="guide-compare-sub">(.*?)</span></a>', compare_index, re.S)]
+    if len(subs) != 27 or any(not (sub == "연장·읽는 앱 안내 확인" or re.match(r"연장 (\d+회|가능|불가|안내 확인) · .+", sub)) for sub in subs):
+        raise AssertionError(f"/libraries compare second lines should read '연장 … · 앱' or '연장·읽는 앱 안내 확인': {subs}")
     if "12월 3일 공식 안내 기준이에요. 구독형 전자책은 12월 15일에 확인했어요." not in gwangjin_page:
         raise AssertionError("광진 guide should date the rechecked subscription line apart from the rest")
     if "구독형 전자책은" in assert_response(client, "/libraries/gangbuk").get_data(as_text=True).split("공식 안내 기준이에요")[1][:40]:
