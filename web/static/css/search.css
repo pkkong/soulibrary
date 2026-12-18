@@ -8055,6 +8055,8 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
 /* Cover: the full text width (16 each side), 14 corners like the notice box. A wide picture shows whole;
    a tall phone screen stops at 4:3 and shows its top. */
 .page-blog .blog-post-hero .blog-post-cover:not(.is-external) { width: 100%; container-type: inline-size; }
+/* On a wide screen a phone-screen cover stops at 520 on the text's left line, so its words stay smaller than the title. */
+@media (min-width: 720px) { .page-blog .blog-post-hero .blog-post-cover:not(.is-external) { width: min(100%, 520px); } }
 .page-blog .blog-post-hero .blog-post-cover:not(.is-external) img { width: 100%; height: auto; max-height: calc(100cqw * 3 / 4); object-fit: cover; object-position: top center; }
 
 /* Body: 16/400, line height 1.7, section titles 20/600 with 40 above. */
@@ -8164,6 +8166,8 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
 /* Fan of covers: the outer covers reach the text edges. */
 .page-blog .blog-cover-fan { padding: 0 9px; }
 @media (min-width: 720px) { .page-blog .blog-cover-fan { padding: 0 6px; } }
+/* Five or six covers grow to reach both text edges; two or three stop at 168 and stay in the middle. */
+.page-blog .blog-cover-fan a, .page-blog .blog-cover-fan a:nth-child(n) { flex: 1 1 0; max-width: 168px; }
 /* Portrait photo in the middle of the column, its caption under it. */
 .page-blog .blog-post-hero .blog-post-photo.is-portrait { width: min(100%, 360px); margin-left: auto; margin-right: auto; }
 .page-blog .blog-post-hero .blog-post-photo.is-portrait img { width: 100%; }
@@ -8175,9 +8179,11 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
 .page-blog .blog-body :is(h2, h3) + .blog-search-grid { margin-top: 0; }
 .page-blog .blog-body :is(ul, ol) { margin-bottom: var(--gap-near); }
 /* Screenshots: the picture's own width in the middle, a 1px line and 14 corners so the white screen has an edge. */
-.page-blog .blog-body .blog-figure img { width: auto; max-width: 100%; margin: 0 auto; border: 1px solid #e5e5ea; border-radius: 14px; }
-.page-blog .blog-body .blog-figure-tall img { height: auto; max-height: min(560px, 68svh); }
-@media (max-width: 719px) { .page-blog .blog-body .blog-figure-tall img { max-height: min(500px, 64svh); } }
+.page-blog .blog-body .blog-figure img { width: 100%; height: auto; max-height: none; margin: 0 auto; border: 1px solid #e5e5ea; border-radius: 14px; }
+/* Width sets the size, so the page holds the picture's place (from its width and height) before it loads.
+   A tall phone screen (692 x 1498) is 232 wide, about 500 high; 259 (about 560) on a wide screen. */
+.page-blog .blog-body .blog-figure-tall { width: min(100%, 232px); }
+@media (min-width: 720px) { .page-blog .blog-body .blog-figure-tall { width: min(100%, 259px); } }
 /* Book card: 16 inside, cover and words on one top line, the same word width with or without the bookmark. */
 .page-blog .blog-search-card, .page-blog .blog-search-card.is-feature,
 .page-blog .blog-search-card:hover, .page-blog .blog-search-card:focus-visible, .page-blog .blog-search-card.is-feature:hover { align-items: flex-start; padding: 15px; }
@@ -8197,3 +8203,5 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
 /* Related posts: a screen capture thumbnail on white with the screenshot line, so it does not read as an empty grey box. */
 .page-blog .blog-related-list .blog-card-thumb:has(img[src*="/guide-screens/"], img[src*="/soulib-guide/"]) { background: #fff; box-shadow: inset 0 0 0 1px #e5e5ea; }
 .page-blog .blog-related-list .blog-card-thumb img[src*="/guide-screens/"], .page-blog .blog-related-list .blog-card-thumb img[src*="/soulib-guide/"] { padding: 1px; border-radius: 8px; }
+/* 200% on a phone: the library links go one to a row so '서울시교육청' does not run into the next box. */
+@media (max-width: 300px) { .page-blog .blog-guide-links .link-grid { grid-template-columns: minmax(0, 1fr); } }
