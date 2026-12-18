@@ -293,6 +293,17 @@ def _settle_representative(entry: dict) -> None:
 
 
 _LATIN_INITIAL_RE = re.compile(r"^[a-z]$")
+# Not a person's name: a team, a house or a role. Such names never join by words ('편집부' is not
+# '다락원 편집부'; every house has its own).
+_NON_PERSON_WORDS = {"편집", "엮음", "글", "그림", "기획", "구성", "감수", "원작", "각색", "번역", "옮김", "지음", "외"}
+_NON_PERSON_TAIL_RE = re.compile(
+    r"(?:편집부|편집팀|편집실|편집진|편집위원회|위원회|연구소|연구회|연구원|협회|재단|학회|교실|제작팀|제작진|기획팀|"
+    r"출판사|출판부|출판|북스|미디어|컴퍼니|스튜디오|콘텐츠|editorial|editors|press|books)$"
+)
+
+
+def _is_person_name(tokens) -> bool:
+    return bool(tokens) and not any(token in _NON_PERSON_WORDS or _NON_PERSON_TAIL_RE.search(token) for token in tokens)
 
 
 def _name_tokens(value) -> list:
@@ -319,8 +330,9 @@ def _author_variant_key_map(items: list) -> dict:
             continue
         title, author = key[5:].split("|", 1)
         tokens = _name_tokens(item.get("author"))
-        if "".join(tokens) != author:
-            # The key's author was shortened against the title (team names): leave it alone.
+        if "".join(tokens) != author or not _is_person_name(tokens):
+            # The key's author was shortened against the title (team names), or is a team, a house or
+            # a role rather than a person: leave it alone.
             continue
         entry = info.setdefault(key, {"title": title, "tokens": tokens, "libraries": set()})
         entry["libraries"].add(item.get("library_code") or item.get("library_name") or "")

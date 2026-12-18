@@ -755,6 +755,10 @@ def assert_author_variant_contract():
     assert len(cards([record("a", "저자묶음검증", "수선재 엮음"), record("b", "저자묶음검증", "수선재엮음")])) == 1
     # An adaptation credited to the original writer ('원작') is another book.
     assert len(cards([record("a", "저자묶음검증", "앙투안 드 생텍쥐페리"), record("b", "저자묶음검증", "앙투안 드 생텍쥐페리 원작")])) == 2
+    # A team or a house is not a person: '편집부' never joins '다락원 편집부', nor two houses' teams.
+    assert len(cards([record(code, "저자묶음검증", "다락원 편집부") for code in "abc"] + [record("d", "저자묶음검증", "편집부", "북토피아")])) == 2
+    assert len(cards([record("a", "저자묶음검증", "다락원 편집부"), record("b", "저자묶음검증", "다락원 출판 편집부")])) == 2
+    assert len(cards([record("a", "저자묶음검증", "한국 문학 연구회"), record("b", "저자묶음검증", "한국 고전 문학 연구회")])) == 2
     # Same surname, other person: never one card.
     assert len(cards([record("a", "저자묶음검증", "김영하"), record("b", "저자묶음검증", "김영수")])) == 2
     assert len(cards([record("a", "저자묶음검증", "김 영하"), record("b", "저자묶음검증", "김영하 지음")])) == 1
