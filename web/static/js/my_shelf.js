@@ -409,7 +409,11 @@ function applyAvailability() {
             const also = document.createElement("span");
             also.className = "shelf-book-availability-also";
             also.textContent = result.also;
-            node.append(also);
+            // Screen readers hear 'Seocho waiting 8, Yangcheon can lend', not the two lines run together.
+            const pause = document.createElement("span");
+            pause.className = "sr-only";
+            pause.textContent = ", ";
+            node.append(pause, also);
         }
         node.dataset.state = result ? result.state : "";
     });
