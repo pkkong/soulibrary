@@ -8295,3 +8295,13 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
 .search-page:has(#not-held-box:not([hidden])) .search-feedback:has(> .search-zero-state:not([hidden])) {
     min-height: 0; justify-content: flex-start; padding-bottom: 0;
 }
+
+/* 200% phones (12-18): my shelf's headers. '내 서재' beside the two 44 buttons and '담은 책' beside the count and
+   view switch had no room, so the titles broke a word in two and the switch ran past the screen's edge.
+   Below 300 a title keeps its line and what does not fit beside it goes on the next line. Only these two fixed
+   titles: a shared shelf's title is the owner's own words and may be long, so it keeps wrapping. */
+@media (max-width: 300px) {
+    .page-my-shelf .shelf-head, .page-my-shelf .shelf-section-head { flex-wrap: wrap; row-gap: 8px; }
+    .page-my-shelf #shelf-title, .page-my-shelf #shelf-list-title { white-space: nowrap; }
+    .page-my-shelf .shelf-section-head .shelf-view-tools { flex: 1 0 100%; justify-content: space-between; }
+}
