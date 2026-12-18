@@ -734,7 +734,7 @@ def assert_not_held_notice_contract():
     assert note == {
         "id": "sapiens",
         "text": "『사피엔스』(유발 하라리) 원본 전자책은 서울 공공 전자도서관에 없어요.",
-        "below": "아래 결과는 요약·해설서나 같은 제목의 다른 책이에요.",
+        "below": "아래 결과는 요약·해설서예요.",
         "checked": "12월 18일 기준",
         "author_link": {"label": "유발 하라리의 다른 책 보기", "query": "유발 하라리"},
     }, note
@@ -748,9 +748,22 @@ def assert_not_held_notice_contract():
     assert notice_for("상실의 시대", "title", [{"title": "상실의 시대", "author": "무라카미 하루키"}]) is None
     # Another writer's book of the same name keeps the note.
     assert notice_for("정의란 무엇인가", "title", [{"title": "정의란 무엇인가", "author": "안정수"}])["id"] == "justice"
-    # No same-author book in Seoul: no author link; nothing listed instead: no second line.
+    # No same-author book in Seoul: no author link; no results: no second line.
     assert "author_link" not in notice_for("듄", "title", [])
     assert notice_for("듄의 메시아", "title", [])["below"] == ""
+    assert notice_for("해리포터와 마법사의 돌", "title", [])["below"] == ""
+    # The second line says what the results are, not what the list once found (QA 12-18).
+    def below(query, *books):
+        return notice_for(query, "title", [{"title": title, "author": author} for title, author in books])["below"]
+    assert below("사피엔스", ("포노 사피엔스", "최재붕"), ("유발 하라리 『사피엔스』: 인류의 거대한 착각", "사유의서재")) == \
+        "아래 결과는 요약·해설서나 제목이 비슷한 다른 책이에요."
+    assert below("상실의 시대", ("집중력 상실의 시대", "홋타 슈고")) == "아래 결과는 제목이 비슷한 다른 책이에요."
+    assert below("공정하다는 착각", ("세금이 공정하다는 착각", "이상협")) == "아래 결과는 제목이 비슷한 다른 책이에요."
+    assert below("해리포터", ("교실 속 해리포터 프로젝트", "선생님 오.해.영.연구회")) == "아래 결과는 제목이 비슷한 다른 책이에요."
+    assert below("원미동 사람들", ("만화 원미동 사람들 1", "양귀자")) == "아래 결과는 같은 저자의 다른 판이에요."
+    assert below("코스모스", ("(지적 대화를 위한 30분 고전 48) 칼 세이건의 코스모스", "칼 세이건 원작")) == "아래 결과는 요약·해설서예요."
+    assert below("총균쇠", ("10대를 위한 총균쇠 수업", "김정진"), ("총균쇠, 읽기 전에", "노성문")) == "아래 결과는 요약·해설서예요."
+    assert below("모순", ("슬픈 모순", "양건식"), ("한국 단편 선집", "양건식")) == "아래 결과는 다른 책이에요."
     analytics = (WEB_DIR / "static" / "js" / "analytics.js").read_text(encoding="utf-8")
     assert '"not_held_notice_view", "not_held_author_click"' in analytics
 
