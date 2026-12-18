@@ -263,7 +263,7 @@ assert.equal(records['search-zero-state'].hidden, false);
 assert.equal(records['search-feedback'].hidden, false);
 assert.equal(records['search-feedback-box'].hidden, true);
 assert.equal(records['search-zero-title'].textContent, '검색 결과가 없어요');
-assert.equal(records['search-zero-desc'].hidden, false);
+assert.equal(records['search-zero-desc'].textContent, '제목을 줄이거나 저자로 검색해보세요.');
 assert.equal(records.status.textContent, '검색 결과 0권');
 assert.equal(records['search-reset-filters'].hidden, true);
 records = searchCopy({scope_limited: true}, 0, ['교보']);
@@ -279,10 +279,10 @@ assert.equal(records.status.textContent, '검색 결과 1권');
 assert.equal(records['search-retry'].hidden, false);
 records = searchCopy(failures, 0);
 assert.equal(records.status.textContent, '', 'an unsure zero must not claim a completed zero');
-assert.equal(records['search-feedback-text'].textContent, '1곳에는 없고, 2곳은 확인하지 못했어요.');
+assert.equal(records['search-feedback-text'].textContent, '도서관 1곳에는 없고, 2곳은 확인하지 못했어요.');
 assert.equal(records['search-zero-state'].hidden, false, 'an unsure zero gets the zero screen titled 아직 다 찾지 못했어요');
 assert.equal(records['search-zero-title'].textContent, '아직 다 찾지 못했어요');
-assert.equal(records['search-zero-desc'].hidden, true);
+assert.equal(records['search-zero-desc'].textContent, '잠시 후 다시 검색해보세요.');
 assert.equal(records['search-retry'].hidden, false);
 // Case 4: nobody answered.
 records = searchCopy({partial: true, searched_libraries: 3, successful_libraries: 0, failed_libraries: []}, 0);
@@ -351,7 +351,7 @@ const manyFail = {partial: true, searched_libraries: 34, successful_libraries: 2
     unavailable_library_names: ['송파', '성동'], failed_libraries: Array.from({length: 12}, (_, i) => i < 2 ? ['songpa_owned', 'seongdong'][i] : `lib${i}`),
     failed_library_names: Array.from({length: 10}, (_, i) => `구${i}`)};
 records = searchCopy(manyFail, 0);
-assert.equal(records['search-feedback-text'].textContent, '22곳에는 없고, 12곳은 확인하지 못했어요.');
+assert.equal(records['search-feedback-text'].textContent, '도서관 22곳에는 없고, 12곳은 확인하지 못했어요.');
 assert.equal(records.status.textContent, '');
 assert.equal(records['search-retry'].hidden, false);
 records = searchCopy(manyFail, 6);
@@ -359,7 +359,7 @@ assert.equal(records['search-feedback-text'].textContent, '도서관 12곳은 �
 assert.equal(records.status.textContent, '검색 결과 6권');
 // Names missing (older cached answer): counts only, never a wrong name.
 records = searchCopy({...someFail, failed_library_names: undefined}, 0);
-assert.equal(records['search-feedback-text'].textContent, '30곳에는 없고, 4곳은 확인하지 못했어요.');
+assert.equal(records['search-feedback-text'].textContent, '도서관 30곳에는 없고, 4곳은 확인하지 못했어요.');
 // Every library unavailable is still a failure, not a calm note.
 records = searchCopy({...knownGap, successful_libraries: 0}, 0);
 assert.equal(records['search-retry'].hidden, false);

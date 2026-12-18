@@ -15,7 +15,7 @@
 
     // Shared with my_shelf.js: the shelf a book was last saved to opens first.
     const ACTIVE_LIST_KEY = "soulib.myShelf.activeList";
-    const SAVE_FAILED = "저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.";
+    const SAVE_FAILED = "저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.";
 
     function rememberList(listId) {
         try { localStorage.setItem(ACTIVE_LIST_KEY, listId); } catch (err) { /* storage unavailable */ }

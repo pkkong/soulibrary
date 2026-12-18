@@ -430,7 +430,7 @@ async function main() {
     assert.equal(pickerEnv.shelf.has(pickerEnv.shelf.keyFor(pickBook)), false);
     assert.doesNotMatch(pickerGet('shelf-picker-lists').innerHTML, /checked/, 'failed save is shown unchecked');
     assert.equal(status.hidden, false);
-    assert.equal(status.textContent, '저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.');
+    assert.equal(status.textContent, '저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.');
     const nameInput = pickerGet('shelf-picker-new-name'); nameInput.value = '새 서재';
     pickerGet('shelf-picker-form').listeners.submit({preventDefault() {}});
     assert.equal(nameInput.value, '새 서재', 'typed name stays after a failed create');

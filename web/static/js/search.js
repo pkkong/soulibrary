@@ -133,7 +133,7 @@ function showSearchFeedback(text, options = {}) {
         const title = document.getElementById("search-zero-title");
         if (title) title.textContent = unsure ? "아직 다 찾지 못했어요" : "검색 결과가 없어요";
         const desc = document.getElementById("search-zero-desc");
-        if (desc) desc.hidden = unsure;
+        if (desc) desc.textContent = unsure ? "잠시 후 다시 검색해보세요." : "제목을 줄이거나 저자로 검색해보세요.";
     }
     const box = document.getElementById("search-feedback-box");
     if (box) {
@@ -217,7 +217,7 @@ function showSearchOutcome() {
         // Too many libraries unchecked to say "결과가 없어요": the zero screen says "아직 다 찾지 못했어요".
         document.getElementById("status").textContent = "";
         // Short enough for two lines at 360: the title above already says the search is not complete.
-        showSearchFeedback(`${answered}곳에는 없고, ${missed}곳은 확인하지 못했어요.`, {retry: true, reset, zero: "unsure"});
+        showSearchFeedback(`도서관 ${answered}곳에는 없고, ${missed}곳은 확인하지 못했어요.`, {retry: true, reset, zero: "unsure"});
     }
 }
 

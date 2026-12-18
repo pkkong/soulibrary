@@ -7548,8 +7548,9 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
     .bottom-nav-app { padding-left: 8px; padding-right: 8px; gap: 2px; box-sizing: border-box; }
     .bottom-nav-app > .nav-item .nav-label { font-size: 10px; letter-spacing: -0.02em; }
     .district-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    /* Two columns: the wide tile goes last on a row of its own, so no cell is left empty. */
-    .district-grid .district-wide { order: 1; }
+    /* Two columns: 중랑, 서울도서관 and 교육청 each take a full row, in the same order as on
+       phones, so no cell is left empty. */
+    .district-grid li:has(+ .district-wide), .district-grid .district-wide ~ li { grid-column: span 2; }
 }
 .bottom-nav-app > .nav-item-search { min-width: 46px; }
 
@@ -7636,13 +7637,6 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
     display: flex; flex-direction: column; justify-content: center; padding-bottom: 12vh;
 }
 .search-feedback:has(> .search-zero-state:not([hidden])) .search-feedback-slot { height: 0; margin: var(--gap-group) 0 calc(-1 * var(--gap-group)); }
-/* Too many libraries unanswered ("아직 다 찾지 못했어요"): the block starts 24 under the search bar. */
-.search-feedback:has(> .search-zero-state.is-unsure:not([hidden])) {
-    /* the search block's bottom (12), the count row (12) and the list's top padding (8) already
-       sit under the search bar: 24 - 32 = -8 */
-    min-height: 0; justify-content: flex-start; padding-bottom: 0; margin-top: calc(var(--gap-group) - 32px);
-}
-.search-feedback:has(> .search-zero-state.is-unsure:not([hidden])) .search-feedback-slot { height: auto; margin: var(--gap-group) 0 0; }
 .search-zero-state[hidden] { display: none; }
 .search-zero-title { margin: 0; color: var(--ink); font-size: 16px; line-height: 1.4; font-weight: 600; }
 .search-zero-desc[hidden] { display: none; }
