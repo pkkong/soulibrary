@@ -165,9 +165,16 @@ outboundPage.listeners.click({defaultPrevented: false, target: {closest: onLibra
 outboundPage.listeners.auxclick({button: 1, defaultPrevented: false, target: {closest: onLibrary}});
 outboundPage.listeners.auxclick({button: 2, defaultPrevented: false, target: {closest: onLibrary}});
 assert.deepEqual(outboundPage.events.slice(outboundBefore).map(e => [e[1], e[2].provider]), [['library_outbound', 'YES24'], ['library_outbound_aux', 'YES24']]);
+assert.equal('source' in outboundPage.events.at(-1)[2], false, 'library row clicks keep the old values');
+const borrowLink = {href: 'https://elib.example.go.kr/book?id=2', dataset: {analyticsProvider: '교보', analyticsSource: 'borrow_button'}};
+outboundPage.listeners.click({defaultPrevented: false, target: {closest: selector => selector === 'a[data-analytics-provider]' ? borrowLink : null}});
+assert.deepEqual([outboundPage.events.at(-1)[1], outboundPage.events.at(-1)[2].provider, outboundPage.events.at(-1)[2].source], ['library_outbound', '교보', 'borrow_button'], 'the borrow button adds source');
+const oddSource = {href: 'https://elib.example.go.kr/book?id=3', dataset: {analyticsProvider: 'YES24', analyticsSource: 'PRIVATE_X'}};
+outboundPage.listeners.click({defaultPrevented: false, target: {closest: selector => selector === 'a[data-analytics-provider]' ? oddSource : null}});
+assert.equal('source' in outboundPage.events.at(-1)[2], false, 'only borrow_button passes');
 const sameSite = {href: 'https://www.soulib.kr/live_book#', dataset: {analyticsProvider: '교보'}};
 outboundPage.listeners.auxclick({button: 1, defaultPrevented: false, target: {closest: selector => selector === 'a[data-analytics-provider]' ? sameSite : null}});
-assert.equal(outboundPage.events.length, outboundBefore + 2, 'cards without a library address stay unrecorded');
+assert.equal(outboundPage.events.length, outboundBefore + 4, 'cards without a library address stay unrecorded');
 assert(!JSON.stringify(blogPost.events).includes('PRIVATE_QUERY'));
 production.analytics.track('my_library_available', {available_count: 4, loan_count: 3, read_count: 1, library_count: 2, kind: 'read', title: 'PRIVATE_TITLE', library: '강남'});
 assert.deepEqual([production.events.at(-1)[1], production.events.at(-1)[2].available_count, production.events.at(-1)[2].loan_count,
