@@ -33,7 +33,8 @@
         <div class="detail-cover-wrap">
             <div class="detail-cover" data-detail-cover>
                 {% if book.image_url %}
-                    <img src="{{ book.image_url }}" loading="lazy" alt="커버">
+                    {# A cover address that fails (404) turns into the same "이미지 없음" box as a book without one. #}
+                    <img src="{{ book.image_url }}" loading="lazy" alt="커버" onerror="var c=this.parentNode,b=document.querySelector('.detail-hero .detail-bg');this.remove();if(c&amp;&amp;!c.querySelector('.no-img')){var d=document.createElement('div');d.className='no-img';d.textContent='이미지 없음';c.appendChild(d);}if(b){b.style.backgroundImage='';b.classList.add('detail-bg-fallback');}">
                 {% elif detail_hydrate_url %}
                     <div class="detail-cover-loading" aria-label="표지 조회 중">
                         <span class="detail-inline-spinner" aria-hidden="true"></span>
@@ -680,6 +681,10 @@
                 img.alt = "커버";
                 img.onerror = () => {
                     img.remove();
+                    if (bg) {
+                        bg.style.backgroundImage = "";
+                        bg.classList.add("detail-bg-fallback");
+                    }
                     if (!cover.querySelector(".no-img")) {
                         const fallback = document.createElement("div");
                         fallback.className = "no-img";

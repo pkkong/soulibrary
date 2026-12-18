@@ -1276,7 +1276,7 @@ def main():
     home_body = client.get("/").get_data(as_text=True)
     if '서울 전자도서관 27곳의 전자책을 한 번에 검색하고, 무료로 빌릴 수 있는 도서관을 보여 줍니다. 서울도서관에서 대출 중인 책도 구 전자도서관에서 빌릴 수 있는지 바로 확인하세요.' not in home_body:
         raise AssertionError("home page should carry the agreed search description")
-    if "search.js?v=live20261218b2" not in search_body:
+    if "search.js?v=live20261218f1" not in search_body:
         raise AssertionError("search page should use the current search asset")
     if search_body.find("my_availability.js?v=20261218b2") < 0 or search_body.find("my_availability.js") > search_body.find("search.js?v="):
         raise AssertionError("search page should load the saved-library availability line before search.js")

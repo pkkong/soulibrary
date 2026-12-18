@@ -313,6 +313,9 @@ function bindCoverUpgrades(scope) {
         });
         if (img.complete && img.naturalWidth > 0 && img.naturalWidth < MIN_COVER_SOURCE_WIDTH) {
             nextCoverCandidate(img);
+        } else if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) {
+            // Already failed before this listener existed (a cached 404, or coming back to the page).
+            if (!nextCoverCandidate(img)) coverFallback(img);
         }
     });
 }

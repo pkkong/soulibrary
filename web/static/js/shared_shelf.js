@@ -26,7 +26,7 @@ function coverHtml(book, className) {
     if (!imageUrl) return `<div class="${className} shelf-no-cover">표지 없음</div>`;
     return `
         <div class="${className}">
-            <img src="${escapeAttr(imageUrl)}" alt="" loading="lazy" onerror="this.remove(); this.parentElement.classList.add('shelf-no-cover'); this.parentElement.textContent='표지 없음';">
+            <img src="${escapeAttr(imageUrl)}" alt="" loading="lazy" onerror="var p=this.parentElement; this.remove(); if (p) { p.classList.add('shelf-no-cover'); p.textContent='표지 없음'; }">
         </div>
     `;
 }
