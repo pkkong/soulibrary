@@ -100,7 +100,11 @@ function setFeedbackText(holder, text) {
         const names = bracket[1].split("·");
         const last = names.pop();
         names.forEach((name, index) => {
-            nodes.push(document.createTextNode(`${index ? "" : "("}${name}·`));
+            // Each name holds its '·', so a wrapped line never starts with '·' (12-18 QA, 188 screen).
+            const piece = document.createElement("span");
+            piece.className = "search-feedback-name";
+            piece.textContent = `${index ? "" : "("}${name}·`;
+            nodes.push(piece);
             nodes.push(document.createElement("wbr"));
         });
         const keep = document.createElement("span");
@@ -606,6 +610,31 @@ function savedLibrariesAnswered(pending) {
 }
 
 function fillCardFromFinal(card, book) {
+    // The final answer settles the card's representative edition: its title and publisher replace the
+    // early answer's, with the cover below, so the card never shows one edition's name on another's data.
+    const title = String(book.title || "");
+    const titleLine = card.querySelector(".title");
+    if (titleLine && title && titleLine.textContent !== title) {
+        titleLine.textContent = title;
+        titleLine.setAttribute("title", title);
+        const oldBase = card.dataset.ariaBase || "";
+        const newBase = `${title} 상세로 이동`;
+        card.dataset.ariaBase = newBase;
+        const label = card.getAttribute("aria-label") || "";
+        if (oldBase && label.startsWith(oldBase)) card.setAttribute("aria-label", newBase + label.slice(oldBase.length));
+    }
+    const byline = card.querySelector(".meta-byline");
+    const publisher = String(book.publisher || "");
+    let publisherLine = card.querySelector(".meta-publisher");
+    if (byline && publisher) {
+        if (!publisherLine) {
+            publisherLine = document.createElement("span");
+            publisherLine.className = "meta-publisher";
+            byline.append(publisherLine);
+        }
+        const text = `${book.author || byline.querySelector(".meta-author")?.textContent ? " · " : ""}${publisher}`;
+        if (publisherLine.textContent !== text) publisherLine.textContent = text;
+    } else if (publisherLine && !publisher) publisherLine.remove();
     updateAvailLine(card, book);
     // A coauthor card merged into another shows the book's main author, as the detail page does.
     const authorLine = card.querySelector(".meta-author");

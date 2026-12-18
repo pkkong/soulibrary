@@ -7489,7 +7489,7 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
 /* Under the results (일부 도서관 실패, 대출 가능 0권) and on the zero screen. */
 .search-feedback { margin: var(--gap-group) 0 0; word-break: keep-all; text-wrap: pretty; }
 .search-feedback[hidden] { display: none; }
-.search-feedback-keep { white-space: nowrap; }
+.search-feedback-keep, .search-feedback-name { white-space: nowrap; }
 /* Zero results: the empty search screen's look, then the note with 다시 검색 under it. */
 .search-zero-state {
     display: flex; flex-direction: column; align-items: center; gap: 12px;
@@ -8248,6 +8248,10 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
     .notice-box-mark { margin-top: 2px; }
     .notice-box-text { flex-basis: calc(100% - 28px); }
     .notice-box > .notice-box-action, .notice-box > .notice-box-actions { margin: 0 0 -13px 20px; }
+    /* Grouped buttons (다시 검색 · 필터 해제) stand as tall as a lone 정하기, so the gaps match. */
+    .notice-box-actions .notice-box-action { margin-top: 0; margin-bottom: 0; }
+    /* Two buttons that do not fit side by side stack, both on the text's start line. */
+    .notice-box > .notice-box-actions { flex-wrap: wrap; row-gap: 0; max-width: calc(100% - 20px); }
 }
 /* '미르북스 외 N개 판' is its own line under the author, so a wrapped line never starts with '·'. */
 .page-detail .detail-desktop-summary .detail-meta-row.is-editions { flex-basis: 100%; }
