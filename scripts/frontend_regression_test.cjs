@@ -372,18 +372,47 @@ for (const [reasons, hidden] of [[[], true], [['scope_limited'], true], [['query
     const context = vm.createContext({document: {querySelector: () => note}, reasons});
     vm.runInContext(detailHelper + '\nupdateDetailFailureNote(reasons);', context);
     assert.equal(note.hidden, hidden);
-    assert.equal(note.textContent, hidden ? '' : '일부 도서관의 소장 정보를 불러오지 못했습니다.');
+    assert.equal(note.textContent, hidden ? '' : '일부 도서관의 소장 정보를 불러오지 못했어요.');
 }
 for (const [reasons, names, text] of [
-    [['library_unavailable'], ['송파', '성동'], '현재 연결되지 않는 도서관(송파·성동)의 소장 여부는 확인하지 못했습니다.'],
-    [['library_unavailable'], undefined, '현재 연결되지 않는 일부 도서관의 소장 여부는 확인하지 못했습니다.'],
-    [['library_unavailable', 'deadline'], ['송파'], '일부 도서관의 소장 정보를 불러오지 못했습니다.'],
+    [['library_unavailable'], ['송파', '성동'], '현재 연결되지 않는 도서관(송파·성동)의 소장 여부는 확인하지 못했어요.'],
+    [['library_unavailable'], undefined, '현재 연결되지 않는 일부 도서관의 소장 여부는 확인하지 못했어요.'],
+    [['library_unavailable', 'deadline'], ['송파'], '일부 도서관의 소장 정보를 불러오지 못했어요.'],
 ]) {
     const note = {hidden: true, textContent: ''};
     const context = vm.createContext({document: {querySelector: () => note}, reasons, names});
     vm.runInContext(detailHelper + '\nupdateDetailFailureNote(reasons, names);', context);
     assert.equal(note.hidden, false);
     assert.equal(note.textContent, text);
+}
+// 2026-12-18 design ②: one button names the library; the summary counts libraries, not tiles.
+{
+    const ctx = vm.createContext({});
+    vm.runInContext(copyFunction(detailSource, 'libraryPlace'), ctx);
+    assert.equal(ctx.libraryPlace('동대문'), '동대문구 전자도서관');
+    assert.equal(ctx.libraryPlace('중구'), '중구 전자도서관');
+    assert.equal(ctx.libraryPlace('서울도서관'), '서울도서관');
+    assert.equal(ctx.libraryPlace('서울교육청'), '서울교육청 전자도서관');
+    const el = () => ({hidden: false, textContent: '', dataset: {}, children: [], replaceChildren(...c) { this.children = c; this.textContent = c.map(x => x.textContent).join(''); }});
+    const parts = {line: el(), sub: el(), primary: el()};
+    const box = {hidden: true, querySelector: s => (s.includes('line') ? parts.line : s.includes('sub') ? parts.sub : parts.primary)};
+    const card = (name, state, href = 'https://lib.example/' + name) => ({href, dataset: {analyticsProvider: '교보'},
+        getAttribute: () => href, querySelector: s => (s === '.lib-status.is-loading' ? (state === 'pending' ? {} : null) : {textContent: name}),
+        classList: {contains: c => c === 'status-' + state}});
+    const sctx = vm.createContext({document: {querySelector: () => box, createElement: () => ({textContent: ''}), createTextNode: text => ({textContent: text})},
+        LIST: {checkedAt: null}, Date, Map, Array, String, Set});
+    vm.runInContext(['cardName', 'cardState', 'libraryPlace', 'checkedLabel', 'updateSummary'].map(name => copyFunction(detailSource, name)).join('\n'), sctx);
+    sctx.updateSummary([card('양천', 'reserved'), card('양천', 'available'), card('동작', 'available'), card('광진', 'reserved')]);
+    assert.equal(parts.line.textContent, '2곳에서 지금 빌릴 수 있어요', 'one library with two tiles counts once');
+    assert.match(parts.sub.textContent, /^소장 3곳 · \d+월 \d+일 오[전후] \d+:\d\d 확인$/);
+    assert.equal(parts.primary.hidden, false);
+    assert.equal(parts.primary.textContent, '양천구 전자도서관에서 빌리기');
+    sctx.LIST.checkedAt = null;
+    sctx.updateSummary([card('광진', 'reserved'), card('구로', 'reserved')]);
+    assert.equal(parts.line.textContent, '지금은 모두 대출 중이에요');
+    assert.equal(parts.primary.hidden, true);
+    sctx.updateSummary([card('광진', 'pending'), card('구로', 'reserved')]);
+    assert.equal(parts.sub.textContent, '소장 2곳', 'no checked time while a library is still answering');
 }
 console.log('frontend status-copy regression: ok (complete zero, real failures, diagnostic compatibility, scope/pending, detail provenance, known unavailable libraries)');
 
@@ -405,8 +434,8 @@ console.log('frontend status-copy regression: ok (complete zero, real failures, 
     const detailSource = fs.readFileSync(path.join(__dirname, '../web/templates/live_book.html'), 'utf8');
     const fmt = vm.createContext({});
     vm.runInContext(copyFunction(detailSource, 'formatAvailability'), fmt);
-    assert.equal(fmt.formatAvailability({total: 2, loaned: 1, reserved: 0}), '대출 가능 1/2권');
-    assert.equal(fmt.formatAvailability({total: 2, loaned: 2, reserved: 0}), '대출 중 · 대기 없음');
+    assert.equal(fmt.formatAvailability({total: 2, loaned: 1, reserved: 0}), '대출 가능', 'no fractions on screen');
+    assert.equal(fmt.formatAvailability({total: 2, loaned: 2, reserved: 0}), '대출 중');
     assert.equal(fmt.formatAvailability({total: 2, loaned: 2, reserved: 19}), '대출 중 · 대기 19명');
     assert.equal(fmt.formatAvailability({total: 2, loaned: 1, reserved: 3}), '예약 대기 3명');
     // Status parts wrap as whole blocks: "대출 중 ·" / "대기 1명", same text for readers.
@@ -420,9 +449,9 @@ console.log('frontend status-copy regression: ok (complete zero, real failures, 
     assert.equal(holder.textContent, '대출 중 · 대기 1명');
     assert.deepEqual(holder.children.filter(child => child.className === 'lib-status-part').map(child => child.textContent), ['대출 중', '대기 1명']);
     assert.deepEqual(holder.children.filter(child => child.className === 'lib-status-sep').map(child => child.textContent), [' · ']);
-    wrap.setStatusText(holder, '대출 가능 1/2권');
+    wrap.setStatusText(holder, '대출 가능');
     assert.equal(holder.children.length, 1);
-    assert.equal(holder.textContent, '대출 가능 1/2권');
+    assert.equal(holder.textContent, '대출 가능');
 
     // The shelf helper must build the same status URL as the detail page.
     const statusContext = vm.createContext({window: {}, URLSearchParams});
@@ -499,9 +528,9 @@ console.log('frontend status-copy regression: ok (complete zero, real failures, 
         byKey.set('x', {state: 'unknown', reason: 'legacy'});
         assert.equal(summary([{key: 'x'}], 1), '예전에 담은 책은 여기서 바로 확인할 수 없어요. 상세 페이지에서 확인해 주세요.');
         byKey.set('y', {state: 'available'});
-        assert.equal(summary([{key: 'x'}, {key: 'y'}], 70), '앞의 2권 중 1권은 지금 빌릴 수 있습니다. 1권은 상세에서 확인해 주세요.');
+        assert.equal(summary([{key: 'x'}, {key: 'y'}], 70), '앞의 2권 중 1권은 지금 빌릴 수 있어요. 1권은 상세에서 확인해 주세요.');
         byKey.set('z', {state: 'unknown', reason: 'failed'});
-        assert.equal(summary([{key: 'z'}], 1), '대출 상태를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+        assert.equal(summary([{key: 'z'}], 1), '대출 상태를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.');
         console.log('shelf availability wording: ok');
     })().catch(error => { console.error(error); process.exitCode = 1; });
 }
@@ -1151,7 +1180,7 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     (async () => {
         assert.deepEqual(await tileFor({total: 1, loaned: 23, reserved: 0, subscription: true}), ['구독형', 'available']);
         assert.deepEqual(await tileFor({total: 1, loaned: 13, reserved: 0}), ['도서관에서 확인', 'unknown']);
-        assert.deepEqual(await tileFor({total: 1, loaned: 1, reserved: 0}), ['대출 중 · 대기 없음', 'reservable']);
+        assert.deepEqual(await tileFor({total: 1, loaned: 1, reserved: 0}), ['대출 중', 'reservable']);
         console.log('book page 구독형 / unclear counts: ok');
     })().catch(error => { console.error(error); process.exitCode = 1; });
 }
@@ -1194,7 +1223,7 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     assert.equal(result.more.textContent, ' 외 11개 구와 서울도서관·서울시교육청', 'city-wide libraries keep their names');
     // Failure keeps the recorded holdings and puts the note under them.
     assert.match(holdingsSrc, /const holdingsBlock = placeholder && placeholder\.querySelector\("\[data-book-holdings\]"\)/);
-    assert.match(holdingsSrc, /실시간 소장 정보를 불러오지 못했습니다\./);
+    assert.match(holdingsSrc, /실시간 소장 정보를 불러오지 못했어요\./);
     console.log('book holdings block: ok');
 }
 

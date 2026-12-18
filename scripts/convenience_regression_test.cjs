@@ -298,7 +298,7 @@ async function main() {
     const shareEls = {shelfShare: fakeElement(), shelfShareStatus: fakeElement(), shelfSharePanel: fakeElement(), shelfShareUrl: fakeElement()};
     const sent = [], prompts = [];
     Object.assign(share.context, shareEls, {shelf: share.shelf, activeListId: shareList,
-        copyShareUrl: async () => { shareEls.shelfShareStatus.textContent = '링크를 복사했습니다.'; },
+        copyShareUrl: async () => { shareEls.shelfShareStatus.textContent = '링크를 복사했어요.'; },
         fetch: async (url, options) => {
             const body = JSON.parse(options.body); sent.push(body.books.length);
             return {ok: true, json: async () => ({url: 'https://www.soulib.kr/shelf/x', shelf: {books: body.books.slice(0, 200)}})};
@@ -311,7 +311,7 @@ async function main() {
     share.window.confirm = () => true;
     await vm.runInContext('shareActiveList()', share.context);
     assert.deepEqual(sent, [200]);
-    assert.equal(shareEls.shelfShareStatus.textContent, '링크를 복사했습니다. 203권 중 200권이 담겼습니다.');
+    assert.equal(shareEls.shelfShareStatus.textContent, '링크를 복사했어요. 203권 중 200권이 담겼어요.');
     assert.equal(vm.runInContext('shareOverflowPrompt(200)', share.context), '', 'exactly 200 shares without asking');
     console.log('shared shelf 200 limit: ok');
 
@@ -355,15 +355,15 @@ async function main() {
     ui.io.quota = true;
     await vm.runInContext('restoreShelfFile(file)', ui.context);
     assert.equal(ui.values.get(STORAGE_KEY), untouched);
-    assert.equal(uiElements.shelfBackupStatus.textContent, '서재를 저장하지 못했습니다. 기존 서재는 그대로입니다.');
+    assert.equal(uiElements.shelfBackupStatus.textContent, '서재를 저장하지 못했어요. 기존 서재는 그대로예요.');
     assert.equal(restoreFocusCount, 2, 'save failure returns focus to the restore trigger');
     ui.io.quota = false;
     await vm.runInContext('restoreShelfFile(file)', ui.context);
     assert.equal(restoreFocusCount, 3, 'successful restore returns focus to the trigger');
-    assert.equal(uiElements.shelfBackupStatus.textContent, '서재 2개를 추가했습니다.');
+    assert.equal(uiElements.shelfBackupStatus.textContent, '서재 2개를 추가했어요.');
     await vm.runInContext('restoreShelfFile(file)', ui.context);
     assert.equal(restoreFocusCount, 4, 'duplicate restore returns focus to the trigger');
-    assert.equal(uiElements.shelfBackupStatus.textContent, '이미 가져온 서재입니다.');
+    assert.equal(uiElements.shelfBackupStatus.textContent, '이미 가져온 서재예요.');
 
     const reports = source('templates/reports.html');
     const reportBranch = reports.slice(reports.indexOf('.then(async (res)'), reports.indexOf('.catch(() =>'));
