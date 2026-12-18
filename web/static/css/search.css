@@ -8286,3 +8286,11 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
 .not-held-copy .not-held-author:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
 .not-held-copy .not-held-checked { margin-top: 3px; color: var(--hint); font-size: 13px; line-height: 1.38; }
 .not-held-copy .not-held-checked:empty { display: none; }
+/* Zero results under the not-held note: the note already says what is missing, so the zero screen
+   comes straight under it at the notes' own 12 (the top's 12; the empty count row's 12 and the
+   results' 8 drop) instead of centring itself in the empty space. */
+.search-page:has(#not-held-box:not([hidden])):has(.search-zero-state:not([hidden])) .summary-row { padding-top: 0; }
+.search-page:has(#not-held-box:not([hidden])):has(.search-zero-state:not([hidden])) .content { padding-top: 0; }
+.search-page:has(#not-held-box:not([hidden])) .search-feedback:has(> .search-zero-state:not([hidden])) {
+    min-height: 0; justify-content: flex-start; padding-bottom: 0;
+}
