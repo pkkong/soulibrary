@@ -8210,3 +8210,7 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
 /* A jump to a heading or a book stops 24 under the 75-high bar at the top, not behind it. */
 .page-blog .blog-body [id] { scroll-margin-top: calc(75px + var(--gap-group)); }
 @media (max-height: 500px) { .page-blog .blog-body [id] { scroll-margin-top: var(--gap-group); } }
+/* A Soulib screen capture in the text is never wider than the phone text (343), so the words inside it stay under the post's own. */
+.page-blog .blog-body .blog-figure:has(img[src*="/soulib-guide/"], img[src*="/guide-screens/"]) { width: min(100%, 343px); }
+.page-blog .blog-body .blog-figure-tall:has(img[src*="/soulib-guide/"], img[src*="/guide-screens/"]) { width: min(100%, 232px); }
+@media (min-width: 720px) { .page-blog .blog-body .blog-figure-tall:has(img[src*="/soulib-guide/"], img[src*="/guide-screens/"]) { width: min(100%, 259px); } }
