@@ -24,7 +24,7 @@
 {% if related_books %}
 <section class="detail-panel seo-book-related" aria-labelledby="seo-related-title">
     <div class="detail-inner">
-        <h2 class="detail-section-title" id="seo-related-title">{% if related_from_posts %}같은 글에서 함께 소개한 책{% else %}{{ seo_book.author }}의 다른 책{% endif %}</h2>
+        <h2 class="detail-section-title" id="seo-related-title">{% if related_from_posts %}같은 글에서 함께 소개한 책{% else %}<a class="detail-section-link" href="/search?q={{ seo_book.author|urlencode }}&field=author">{{ seo_book.author }}의 다른 책<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>{% endif %}</h2>
         <ul class="seo-book-related-grid">
             {% for other in related_books %}
             <li>
