@@ -16,7 +16,7 @@ image_alt: Soulib 검색 결과에서 책 표지와 도서관 보유 경로를 �
 
 ==전자책 검색은 책 제목만 맞히는 일이 아닙니다. 회원 자격, 기관, 공급사 앱이 이어져야 한 권을 끝까지 열 수 있습니다.==
 
-![Soulib 검색 결과에서는 책 제목, 저자, 출판사와 함께 보유 도서관 경로를 확인합니다.](/static/img/blog/guide-screens/soulib-search-results.png)
+![Soulib 검색 결과에서는 책마다 지금 대출 가능한 도서관 수가 보이고, 도서관별 상태는 책을 누른 상세 화면에서 확인합니다.](/static/img/blog/guide-screens/soulib-search-results.png)
 
 ## 먼저 이용할 기관을 정합니다
 
