@@ -763,8 +763,8 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
             + '\nfunction renderMore(options) { rendered.push(filteredResults.slice(-options.limit).map(book => book.group_key)); }'
             + '\nfunction showPendingLibraries(pending) { shown.push(pending.length); }\nfunction keepLoanCardsInPlace() {}'
             + '\nvar relabeled = [];\nfunction booksByCardKey() { return new Map(currentResults.map(book => [book.group_key, book])); }'
-            + '\nfunction updateAvailLine(card, book) { relabeled.push(card.dataset.groupKey); }'
-            + '\nvar document = {getElementById: () => ({querySelectorAll: () => [{dataset: {groupKey: "a"}}, {dataset: {groupKey: "b"}}]})};', progress);
+            + '\nvar renderedBooksByShelfKey = new Map();\nfunction fillCardFromFinal(card, book) { relabeled.push(card.dataset.groupKey); }'
+            + '\nvar document = {getElementById: () => ({querySelectorAll: () => [{dataset: {groupKey: "a"}, querySelector: () => null}, {dataset: {groupKey: "b"}, querySelector: () => null}]})};', progress);
         vm.runInContext(`addProgressResults({items: [{group_key: "c"}, {group_key: "a", n: 2}, {group_key: "d"}, {group_key: "e", group_aliases: ["b"]}], pending: [{code: "x"}]})`, progress);
         const state = JSON.parse(vm.runInContext('JSON.stringify({keys: currentResults.map(b => b.group_key), a: currentResults[0].n, rendered, shown})', progress));
         assert.deepEqual(state.keys, ['a', 'b', 'c'], 'order kept, one new book fills the page, the rest wait for the final answer');
@@ -772,7 +772,7 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
         assert.deepEqual(state.rendered, [['c']]);
         assert.deepEqual(state.shown, [1]);
         assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(relabeled)', progress)), ['a', 'b'],
-            'placed cards get the newer numbers on their third line (words only)');
+            'placed cards take the newer data on their face (numbers, and title, publisher, cover and link together)');
 
         // The saved-library line starts only once no saved library is still answering.
         const saved = vm.createContext({mySavedLibraries: [{code: '', name: '강남'}, {code: 'mapo', name: '마포'}]});

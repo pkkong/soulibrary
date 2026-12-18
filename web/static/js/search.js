@@ -563,8 +563,8 @@ function showPendingLibraries(pending) {
     document.getElementById('status').innerHTML = `<span aria-hidden="true">${escapeHtml(head)}<span class="more-pending"><span class="more-pending-dot"></span>${escapeHtml(pendingLibrariesText(pending))}</span></span>`;
 }
 
-// A later progress line: placed cards stay as they are (only their book data
-// is refreshed), new books join at the bottom of the first page, nothing is
+// A later progress line: placed cards stay where they are (their data and face
+// are refreshed), new books join at the bottom of the first page, nothing is
 // removed. Two cards that turn out to be one book are merged at the end.
 function addProgressResults(page) {
     const items = Array.isArray(page.items) ? page.items : [];
@@ -591,11 +591,16 @@ function addProgressResults(page) {
         filteredResults = currentResults.slice();
         renderMore({limit: fitting.length, isNew: true});
     }
-    // Placed cards: only the words of the third line change ("도서관 3곳" → "대출 가능 4곳").
+    // Placed cards keep their place; their face follows the data at once: the third line, and when
+    // more libraries make another edition the representative, its title, publisher, cover and link
+    // together, so the card never shows one edition's name on another's cover or link.
     const books = booksByCardKey();
     document.getElementById("results").querySelectorAll(".js-book-card[data-group-key]").forEach(card => {
         const book = books.get(card.dataset.groupKey);
-        if (book) updateAvailLine(card, book);
+        if (!book) return;
+        fillCardFromFinal(card, book);
+        const shelfButton = card.querySelector(".js-shelf-add");
+        if (shelfButton) renderedBooksByShelfKey.set(shelfButton.getAttribute("data-shelf-key"), book);
     });
     keepLoanCardsInPlace();
     showPendingLibraries(page.pending);

@@ -8247,7 +8247,7 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
     /* The mark sits on the first line of the sentence (15px × 1.45 line), not the middle of three. */
     .notice-box-mark { margin-top: 2px; }
     .notice-box-text { flex-basis: calc(100% - 28px); }
-    .notice-box > .notice-box-action, .notice-box > .notice-box-actions { margin: 0 0 -13px 20px; }
+    .notice-box > .notice-box-action, .notice-box > .notice-box-actions { margin: -1px 0 -13px 20px; }
     /* Grouped buttons (다시 검색 · 필터 해제) stand as tall as a lone 정하기, so the gaps match. */
     .notice-box-actions .notice-box-action { margin-top: 0; margin-bottom: 0; }
     /* Two buttons that do not fit side by side stack, both on the text's start line. */
