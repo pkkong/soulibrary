@@ -216,7 +216,8 @@ function showSearchOutcome() {
     } else {
         // Too many libraries unchecked to say "결과가 없어요": the zero screen says "아직 다 찾지 못했어요".
         document.getElementById("status").textContent = "";
-        showSearchFeedback(`확인한 도서관 ${answered}곳에는 없습니다. 나머지 ${gap}`, {retry: true, reset, zero: "unsure"});
+        // Short enough for two lines at 360: the title above already says the search is not complete.
+        showSearchFeedback(`${answered}곳에는 없고, ${missed}곳은 확인하지 못했어요.`, {retry: true, reset, zero: "unsure"});
     }
 }
 
@@ -1697,12 +1698,21 @@ function updateMyLibraryRow() {
     document.getElementById("my-library-edit").textContent = names.length ? "바꾸기" : "정하기";
 }
 
-document.getElementById("my-library-edit").addEventListener("click", openMyLibrarySheet);
+// Notice-box text buttons: which action, from which kind of page. No search words or address.
+function trackNoticeAction(action) {
+    trackSearch("notice_action_click", {action});
+}
+document.getElementById("my-library-edit").addEventListener("click", () => {
+    const label = document.getElementById("my-library-edit").textContent.trim();
+    trackNoticeAction(label === "바꾸기" ? "change_library" : "set_library");
+    openMyLibrarySheet();
+});
 window.addEventListener("soulib:library-preferences-changed", () => {
     updateMyLibraryRow();
     restartMyAvailability();
 });
 document.getElementById("library-scope-all").addEventListener("click", () => {
+    trackNoticeAction("show_all");
     selectedLibraries = new Set();
     librariesExplicit = true;
     updateLibraryScope();
@@ -1712,6 +1722,10 @@ document.getElementById("library-scope-all").addEventListener("click", () => {
 });
 
 document.getElementById("search-retry").addEventListener("click", () => {
+    trackNoticeAction("retry");
     if (currentQueryText) fetchSearch(currentQueryText, refineQueryText);
 });
-document.getElementById("search-reset-filters").addEventListener("click", resetFilters);
+document.getElementById("search-reset-filters").addEventListener("click", () => {
+    trackNoticeAction("clear_filter");
+    resetFilters();
+});

@@ -24,7 +24,11 @@ function environment() {
         addEventListener(name, callback) { if (!listeners.has(name)) listeners.set(name, []); listeners.get(name).push(callback); },
         removeEventListener(name, callback) { listeners.set(name, (listeners.get(name) || []).filter(item => item !== callback)); },
         dispatchEvent(event) { (listeners.get(event.type) || []).forEach(callback => callback(event)); },
-        SoulibAnalytics: {track() { io.analytics++; }},
+        // Notice-box button taps are the one event these flows may send (action name only).
+        SoulibAnalytics: {track(name, params) {
+            if (name === 'notice_action_click') { (io.notices = io.notices || []).push(params.action); return; }
+            io.analytics++;
+        }},
     };
     const context = vm.createContext({window, localStorage, console, URL, URLSearchParams, TextEncoder, Uint8Array,
         CustomEvent: class {constructor(type, options) {this.type = type; this.detail = options?.detail;}},
