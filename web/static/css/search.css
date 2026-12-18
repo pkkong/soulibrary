@@ -4104,8 +4104,8 @@ body.has-topbar .search-top {
     font-size: 16px;
     line-height: 1.72;
     font-weight: var(--fw-copy);
-    text-align: start;
-    text-justify: auto;
+    text-align: justify;
+    text-justify: inter-character;
     word-break: normal;
     overflow-wrap: break-word;
 }
@@ -6313,8 +6313,8 @@ body.page-blog {
     font-weight: var(--fw-copy);
     line-height: 1.88;
     letter-spacing: -0.005em;
-    text-align: start;
-    text-justify: auto;
+    text-align: justify;
+    text-justify: inter-character;
     word-break: normal;
     line-break: strict;
     overflow-wrap: break-word;
@@ -6766,7 +6766,7 @@ body.page-blog {
 .seo-landing-section h2 small { color: var(--hint); font-size: 13px; font-weight: var(--fw-plain); }
 
 .landing-explore-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; }
-.book-story-body p { margin: 0 0 14px; color: #2c2c2e; font-size: 15.5px; line-height: 1.78; text-align: start; word-break: keep-all; }
+.book-story-body p { margin: 0 0 14px; color: #2c2c2e; font-size: 15.5px; line-height: 1.78; text-align: justify; word-break: keep-all; }
 .book-story-body h3 { margin: 20px 0 8px; font-size: 15px; font-weight: var(--fw-title); color: var(--ink); }
 .book-story-body strong { color: var(--ink); font-weight: var(--fw-title); }
 .book-story-body a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--hint); }
@@ -7288,11 +7288,12 @@ figure.blog-chart ol li::before { content: none; }
 .guide-who-text, .page-library-guide .guide-source, .guide-text, .guide-block p { text-wrap: pretty; }
 .page-blog .blog-related-list .blog-card strong { word-break: keep-all; text-wrap: pretty; }
 
-/* Line breaks in reading text (QA sweep 12-17): words stay whole and lines start
-   flush left. Justified Korean with whole words leaves wide gaps on a phone. */
+/* Line breaks in reading text (QA sweep 12-17): words stay whole. Body text is justified, the
+   owner's default since 12-03; inter-character spreads the slack between letters, not into
+   wide gaps between words (CEO 12-18, undoing the 12-17 flush-left). */
 .blog-body p, .blog-body li,
 .page-blog .blog-body p, .page-blog .blog-body li,
-.book-story-body p { text-align: start; text-justify: auto; word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty; }
+.book-story-body p { text-align: justify; text-justify: inter-character; word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty; }
 /* Chart labels are short names, never spread letter by letter. */
 .page-blog .blog-body .blog-chart li, .blog-body .blog-chart li { text-align: start; word-break: keep-all; }
 /* Search result titles: whole words, still two lines at most. */
