@@ -6228,7 +6228,7 @@ body.page-blog {
 }
 
 .page-blog .blog-post-hero .blog-post-cover {
-    margin: 28px 0 0;
+    margin: var(--gap-group) 0 0;
     padding: 0;
     border: 0;
     border-radius: 14px;
@@ -6359,34 +6359,10 @@ body.page-blog {
     color: inherit;
 }
 
-/* Pull line: paragraph that opens with a highlight */
-.page-blog .blog-body p:has(> mark.blog-highlight:first-child) {
-    margin: 40px 0;
-    padding: 0;
-    border: 0;
-    text-align: left;
-}
-
-.page-blog .blog-body p:has(> mark.blog-highlight:first-child)::before {
-    content: "";
-    display: block;
-    width: 28px;
-    height: 2px;
-    margin-bottom: 16px;
-    background: var(--blog-tint);
-}
-
+/* A paragraph that opens with a highlight: the first sentence in bold, at body size, inside an ordinary paragraph. */
 .page-blog .blog-body p > mark.blog-highlight:first-child {
-    display: block;
-    margin-bottom: 10px;
-    background: none;
-    color: var(--blog-ink);
-    font-family: var(--blog-serif);
-    font-size: 20px;
+    font: inherit;
     font-weight: 600;
-    line-height: 1.6;
-    letter-spacing: -0.025em;
-    word-break: keep-all;
 }
 
 /* Book sections */
@@ -6754,7 +6730,6 @@ body.page-blog {
 .page-blog .blog-grid .blog-card.is-feature strong { font-weight: 600; }
 .page-blog .blog-search-card strong { font-weight: 600; }
 .page-blog .blog-book-section > h2::before { font-weight: 600; letter-spacing: 0.06em; }
-.page-blog .blog-body p > mark.blog-highlight:first-child { font-size: 19px; font-weight: 600; }
 .page-blog .blog-related-list .blog-card strong { font-weight: 600; }
 
 .page-blog .blog-verified-note {
@@ -8076,7 +8051,10 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
 .page-blog .blog-cover-fan { margin-top: var(--gap-group); }
 .page-blog .blog-cover-fan img { border-radius: var(--r-cover); box-shadow: 0 0 0 1px var(--line); }
 .page-blog .blog-verified-note { margin: var(--gap-in) 0 0; color: var(--sub); font-size: 13px; text-align: center; }
-.page-blog .blog-post-hero .blog-post-cover { border-radius: var(--r-tile); background: var(--fill); }
+.page-blog .blog-post-hero .blog-post-cover { border-radius: 14px; background: var(--fill); }
+/* Cover: the full text width (16 each side) in an 11:7 frame, top of the picture first, 14 corners like the notice box. */
+.page-blog .blog-post-hero .blog-post-cover:not(.is-external) { width: 100%; }
+.page-blog .blog-post-hero .blog-post-cover:not(.is-external) img { height: auto; aspect-ratio: 11 / 7; object-fit: cover; object-position: top center; }
 
 /* Body: 16/400, line height 1.7, section titles 20/600 with 40 above. */
 .page-blog .blog-body { padding-top: var(--gap-section); }
@@ -8088,8 +8066,6 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
 .page-blog .blog-book-section { margin-top: var(--gap-section); }
 .page-blog .blog-book-section > h2 { margin: 0 0 var(--gap-in); }
 .page-blog .blog-book-section > h2::before { color: var(--sub); font-size: 13px; font-weight: 600; }
-.page-blog .blog-body p:has(> mark.blog-highlight:first-child) { margin: var(--gap-section) 0; }
-.page-blog .blog-body p > mark.blog-highlight:first-child { font-size: 18px; font-weight: 600; line-height: 1.6; }
 .page-blog .blog-body figure figcaption, .page-blog .blog-body .blog-figure-credit { color: var(--sub); font-size: 13px; }
 
 /* Book cards in the text: the search result card (white, 1px line, 16 corners). */
@@ -8175,5 +8151,3 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
 .page-my-shelf .shelf-items.is-list .shelf-book-holding { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
 .page-my-shelf .shelf-book-availability-also { display: block; color: var(--pine-text); font-weight: 600; }
 .page-blog .blog-post-cta p { max-width: none; }
-/* Pull line (a paragraph opening with a highlight): 20, the subheading size, so the post keeps six sizes. */
-.page-blog .blog-body p > mark.blog-highlight:first-child { font-size: 20px; line-height: 1.5; }
