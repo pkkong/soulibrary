@@ -44,8 +44,9 @@ const VIEW_MODE_KEY = "soulib.myShelf.viewMode";
 const VIEW_MODES = new Set(["grid3", "grid2", "list"]);
 const MIN_COVER_SOURCE_WIDTH = 170;
 const ICONS = {
-    // Same bookmark as a saved search card: pressing it takes the book off this shelf.
-    remove: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1Z"></path></svg>',
+    // The filled bookmark a saved search card shows (shelf_picker.js): every book here is saved,
+    // and pressing it takes the book off this shelf.
+    remove: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6.75 3h10.5A2.75 2.75 0 0 1 20 5.75v14.1a1.1 1.1 0 0 1-1.67.94L12 16.96l-6.33 3.83A1.1 1.1 0 0 1 4 19.85V5.75A2.75 2.75 0 0 1 6.75 3Z"></path></svg>',
 };
 
 let activeListId = localStorage.getItem(ACTIVE_LIST_KEY) || "";
@@ -293,34 +294,88 @@ function requestLibraryStatus(url) {
     return statusRequests.get(url);
 }
 
-// Libraries are asked one by one and the check stops at the first library
-// that can lend the book now, to keep requests to the libraries low.
+// Same order as the search card line (my_availability.js): the reader's own libraries
+// first, with the search card's words, so a book reads the same on both screens
+// ('서초 대출 중 · 대기 8명'). Only when none of them holds the book, or all of them are
+// lending it out, are the other libraries asked; they stop at the first that can lend.
+async function askLibrary(lib, book, budget) {
+    if (budget.left <= 0) return undefined;
+    budget.left -= 1;
+    try {
+        const data = await requestLibraryStatus(libraryStatus.url(lib, book.title));
+        return libraryStatus.availability(data && data.status) || null;
+    } catch (err) {
+        return null;  // one library failing does not decide the book
+    }
+}
+
+function savedLibraryHoldings(book) {
+    const prefs = window.SoulibLibraryPreferences;
+    const mine = window.SoulibMyAvailability;
+    const saved = prefs ? prefs.read() : [];
+    return saved.length && mine ? mine.savedHoldings(book, saved) : [];
+}
+
+async function checkOwnLibraries(book, holdings, budget) {
+    const subscription = holdings.find(lib => libraryStatus.isSubscription(lib));
+    if (subscription) return {state: "available", text: `${libraryLabel(subscription)} 바로 읽기`};
+    let answered = 0;
+    let minWait = null;
+    let minWaitLib = null;
+    for (const lib of holdings) {
+        if (!libraryStatus.supported(lib)) continue;
+        const result = await askLibrary(lib, book, budget);
+        if (!result) continue;
+        answered += 1;
+        if (result.subscription) return {state: "available", text: `${libraryLabel(lib)} 바로 읽기`};
+        if (result.available) return {state: "available", text: `${libraryLabel(lib)} 대출 가능`};
+        if (minWait === null || result.reserved < minWait) {
+            minWait = result.reserved;
+            minWaitLib = lib;
+        }
+    }
+    if (answered !== holdings.length) return null;
+    return {state: "waiting", text: `${libraryLabel(minWaitLib)} 대출 중 · ${minWait > 0 ? `대기 ${minWait}명` : "대기 없음"}`};
+}
+
 async function checkBookAvailability(book, budget) {
     const libraries = Array.isArray(book.libraries) ? book.libraries : [];
     if (!libraries.length) return {state: "unknown", reason: "legacy", text: "상세에서 확인해 주세요"};
-    const subscription = libraries.find(lib => libraryStatus.isSubscription(lib));
+    const holdings = savedLibraryHoldings(book);
+    const own = holdings.length ? await checkOwnLibraries(book, holdings, budget) : null;
+    if (own && own.state === "available") return own;
+    const ownCodes = new Set(holdings.map(lib => lib.code));
+    const others = libraries.filter(lib => !ownCodes.has(lib.code));
+    const subscription = others.find(lib => libraryStatus.isSubscription(lib));
+    const targets = others.filter(lib => libraryStatus.supported(lib));
+    // My libraries are all lending it out: their line stays first, and another library
+    // that can lend it now goes on a second line.
+    if (own) {
+        if (subscription) return {...own, borrowable: true, also: `${libraryLabel(subscription)} 바로 읽기`};
+        for (const lib of targets) {
+            const result = await askLibrary(lib, book, budget);
+            if (result === undefined) break;
+            if (result && (result.subscription || result.available)) {
+                return {...own, borrowable: true, also: `${libraryLabel(lib)} ${result.subscription ? "바로 읽기" : "대출 가능"}`};
+            }
+        }
+        return own;
+    }
     if (subscription) return {state: "available", text: `${libraryLabel(subscription)} 바로 읽기`};
-    const targets = libraries.filter(lib => libraryStatus.supported(lib));
     if (!targets.length) return {state: "unknown", reason: "legacy", text: "상세에서 확인해 주세요"};
     let checked = 0;
     let asked = 0;
     let minWait = null;
     for (const lib of targets) {
-        if (budget.left <= 0) break;
-        budget.left -= 1;
+        const result = await askLibrary(lib, book, budget);
+        if (result === undefined) break;
         asked += 1;
-        try {
-            const data = await requestLibraryStatus(libraryStatus.url(lib, book.title));
-            const result = libraryStatus.availability(data && data.status);
-            if (!result) continue;
-            checked += 1;
-            // 서울도서관·교육청 '전자책(구독형)': same wording as a subscription library.
-            if (result.subscription) return {state: "available", text: `${libraryLabel(lib)} 바로 읽기`};
-            if (result.available) return {state: "available", text: `${libraryLabel(lib)} 대출 가능`};
-            minWait = minWait === null ? result.reserved : Math.min(minWait, result.reserved);
-        } catch (err) {
-            // One library failing does not decide the book; keep asking the rest.
-        }
+        if (!result) continue;
+        checked += 1;
+        // 서울도서관·교육청 '전자책(구독형)': same wording as a subscription library.
+        if (result.subscription) return {state: "available", text: `${libraryLabel(lib)} 바로 읽기`};
+        if (result.available) return {state: "available", text: `${libraryLabel(lib)} 대출 가능`};
+        minWait = minWait === null ? result.reserved : Math.min(minWait, result.reserved);
     }
     if (!asked) return {state: "unknown", reason: "budget", text: "아직 확인 못 함 · 다시 눌러 확인"};
     if (!checked) return {state: "unknown", reason: "failed", text: "확인 실패 · 상세에서 확인"};
@@ -331,7 +386,7 @@ async function checkBookAvailability(book, budget) {
 
 function availabilitySummary(books, total) {
     const results = books.map(book => availabilityByKey.get(book.key) || {});
-    const available = results.filter(result => result.state === "available").length;
+    const available = results.filter(result => result.state === "available" || result.borrowable).length;
     const answered = results.filter(result => result.state === "available" || result.state === "waiting").length;
     const legacy = results.filter(result => result.reason === "legacy").length;
     const unknown = books.length - answered;
@@ -350,6 +405,12 @@ function applyAvailability() {
         const result = availabilityByKey.get(node.dataset.availabilityKey);
         node.hidden = !result;
         node.textContent = result ? result.text : "";
+        if (result && result.also) {
+            const also = document.createElement("span");
+            also.className = "shelf-book-availability-also";
+            also.textContent = result.also;
+            node.append(also);
+        }
         node.dataset.state = result ? result.state : "";
     });
 }
@@ -410,7 +471,7 @@ async function copyShareUrl() {
 // The server keeps the first 200 books of a shared shelf.
 function shareOverflowPrompt(count) {
     const over = count - 200;
-    return over > 0 ? `공유는 200권까지 됩니다. 목록 아래쪽 ${over.toLocaleString()}권은 빠집니다. 공유할까요?` : "";
+    return over > 0 ? `공유는 200권까지 돼요. 목록 아래쪽 ${over.toLocaleString()}권은 빠져요. 공유할까요?` : "";
 }
 
 async function shareActiveList() {

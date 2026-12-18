@@ -1257,7 +1257,7 @@ def _blog_post_response(post, comment_error="", saved_comment=None, status_code=
         comments = get_blog_comments(post["slug"])
     except Exception as exc:
         comments_unavailable = True
-        comments_notice = "댓글 목록을 잠시 불러오지 못했습니다."
+        comments_notice = "댓글 목록을 잠시 불러오지 못했어요."
         print(f"[blog comment warning] list unavailable for {post['slug']}: {exc}")
 
     if saved_comment:
@@ -2075,7 +2075,7 @@ def api_share_shelf():
         seen.add(dedupe_key)
         books.append(book)
     if not books:
-        return jsonify({"error": "공유할 책이 없습니다."}), 400
+        return jsonify({"error": "공유할 책이 없어요."}), 400
 
     title = _clean_shared_text(list_meta.get("name") or payload.get("title"), 80) or "공유 서재"
     description = _clean_shared_text(list_meta.get("description") or payload.get("description"), 300)
@@ -2084,7 +2084,7 @@ def api_share_shelf():
     except Exception as e:
         print(f"[shelf error] shared shelf create failed: {e}")
         print(traceback.format_exc())
-        return jsonify({"error": "공유 서재 저장소에 연결하지 못했습니다."}), 503
+        return jsonify({"error": "공유 서재 저장소에 연결하지 못했어요."}), 503
     return jsonify({"slug": shelf["slug"], "url": _shared_shelf_public_url(shelf["slug"]), "shelf": shelf}), 201
 
 
@@ -2099,7 +2099,7 @@ def shared_shelf_page(slug):
         return render_template(
             "shared_shelf.html",
             shelf=None,
-            error="공유 서재 저장소에 연결하지 못했습니다.",
+            error="공유 서재 저장소에 연결하지 못했어요.",
             show_topbar=False,
             topbar_desc="",
             active_tab="shelf",
@@ -2108,7 +2108,7 @@ def shared_shelf_page(slug):
         return render_template(
             "shared_shelf.html",
             shelf=None,
-            error="공유 서재를 찾지 못했습니다.",
+            error="공유 서재를 찾지 못했어요.",
             show_topbar=False,
             topbar_desc="",
             active_tab="shelf",
@@ -2274,7 +2274,7 @@ def book_detail(book_id: int):
         return render_template(
             "book.html",
             book=None,
-            error="이전 상세 페이지는 현재 지원하지 않습니다. 검색에서 다시 조회해주세요.",
+            error="이전 상세 페이지는 지금 지원하지 않아요. 검색에서 다시 찾아 주세요.",
             show_topbar=False,
             topbar_desc="",
             active_tab="search",

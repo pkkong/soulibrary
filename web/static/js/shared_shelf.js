@@ -35,7 +35,7 @@ function renderBooks() {
     const books = Array.isArray(sharedShelf.books) ? sharedShelf.books : [];
     if (!sharedItems) return;
     if (!books.length) {
-        sharedItems.innerHTML = `<div class="shelf-empty">표시할 책이 없습니다.</div>`;
+        sharedItems.innerHTML = `<div class="shelf-empty">표시할 책이 없어요.</div>`;
         return;
     }
     sharedItems.innerHTML = books.map(book => {
@@ -57,7 +57,7 @@ function renderBooks() {
     }).join("");
 }
 
-const COPY_FAILED = "복사하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.";
+const COPY_FAILED = "복사하지 못했어요. 브라우저 저장 공간을 확인해 주세요.";
 
 function copySharedListToShelf() {
     const books = Array.isArray(sharedShelf.books) ? sharedShelf.books : [];
@@ -82,11 +82,11 @@ function copySharedListToShelf() {
     }
     if (!sharedCopyStatus) return;
     if (!failed) {
-        sharedCopyStatus.textContent = `'${list.name}' 서재에 복사했습니다.`;
+        sharedCopyStatus.textContent = `'${list.name}' 서재에 복사했어요.`;
     } else if (!copied) {
         sharedCopyStatus.textContent = COPY_FAILED;
     } else {
-        sharedCopyStatus.textContent = `${books.length.toLocaleString()}권 중 ${copied.toLocaleString()}권만 복사했습니다. 브라우저 저장 공간을 확인해 주세요.`;
+        sharedCopyStatus.textContent = `${books.length.toLocaleString()}권 중 ${copied.toLocaleString()}권만 복사했어요. 브라우저 저장 공간을 확인해 주세요.`;
     }
 }
 

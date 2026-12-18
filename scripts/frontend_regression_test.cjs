@@ -525,12 +525,16 @@ console.log('frontend status-copy regression: ok (complete zero, real failures, 
 {
     const shelfUi = fs.readFileSync(path.join(__dirname, '../web/static/js/my_shelf.js'), 'utf8');
     const statusSrc = fs.readFileSync(path.join(__dirname, '../web/static/js/library_status.js'), 'utf8');
+    const myAvailSrc = fs.readFileSync(path.join(__dirname, '../web/static/js/my_availability.js'), 'utf8');
     const responses = new Map();
-    const ctx = vm.createContext({window: {}, URLSearchParams, Map, Set, Promise, Error, availabilityByKey: new Map(),
+    let savedLibraries = [];
+    const ctx = vm.createContext({window: {SoulibLibraryPreferences: {read: () => savedLibraries}}, URLSearchParams, Map, Set, Promise, Error, availabilityByKey: new Map(),
         cleanText: value => String(value || '').trim(),
         requestLibraryStatus: async url => { if (!responses.has(url)) throw new Error('down'); return responses.get(url); }});
-    vm.runInContext(statusSrc + '\nconst libraryStatus = window.SoulibLibraryStatus;\n' +
-        ['libraryLabel', 'checkBookAvailability', 'availabilitySummary'].map(name => (name === 'checkBookAvailability' ? 'async ' : '') + copyFunction(shelfUi, name)).join('\n'), ctx);
+    const asyncNames = new Set(['askLibrary', 'checkOwnLibraries', 'checkBookAvailability']);
+    vm.runInContext(statusSrc + '\n' + myAvailSrc + '\nconst libraryStatus = window.SoulibLibraryStatus;\n' +
+        ['libraryLabel', 'askLibrary', 'savedLibraryHoldings', 'checkOwnLibraries', 'checkBookAvailability', 'availabilitySummary']
+            .map(name => (asyncNames.has(name) ? 'async ' : '') + copyFunction(shelfUi, name)).join('\n'), ctx);
     const yes = code => ({code, platform_code: 'YES24', goods_id: code, short: code});
     const urlFor = code => ctx.window.SoulibLibraryStatus.url(yes(code), 't');
     const run = (libraries, budget = {left: 150}) => vm.runInContext('checkBookAvailability', ctx)({title: 't', libraries}, budget);
@@ -550,6 +554,21 @@ console.log('frontend status-copy regression: ok (complete zero, real failures, 
         assert.equal((await run([yes('a'), yes('c')], budget)).text, '확인한 곳은 대출 중 · 최소 대기 4명');
         assert.equal(budget.left, 0);
         assert.equal((await run([yes('a')], {left: 0})).reason, 'budget');
+        // QA 12-18: the reader's own library first, in the search card's words.
+        savedLibraries = [{code: 'a', name: 'a'}];
+        const own = await run([yes('c'), yes('a')]);
+        assert.equal(own.text, 'a 대출 중 · 대기 4명');
+        assert.equal(own.also, 'c 대출 가능');
+        assert.equal(own.borrowable, true);
+        savedLibraries = [{code: 'c', name: 'c'}];
+        const ownBudget = {left: 150};
+        assert.equal((await run([yes('a'), yes('c')], ownBudget)).text, 'c 대출 가능');
+        assert.equal(ownBudget.left, 149);
+        savedLibraries = [{code: 'b', name: 'b'}];
+        const ownOnly = await run([yes('a'), yes('b')]);
+        assert.equal(ownOnly.text, 'b 대출 중 · 대기 2명');
+        assert.equal(ownOnly.also, undefined);
+        savedLibraries = [];
         const summary = vm.runInContext('availabilitySummary', ctx);
         const byKey = vm.runInContext('availabilityByKey', ctx);
         byKey.set('x', {state: 'unknown', reason: 'legacy'});

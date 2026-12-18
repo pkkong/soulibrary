@@ -478,12 +478,12 @@ def api_live_book_summary():
         "publisher": (request.args.get("publisher") or "").strip() or ((fallback or {}).get("publisher") or ""),
     }
     if not target["title"]:
-        return jsonify({"error": "도서 정보가 부족합니다."}), 400
+        return jsonify({"error": "도서 정보가 부족해요."}), 400
 
     try:
         book = _find_complete_live_book(target, fallback)
         if not book:
-            return jsonify({"error": "실시간 상세 정보를 찾지 못했습니다."}), 404
+            return jsonify({"error": "실시간 상세 정보를 찾지 못했어요."}), 404
         return jsonify(
             {
                 "title": book.get("title") or "",
@@ -500,7 +500,7 @@ def api_live_book_summary():
     except Exception as exc:
         print(f"[live_book_summary error] {exc}")
         print(traceback.format_exc())
-        return jsonify({"error": "실시간 요약 조회 중 오류가 발생했습니다."}), 502
+        return jsonify({"error": "실시간 요약 조회 중 오류가 생겼어요."}), 502
 
 
 def _unavailable_library_names(book: dict) -> list[str]:
@@ -523,12 +523,12 @@ def api_live_book_detail():
         "publisher": (request.args.get("publisher") or "").strip() or ((fallback or {}).get("publisher") or ""),
     }
     if not target["title"]:
-        return jsonify({"error": "도서 정보가 부족합니다."}), 400
+        return jsonify({"error": "도서 정보가 부족해요."}), 400
 
     try:
         book = _find_complete_live_book(target, fallback)
         if not book:
-            return jsonify({"error": "실시간 상세 정보를 찾지 못했습니다."}), 404
+            return jsonify({"error": "실시간 상세 정보를 찾지 못했어요."}), 404
         book["counts_partial"] = not _pop_live_detail_complete(book)
         if cache_key:
             set_cached_live_detail(cache_key, book)
@@ -561,7 +561,7 @@ def api_live_book_detail():
     except Exception as exc:
         print(f"[live_book_detail error] {exc}")
         print(traceback.format_exc())
-        return jsonify({"error": "실시간 상세 조회 중 오류가 발생했습니다."}), 502
+        return jsonify({"error": "실시간 상세 조회 중 오류가 생겼어요."}), 502
 
 
 def _seo_page_meta(title, author):
@@ -608,7 +608,7 @@ def live_book_page():
         return render_template(
             "live_book.html",
             book=None,
-            error="도서 정보가 부족합니다. 다시 검색해주세요.",
+            error="도서 정보가 부족해요. 다시 검색해 주세요.",
             detail_hydrate_url="",
             show_topbar=False,
             topbar_desc="",

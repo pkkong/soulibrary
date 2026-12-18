@@ -430,7 +430,7 @@ def _render_reports_page(
             if isinstance(exc, ReportListUnavailable):
                 reports = exc.reports
             if saved_report:
-                reports_notice = "최근 접수 목록 동기화가 지연되어 방금 접수한 신고를 먼저 보여드립니다."
+                reports_notice = "최근 접수 목록을 늦게 받아 와서 방금 접수한 신고를 먼저 보여 드려요."
             elif reports:
                 reports_notice = REPORT_LIST_PARTIAL_NOTICE
             else:

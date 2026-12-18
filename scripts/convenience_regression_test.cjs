@@ -311,7 +311,7 @@ async function main() {
     share.window.confirm = prompt => { prompts.push(prompt); return false; };
     vm.runInContext(copyFunction(shelfUiSource, 'shareOverflowPrompt') + '\n' + copyFunction(shelfUiSource, 'shareActiveList'), share.context);
     await vm.runInContext('shareActiveList()', share.context);
-    assert.deepEqual(prompts, ['공유는 200권까지 됩니다. 목록 아래쪽 3권은 빠집니다. 공유할까요?']);
+    assert.deepEqual(prompts, ['공유는 200권까지 돼요. 목록 아래쪽 3권은 빠져요. 공유할까요?']);
     assert.equal(sent.length, 0, 'cancel sends nothing');
     share.window.confirm = () => true;
     await vm.runInContext('shareActiveList()', share.context);
@@ -337,10 +337,10 @@ async function main() {
         vm.runInContext('copySharedListToShelf()', target.context);
         return status.textContent;
     };
-    assert.equal(copyCase(0), '복사하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.', 'no shelf could be created');
-    assert.equal(copyCase(1), '복사하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.', 'shelf made but no book saved');
-    assert.equal(copyCase(3), '3권 중 2권만 복사했습니다. 브라우저 저장 공간을 확인해 주세요.');
-    assert.equal(copyCase(99), "'받은 서재' 서재에 복사했습니다.");
+    assert.equal(copyCase(0), '복사하지 못했어요. 브라우저 저장 공간을 확인해 주세요.', 'no shelf could be created');
+    assert.equal(copyCase(1), '복사하지 못했어요. 브라우저 저장 공간을 확인해 주세요.', 'shelf made but no book saved');
+    assert.equal(copyCase(3), '3권 중 2권만 복사했어요. 브라우저 저장 공간을 확인해 주세요.');
+    assert.equal(copyCase(99), "'받은 서재' 서재에 복사했어요.");
     console.log('shared shelf copy failure: ok');
 
     // Run the actual file handler: cancel and quota failure cannot modify a shelf.
