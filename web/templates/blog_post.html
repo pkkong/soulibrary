@@ -37,18 +37,19 @@
         {% if covers|length >= 2 %}
         <nav class="blog-cover-fan" aria-label="이 글에서 소개하는 책 {{ post.books|length }}권" data-count="{{ [covers|length, 6]|min }}">
             {% for book in covers[:6] %}
-            <a href="#{{ book.anchor }}" title="{{ book.title }}"><img src="{{ book.cover }}" alt="{{ book.title }}" loading="eager"{% if loop.first %} data-tint-src{% endif %}></a>
+            <a href="#{{ book.anchor }}" title="{{ book.title }}"><img src="{{ book.cover }}" alt="{{ book.title }}" width="200" height="300" loading="eager"{% if loop.first %} data-tint-src{% endif %}></a>
             {% endfor %}
         </nav>
         {% if not post.ranking %}<p class="blog-verified-note">서울 공공 전자도서관 보유 확인{% if post.date_label %} · {{ post.date_label }} 기준{% endif %}</p>{% endif %}
         {% if post.image %}
         <figure class="blog-post-cover is-cover-set is-replaced" hidden>
-            <img src="{{ post.image }}?v=20261218g" alt="{{ post.image_alt }}" loading="lazy">
+            <img src="{{ post.image }}?v=20261218g" alt="{{ post.image_alt }}"{% if post.image_size and post.image_size[0] %} width="{{ post.image_size[0] }}" height="{{ post.image_size[1] }}"{% endif %} loading="lazy">
         </figure>
         {% endif %}
         {% elif post.image %}
-        <figure class="blog-post-cover{% if post.image_is_external %} is-external{% endif %}{% if post.category_slug == 'recommendations' %} is-cover-set{% endif %}">
-            <img src="{{ post.image }}{% if not post.image_is_external %}?v=20261218g{% endif %}" alt="{{ post.image_alt }}" loading="eager"{% if not post.image_is_external %} data-tint-src{% endif %}>
+        {# Soulib's own phone-screen captures: kept to the width at which their words are no bigger than the text. #}
+        <figure class="blog-post-cover{% if post.image_is_external %} is-external{% endif %}{% if post.category_slug == 'recommendations' %} is-cover-set{% endif %}{% if '/guide-screens/' in post.image or '/soulib-guide/' in post.image %} is-screen{% endif %}">
+            <img src="{{ post.image }}{% if not post.image_is_external %}?v=20261218g{% endif %}" alt="{{ post.image_alt }}" loading="eager"{% if post.image_size and post.image_size[0] %} width="{{ post.image_size[0] }}" height="{{ post.image_size[1] }}"{% endif %}{% if not post.image_is_external %} data-tint-src{% endif %}>
         </figure>
         {% endif %}
     </header>
@@ -86,7 +87,7 @@
             {% for item in related_posts %}
             <a class="blog-card{% if item.image %} has-thumb{% endif %}" href="/blog/{{ item.slug }}">
                 {% if item.image %}
-                <span class="blog-card-thumb"><img src="{{ item.image }}{% if not item.image_is_external %}?v=20261218g{% endif %}" alt="" loading="lazy"></span>
+                <span class="blog-card-thumb"><img src="{{ item.image }}{% if not item.image_is_external %}?v=20261218g{% endif %}" alt="" width="96" height="72" loading="lazy"></span>
                 {% endif %}
                 <span class="blog-card-copy">
                 <span class="blog-card-meta">

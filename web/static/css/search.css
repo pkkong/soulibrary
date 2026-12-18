@@ -8049,7 +8049,7 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
 .page-blog .blog-post-hero .blog-post-photo figcaption a { color: var(--sub); }
 .page-blog .blog-post-photo figcaption :is(a, summary):focus-visible { outline-color: var(--ink); }
 .page-blog .blog-cover-fan { margin-top: var(--gap-group); }
-.page-blog .blog-cover-fan img { border-radius: var(--r-cover); box-shadow: 0 0 0 1px var(--line); }
+.page-blog .blog-cover-fan img { height: auto; border-radius: var(--r-cover); box-shadow: 0 0 0 1px var(--line); }
 .page-blog .blog-verified-note { margin: var(--gap-in) 0 0; color: var(--sub); font-size: 13px; text-align: center; }
 .page-blog .blog-post-hero .blog-post-cover { border-radius: 14px; background: var(--fill); }
 /* Cover: the full text width (16 each side), 14 corners like the notice box. A wide picture shows whole;
@@ -8057,6 +8057,8 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
 .page-blog .blog-post-hero .blog-post-cover:not(.is-external) { width: 100%; container-type: inline-size; }
 /* On a wide screen a phone-screen cover stops at 520 on the text's left line, so its words stay smaller than the title. */
 @media (min-width: 720px) { .page-blog .blog-post-hero .blog-post-cover:not(.is-external) { width: min(100%, 520px); } }
+/* A capture taken at 375 is 1.845x; at 343 its 16px words show at 16 or less. Left on the text line, never centred. */
+.page-blog .blog-post-hero .blog-post-cover.is-screen:not(.is-external) { width: min(100%, 343px); margin-left: 0; margin-right: 0; }
 .page-blog .blog-post-hero .blog-post-cover:not(.is-external) img { width: 100%; height: auto; max-height: calc(100cqw * 3 / 4); object-fit: cover; object-position: top center; }
 
 /* Body: 16/400, line height 1.7, section titles 20/600 with 40 above. */
@@ -8205,3 +8207,6 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
 .page-blog .blog-related-list .blog-card-thumb img[src*="/guide-screens/"], .page-blog .blog-related-list .blog-card-thumb img[src*="/soulib-guide/"] { padding: 1px; border-radius: 8px; }
 /* 200% on a phone: the library links go one to a row so '서울시교육청' does not run into the next box. */
 @media (max-width: 300px) { .page-blog .blog-guide-links .link-grid { grid-template-columns: minmax(0, 1fr); } }
+/* A jump to a heading or a book stops 24 under the 75-high bar at the top, not behind it. */
+.page-blog .blog-body [id] { scroll-margin-top: calc(75px + var(--gap-group)); }
+@media (max-height: 500px) { .page-blog .blog-body [id] { scroll-margin-top: var(--gap-group); } }

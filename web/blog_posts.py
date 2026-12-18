@@ -1005,6 +1005,8 @@ def _load_post(path):
         "description": _clean(meta.get("description")),
         "image": image,
         "image_is_external": image.startswith("http://") or image.startswith("https://"),
+        # Real width and height so the cover holds its place before it loads.
+        "image_size": _image_size(image) if image else (None, None),
         "image_alt": _clean(meta.get("image_alt")) or title,
         "photo": _featured_photo(meta),
         "category": topic_title,
