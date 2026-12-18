@@ -726,6 +726,20 @@ def assert_representative_edition_contract():
     assert (title, publisher, editions) == ("판묶음검증", "나출판", 3) and image.endswith("/b.jpg")
 
 
+def assert_css_braces_balanced():
+    """Every '{' in the style sheets has its '}' (QA 12-18: one lost in a merge put the next rules inside
+    the rule above, and the browser dropped them without a word)."""
+    for path in sorted((WEB_DIR / "static" / "css").glob("*.css")):
+        text = re.sub(r"/\*.*?\*/", "", path.read_text(encoding="utf-8"), flags=re.S)
+        text = re.sub(r"\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'", "", text)
+        depth = 0
+        for line_no, line in enumerate(text.splitlines(), 1):
+            for char in line:
+                depth += {"{": 1, "}": -1}.get(char, 0)
+                assert depth >= 0, f"{path.name}: '}}' with no '{{' near line {line_no}"
+        assert depth == 0, f"{path.name}: {depth} '{{' never closed"
+
+
 def assert_not_held_notice_contract():
     """Famous books no Seoul e-library holds: one note above the results, gone once the original shows."""
     from live_search.not_held import notice_for, match_book
@@ -1286,6 +1300,7 @@ def main():
     assert_representative_edition_contract()
     assert_author_variant_contract()
     assert_not_held_notice_contract()
+    assert_css_braces_balanced()
     assert_status_budget_cache_contract()
     assert_seo_public_projection_contract()
     assert_partial_provenance_contract()
