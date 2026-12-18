@@ -7867,3 +7867,52 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
 .guide-compare-list .guide-compare-num:nth-of-type(2) { grid-area: count; }
 .guide-compare-list .guide-compare-num:nth-of-type(3) { grid-area: days; }
 .guide-compare-list .guide-compare-sub { grid-area: sub; }
+
+/* QA r2 (12-18): same body width as search and book pages (828 at 1280); words that belong
+   together stay together; '공식 안내 확인' is one link shape everywhere; 200% zoom holds. */
+.page-library-guide .seo-landing-shell.guide-shell { max-width: var(--app-shell-w); }
+.guide-nowrap { white-space: nowrap; }
+.page-library-guide .guide-checked { text-wrap: pretty; }
+.guide-notice-link {
+    display: inline-flex; align-items: center; gap: 2px; color: var(--ink); font-size: 15px; font-weight: 600; line-height: 22px;
+    text-decoration: none; word-break: keep-all;
+}
+.guide-notice-link svg { flex: none; color: var(--hint); }
+.guide-notice-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+.guide-stats dd .guide-notice-link { align-self: center; }
+.page-library-guide .guide-source-links { margin-top: var(--gap-in); }
+.page-library-guide .guide-source-links li + li a { border-top: 1px solid var(--line); }
+.page-library-guide .guide-books .seo-book-related-title { text-wrap: balance; }
+.page-library-guide .guide-app-grid { margin: 0; }
+.page-library-guide .guide-apps dd { display: block; }
+.page-library-guide .guide-apps dd .guide-app-grid a { min-height: 44px; padding: 0 4px; border-radius: var(--r-tile); font: var(--t-sub); white-space: nowrap; }
+@media (min-width: 760px) {
+    .page-library-guide .guide-books { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+/* Sort tabs that do not fit scroll sideways, with a fade at the right edge to say so. */
+.page-library-guide .guide-sort { overflow-x: auto; scrollbar-width: none; }
+.page-library-guide .guide-sort.is-overflowing { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
+.page-library-guide .guide-sort.is-overflowing.is-at-end { -webkit-mask-image: none; mask-image: none; }
+/* 200% zoom (about 190px wide): numbers go under the name; steps and the search box use the full width. */
+@media (max-width: 320px) {
+    .guide-compare-head { display: none; }
+    .guide-compare-list a { grid-template-columns: auto auto minmax(0, 1fr); grid-template-areas: "name name name" "count days ." "sub sub sub"; column-gap: 12px; }
+    .guide-compare-list .guide-compare-num { text-align: left; }
+    .guide-steps > li { padding-left: 0; }
+    .guide-steps > li::before { position: static; display: block; margin-bottom: 8px; }
+    .page-library-guide .guide-search-field { padding-left: 12px; }
+    .guide-stats { grid-template-columns: minmax(0, 1fr); }
+    .guide-facts > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .guide-title-row { flex-wrap: wrap; }
+    .page-library-guide .guide-apps dd .guide-app-grid a { font-size: 14px; }
+}
+.page-library-guide .guide-app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 560px) { .page-library-guide .guide-app-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 760px) { .page-library-guide .guide-app-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+@media (max-width: 320px) { .page-library-guide .guide-app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 320px) {
+    /* 200%: the whole placeholder fits; the keyboard's search key sends it. */
+    .page-library-guide .guide-search-field button { display: none; }
+    .page-library-guide .guide-search-field { padding: 0 12px; }
+    .page-library-guide .guide-books { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

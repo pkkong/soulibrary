@@ -57,6 +57,46 @@ def guide_key_for_code(code):
     return code
 
 
+SCREEN_PATH = os.path.join(os.path.dirname(DATA_PATH), "library_guides_screen.json")
+_SCREEN_CACHE = {"mtime": None, "rows": {}}
+_SCREEN_FIELDS = ("eligibility", "signup", "loan_limit", "subscription_note")
+
+
+# One name per reader app, as the app stores list it (App Store, 12-18); other names stay as researched.
+_APP_STORE_NAMES = (
+    (("yes24", "예스24"), "예스24 전자도서관"),
+    (("교보",), "교보문고 전자도서관"),
+    (("웅진",), "웅진북센 EBOOK"),
+)
+
+
+def screen_apps(apps):
+    names = []
+    for app in apps or []:
+        low = app.lower()
+        name = next((store for needles, store in _APP_STORE_NAMES if any(n in low for n in needles)), app)
+        if name not in names:
+            names.append(name)
+    return names
+
+
+def _screen_text():
+    """'-어요' wording for the guide pages (screen only); titles and descriptions keep the research text."""
+    try:
+        mtime = os.path.getmtime(SCREEN_PATH)
+    except OSError:
+        return {}
+    with _LOCK:
+        if _SCREEN_CACHE["mtime"] != mtime:
+            try:
+                with open(SCREEN_PATH, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+            except Exception:
+                data = {}
+            _SCREEN_CACHE.update({"mtime": mtime, "rows": {k: v for k, v in data.items() if isinstance(v, dict)}})
+        return _SCREEN_CACHE["rows"]
+
+
 def _research():
     try:
         mtime = os.path.getmtime(DATA_PATH)
@@ -145,6 +185,13 @@ def get_library_guides():
                 "subscription_checked_at": (row.get("subscription_checked_at") or "").strip(),
             }
         )
+        guides[-1]["screen_apps"] = screen_apps(guides[-1]["apps"])
+        # What the page shows: the '-어요' wording where there is one, else the research text.
+        screen_row = _screen_text().get(key) or {}
+        guides[-1]["screen"] = {
+            field: (_public_text(screen_row.get(field)) if guides[-1][field] and screen_row.get(field) else guides[-1][field])
+            for field in _SCREEN_FIELDS
+        }
     return guides
 
 

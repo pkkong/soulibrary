@@ -2071,7 +2071,8 @@ def main():
         if visible.count("<h1") != 1 or f'<h1 id="guide-title">{item["title_name"]}</h1>' not in visible:
             raise AssertionError(f"/libraries/{item['key']} should have exactly one h1 naming the e-library")
         apps_block = re.search(r'<dt>읽는 앱</dt><dd class="guide-apps-value">(.*?)</dd>', visible, re.S)
-        if item["apps"] and (not apps_block or apps_block.group(1).strip() != ", ".join(item["apps"])):
+        # One store name per app (교보문고 전자도서관, 예스24 전자도서관, 웅진북센 EBOOK).
+        if item["apps"] and (not apps_block or re.sub(r"<[^>]+>", "", apps_block.group(1)).strip() != ", ".join(item["screen_apps"])):
             raise AssertionError(f"/libraries/{item['key']} reader apps should list app names only")
         for marker in ('action="/search"', f'name="libraries" value="{",".join(item["codes"])}"', 'name="q"', 'placeholder="책 제목이나 저자"'):
             if marker not in body:
@@ -2079,7 +2080,8 @@ def main():
         for row in item["collections"]:
             if f'href="{html.escape(row["homepage_url"], quote=True)}"' not in body:
                 raise AssertionError(f"/libraries/{item['key']} lost official link {row['homepage_url']}")
-        if body.count('class="guide-primary"') != 1 or f'>{item["title_name"]} 열기<' not in body:
+        main_label = f'{item["area"]} 전자책 열기' if item["area"].endswith("도서관") else f'{item["title_name"]} 열기'
+        if body.count('class="guide-primary"') != 1 or f'>{main_label}<' not in body:
             raise AssertionError(f"/libraries/{item['key']} should have one main button '{item['title_name']} 열기'")
         if any(row["subscription"] and row["homepage_url"] != item["collections"][0]["homepage_url"] for row in item["collections"]) and "구독형 전자책 열기" not in body:
             raise AssertionError(f"/libraries/{item['key']} lost its 구독형 link")
@@ -2090,7 +2092,7 @@ def main():
             order.insert(2, body.find('id="guide-signup-title"'))
         if -1 in order or order != sorted(order):
             raise AssertionError(f"/libraries/{item['key']} should show who, the button, sign-up, then search: {sorted(order)}")
-        if not item["eligibility"] and "이용 조건은" not in body:
+        if not item["eligibility"] and "공식 안내 확인" not in body:
             raise AssertionError(f"/libraries/{item['key']} without research should point to the official site")
         for app_group in guides_module.guides_by_app([item]):
             if not item["apps"]:

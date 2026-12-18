@@ -1918,8 +1918,9 @@ class GuidePageRecordTests(unittest.TestCase):
         html = self.page(self.data())
         # Of the 24 books shown, the record has all; 2 could be borrowed.
         self.assertEqual(self.headline(html), "12월 17일 오전 6:40에 확인했을 때 24권 중 2권을 빌릴 수 있었어요.")
-        self.assertIn('<span class="guide-checked-time">12월 17일 오전 6:40에 확인했을 때</span>', html)
-        self.assertIn('<span class="guide-checked-end">빌릴 수 있었어요.</span>', html)
+        # Only the clock time stays together; the rest wraps freely (no text cut off at 200%).
+        self.assertIn('12월 17일 <span class="guide-nowrap">오전 6:40</span>에 확인했을 때', html)
+        self.assertNotIn('guide-checked-end', html)
         self.assertIn("노원구 전자도서관에 있는 인기 전자책", html, "the list title stays")
         links = re.findall(r'href="/books/([^"]+)" data-guide-book="(\d+)" data-tag="([a-z_]+)"', html)
         self.assertEqual([slug for slug, _i, _t in links[:2]], [self.slugs[2], self.slugs[5]], "lendable books first")

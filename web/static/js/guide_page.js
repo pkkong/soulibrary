@@ -179,6 +179,14 @@
         };
         if (tabs) {
             tabs.hidden = false;
+            // Tabs wider than the screen (200% zoom) scroll sideways; a fade on the right says so.
+            const edge = () => {
+                tabs.classList.toggle("is-overflowing", tabs.scrollWidth > tabs.clientWidth + 1);
+                tabs.classList.toggle("is-at-end", tabs.scrollLeft + tabs.clientWidth >= tabs.scrollWidth - 1);
+            };
+            tabs.addEventListener("scroll", edge, {passive: true});
+            window.addEventListener("resize", edge);
+            edge();
             tabs.querySelectorAll("button[data-sort]").forEach(button => {
                 button.addEventListener("click", () => {
                     tabs.querySelectorAll("button[data-sort]").forEach(other => {
