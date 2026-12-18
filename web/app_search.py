@@ -33,6 +33,13 @@ from status_api_routes import (
 app = Flask(__name__)
 
 
+@app.template_filter("kdate")
+def kdate_filter(value):
+    """'2026-12-03' -> '12월 3일' (screen text only; other strings pass through)."""
+    match = re.fullmatch(r"\d{4}-(\d{2})-(\d{2})", str(value or "").strip())
+    return f"{int(match.group(1))}월 {int(match.group(2))}일" if match else value
+
+
 @app.template_filter("keep_particles")
 def keep_particles_filter(text):
     """Escaped text with each closing bracket held to its particle (see blog_posts.keep_particles)."""
@@ -1719,6 +1726,13 @@ def library_guides_index():
     except Exception:
         app_groups = []
     meta_title, meta_description = _guide_index_meta(compare_rows)
+    # The screen list starts in 많이 빌리는 순 (권수, 기간, 가나다); the page script only reorders it.
+    def _number(text):
+        digits = re.match(r"\d+", text or "")
+        return int(digits.group(0)) if digits else -1
+    for row in compare_rows:
+        row["count_n"], row["days_n"] = _number(row["count"]), _number(row["days"])
+    list_rows = sorted(compare_rows, key=lambda row: (-row["count_n"], -row["days_n"], row["guide"]["area"]))
     # The home page's daily book list (home_links.home_books, the growth team's pick) moved here
     # in design phase 2: real links that help Google find book pages, under the library list.
     # Without a fresh morning record (older than 48 hours) the list is the most-held books, so its
@@ -1732,8 +1746,9 @@ def library_guides_index():
         guides=guides,
         today_books=today_books,
         today_books_title="오늘 빌리기 좋은 전자책" if books_fresh else "빌리기 좋은 전자책",
-        compare_rows=compare_rows,
+        compare_rows=list_rows,
         app_groups=app_groups,
+        grid_guides=home_guides(),
         guide=None,
         show_topbar=False,
         topbar_desc="",
@@ -1906,6 +1921,20 @@ def library_guide_page(key):
         checked = [book for book in books if book["guide_state"]]
         guide_check = {"label": record["label"], "total": len(checked),
                        "available": sum(1 for book in checked if book["guide_state"] == "available")}
+    try:
+        guide_loan = loan_summary(guide.get("loan_limit"))
+    except Exception:  # the summary card falls back to '공식 안내 확인'
+        guide_loan = {"count": "", "days": "", "renew": "", "renew_times": ""}
+    # One main button (the first, owned collection); other collections with their own address
+    # become text links under it. 교육청's two collections share one address, so it has one.
+    seen = set()
+    extra_links = []
+    for row in guide["collections"]:
+        if row["homepage_url"] in seen:
+            continue
+        seen.add(row["homepage_url"])
+        if row is not guide["collections"][0]:
+            extra_links.append(row)
     meta_title, meta_description = _guide_meta(guide)
     override = _GUIDE_META_OVERRIDES.get(key)
     if override:
@@ -1936,6 +1965,9 @@ def library_guide_page(key):
         guide_books=books,
         guide_book_total=book_total,
         guide_check=guide_check,
+        guide_loan=guide_loan,
+        guide_extra_links=extra_links,
+        grid_guides=home_guides(),
         show_topbar=False,
         topbar_desc="",
         active_tab="home",

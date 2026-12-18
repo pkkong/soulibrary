@@ -528,11 +528,13 @@ main().catch(error => { console.error(error); process.exitCode = 1; });
     vm.runInContext(source('static/js/guide_page.js'), env.context);
     const button = holder.querySelector('button');
     assert.equal(button.text, '내 도서관으로 저장');
+    assert.equal(button.attrs['aria-pressed'], 'false');
     button.listeners.click();
-    assert.equal(holder.text, '내 도서관에 저장됨 빼기 검색 결과에 강남·노원 대출 상태가 먼저 표시됩니다.');
+    assert.equal(holder.text, '내 도서관에 저장됨 검색 결과에 강남·노원 대출 상태가 먼저 나와요.');
+    assert.equal(holder.querySelector('button').attrs['aria-pressed'], 'true');
     assert.deepEqual(plain(prefs.names()), ['강남', '노원']);
-    holder.querySelector('.guide-save-remove').listeners.click();
-    assert.equal(holder.text, '내 도서관으로 저장', 'back to the button, note gone');
+    holder.querySelector('.guide-save-button').listeners.click();
+    assert.equal(holder.text, '내 도서관으로 저장', 'the same button takes it out, note gone');
     assert.deepEqual(plain(prefs.names()), ['강남']);
     assert.deepEqual(plain(sent), [['my_library_save', {source: 'guide_page', library: 'nowon', action: 'add', count: 2}],
         ['my_library_save', {source: 'guide_page', library: 'nowon', action: 'remove', count: 1}]]);
@@ -540,13 +542,22 @@ main().catch(error => { console.error(error); process.exitCode = 1; });
     prefs.add(['nowon']);
     env.context.SoulibGuidePage = env.window.SoulibGuidePage;
     env.window.SoulibGuidePage.drawSave(holder, false);
-    assert.equal(holder.text, '내 도서관에 저장됨 빼기');
+    assert.equal(holder.text, '내 도서관에 저장됨');
     // The note lists names 가나다순, like the search page's row, whatever order they were saved in.
     env.values.set(PREF_KEY, JSON.stringify({version: 1, libraries: [{code: 'mapo', name: '마포'}, {code: 'gangbuk', name: '강북'},
         {code: 'seoul', name: '서울도서관'}, {code: 'nowon', name: '노원'}]}));
     env.window.SoulibGuidePage.drawSave(holder, true);
-    assert.equal(holder.text, '내 도서관에 저장됨 빼기 검색 결과에 강북·노원·마포·서울도서관 대출 상태가 먼저 표시됩니다.');
+    assert.equal(holder.text, '내 도서관에 저장됨 검색 결과에 강북·노원·마포·서울도서관 대출 상태가 먼저 나와요.');
     console.log('guide page save button: ok');
+
+    // /libraries sort tabs: 많이 빌리는 순 (권수, 기간, 가나다), 오래 빌리는 순 (기간, 권수), 가나다순; no number last.
+    const row = (name, count, days) => ({dataset: {name, count: String(count), days: String(days)}});
+    const rows = [row('강남구', 5, 5), row('종로구', 10, 15), row('성동구', -1, -1), row('서울도서관', 20, 15), row('광진구', 7, 15), row('중구', 5, 14)];
+    const order = by => env.window.SoulibGuidePage.sortRows(rows, by).map(item => item.dataset.name);
+    assert.deepEqual(plain(order('count')), ['서울도서관', '종로구', '광진구', '중구', '강남구', '성동구']);
+    assert.deepEqual(plain(order('days')), ['서울도서관', '종로구', '광진구', '중구', '강남구', '성동구']);
+    assert.deepEqual(plain(order('name')), ['강남구', '광진구', '서울도서관', '성동구', '종로구', '중구']);
+    console.log('guide list sort: ok');
 
     // Marks: lendable now → words stay '대출 가능'; out since the check → grey '대출 중'; no answer → kept.
     const mark = el('span');

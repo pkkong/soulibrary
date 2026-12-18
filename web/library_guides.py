@@ -176,10 +176,21 @@ def loan_summary(text):
         renew = "불가"
     elif "연장" in text:
         renew = "가능"
+    # How many times, when the notice says it near '연장' ("연장 권당 1회", "1회 7일 연장").
+    times = ""
+    if renew == "가능":
+        for match in re.finditer(r"연장", text):
+            near = re.search(r"(\d+)\s*회", text[max(0, match.start() - 14):match.end() + 14])
+            if near:
+                times = f"{near.group(1)}회"
+                break
+        if not times and re.search(r"한 번 연장", text):
+            times = "1회"
     return {
         "count": f"{count.group(1)}권" if count else "",
         "days": f"{days.group(1)}일" if days else "",
         "renew": renew,
+        "renew_times": times,
     }
 
 

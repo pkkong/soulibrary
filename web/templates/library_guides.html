@@ -4,86 +4,102 @@
 {% block body_class %}page-seo-landing page-library-guide{% endblock %}
 
 {% block content %}
+{% macro chevron() %}<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>{% endmacro %}
+{#- The 27-place button grid, the same part as on the home page: districts 가나다순, then
+    서울도서관 (two cells) and 교육청. On a guide page the current place is marked, not linked. -#}
+{% macro district_grid(current='') %}
+<ul class="district-grid guide-district-grid">
+    {% for item in grid_guides if item.key not in ["seoul", "sen"] %}
+    {% set short = item.label[:-1] if item.label|length > 2 and item.label.endswith("구") else item.label %}
+    <li>{% if item.key == current %}<span class="is-current" aria-current="page">{{ short }}</span>{% else %}<a href="/libraries/{{ item.key }}">{{ short }}</a>{% endif %}</li>
+    {% endfor %}
+    {% for item in grid_guides if item.key in ["seoul", "sen"] %}
+    {% set short = "교육청" if item.key == "sen" else item.label %}
+    <li{% if item.key == "seoul" %} class="district-wide"{% endif %}>{% if item.key == current %}<span class="is-current" aria-current="page">{{ short }}</span>{% else %}<a href="/libraries/{{ item.key }}">{{ short }}</a>{% endif %}</li>
+    {% endfor %}
+</ul>
+{% endmacro %}
 <div class="seo-landing-shell guide-shell">
 {% if guide %}
+    {# The rules section (and its official-notice links) shows whenever the guide has any researched fact. #}
     {% set has_rules = guide.eligibility or guide.signup or guide.loan_limit or guide.apps or guide.subscription_note %}
+    {% set who_parts = guide.eligibility.split('. ', 1) if guide.eligibility else [] %}
+    {% set loan = guide_loan or {} %}
+    {% set main_link = guide.collections[0] %}
+    {% set apps_text %}{% for app in guide.apps %}{{ app }}{% if not app.endswith("앱") %} 앱{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% endset %}
     <nav class="guide-breadcrumb" aria-label="위치"><a href="/">Soulib</a> › <a href="/libraries">서울 전자도서관</a></nav>
     <header class="guide-head">
-        <h1 id="guide-title">{{ guide.title_name }}</h1>
-        <div class="guide-who">
-            <p class="guide-who-label">이용 대상</p>
-            {% if guide.eligibility %}
-            {# A long rule reads easier with a little space after its first sentence; every word stays. #}
-            {% set who_parts = guide.eligibility.split('요. ', 1) %}
-            {% if who_parts|length == 2 %}
-            <p class="guide-who-text">{{ who_parts[0] }}요.</p>
-            <p class="guide-who-text guide-who-more">{{ who_parts[1] }}</p>
-            {% else %}
-            <p class="guide-who-text">{{ guide.eligibility }}</p>
-            {% endif %}
-            {% else %}
-            <p class="guide-who-text">이용 조건은 <a href="{{ guide.homepage_url }}" target="_blank" rel="noopener">공식 사이트</a>에서 확인할 수 있어요.</p>
-            {% endif %}
+        <div class="guide-title-row">
+            <h1 id="guide-title">{{ guide.title_name }}</h1>
+            {# '내 도서관으로 저장': drawn by guide_page.js; the first HTML only keeps its place. #}
+            <div class="guide-save" id="guide-save" data-guide-key="{{ guide.key }}" data-codes="{{ guide.codes|join(',') }}"></div>
         </div>
+        <div class="guide-save-note-slot" id="guide-save-note"></div>
     </header>
 
-    <section class="guide-actions" aria-label="전자도서관 바로가기">
-        <ul class="guide-open-links">
-            {% for row in guide.collections %}
-            <li><a href="{{ row.homepage_url }}" target="_blank" rel="noopener">{% if guide.collections|length > 1 %}{{ row.kind }} 전자책{% else %}전자도서관 열기{% endif %}<span class="guide-ext" aria-hidden="true">↗</span><span class="sr-only">(새 창)</span></a></li>
-            {% endfor %}
-        </ul>
-        {# '내 도서관으로 저장': drawn by guide_page.js; the first HTML only keeps its place. #}
-        <div class="guide-save" id="guide-save" data-guide-key="{{ guide.key }}" data-codes="{{ guide.codes|join(',') }}"></div>
-        {% if guide.signup %}<p class="guide-first-step"><a href="#guide-signup-title">가입 방법 보기</a></p>{% endif %}
-        <form class="guide-search" action="/search" method="get">
-            <label for="guide-query">{{ guide.area }} 전자도서관에서 책 찾기</label>
-            <div class="guide-search-field">
-                <input type="hidden" name="libraries" value="{{ guide.codes|join(',') }}">
-                <input id="guide-query" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="책 제목이나 저자">
-                <button type="submit" aria-label="검색">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
-                </button>
-            </div>
-        </form>
+    <section class="guide-summary" aria-label="이용 요약">
+        {% if loan.count or loan.days or loan.renew %}
+        <dl class="guide-stats">
+            <div><dt>1인</dt><dd>{% if loan.count %}<b>{{ loan.count[:-1] }}</b>{{ loan.count[-1] }}{% else %}<span class="guide-stat-none">공식 안내 확인</span>{% endif %}</dd></div>
+            <div><dt>대출 기간</dt><dd>{% if loan.days %}<b>{{ loan.days[:-1] }}</b>{{ loan.days[-1] }}{% else %}<span class="guide-stat-none">공식 안내 확인</span>{% endif %}</dd></div>
+            <div><dt>연장</dt><dd>{% if loan.renew_times %}<b>{{ loan.renew_times[:-1] }}</b>{{ loan.renew_times[-1] }}{% elif loan.renew %}<b class="guide-stat-word">{{ loan.renew }}</b>{% else %}<span class="guide-stat-none">공식 안내 확인</span>{% endif %}</dd></div>
+        </dl>
+        {% else %}
+        <dl class="guide-facts guide-facts-first"><div><dt>대출 조건</dt><dd>공식 안내 확인</dd></div></dl>
+        {% endif %}
+        <dl class="guide-facts">
+            {% if guide.apps %}<div><dt>읽는 앱</dt><dd class="guide-apps-value">{{ guide.apps|join(', ') }}</dd></div>{% endif %}
+            <div><dt>이용 대상</dt><dd>{% if guide.eligibility %}{{ who_parts[0] }}{% if who_parts|length == 2 %}.{% endif %}{% else %}이용 조건은 <a href="{{ guide.homepage_url }}" target="_blank" rel="noopener">공식 사이트</a>에서 확인할 수 있어요.{% endif %}</dd></div>
+        </dl>
     </section>
 
-    {% if has_rules %}
-    <div class="guide-body">
-        {% if guide.signup %}
-        <section class="guide-block" aria-labelledby="guide-signup-title">
-            <h2 id="guide-signup-title">가입·로그인</h2>
-            <p>{{ guide.signup }}</p>
-        </section>
+    <section class="guide-actions" aria-label="전자도서관 바로가기">
+        <a class="guide-primary" href="{{ main_link.homepage_url }}" target="_blank" rel="noopener">{{ guide.title_name }} 열기<span class="sr-only">(새 창)</span></a>
+        {% set extra = guide_extra_links or [] %}
+        {% if extra %}
+        <ul class="guide-other-open">
+            {% for row in extra %}
+            {% set inner = row.name.split('(')[1].rstrip(')') if '(' in row.name else '' %}
+            <li><a href="{{ row.homepage_url }}" target="_blank" rel="noopener"><span>{% if row.subscription %}구독형 전자책 열기{% elif inner and inner not in ['소장', '구독'] %}소장형 전자책({{ inner }}) 열기{% else %}{{ row.name }} 열기{% endif %}<span class="sr-only">(새 창)</span></span>{{ chevron() }}</a></li>
+            {% endfor %}
+        </ul>
         {% endif %}
-        {% if guide.loan_limit %}
-        <section class="guide-block" aria-labelledby="guide-loan-title">
-            <h2 id="guide-loan-title">대출 조건</h2>
-            <p>{{ guide.loan_limit }}</p>
-        </section>
+    </section>
+
+    <section class="guide-section" aria-labelledby="guide-steps-title">
+        {% set steps = (1 if guide.signup else 0) + (1 if guide.apps else 0) %}
+        {% if steps %}
+        <h2 id="guide-steps-title" class="guide-section-title">처음 이용한다면</h2>
+        <ol class="guide-steps">
+            {% if guide.signup %}
+            <li><h3 id="guide-signup-title">가입하기</h3><p>{{ guide.signup }}</p></li>
+            {% endif %}
+            {% if guide.apps %}
+            <li><h3 id="guide-apps-title">앱 설치</h3><p>{{ apps_text }}에서 읽어요.</p></li>
+            {% endif %}
+            <li><h3>빌릴 책 찾기</h3><p>{{ guide.area }} 전자도서관에 있는 책만 찾아요.</p>
+        {% else %}
+        <h2 id="guide-steps-title" class="guide-section-title">{{ guide.area }} 전자도서관에서 책 찾기</h2>
         {% endif %}
-        {% if guide.subscription_note %}
-        <section class="guide-block" aria-labelledby="guide-subs-title">
-            <h2 id="guide-subs-title">구독형 전자책</h2>
-            <p>{{ guide.subscription_note }}</p>
-        </section>
+                <form class="guide-search" action="/search" method="get">
+                    <label class="sr-only" for="guide-query">{{ guide.area }} 전자도서관에서 책 찾기</label>
+                    <div class="guide-search-field">
+                        <input type="hidden" name="libraries" value="{{ guide.codes|join(',') }}">
+                        <input id="guide-query" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="책 제목이나 저자">
+                        <button type="submit" aria-label="검색">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+                        </button>
+                    </div>
+                </form>
+        {% if steps %}
+            </li>
+        </ol>
         {% endif %}
-        {% if guide.apps %}
-        <section class="guide-block" aria-labelledby="guide-apps-title">
-            <h2 id="guide-apps-title">읽는 앱</h2>
-            <p>{{ guide.apps|join(', ') }}</p>
-        </section>
-        {% endif %}
-        <p class="guide-source">
-            {% if guide.checked_at %}{{ guide.checked_at }} 공식 안내 기준이에요{% if guide.subscription_checked_at %}(구독형 전자책은 {{ guide.subscription_checked_at }} 확인){% endif %}. {% endif %}{% if not guide.checked %}공식 안내에서 확인한 항목만 적었어요. 나머지 조건은 공식 사이트에서 확인할 수 있어요.{% else %}규정은 바뀔 수 있으니 대출 전에 한 번 더 확인하세요.{% endif %}
-            {% for url in guide.sources %} <a href="{{ url }}" target="_blank" rel="noopener">공식 안내{% if guide.sources|length > 1 %} {{ loop.index }}{% endif %}</a>{% else %} <a href="{{ guide.homepage_url }}" target="_blank" rel="noopener">{{ guide.name }} 공식 사이트</a>{% endfor %}
-        </p>
-    </div>
-    {% endif %}
+    </section>
 
     {% if guide_books %}
-    <section class="seo-landing-section" aria-labelledby="guide-books-title">
-        <h2 id="guide-books-title">{{ guide.area }} 전자도서관에 있는 인기 전자책</h2>
+    <section class="guide-section" aria-labelledby="guide-books-title">
+        <h2 id="guide-books-title" class="guide-section-title">{{ guide.area }} 전자도서관에 있는 인기 전자책</h2>
         {% if guide_check %}
         {% if guide_check.total %}
         <p class="guide-checked"><span class="guide-checked-time">{{ guide_check.label }}에 확인했을 때</span>
@@ -105,78 +121,80 @@
             {% endfor %}
         </ul>
         {% if guide_check %}
-        <p class="guide-source">지금 상태는 바뀌었을 수 있어요. 책을 누르면 도서관별 대출 상태가 나와요.</p>
+        <p class="guide-note">지금 상태는 바뀌었을 수 있어요. 책을 누르면 도서관별 대출 상태가 나와요.</p>
         {% else %}
-        <p class="guide-source">대출 상태는 책 상세에서 확인할 수 있어요.</p>
+        <p class="guide-note">대출 상태는 책 상세에서 확인할 수 있어요.</p>
         {% endif %}
     </section>
     {% endif %}
 
-    <section class="seo-landing-section" aria-labelledby="guide-others-title">
-        <h2 id="guide-others-title">다른 지역 전자도서관</h2>
-        <div class="seo-landing-related-links guide-other-links">
-            {% for other in guides if other.key != guide.key %}
-            <a href="/libraries/{{ other.key }}">{{ other.area }}</a>
-            {% endfor %}
-        </div>
+    {% if has_rules %}
+    <section class="guide-section guide-rules" aria-labelledby="guide-rules-title">
+        <h2 id="guide-rules-title" class="guide-section-title">자세한 이용 조건</h2>
+        {% if who_parts|length == 2 %}
+        <h3 id="guide-who-title">이용 대상</h3>
+        <p>{{ guide.eligibility }}</p>
+        {% endif %}
+        {% if guide.loan_limit %}
+        <h3 id="guide-loan-title">대출 조건</h3>
+        <p>{{ guide.loan_limit }}</p>
+        {% endif %}
+        {% if guide.subscription_note %}
+        <h3 id="guide-subs-title">구독형 전자책</h3>
+        <p>{{ guide.subscription_note }}</p>
+        {% endif %}
+        <p class="guide-source">
+            {% if guide.checked_at %}{{ guide.checked_at|kdate }} 공식 안내 기준이에요{% if guide.subscription_checked_at %}(구독형 전자책은 {{ guide.subscription_checked_at|kdate }} 확인){% endif %}. {% endif %}{% if not guide.checked %}공식 안내에서 확인한 항목만 적었어요. 나머지 조건은 공식 사이트에서 확인할 수 있어요.{% else %}규정은 바뀔 수 있으니 대출 전에 한 번 더 확인해 주세요.{% endif %}
+            {% for url in guide.sources %} <a href="{{ url }}" target="_blank" rel="noopener">공식 안내{% if guide.sources|length > 1 %} {{ loop.index }}{% endif %}</a>{% else %} <a href="{{ guide.homepage_url }}" target="_blank" rel="noopener">{{ guide.name }} 공식 사이트</a>{% endfor %}
+        </p>
+    </section>
+    {% endif %}
+
+    <section class="guide-section" aria-labelledby="guide-others-title">
+        <h2 id="guide-others-title" class="guide-section-title">다른 지역 전자도서관</h2>
+        {{ district_grid(guide.key) }}
     </section>
 {% else %}
     <header class="guide-head guide-index-head">
         <h1 id="guide-title">서울 전자도서관 비교와 이용 방법</h1>
-        <p class="guide-jump">{% if compare_rows %}<a href="#guide-compare-title">대출 권수·기간 비교</a>{% endif %}{% if app_groups %}<a href="#guide-apps-title">앱별로 보기</a>{% endif %}</p>
+        <p class="guide-lead">사는 곳이나 직장이 있는 구의 전자도서관에 가입하면 무료로 빌릴 수 있어요. 구를 누르면 가입 방법이 나와요.</p>
     </header>
-    <section class="guide-block guide-index-block" aria-labelledby="guide-list-title">
-        <h2 id="guide-list-title">지역 선택</h2>
-        {% set citywide = guides|selectattr('key', 'in', ['seoul', 'sen'])|list %}
-        {% set districts = guides|rejectattr('key', 'in', ['seoul', 'sen'])|list %}
-        <h3 class="guide-index-group">서울시 전체</h3>
-        <ul class="guide-index">
-            {% for item in citywide %}
-            <li><a href="/libraries/{{ item.key }}">{{ item.area }}</a></li>
-            {% endfor %}
-        </ul>
-        <h3 class="guide-index-group">자치구</h3>
-        <ul class="guide-index">
-            {% for item in districts %}
-            <li><a href="/libraries/{{ item.key }}">{{ item.area }}</a></li>
-            {% endfor %}
-        </ul>
+    <section class="guide-index-block" aria-labelledby="guide-list-title">
+        <h2 id="guide-list-title" class="sr-only">지역 선택</h2>
+        {{ district_grid() }}
     </section>
     {% if compare_rows %}
-    <section class="guide-block" aria-labelledby="guide-compare-title">
-        <h2 id="guide-compare-title">대출 권수·기간 비교</h2>
-        <div class="guide-compare-wrap" role="region" aria-labelledby="guide-compare-title" tabindex="0">
-            <table class="guide-compare">
-                <thead><tr><th scope="col">도서관</th><th scope="col">권수</th><th scope="col">기간</th><th scope="col">연장</th><th scope="col">읽는 앱</th></tr></thead>
-                <tbody>
-                {% for row in compare_rows %}
-                <tr>
-                    <th scope="row"><a href="/libraries/{{ row.guide.key }}">{{ row.guide.area }}</a></th>
-                    <td>{{ row.count or "–" }}</td>
-                    <td>{{ row.days or "–" }}</td>
-                    <td>{{ row.renew or "–" }}</td>
-                    <td>{{ (row.guide.apps|join(', ')) or "–" }}</td>
-                </tr>
-                {% endfor %}
-                </tbody>
-            </table>
+    <section class="guide-section" aria-labelledby="guide-compare-title">
+        <h2 id="guide-compare-title" class="guide-section-title">대출 권수·기간 비교</h2>
+        <p class="guide-section-lead">한 사람이 빌릴 수 있는 권수와 기간이에요.</p>
+        <div class="lib-tabs guide-sort" role="group" aria-label="정렬" data-guide-sort hidden>
+            <button type="button" class="lib-tab is-active" data-sort="count" aria-pressed="true">많이 빌리는 순</button>
+            <button type="button" class="lib-tab" data-sort="days" aria-pressed="false">오래 빌리는 순</button>
+            <button type="button" class="lib-tab" data-sort="name" aria-pressed="false">가나다순</button>
         </div>
-        <p class="guide-source">각 도서관 공식 안내{% if guides and guides[0].checked_at %}({{ guides[0].checked_at }} 기준){% endif %}의 소장형 전자책 조건이에요. "–"는 공식 안내에서 확인하지 못한 항목이에요.</p>
+        <div class="guide-compare-head" aria-hidden="true"><span>지역</span><span>권수</span><span>기간</span></div>
+        <ol class="guide-compare-list" data-guide-compare>
+            {% for row in compare_rows %}
+            <li data-count="{{ row.count_n }}" data-days="{{ row.days_n }}" data-name="{{ row.guide.area }}"><a href="/libraries/{{ row.guide.key }}"><span class="guide-compare-name">{{ row.guide.area }}</span> <span class="guide-compare-num{% if not row.count %} is-none{% endif %}">{{ row.count or "안내 확인" }}</span> <span class="guide-compare-num{% if not row.days %} is-none{% endif %}">{{ row.days or "안내 확인" }}</span></a></li>
+            {% endfor %}
+        </ol>
+        <button type="button" class="guide-compare-more" data-guide-more hidden><span>{{ compare_rows|length }}곳 모두 보기</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+        <p class="guide-note">각 도서관 공식 안내{% if guides and guides[0].checked_at %}({{ guides[0].checked_at|kdate }} 기준){% endif %}의 소장형 전자책 조건이에요. '안내 확인'은 공식 안내에서 확인하지 못한 항목이에요.</p>
     </section>
     {% endif %}
     {% if app_groups %}
-    <section class="guide-block" aria-labelledby="guide-apps-title">
-        <h2 id="guide-apps-title">앱별로 보기</h2>
+    <section class="guide-section" aria-labelledby="guide-apps-title">
+        <h2 id="guide-apps-title" class="guide-section-title">앱별로 보기</h2>
         <dl class="guide-apps">
             {% for group in app_groups %}
-            <div><dt>{{ group.label }}</dt><dd>{% for item in group.guides %}<a href="/libraries/{{ item.key }}">{{ item.area }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>
+            <div><dt>{{ group.label }}</dt><dd>{% for item in group.guides %}<a href="/libraries/{{ item.key }}">{{ item.area }}</a>{% endfor %}</dd></div>
             {% endfor %}
         </dl>
-        <p class="guide-source">공식 안내에서 앱을 확인한 지역만 모았어요. 도서관마다 쓰는 앱이 달라서, 여러 지역에 가입했다면 앱을 따로 설치해야 할 수 있어요.</p>
+        <p class="guide-note">공식 안내에서 앱을 확인한 지역만 모았어요. 도서관마다 쓰는 앱이 달라서, 여러 지역에 가입했다면 앱을 따로 설치해야 할 수 있어요.</p>
     </section>
     {% endif %}
     {% if today_books %}
-    <section class="guide-block guide-today-books" aria-labelledby="guide-today-books-title">
+    <section class="guide-section guide-today-books" aria-labelledby="guide-today-books-title">
         <h2 id="guide-today-books-title">{{ today_books_title }}</h2>
         <ul class="today-book-list">
             {% for book in today_books %}
@@ -185,9 +203,10 @@
         </ul>
     </section>
     {% endif %}
-    <section class="guide-block" aria-labelledby="guide-books-link-title">
-        <h2 id="guide-books-link-title">어디서 빌릴 수 있는지 궁금하다면</h2>
-        <p class="guide-text">책 제목으로 검색하면 소장 도서관과 대출 상태를 함께 볼 수 있어요. <a href="/books">인기 전자책 모아보기</a></p>
+    <section class="guide-section" aria-labelledby="guide-books-link-title">
+        <h2 id="guide-books-link-title" class="guide-section-title">어디서 빌릴 수 있는지 궁금하다면</h2>
+        <p class="guide-text">책 제목으로 검색하면 소장 도서관과 대출 상태를 함께 볼 수 있어요.</p>
+        <a class="guide-text-link" href="/books">인기 전자책 모아보기{{ chevron() }}</a>
     </section>
 {% endif %}
 </div>
@@ -198,6 +217,6 @@
 <script src="{{ url_for('static', filename='js/library_preferences.js', v='20261218b2') }}"></script>
 <script>window.SoulibLibraryPreferences.configure({{ library_registry|default([])|tojson|safe }});</script>
 <script src="{{ url_for('static', filename='js/library_status.js', v='20261216a') }}"></script>
-<script src="{{ url_for('static', filename='js/guide_page.js', v='20261217f') }}"></script>
 {% endif %}
+<script src="{{ url_for('static', filename='js/guide_page.js', v='20261218c1') }}"></script>
 {% endblock %}

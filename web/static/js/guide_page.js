@@ -1,4 +1,5 @@
-// District guide page (/libraries/<key>): '내 도서관으로 저장' and the daily loan marks.
+// Library guide pages: '내 도서관으로 저장' and the daily loan marks (/libraries/<key>),
+// the comparison list's sort tabs and fold (/libraries).
 (function () {
     const prefs = window.SoulibLibraryPreferences;
     const status = window.SoulibLibraryStatus;
@@ -6,16 +7,17 @@
     const LIVE_MAX_REQUESTS = 12;
     const REUSE_MS = 120000;  // the same book is not asked again within two minutes
     const REUSE_KEY = "soulib.guideStatus.v1";
-    const BOOKMARK = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"></path></svg>';
-    const CHECK = '<svg class="guide-save-check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>';
+    const BOOKMARK = '<svg class="guide-save-mark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"></path></svg>';
+    const BOOKMARK_FILLED = '<svg class="guide-save-mark" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"></path></svg>';
 
     function track(name, params) {
         if (window.SoulibAnalytics) window.SoulibAnalytics.track(name, params);
     }
 
     // ---- 내 도서관으로 저장 ----
-    // Adds this page's library codes to the saved list (never replaces it) and
-    // stays on the page: the search box right below is the next step.
+    // One round button beside the title: '저장' (empty bookmark) adds this page's library codes
+    // to the saved list (never replaces it); '저장됨' (filled pine bookmark) takes them out again.
+    // Screen readers hear '내 도서관으로 저장' / '내 도서관에 저장됨' and the pressed state.
     // 가나다순, the same order as the search page's 내 도서관 row.
     function savedNames() {
         return [...new Set(prefs.read().map(item => item.name).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ko"));
@@ -24,45 +26,37 @@
     function drawSave(holder, justSaved) {
         const codes = (holder.dataset.codes || "").split(",").filter(Boolean);
         const key = holder.dataset.guideKey || "";
+        const noteHolder = document.getElementById("guide-save-note");
+        const saved = prefs.hasAll(codes);
         holder.replaceChildren();
-        if (prefs.hasAll(codes)) {
-            const row = document.createElement("div");
-            row.className = "guide-save-done";
-            const label = document.createElement("span");
-            label.className = "guide-save-label";
-            label.innerHTML = `${CHECK}<span>내 도서관에 저장됨</span>`;
-            const remove = document.createElement("button");
-            remove.type = "button";
-            remove.className = "guide-save-remove";
-            remove.textContent = "빼기";
-            remove.addEventListener("click", () => {
+        if (noteHolder) noteHolder.replaceChildren();
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = saved ? "guide-save-button is-saved" : "guide-save-button";
+        button.setAttribute("aria-pressed", saved ? "true" : "false");
+        button.innerHTML = saved
+            ? `${BOOKMARK_FILLED}<span><span class="sr-only">내 도서관에 </span>저장됨</span>`
+            : `${BOOKMARK}<span><span class="sr-only">내 도서관으로 </span>저장</span>`;
+        button.addEventListener("click", () => {
+            if (saved) {
                 if (!prefs.remove(codes)) return;
                 track("my_library_save", {source: "guide_page", library: key, action: "remove", count: prefs.read().length});
                 drawSave(holder, false);
-                holder.querySelector("button")?.focus();
-            });
-            row.append(label, remove);
-            holder.append(row);
-            if (justSaved) {
-                const note = document.createElement("p");
-                note.className = "guide-save-note";
-                note.setAttribute("role", "status");
-                note.textContent = `검색 결과에 ${savedNames().join("·")} 대출 상태가 먼저 표시됩니다.`;
-                holder.append(note);
+            } else {
+                if (!prefs.add(codes)) return;
+                track("my_library_save", {source: "guide_page", library: key, action: "add", count: prefs.read().length});
+                drawSave(holder, true);
             }
-            return;
-        }
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "guide-save-button";
-        button.innerHTML = `${BOOKMARK}<span>내 도서관으로 저장</span>`;
-        button.addEventListener("click", () => {
-            if (!prefs.add(codes)) return;
-            track("my_library_save", {source: "guide_page", library: key, action: "add", count: prefs.read().length});
-            drawSave(holder, true);
-            holder.querySelector(".guide-save-remove")?.focus();
+            holder.querySelector("button")?.focus();
         });
         holder.append(button);
+        if (saved && justSaved) {
+            const note = document.createElement("p");
+            note.className = "guide-save-note";
+            note.setAttribute("role", "status");
+            note.textContent = `검색 결과에 ${savedNames().join("·")} 대출 상태가 먼저 나와요.`;
+            (noteHolder || holder).append(note);
+        }
     }
 
     function startSave() {
@@ -77,7 +71,8 @@
         drawSave(holder, false);
         // Saved or removed in another tab or on the search page: show the current state.
         window.addEventListener("soulib:library-preferences-changed", () => {
-            if (!holder.contains(document.activeElement)) drawSave(holder, !!holder.querySelector(".guide-save-note"));
+            const note = document.getElementById("guide-save-note") || holder;
+            if (!holder.contains(document.activeElement)) drawSave(holder, !!note.querySelector(".guide-save-note"));
         });
     }
 
@@ -157,12 +152,62 @@
         });
     }
 
+    // ---- /libraries: 정렬 탭과 '27곳 모두 보기' ----
+    // The server draws the list in 많이 빌리는 순; the tabs only reorder the same rows (no request).
+    // Rows without a number go last in the two number orders. Ten rows show until '모두 보기'.
+    const FOLD_ROWS = 10;
+    function sortRows(rows, by) {
+        const name = (a, b) => a.dataset.name.localeCompare(b.dataset.name, "ko");
+        const num = (row, field) => Number(row.dataset[field]);
+        return [...rows].sort((a, b) => {
+            if (by === "name") return name(a, b);
+            const first = by === "days" ? "days" : "count";
+            const second = by === "days" ? "count" : "days";
+            return (num(b, first) - num(a, first)) || (num(b, second) - num(a, second)) || name(a, b);
+        });
+    }
+
+    function startCompare() {
+        const list = document.querySelector("[data-guide-compare]");
+        const tabs = document.querySelector("[data-guide-sort]");
+        const more = document.querySelector("[data-guide-more]");
+        if (!list) return;
+        let open = false;
+        const fold = () => {
+            [...list.children].forEach((row, index) => { row.hidden = !open && index >= FOLD_ROWS; });
+            if (more) more.hidden = open || list.children.length <= FOLD_ROWS;
+        };
+        if (tabs) {
+            tabs.hidden = false;
+            tabs.querySelectorAll("button[data-sort]").forEach(button => {
+                button.addEventListener("click", () => {
+                    tabs.querySelectorAll("button[data-sort]").forEach(other => {
+                        const on = other === button;
+                        other.classList.toggle("is-active", on);
+                        other.setAttribute("aria-pressed", on ? "true" : "false");
+                    });
+                    list.append(...sortRows(list.children, button.dataset.sort));
+                    fold();
+                });
+            });
+        }
+        if (more) {
+            more.addEventListener("click", () => {
+                open = true;
+                fold();
+                list.children[FOLD_ROWS]?.querySelector("a")?.focus();
+            });
+        }
+        fold();
+    }
+
     startSave();
     startClicks();
+    startCompare();
     if (document.querySelector(".guide-books.has-marks")) {
         if ("requestIdleCallback" in window) window.requestIdleCallback(startLive, {timeout: 1500});
         else window.setTimeout(startLive, 300);
     }
 
-    window.SoulibGuidePage = {drawSave, show, ask};
+    window.SoulibGuidePage = {drawSave, show, ask, sortRows};
 })();

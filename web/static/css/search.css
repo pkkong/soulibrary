@@ -6782,14 +6782,6 @@ body.page-blog {
 
 .guide-hero { min-height: 0; padding: 28px 0 30px; }
 .guide-breadcrumb { color: var(--hint); font-size: 12px; padding-top: 4px; }
-.guide-index { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.guide-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 640px) { .guide-index { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.guide-index a {
-    display: flex; flex-direction: column; gap: 3px; padding: 12px 14px;
-    border-radius: 12px; background: #f5f5f7; color: inherit; text-decoration: none;
-}
-.guide-index a:hover { background: #ececf0; }
 .guide-source, .guide-text { margin: 14px 0 0; color: var(--sub); font-size: 13px; line-height: 1.6; word-break: keep-all; }
 .guide-text { font-size: 15px; color: var(--ink-2); margin: 0; }
 .guide-other-links { display: flex; flex-wrap: wrap; gap: 6px 12px; }
@@ -6822,108 +6814,8 @@ body.page-blog {
 .not-found-links { display: flex; justify-content: center; gap: 20px; font-size: 15px; }
 .not-found-links a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #c7c7cc; }
 
-/* /libraries comparison table and app groups (2026-12-07). Plain rows, no borders inside cards. */
-.guide-compare-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -4px; }
-.guide-compare { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
-.guide-compare th, .guide-compare td { padding: 9px 6px; text-align: left; vertical-align: top; border-top: 1px solid var(--fill); word-break: keep-all; }
-.guide-compare thead th { border-top: 0; color: var(--hint); font-size: 12px; font-weight: var(--fw-plain); white-space: nowrap; }
-.guide-compare tbody th { font-weight: var(--fw-title); white-space: nowrap; }
-.guide-compare tbody th a { color: var(--ink); text-decoration: none; }
-.guide-compare td { color: var(--ink-2); white-space: nowrap; }
-.guide-compare td:last-child { white-space: normal; min-width: 120px; color: var(--sub); font-size: 13px; }
-.guide-apps dd a { color: var(--ink); text-decoration: none; }
-.guide-apps dd a:hover { text-decoration: underline; }
 .book-guide-links .detail-section-title { margin: 2px 0 10px; }
 .book-guide-links .guide-other-links a { color: var(--ink-2); font-size: 14px; text-decoration: none; }
-
-/* Library guide pages (/libraries, /libraries/<key>), 2026-12-12: one reading column.
-   Order: who can use it, open the e-library or search it, then sign-up and loan rules.
-   Scoped to .page-library-guide so /books (which shares guide-* classes) keeps its look. */
-.page-library-guide .guide-shell { max-width: 680px; }
-.page-library-guide .guide-breadcrumb { padding-top: 0; color: var(--sub); font-size: 13px; }
-.page-library-guide .guide-breadcrumb a { display: inline-flex; align-items: center; min-height: 32px; color: var(--sub); }
-.guide-head { padding: 6px 0 0; }
-.guide-head h1 { margin: 0; color: var(--ink); font-size: 26px; line-height: 1.25; font-weight: var(--fw-display); letter-spacing: 0; word-break: keep-all; }
-.guide-who { margin-top: 16px; }
-.guide-who-label { margin: 0 0 4px; color: var(--sub); font-size: 13px; line-height: 1.4; font-weight: var(--fw-ui); }
-.guide-who-text { margin: 0; color: var(--ink); font-size: 16px; line-height: 1.6; word-break: keep-all; }
-.guide-who-more { margin-top: 8px; color: var(--ink-2); font-size: 15px; }
-.guide-who-text a, .guide-first-step a, .guide-jump a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #aeaeb2; }
-.guide-actions { padding: 18px 0 26px; }
-.guide-open-links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
-.guide-open-links a {
-    display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 0 16px;
-    border-radius: 12px; background: #e7f2ec; color: #14532d; font-size: 15px; font-weight: var(--fw-title); text-decoration: none;
-}
-.guide-open-links a:hover { background: #d9ebe1; }
-.guide-ext { color: var(--pine-text); font-weight: var(--fw-plain); }
-/* '내 도서관으로 저장' (2026-12-17): grey, same size as '전자도서관 열기'; green stays on that link only.
-   The first HTML keeps its place (8px gap + 48px) so nothing moves when the button is drawn. */
-.guide-save { min-height: 56px; padding-top: 8px; box-sizing: border-box; }
-.guide-save-button, .guide-save-done {
-    display: flex; align-items: center; width: 100%; min-height: 48px; box-sizing: border-box;
-    border: 0; border-radius: 12px; background: var(--fill); color: var(--ink); font: inherit; font-size: 15px; font-weight: var(--fw-title);
-}
-.guide-save-button { justify-content: center; gap: 6px; padding: 0 16px; cursor: pointer; }
-.guide-save-button:hover { background: #e9e9ee; }
-.guide-save-done { justify-content: space-between; gap: 8px; padding: 0 4px 0 16px; }
-.guide-save-label { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
-.guide-save-check { flex: 0 0 auto; color: var(--pine-text); }
-.guide-save-remove {
-    flex: 0 0 auto; min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent;
-    color: var(--sub); font: inherit; font-size: 14px; font-weight: var(--fw-ui); cursor: pointer;
-}
-.guide-save-remove:hover { color: var(--ink); }
-.guide-save-button:focus-visible, .guide-save-remove:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.guide-save-note { margin: 8px 0 0; color: var(--sub); font-size: 13px; line-height: 1.5; word-break: keep-all; }
-/* Daily loan marks on the guide book list. The line is held from the start so the list never moves. */
-/* The mark sits between cover and title, so the three marks of a row line up whatever the title length. */
-.page-library-guide .guide-checked { margin: -2px 0 14px; color: var(--sub); font-size: 13px; line-height: 1.5; word-break: keep-all; }
-.guide-checked-time, .guide-checked-end { white-space: nowrap; }
-.guide-book-mark { display: block; min-height: 16px; margin-top: 2px; color: var(--pine-text); font-size: 12px; line-height: 16px; font-weight: var(--fw-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.guide-book-mark.is-loaned { color: var(--hint); font-weight: 400; }
-.guide-first-step { margin: 6px 0 0; font-size: 14px; line-height: 1.4; }
-.guide-first-step a { display: inline-flex; align-items: center; min-height: 44px; }
-.guide-search { margin-top: 10px; }
-.guide-open-links + .guide-search { margin-top: 18px; }
-.guide-search label { display: block; margin: 0 0 6px; color: var(--sub); font-size: 13px; line-height: 1.4; font-weight: var(--fw-ui); }
-.guide-search-field { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 4px 0 14px; border-radius: 14px; background: var(--fill); }
-.guide-search-field:focus-within { box-shadow: 0 0 0 2px var(--ink); }
-.guide-search-field input[type="search"] { flex: 1; min-width: 0; height: 52px; border: 0; outline: none; background: transparent; color: var(--ink); font-size: 16px; font-weight: var(--fw-plain); }
-.guide-search-field input::placeholder { color: var(--sub); }
-.guide-search-field button { flex: 0 0 44px; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: var(--ink); color: #ffffff; padding: 0; cursor: pointer; }
-.guide-body { border-top: 1px solid var(--fill); }
-.guide-block { padding: 22px 0; }
-.guide-block + .guide-block, .guide-body + .guide-block, .guide-index-head + .guide-block { border-top: 1px solid var(--fill); }
-.guide-body .guide-block:first-child, .guide-index-head + .guide-block { border-top: 0; }
-.guide-body + .seo-landing-section, .guide-actions + .seo-landing-section { border-top: 1px solid var(--fill); }
-.guide-block h2 { margin: 0 0 8px; color: var(--ink); font-size: 17px; line-height: 1.35; font-weight: var(--fw-title); letter-spacing: 0; }
-.guide-block p { margin: 0; color: var(--ink-2); font-size: 15px; line-height: 1.7; word-break: keep-all; }
-.page-library-guide .guide-source { margin: 0; padding: 0 0 22px; color: var(--sub); font-size: 13px; line-height: 1.6; }
-.guide-block .guide-source { margin-top: 12px; padding: 0; }
-.guide-jump { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 4px 0 0; font-size: 14px; }
-.guide-jump a { display: inline-flex; align-items: center; min-height: 44px; }
-.guide-index-group { margin: 14px 0 2px; color: var(--sub); font-size: 13px; line-height: 1.4; font-weight: var(--fw-ui); }
-.guide-index-group:first-of-type { margin-top: 0; }
-.page-library-guide .guide-index { gap: 0 18px; }
-.page-library-guide .guide-index a {
-    flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding: 0 2px;
-    border-radius: 0; background: none; border-bottom: 1px solid var(--fill); color: var(--ink); font-size: 15px; font-weight: var(--fw-ui);
-}
-.page-library-guide .guide-index a::after { content: "›"; color: var(--hint); font-size: 17px; font-weight: var(--fw-plain); }
-.page-library-guide .guide-index a:hover { background: #fafafa; }
-.page-library-guide .guide-compare-wrap { margin: 0; max-width: 100%; }
-.page-library-guide .guide-apps { margin: 0; display: grid; gap: 14px; }
-.page-library-guide .guide-apps div { display: grid; gap: 2px; }
-.page-library-guide .guide-apps dt { color: var(--sub); font-size: 13px; font-weight: var(--fw-ui); }
-.page-library-guide .guide-apps dd { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.7; word-break: keep-all; }
-.page-library-guide .guide-apps dd a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--search-line); }
-.page-library-guide a:focus-visible,
-.page-library-guide .guide-compare-wrap:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
-.page-library-guide .guide-open-links a:focus-visible { outline-color: #14532d; outline-offset: 3px; border-radius: 12px; }
-@media (max-width: 360px) {
-    .guide-head h1 { font-size: 23px; }
-}
 
 /* Blog media blocks (2026-12-08): tap-to-play trailer card and HTML bar chart. */
 .blog-video, .blog-chart { margin: 28px 0; }
@@ -7806,3 +7698,157 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
 .detail-section-link { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin: -11px 0; color: inherit; text-decoration: none; }
 .detail-section-link svg { flex: none; color: var(--hint); }
 .detail-section-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+
+/* Library guides (design ③, 12-18): /libraries and the 27 guide pages on the shared values —
+   16 from the screen edges, 12/16/24/40 between things, titles 22, sections 18, one ink button. */
+.page-library-guide .seo-landing-shell.guide-shell { max-width: 712px; padding-left: var(--page-x); padding-right: var(--page-x); padding-top: calc(8px + env(safe-area-inset-top)); }
+.page-library-guide .guide-breadcrumb { padding: 0; color: var(--sub); font: var(--t-label); }
+.page-library-guide .guide-breadcrumb a { display: inline-flex; align-items: center; min-height: 32px; color: var(--sub); text-decoration: none; }
+.page-library-guide .guide-head { padding: 0; }
+.page-library-guide .guide-head h1 { margin: 0; color: var(--ink); font: var(--t-title); letter-spacing: 0; word-break: keep-all; }
+.page-library-guide .guide-index-head { padding-top: 12px; }
+.guide-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
+.guide-title-row h1 { min-width: 0; }
+.guide-save { flex: none; }
+.guide-save-button {
+    display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 14px 0 10px;
+    border: 1px solid var(--search-line); border-radius: var(--r-round); background: #fff; color: var(--ink);
+    font: inherit; font-size: 15px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer;
+}
+.guide-save-button.is-saved { border-color: var(--fill); background: var(--fill); }
+.guide-save-button.is-saved .guide-save-mark { color: var(--pine); }
+.guide-save-mark { flex: none; }
+.guide-save-button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.guide-save-note { margin: 8px 0 0; color: var(--sub); font: var(--t-label); word-break: keep-all; }
+
+/* Summary card: the three numbers, then the app and who can join, on one grey card. */
+.guide-summary { margin-top: var(--gap-near); padding: var(--gap-near); border-radius: var(--r-button); background: var(--fill); }
+.guide-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-in); margin: 0; }
+.guide-stats dt { color: var(--sub); font: var(--t-label); }
+.guide-stats dd { display: flex; align-items: baseline; min-height: 34px; margin: 4px 0 0; color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.2; }
+.guide-stats b { font-size: 28px; line-height: 34px; font-weight: 600; margin-right: 2px; }
+.guide-stats b.guide-stat-word { font-size: 22px; margin-right: 0; }
+.guide-stat-none { align-self: center; color: var(--sub); font-size: 15px; font-weight: 400; line-height: 1.35; word-break: keep-all; }
+.guide-facts { display: grid; gap: var(--gap-in); margin: var(--gap-near) 0 0; padding-top: var(--gap-near); border-top: 1px solid var(--line); }
+.guide-facts.guide-facts-first { margin-top: 0; padding-top: 0; border-top: 0; }
+.guide-facts > div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--gap-in); }
+.guide-facts dt { color: var(--sub); font: var(--t-label); line-height: 22px; }
+.guide-facts dd { margin: 0; color: var(--ink); font-size: 15px; line-height: 22px; word-break: keep-all; overflow-wrap: anywhere; }
+.guide-facts dd a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hint); }
+
+/* One ink button; a second collection with its own address is a text link under it. */
+.page-library-guide .guide-actions { margin-top: var(--gap-near); padding: 0; }
+.guide-primary {
+    display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 16px;
+    border-radius: var(--r-button); background: var(--ink); color: #fff; font-size: 16px; font-weight: 600;
+    text-decoration: none; text-align: center; word-break: keep-all;
+}
+.guide-primary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.guide-other-open { margin: 4px 0 0; padding: 0; list-style: none; }
+.guide-other-open a {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px;
+    color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.4; text-decoration: none;
+}
+.guide-other-open li + li a { border-top: 1px solid var(--line); }
+.guide-other-open svg, .guide-text-link svg { flex: none; color: var(--hint); }
+.guide-other-open a:focus-visible, .guide-text-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
+
+/* Sections: 40 apart, title 18 then 16 to what it names. */
+.page-library-guide .guide-section { margin-top: var(--gap-section); padding: 0; border: 0; }
+.page-library-guide .guide-section-title,
+.page-library-guide .guide-today-books h2 { margin: 0 0 var(--gap-near); color: var(--ink); font: var(--t-section); letter-spacing: 0; word-break: keep-all; }
+.page-library-guide .guide-section-title:has(+ .guide-section-lead),
+.page-library-guide .guide-section-title:has(+ .guide-checked) { margin-bottom: 4px; }
+.guide-section-lead, .page-library-guide .guide-checked { margin: 0 0 var(--gap-near); color: var(--sub); font: var(--t-sub); word-break: keep-all; }
+.guide-lead { margin: 8px 0 0; color: var(--sub); font: var(--t-sub); word-break: keep-all; text-wrap: pretty; }
+.page-library-guide .guide-note { margin: var(--gap-group) 0 0; color: var(--sub); font: var(--t-label); line-height: 1.5; word-break: keep-all; }
+.page-library-guide .guide-text { margin: 0; color: var(--ink-2); font: var(--t-body); line-height: 1.6; word-break: keep-all; }
+.guide-text-link { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin-top: 4px; color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; }
+
+/* 처음 이용한다면: numbered steps, the search box inside the last one. */
+.guide-steps { margin: 0; padding: 0; list-style: none; counter-reset: guide-step; }
+.guide-steps > li { position: relative; padding-left: 38px; counter-increment: guide-step; }
+.guide-steps > li + li { margin-top: var(--gap-group); }
+.guide-steps > li::before {
+    content: counter(guide-step); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: var(--r-round);
+    background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; line-height: 26px; text-align: center;
+}
+.guide-steps h3 { margin: 0; color: var(--ink); font-size: 16px; font-weight: 600; line-height: 26px; }
+.guide-steps p { margin: 4px 0 0; color: var(--ink-2); font: var(--t-sub); line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+.page-library-guide .guide-search { margin: var(--gap-in) 0 0; }
+.guide-section-title + .guide-search { margin-top: 0; }
+.page-library-guide .guide-search-field {
+    display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 6px 0 16px; box-sizing: border-box;
+    border: 1.5px solid var(--search-line); border-radius: 18px; background: #fff;
+}
+.page-library-guide .guide-search-field:focus-within { border-color: var(--ink); box-shadow: none; }
+.page-library-guide .guide-search-field input[type="search"] { flex: 1; min-width: 0; height: 48px; border: 0; outline: none; background: transparent; color: var(--ink); font-size: 16px; }
+.page-library-guide .guide-search-field input::placeholder { color: var(--hint); }
+.page-library-guide .guide-search-field button { flex: 0 0 40px; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: var(--r-round); background: var(--ink); color: #fff; padding: 0; cursor: pointer; }
+
+/* Popular e-books: three columns on phones, four from 560px; '대출 가능' pine, '대출 중' grey. */
+.page-library-guide .guide-books { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-group) var(--gap-in); }
+.page-library-guide .guide-books a { gap: 0; }
+.page-library-guide .guide-books .seo-book-related-cover { border: 1px solid var(--line); border-radius: var(--r-cover); box-shadow: none; }
+.page-library-guide .guide-book-mark { min-height: 18px; margin-top: 8px; color: var(--pine-text); font-size: 13px; line-height: 18px; font-weight: 600; }
+.page-library-guide .guide-book-mark.is-loaned { color: var(--sub); font-weight: 400; }
+.page-library-guide .guide-books .seo-book-related-title { margin-top: 2px; font-size: 15px; line-height: 1.35; font-weight: 600; }
+.page-library-guide .guide-books:not(.has-marks) .seo-book-related-title { margin-top: 8px; }
+.page-library-guide .guide-books .seo-book-related-author { margin-top: 2px; color: var(--sub); font-size: 13px; line-height: 1.35; }
+@media (min-width: 560px) { .page-library-guide .guide-books { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* 자세한 이용 조건: the official wording, whole. */
+.guide-rules h3 { margin: var(--gap-group) 0 4px; color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.4; }
+.guide-rules .guide-section-title + h3 { margin-top: 0; }
+.guide-rules p { margin: 0; color: var(--ink-2); font: var(--t-sub); line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
+.page-library-guide .guide-rules .guide-source { margin: var(--gap-near) 0 0; padding: 0; color: var(--sub); font: var(--t-label); line-height: 1.6; }
+.page-library-guide .guide-source a { color: var(--sub); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--search-line); }
+
+/* The 27-place grid (home part); the page you are on has an ink edge and is not a link. */
+.page-library-guide .guide-district-grid { margin: 0; }
+.page-library-guide .guide-index-block { margin-top: var(--gap-group); }
+.guide-district-grid .is-current {
+    display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 4px; box-sizing: border-box;
+    border-radius: var(--r-tile); background: #fff; box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink);
+    font: var(--t-sub); font-weight: 600; line-height: 1.2; white-space: nowrap;
+}
+@media (max-width: 360px) { .guide-district-grid .is-current { font-size: 14px; } }
+
+/* /libraries: 대출 권수·기간 비교 — sort tabs and one list; numbers right-aligned in fixed columns. */
+.page-library-guide .guide-sort { margin: 0 0 var(--gap-in); }
+.guide-compare-head, .guide-compare-list a { display: grid; grid-template-columns: minmax(0, 1fr) 72px 72px; align-items: center; column-gap: 8px; }
+.guide-compare-head { padding: 0 0 8px; border-bottom: 1px solid var(--line); color: var(--hint); font: var(--t-label); }
+.guide-compare-head span + span { text-align: right; }
+.guide-compare-list { margin: 0; padding: 0; list-style: none; }
+.guide-compare-list li + li { border-top: 1px solid var(--line); }
+.guide-compare-list li[hidden] { display: none; }
+.guide-compare-list a { min-height: 52px; color: var(--ink); text-decoration: none; }
+.guide-compare-name { font: var(--t-body); }
+.guide-compare-num { color: var(--ink); font-size: 16px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.guide-compare-num.is-none { color: var(--hint); font: var(--t-label); }
+.guide-compare-list a:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 8px; }
+.guide-compare-more {
+    display: flex; align-items: center; gap: 2px; width: 100%; min-height: 52px; padding: 0; border: 0; border-top: 1px solid var(--line);
+    background: transparent; color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer;
+}
+.guide-compare-more[hidden] { display: none; }
+.guide-compare-more svg { flex: none; color: var(--hint); }
+.guide-compare-more:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 8px; }
+
+/* 앱별로 보기: each app, then its districts as round chips. */
+.page-library-guide .guide-apps { display: grid; gap: var(--gap-near); margin: 0; }
+.page-library-guide .guide-apps dt { margin: 0 0 8px; color: var(--sub); font: var(--t-label); }
+.page-library-guide .guide-apps dd { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.page-library-guide .guide-apps dd a {
+    display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: var(--r-round);
+    background: var(--fill); color: var(--ink); font-size: 15px; text-decoration: none; white-space: nowrap;
+}
+.page-library-guide .guide-apps dd a:hover { background: var(--line); }
+.page-library-guide .guide-apps dd a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.page-library-guide .guide-today-books { padding: 0; border: 0; }
+@media (min-width: 720px) {
+    .guide-primary { width: max-content; min-width: 320px; max-width: 100%; }
+}
+.page-library-guide .guide-checked-time, .page-library-guide .guide-checked-end { white-space: nowrap; }
+@media (min-width: 560px) { .guide-stats { grid-template-columns: repeat(3, 160px); } }
+.page-library-guide .guide-rules .guide-section-title + .guide-source { margin-top: 0; }
