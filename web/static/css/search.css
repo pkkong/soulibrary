@@ -8214,3 +8214,7 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
 .page-blog .blog-body .blog-figure:has(img[src*="/soulib-guide/"], img[src*="/guide-screens/"]) { width: min(100%, 343px); }
 .page-blog .blog-body .blog-figure-tall:has(img[src*="/soulib-guide/"], img[src*="/guide-screens/"]) { width: min(100%, 232px); }
 @media (min-width: 720px) { .page-blog .blog-body .blog-figure-tall:has(img[src*="/soulib-guide/"], img[src*="/guide-screens/"]) { width: min(100%, 259px); } }
+/* CEO 12-18: Soulib captures sit on the text's left line like the cover; the caption starts on the same line. */
+.page-blog .blog-body .blog-figure:has(img[src*="/soulib-guide/"], img[src*="/guide-screens/"]) { margin-left: 0; margin-right: 0; }
+.page-blog .blog-body .blog-figure:has(img[src*="/soulib-guide/"], img[src*="/guide-screens/"]) img { margin-left: 0; margin-right: 0; }
+.page-blog .blog-body .blog-figure:has(img[src*="/soulib-guide/"], img[src*="/guide-screens/"]) figcaption { text-align: left; }
