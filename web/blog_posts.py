@@ -343,6 +343,9 @@ BLOG_SEARCH_CARD_COVERS = {
     "우리들의 블루스 1": "/static/img/blog/book-covers/our-blues-1-noh-heekyung.jpg",
     "지금 사랑하지 않는 자, 모두 유죄": "/static/img/blog/book-covers/noh-heekyung-guilty-not-loving-now.jpg",
     "겨울 가면 봄이 오듯, 사랑은 또 온다": "/static/img/blog/book-covers/noh-heekyung-love-comes-again-like-spring.jpg",
+    "가재가 노래하는 곳": "/static/img/blog/book-covers/where-the-crawdads-sing-delia-owens.jpg",
+    "단 한 사람": "/static/img/blog/book-covers/only-one-person-choi-jinyoung.jpg",
+    "나의 완벽한 장례식": "/static/img/blog/book-covers/my-perfect-funeral-jo-hyunsun.jpg",
 }
 CATEGORY_ALIASES = {
     "이용 안내": "guide",

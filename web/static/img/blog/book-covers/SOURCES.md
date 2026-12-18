@@ -268,3 +268,6 @@ Local files in this directory are used to compose Soulib blog recommendation her
 | `our-blues-1-noh-heekyung.jpg` | `https://image.yes24.com/goods/109858983/XL` |
 | `noh-heekyung-guilty-not-loving-now.jpg` | `https://image.yes24.com/goods/16022781/XL` |
 | `noh-heekyung-love-comes-again-like-spring.jpg` | `https://image.yes24.com/goods/23625538/XL` |
+| `where-the-crawdads-sing-delia-owens.jpg` | `https://image.yes24.com/goods/74394249/XL` |
+| `only-one-person-choi-jinyoung.jpg` | `https://image.yes24.com/goods/122544941/XL` |
+| `my-perfect-funeral-jo-hyunsun.jpg` | `https://image.yes24.com/goods/173082175/XL` |
