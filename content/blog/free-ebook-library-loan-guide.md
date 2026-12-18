@@ -4,7 +4,7 @@ description: 공공도서관 전자책은 회원이면 무료로 빌려 읽습�
 category: 이용 안내
 category_slug: guide
 date: 2026-12-17
-image: /static/img/blog/guide-screens/soulib-libraries-10-books.png
+image: /static/img/blog/guide-screens/soulib-libraries-10-books-table.png
 image_alt: 전자책을 한 번에 10권 이상 빌려주는 서울 전자도서관 다섯 곳(종로구, 은평구, 서초구, 서울도서관, 서울시교육청)의 대출 권수, 기간, 연장 여부
 ---
 

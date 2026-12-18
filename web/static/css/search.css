@@ -8052,9 +8052,10 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
 .page-blog .blog-cover-fan img { border-radius: var(--r-cover); box-shadow: 0 0 0 1px var(--line); }
 .page-blog .blog-verified-note { margin: var(--gap-in) 0 0; color: var(--sub); font-size: 13px; text-align: center; }
 .page-blog .blog-post-hero .blog-post-cover { border-radius: 14px; background: var(--fill); }
-/* Cover: the full text width (16 each side) in an 11:7 frame, top of the picture first, 14 corners like the notice box. */
-.page-blog .blog-post-hero .blog-post-cover:not(.is-external) { width: 100%; }
-.page-blog .blog-post-hero .blog-post-cover:not(.is-external) img { height: auto; aspect-ratio: 11 / 7; object-fit: cover; object-position: top center; }
+/* Cover: the full text width (16 each side), 14 corners like the notice box. A wide picture shows whole;
+   a tall phone screen stops at 4:3 and shows its top. */
+.page-blog .blog-post-hero .blog-post-cover:not(.is-external) { width: 100%; container-type: inline-size; }
+.page-blog .blog-post-hero .blog-post-cover:not(.is-external) img { width: 100%; height: auto; max-height: calc(100cqw * 3 / 4); object-fit: cover; object-position: top center; }
 
 /* Body: 16/400, line height 1.7, section titles 20/600 with 40 above. */
 .page-blog .blog-body { padding-top: var(--gap-section); }
@@ -8151,3 +8152,48 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
 .page-my-shelf .shelf-items.is-list .shelf-book-holding { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
 .page-my-shelf .shelf-book-availability-also { display: block; color: var(--pine-text); font-weight: 600; }
 .page-blog .blog-post-cta p { max-width: none; }
+
+/* ---- Blog post alignment (12-18). One 680 column in the middle of the screen, the 12 · 16 · 24 · 40 rhythm.
+   Gaps are measured box to box. Post screens only: the blog list keeps its own width. ---- */
+.page-blog .app-shell.blog-shell.blog-post { max-width: calc(680px + 32px); margin-left: auto; margin-right: auto; }
+/* Head: 40 under the blog line, 24 to the topic line, 12 to the title. */
+.page-blog .blog-post .blog-local-nav { margin-bottom: 0; }
+.page-blog .blog-post .blog-post-hero { padding-top: var(--gap-section); }
+.page-blog .blog-post-hero .blog-back { display: flex; width: fit-content; line-height: 1.2; }
+.page-blog .blog-post-hero .blog-post-meta { margin: var(--gap-group) 0 var(--gap-in); }
+/* Fan of covers: the outer covers reach the text edges. */
+.page-blog .blog-cover-fan { padding: 0 9px; }
+@media (min-width: 720px) { .page-blog .blog-cover-fan { padding: 0 6px; } }
+/* Portrait photo in the middle of the column, its caption under it. */
+.page-blog .blog-post-hero .blog-post-photo.is-portrait { width: min(100%, 360px); margin-left: auto; margin-right: auto; }
+.page-blog .blog-post-hero .blog-post-photo.is-portrait img { width: 100%; }
+/* Pictures, videos and book cards in the text: 24 above and below, caption 8 under the picture. */
+.page-blog .blog-body figure, .page-blog .blog-body .blog-figure { margin-top: var(--gap-group); margin-bottom: var(--gap-group); }
+.page-blog .blog-body figure > figcaption, .page-blog .blog-body .blog-figure figcaption, .page-blog .blog-video figcaption { margin-top: 8px; }
+.page-blog .blog-body .blog-search-grid { margin-top: var(--gap-group); margin-bottom: var(--gap-group); }
+.page-blog .blog-body .blog-search-grid > :is(.blog-search-card, .blog-search-card-wrap) { margin: 0; }
+.page-blog .blog-body :is(h2, h3) + .blog-search-grid { margin-top: 0; }
+.page-blog .blog-body :is(ul, ol) { margin-bottom: var(--gap-near); }
+/* Screenshots: the picture's own width in the middle, a 1px line and 14 corners so the white screen has an edge. */
+.page-blog .blog-body .blog-figure img { width: auto; max-width: 100%; margin: 0 auto; border: 1px solid #e5e5ea; border-radius: 14px; }
+.page-blog .blog-body .blog-figure-tall img { height: auto; max-height: min(560px, 68svh); }
+@media (max-width: 719px) { .page-blog .blog-body .blog-figure-tall img { max-height: min(500px, 64svh); } }
+/* Book card: 16 inside, cover and words on one top line, the same word width with or without the bookmark. */
+.page-blog .blog-search-card, .page-blog .blog-search-card.is-feature,
+.page-blog .blog-search-card:hover, .page-blog .blog-search-card:focus-visible, .page-blog .blog-search-card.is-feature:hover { align-items: flex-start; padding: 15px; }
+.page-blog .blog-search-card strong, .page-blog .blog-search-card-meta { padding-right: 28px; }
+/* The 44 tap area sits so the bookmark mark itself is 16 from the top and right edges, like the words. */
+.page-blog .blog-shelf-btn { top: 3px; right: 3px; }
+.page-blog .blog-search-card-cta::after, .page-blog .blog-search-card.is-feature .blog-search-card-cta::after { content: "›"; font-size: 16px; line-height: 1; }
+/* After the text. */
+.page-blog .blog-post-cta p { margin-bottom: var(--gap-in); }
+.page-blog .blog-guide-links h2 { margin-bottom: var(--gap-in); }
+.page-blog .blog-related-list .blog-card, .page-blog .blog-related-list .blog-card:last-child { align-items: start; padding: var(--gap-near) 0; }
+.page-blog .blog-related + .blog-comments { margin-top: var(--gap-group); }
+.page-blog .blog-comment-empty, .page-blog .blog-comment-list { margin-top: var(--gap-near); }
+.page-blog .blog-comment p { margin-top: 8px; }
+/* A low screen (200% on a laptop): the blog head scrolls away with the page. */
+@media (max-height: 500px) { .page-blog .blog-local-nav { position: static; } }
+/* Related posts: a screen capture thumbnail on white with the screenshot line, so it does not read as an empty grey box. */
+.page-blog .blog-related-list .blog-card-thumb:has(img[src*="/guide-screens/"], img[src*="/soulib-guide/"]) { background: #fff; box-shadow: inset 0 0 0 1px #e5e5ea; }
+.page-blog .blog-related-list .blog-card-thumb img[src*="/guide-screens/"], .page-blog .blog-related-list .blog-card-thumb img[src*="/soulib-guide/"] { padding: 1px; border-radius: 8px; }
