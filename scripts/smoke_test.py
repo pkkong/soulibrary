@@ -215,7 +215,7 @@ def assert_blog_home_sections(body, posts):
                 if f'object-position: {photo["focus"]}' not in card:
                     raise AssertionError(f"topic pick {post['slug']} should use the photo's configured focus")
             else:
-                expected_image = cover or (image if post["image_is_external"] or not image else f"{image}?v=20260527c")
+                expected_image = cover or (image if post["image_is_external"] or not image else f"{image}?v=20261218g")
             if image_sources(card) != ([expected_image] if expected_image else []):
                 raise AssertionError(f"topic pick {post['slug']} should use one photo or relevant cover when available")
             if expected_image and ('alt=""' not in card or 'loading="lazy"' not in card):
