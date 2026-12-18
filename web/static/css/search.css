@@ -7852,3 +7852,18 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
 .page-library-guide .guide-checked-time, .page-library-guide .guide-checked-end { white-space: nowrap; }
 @media (min-width: 560px) { .guide-stats { grid-template-columns: repeat(3, 160px); } }
 .page-library-guide .guide-rules .guide-section-title + .guide-source { margin-top: 0; }
+/* QA r1 (12-18): each list row keeps the dropped columns as a grey second line; a second owned
+   collection names its library under the link. */
+.guide-compare-name { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 8px 0; }
+.guide-compare-sub { color: var(--sub); font: var(--t-label); line-height: 1.35; word-break: keep-all; }
+.guide-compare-num { align-self: start; padding-top: 8px; line-height: 24px; }
+.guide-compare-num.is-none { line-height: 24px; }
+.guide-other-text { display: flex; flex-direction: column; gap: 2px; padding: 6px 0; }
+.guide-other-sub { color: var(--sub); font: var(--t-label); font-weight: 400; }
+/* The grey line runs under the whole row (name and both numbers). */
+.guide-compare-list a { grid-template-areas: "name count days" "sub sub sub"; padding: 12px 0; row-gap: 2px; align-items: baseline; }
+.guide-compare-list .guide-compare-name { grid-area: name; display: block; padding: 0; }
+.guide-compare-list .guide-compare-num { padding-top: 0; }
+.guide-compare-list .guide-compare-num:nth-of-type(2) { grid-area: count; }
+.guide-compare-list .guide-compare-num:nth-of-type(3) { grid-area: days; }
+.guide-compare-list .guide-compare-sub { grid-area: sub; }

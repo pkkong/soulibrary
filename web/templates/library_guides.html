@@ -60,7 +60,8 @@
         <ul class="guide-other-open">
             {% for row in extra %}
             {% set inner = row.name.split('(')[1].rstrip(')') if '(' in row.name else '' %}
-            <li><a href="{{ row.homepage_url }}" target="_blank" rel="noopener"><span>{% if row.subscription %}구독형 전자책 열기{% elif inner and inner not in ['소장', '구독'] %}소장형 전자책({{ inner }}) 열기{% else %}{{ row.name }} 열기{% endif %}<span class="sr-only">(새 창)</span></span>{{ chevron() }}</a></li>
+            {% set place = row.name.split('(')[0].strip() %}
+            <li><a href="{{ row.homepage_url }}" target="_blank" rel="noopener"><span class="guide-other-text">{% if row.subscription %}구독형 전자책 열기{% elif inner and inner not in ['소장', '구독'] %}{{ guide.area[:-1] if guide.area.endswith('구') else guide.area }} {{ inner }} 전자책 열기<span class="guide-other-sub">{{ place }} {{ row.kind }} 전자책</span>{% else %}{{ row.name }} 열기{% endif %}<span class="sr-only">(새 창)</span></span>{{ chevron() }}</a></li>
             {% endfor %}
         </ul>
         {% endif %}
@@ -175,7 +176,7 @@
         <div class="guide-compare-head" aria-hidden="true"><span>지역</span><span>권수</span><span>기간</span></div>
         <ol class="guide-compare-list" data-guide-compare>
             {% for row in compare_rows %}
-            <li data-count="{{ row.count_n }}" data-days="{{ row.days_n }}" data-name="{{ row.guide.area }}"><a href="/libraries/{{ row.guide.key }}"><span class="guide-compare-name">{{ row.guide.area }}</span> <span class="guide-compare-num{% if not row.count %} is-none{% endif %}">{{ row.count or "안내 확인" }}</span> <span class="guide-compare-num{% if not row.days %} is-none{% endif %}">{{ row.days or "안내 확인" }}</span></a></li>
+            <li data-count="{{ row.count_n }}" data-days="{{ row.days_n }}" data-name="{{ row.guide.area }}"><a href="/libraries/{{ row.guide.key }}">{% set renew_text = ("연장 " ~ row.renew_times) if row.renew_times else (("연장 " ~ row.renew) if row.renew else "") %}<span class="guide-compare-name">{{ row.guide.area }}</span> <span class="guide-compare-num{% if not row.count %} is-none{% endif %}">{{ row.count or "안내 확인" }}</span> <span class="guide-compare-num{% if not row.days %} is-none{% endif %}">{{ row.days or "안내 확인" }}</span> <span class="guide-compare-sub">{% if renew_text %}{{ renew_text }}{% endif %}{% if renew_text and row.guide.apps %} · {% endif %}{{ row.guide.apps|join(', ') }}{% if not renew_text and not row.guide.apps %}연장·읽는 앱 안내 확인{% endif %}</span></a></li>
             {% endfor %}
         </ol>
         <button type="button" class="guide-compare-more" data-guide-more hidden><span>{{ compare_rows|length }}곳 모두 보기</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
