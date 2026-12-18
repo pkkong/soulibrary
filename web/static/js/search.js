@@ -1,5 +1,5 @@
 const PAGE_SIZE = 20;
-const MY_LIBRARY_INVITE = "내 도서관을 정하면 대출 상태가 먼저 표시됩니다";
+const MY_LIBRARY_INVITE = "내 도서관을 정하면 대출 상태가 먼저 표시돼요";
 const SEARCH_PARAMS = new URLSearchParams(window.location.search);
 const SEARCH_API_ENDPOINT = "/api/live_search";
 const libraryPreferences = window.SoulibLibraryPreferences;
@@ -165,7 +165,7 @@ function unavailableLibraryNote() {
     if (!failed.length || !failed.every((code) => unavailable.has(code))) return "";
     const names = Array.isArray(currentMeta.unavailable_library_names) ? currentMeta.unavailable_library_names.filter(Boolean) : [];
     const label = names.length ? names.join("·") : `${unavailable.size}곳`;
-    return `현재 연결되지 않는 도서관(${label})은 확인하지 못했습니다.`;
+    return `현재 연결되지 않는 도서관(${label})은 확인하지 못했어요.`;
 }
 
 // Libraries that failed this time, not counting the known-unreachable ones.
@@ -191,12 +191,12 @@ function showSearchOutcome() {
     const missed = failedSearchLibraryCount();
     if (meta.partial && searched > 0 && answered === 0) {
         if (!currentResults.length) document.getElementById("status").textContent = "";
-        showSearchFeedback("검색 결과를 불러오지 못했습니다.", {retry: true, zero: currentResults.length ? false : "unsure"});
+        showSearchFeedback("검색 결과를 불러오지 못했어요.", {retry: true, zero: currentResults.length ? false : "unsure"});
         return;
     }
     const zero = !currentResults.length;
     // With filters on and nothing found, the notice box offers to clear them.
-    const filterNote = zero && reset ? "필터를 적용한 결과입니다." : "";
+    const filterNote = zero && reset ? "필터를 적용한 결과예요." : "";
     if (!meta.partial || !missed) {
         showSearchFeedback(filterNote, {reset: !!filterNote, zero});
         return;
@@ -208,7 +208,7 @@ function showSearchOutcome() {
     }
     const names = [...(meta.failed_library_names || []), ...(meta.unavailable_library_names || [])].filter(Boolean);
     const named = missed <= 4 && names.length === missed && answered > missed;
-    const gap = named ? `도서관 ${missed}곳(${names.join("·")})은 확인하지 못했습니다.` : `${missed}곳은 확인하지 못했습니다.`;
+    const gap = named ? `도서관 ${missed}곳(${names.join("·")})은 확인하지 못했어요.` : `${missed}곳은 확인하지 못했어요.`;
     if (!zero) {
         showSearchFeedback(named ? gap : `도서관 ${gap}`, {retry: true});
     } else if (named) {
@@ -759,7 +759,7 @@ async function fetchSearch(query, refine) {
         } else if (!currentResults.length) {
             resultsDiv.replaceChildren();
         }
-        showSearchFeedback("검색 결과를 불러오지 못했습니다.", {retry: true});
+        showSearchFeedback("검색 결과를 불러오지 못했어요.", {retry: true});
         const errorType = error.name === "TypeError" ? "network" : error.name === "SyntaxError" ? "invalid_response" : error.message;
         trackSearch("search_error", {...searchMetrics, duration_ms: performance.now() - started, error_type: errorType});
     } finally {
@@ -1217,7 +1217,7 @@ function uncheckedLibrariesLine() {
     }
     const names = [...(meta.failed_library_names || []), ...(meta.unavailable_library_names || [])].filter(Boolean);
     const named = missed <= 4 && names.length === missed;
-    return {text: named ? `도서관 ${missed}곳(${names.join("·")})은 확인하지 못했습니다.` : `도서관 ${missed}곳은 확인하지 못했습니다.`, retry: true};
+    return {text: named ? `도서관 ${missed}곳(${names.join("·")})은 확인하지 못했어요.` : `도서관 ${missed}곳은 확인하지 못했어요.`, retry: true};
 }
 
 function showLoanZero() {
@@ -1225,7 +1225,7 @@ function showLoanZero() {
     document.getElementById("status").textContent = `${searchStatusLabel()}대출 가능 0권`;
     document.getElementById("load-more").style.display = "none";
     const gap = uncheckedLibrariesLine();
-    showSearchFeedback(`지금 대출 가능한 책이 없습니다.${gap ? ` ${gap.text}` : ""}`, {retry: !!(gap && gap.retry), loanOff: hidden});
+    showSearchFeedback(`지금 대출 가능한 책이 없어요.${gap ? ` ${gap.text}` : ""}`, {retry: !!(gap && gap.retry), loanOff: hidden});
 }
 
 function loanBookCounts() {
@@ -1366,7 +1366,7 @@ async function loadMoreFromServer() {
         showSearchOutcome();
     } catch (error) {
         if (error.name === "AbortError" || generation !== searchGeneration) return;
-        showSearchFeedback("나머지 검색 결과를 불러오지 못했습니다. 더 보기를 다시 눌러주세요.");
+        showSearchFeedback("나머지 검색 결과를 불러오지 못했어요. 더 보기를 다시 눌러 주세요.");
     } finally {
         if (generation === searchGeneration) {
             setLoadMoreLoading(false);
@@ -1490,7 +1490,10 @@ if (loanToggle) {
     loanToggle.checked = loanOnly;
     loanToggle.addEventListener("change", () => setLoanOnly(loanToggle.checked));
 }
-document.getElementById("search-loan-off")?.addEventListener("click", () => setLoanOnly(false));
+document.getElementById("search-loan-off")?.addEventListener("click", () => {
+    trackNoticeAction("show_on_loan");
+    setLoanOnly(false);
+});
 
 
 // filter sheet

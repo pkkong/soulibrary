@@ -268,13 +268,13 @@ assert.equal(records.status.textContent, '검색 결과 0권');
 assert.equal(records['search-reset-filters'].hidden, true);
 records = searchCopy({scope_limited: true}, 0, ['교보']);
 assert.equal(records['search-reset-filters'].hidden, false);
-assert.equal(records['search-feedback-text'].textContent, '필터를 적용한 결과입니다.');
+assert.equal(records['search-feedback-text'].textContent, '필터를 적용한 결과예요.');
 assert.equal(records['search-feedback-box'].hidden, false);
 // Few libraries answered (filter picked 3, 2 failed): case 3/6, counts only.
 const failures = {partial: true, failed_libraries: ['mapo', 'seongbuk'], searched_libraries: 3, successful_libraries: 1,
     failed_library_names: ['마포', '성북']};
 records = searchCopy(failures, 1);
-assert.equal(records['search-feedback-text'].textContent, '도서관 2곳은 확인하지 못했습니다.');
+assert.equal(records['search-feedback-text'].textContent, '도서관 2곳은 확인하지 못했어요.');
 assert.equal(records.status.textContent, '검색 결과 1권');
 assert.equal(records['search-retry'].hidden, false);
 records = searchCopy(failures, 0);
@@ -287,11 +287,11 @@ assert.equal(records['search-retry'].hidden, false);
 // Case 4: nobody answered.
 records = searchCopy({partial: true, searched_libraries: 3, successful_libraries: 0, failed_libraries: []}, 0);
 assert.equal(records.status.textContent, '');
-assert.equal(records['search-feedback-text'].textContent, '검색 결과를 불러오지 못했습니다.');
+assert.equal(records['search-feedback-text'].textContent, '검색 결과를 불러오지 못했어요.');
 assert.equal(records['search-retry'].hidden, false);
 for (const diagnostics of [[{error_count: 2}], [{errors: [{library_code: 'mapo'}, {library_code: 'seongbuk'}]}]]) {
     records = searchCopy({partial: true, failed_libraries: [], diagnostics, searched_libraries: 34, successful_libraries: 32}, 1);
-    assert.equal(records['search-feedback-text'].textContent, '도서관 2곳은 확인하지 못했습니다.', 'legacy diagnostic errors must survive an empty additive array');
+    assert.equal(records['search-feedback-text'].textContent, '도서관 2곳은 확인하지 못했어요.', 'legacy diagnostic errors must survive an empty additive array');
     assert.equal(records['search-retry'].hidden, false);
 }
 // Libraries skipped as known-unreachable: named, calm, and without a retry button (cases 1 and 7).
@@ -299,9 +299,9 @@ const knownGap = {partial: true, failed_libraries: ['songpa_owned', 'seongdong']
     successful_libraries: 32, unavailable_libraries: ['songpa_owned', 'seongdong'], unavailable_library_names: ['송파', '성동'],
     failed_library_names: []};
 records = searchCopy(knownGap, 2);
-assert.equal(records['search-feedback-text'].textContent, '현재 연결되지 않는 도서관(송파·성동)은 확인하지 못했습니다.');
+assert.equal(records['search-feedback-text'].textContent, '현재 연결되지 않는 도서관(송파·성동)은 확인하지 못했어요.');
 assert.deepEqual(records['search-feedback-text'].children.map(child => child.tag === 'wbr' ? '|' : child.textContent),
-    ['현재 연결되지 않는 도서관', '(송파·', '|', '성동)은', ' 확인하지 못했습니다.']);
+    ['현재 연결되지 않는 도서관', '(송파·', '|', '성동)은', ' 확인하지 못했어요.']);
 // Twelve unreachable libraries: every name but the last may wrap, so nothing is pushed off a narrow screen.
 const twelve = Array.from({length: 12}, (_, i) => `도서관${i + 1}`);
 const twelveRecords = searchCopy({...knownGap, failed_libraries: twelve.map((_, i) => `c${i}`), unavailable_libraries: twelve.map((_, i) => `c${i}`),
@@ -309,14 +309,14 @@ const twelveRecords = searchCopy({...knownGap, failed_libraries: twelve.map((_, 
 const twelveParts = twelveRecords['search-feedback-text'].children;
 assert.equal(twelveParts.filter(child => child.tag === 'wbr').length, 11);
 assert.deepEqual(twelveParts.filter(child => child.className === 'search-feedback-keep').map(child => child.textContent), ['도서관12)은']);
-assert.equal(twelveRecords['search-feedback-text'].textContent, `현재 연결되지 않는 도서관(${twelve.join('·')})은 확인하지 못했습니다.`);
+assert.equal(twelveRecords['search-feedback-text'].textContent, `현재 연결되지 않는 도서관(${twelve.join('·')})은 확인하지 못했어요.`);
 // One name in brackets stays whole: "(송파)은".
 const oneRecords = searchCopy({...knownGap, failed_libraries: ['songpa_owned'], unavailable_libraries: ['songpa_owned'], unavailable_library_names: ['송파']}, 0);
 assert.deepEqual(oneRecords['search-feedback-text'].children.filter(child => child.className === 'search-feedback-keep').map(child => child.textContent), ['(송파)은']);
 assert.equal(records['search-retry'].hidden, true);
 assert.equal(records.status.textContent, '검색 결과 2권');
 records = searchCopy(knownGap, 0);
-assert.equal(records['search-feedback-text'].textContent, '현재 연결되지 않는 도서관(송파·성동)은 확인하지 못했습니다.');
+assert.equal(records['search-feedback-text'].textContent, '현재 연결되지 않는 도서관(송파·성동)은 확인하지 못했어요.');
 assert.equal(records['search-zero-state'].hidden, false);
 assert.equal(records['search-retry'].hidden, true);
 assert.equal(records.status.textContent, '검색 결과 0권');
@@ -324,11 +324,11 @@ assert.equal(records.status.textContent, '검색 결과 0권');
 const someFail = {...knownGap, failed_libraries: ['yeongdeungpo', 'seongbuk', 'songpa_owned', 'seongdong'], successful_libraries: 30,
     failed_library_names: ['영등포', '성북']};
 records = searchCopy(someFail, 0);
-assert.equal(records['search-feedback-text'].textContent, '도서관 4곳(영등포·성북·송파·성동)은 확인하지 못했습니다.');
+assert.equal(records['search-feedback-text'].textContent, '도서관 4곳(영등포·성북·송파·성동)은 확인하지 못했어요.');
 assert.equal(records['search-zero-state'].hidden, false, 'named gaps: the zero screen, then the note with 다시 검색');
 // Only the last name, ")" and the particle are kept together; the list can wrap after each "·".
 assert.deepEqual(records['search-feedback-text'].children.map(child => child.tag === 'wbr' ? '|' : child.textContent),
-    ['도서관 4곳', '(영등포·', '|', '성북·', '|', '송파·', '|', '성동)은', ' 확인하지 못했습니다.']);
+    ['도서관 4곳', '(영등포·', '|', '성북·', '|', '송파·', '|', '성동)은', ' 확인하지 못했어요.']);
 assert.deepEqual(records['search-feedback-text'].children.filter(child => child.className === 'search-feedback-keep').map(child => child.textContent),
     ['성동)은'], 'the particle never starts a line alone');
 assert.equal(records.status.textContent, '검색 결과 0권', 'the result line stays');
@@ -338,13 +338,13 @@ records = searchCopy(someFail, 0, ['교보']);
 assert.equal(records['search-reset-filters'].hidden, false, 'filters can still be cleared');
 // Case 5: books found, a few real failures: named under the list.
 records = searchCopy(someFail, 6);
-assert.equal(records['search-feedback-text'].textContent, '도서관 4곳(영등포·성북·송파·성동)은 확인하지 못했습니다.');
+assert.equal(records['search-feedback-text'].textContent, '도서관 4곳(영등포·성북·송파·성동)은 확인하지 못했어요.');
 assert.equal(records.status.textContent, '검색 결과 6권');
 assert.equal(records['search-retry'].hidden, false);
 // A real failure alongside known gaps, three in all.
 records = searchCopy({...knownGap, failed_libraries: ['songpa_owned', 'seongdong', 'mapo'], successful_libraries: 31,
     failed_library_names: ['마포']}, 2);
-assert.equal(records['search-feedback-text'].textContent, '도서관 3곳(마포·송파·성동)은 확인하지 못했습니다.');
+assert.equal(records['search-feedback-text'].textContent, '도서관 3곳(마포·송파·성동)은 확인하지 못했어요.');
 assert.equal(records['search-retry'].hidden, false);
 // Case 3/6: many failures: counts only.
 const manyFail = {partial: true, searched_libraries: 34, successful_libraries: 22, unavailable_libraries: ['songpa_owned', 'seongdong'],
@@ -355,7 +355,7 @@ assert.equal(records['search-feedback-text'].textContent, '22곳에는 없고, 1
 assert.equal(records.status.textContent, '');
 assert.equal(records['search-retry'].hidden, false);
 records = searchCopy(manyFail, 6);
-assert.equal(records['search-feedback-text'].textContent, '도서관 12곳은 확인하지 못했습니다.');
+assert.equal(records['search-feedback-text'].textContent, '도서관 12곳은 확인하지 못했어요.');
 assert.equal(records.status.textContent, '검색 결과 6권');
 // Names missing (older cached answer): counts only, never a wrong name.
 records = searchCopy({...someFail, failed_library_names: undefined}, 0);
@@ -363,7 +363,7 @@ assert.equal(records['search-feedback-text'].textContent, '30곳에는 없고, 4
 // Every library unavailable is still a failure, not a calm note.
 records = searchCopy({...knownGap, successful_libraries: 0}, 0);
 assert.equal(records['search-retry'].hidden, false);
-assert.equal(records['search-feedback-text'].textContent, '검색 결과를 불러오지 못했습니다.');
+assert.equal(records['search-feedback-text'].textContent, '검색 결과를 불러오지 못했어요.');
 const detailSource = fs.readFileSync(path.join(__dirname, '../web/templates/live_book.html'), 'utf8');
 const detailHelper = copyFunction(detailSource, 'updateDetailFailureNote');
 for (const [reasons, hidden] of [[[], true], [['scope_limited'], true], [['query_scope'], true],
@@ -1226,7 +1226,7 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
 {
     // Notice-box text buttons: a fixed action name and the page kind, never the search words or address.
     const searchPage = page('https://www.soulib.kr/search?q=PRIVATE&libraries=nowon', '');
-    for (const action of ['set_library', 'change_library', 'show_all', 'retry', 'clear_filter']) {
+    for (const action of ['set_library', 'change_library', 'show_all', 'retry', 'clear_filter', 'show_on_loan']) {
         searchPage.analytics.track('notice_action_click', {action, search_term: 'PRIVATE'});
         const sent = searchPage.events.at(-1);
         assert.deepEqual([sent[1], sent[2].action, sent[2].from_page], ['notice_action_click', action, 'search']);
@@ -1235,7 +1235,7 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     searchPage.analytics.track('notice_action_click', {action: 'something_else'});
     assert.equal(searchPage.events.at(-1)[2].action, 'retry', 'unknown actions fold into a fixed value');
     const searchSrc = fs.readFileSync(path.join(__dirname, '../web/static/js/search.js'), 'utf8');
-    for (const action of ['set_library', 'change_library', 'show_all', 'retry', 'clear_filter']) {
+    for (const action of ['set_library', 'change_library', 'show_all', 'retry', 'clear_filter', 'show_on_loan']) {
         assert.match(searchSrc, new RegExp(`"${action}"`), `search.js sends ${action}`);
     }
     console.log('notice action event: ok');

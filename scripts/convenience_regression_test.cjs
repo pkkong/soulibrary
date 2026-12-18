@@ -173,7 +173,7 @@ async function main() {
         minePage.get('my-library-edit').listeners.click();
         minePage.run('tempMyLibraries.clear(); applySheet();');
         assert.equal(mine.values.has(PREF_KEY), false, 'empty 저장 clears the list');
-        assert.equal(minePage.get('my-library-label').textContent, '내 도서관을 정하면 대출 상태가 먼저 표시됩니다', 'says what it is for');
+        assert.equal(minePage.get('my-library-label').textContent, '내 도서관을 정하면 대출 상태가 먼저 표시돼요', 'says what it is for');
         assert.equal(minePage.get('my-library-edit').textContent, '정하기');
         // Saved names read 가나다순, whatever order they were saved in.
         mine.values.set(PREF_KEY, JSON.stringify({version: 1, libraries: [{code: 'nowon', name: '노원'}, {code: 'mapo', name: '마포'}, {code: 'gangbuk', name: '강북'}]}));
