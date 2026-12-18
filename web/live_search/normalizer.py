@@ -82,9 +82,6 @@ def _primary_author(value: str) -> str:
     text = " ".join(text.split())
     text = re.sub(rf"^{_AUTHOR_ROLES}(?:\s*[:：]\s*|\s+)", "", text)
     text = re.sub(rf"\s+{_AUTHOR_ROLES}$", "", text)
-    # "수선재 엮음" / "수선재엮음": the editor's role, with or without a space. "원작" stays: it
-    # often marks an adaptation by someone else ('김재홍 글, 스콧 피츠제럴드 원작'), another book.
-    text = re.sub(r"(?<=\S\S)\s*(?:엮음|편역|편저)$", "", text)
     tokens = text.split()
     # "팀 마샬 저김미선": the role glued to the translator's name. Only a last
     # word of role + common surname + two letters, so 말콤 글래드웰 and
@@ -104,8 +101,17 @@ _AUTHOR_TAIL_RE = re.compile(r"^(.{2,}?)(?:외[0-9]*명?|등저?)$")
 _TEAM_TAIL_RE = re.compile(r"^(.{2,}?)제작(?:팀|진)$")
 
 
+_EDITOR_ROLE_RE = re.compile(r"(?<=\S\S)\s*(?:엮음|편역|편저)$")
+
+
+def _comparable_author(value) -> str:
+    """The author for comparing only, never for the screen: "수선재 엮음" / "수선재엮음" are 수선재.
+    "원작" stays: it often marks an adaptation by someone else ('김재홍 글, 스콧 피츠제럴드 원작')."""
+    return _EDITOR_ROLE_RE.sub("", _primary_author(value))
+
+
 def normalize_author(value: str) -> str:
-    normalized = normalize_text(_primary_author(value)).replace("〈", "").replace("〉", "")
+    normalized = normalize_text(_comparable_author(value)).replace("〈", "").replace("〉", "")
     normalized = _AUTHOR_TAIL_RE.sub(r"\1", normalized)
     normalized = _TEAM_TAIL_RE.sub(r"\1", normalized)
     author_aliases = {
@@ -168,9 +174,18 @@ def _group_author(title: str, value) -> str:
     return author
 
 
+def _house_key(publisher) -> str:
+    return normalize_text(re.sub(r"\(주\)|㈜|주식회사|\(사\)|사단법인|\(재\)|재단법인", "", str(publisher or "")))
+
+
 def result_group_key(item: dict) -> str:
     title = normalize_title_for_group(item.get("title"))
     author = _group_author(title, item.get("author")) if title else normalize_author(item.get("author"))
+    house = _house_key(item.get("publisher"))
+    if title and author and house and _unnamed_team(author):
+        # '편집부' at 다락원 and '편집부' at 북토피아 are two writers: a team with no house in its name is
+        # one per publisher. '미디어Q 편집부' names its house already, however the publisher is spelled.
+        author = f"{author}@{house}"
     if title and author:
         return f"meta:{title}|{author}"
     isbn = normalize_text(item.get("isbn"))
@@ -270,7 +285,14 @@ def _settle_representative(entry: dict) -> None:
     사랑을 전수해 or 미르북스 depending on which library answered first)."""
     editions = entry.pop("_editions", [])
     named = [edition for edition in editions if edition["norm"]]
-    entry["edition_count"] = len(named)
+    # '외 N개 판' counts the publishers the library list shows (one row per library), spelled alike
+    # as one, so N + 1 is always what the reader can count in the list.
+    shown = []
+    for library in entry.get("libraries") or []:
+        norm = normalize_text(library.get("edition_publisher"))
+        if norm and not any(other == norm or (min(len(norm), len(other)) >= 3 and (norm in other or other in norm)) for other in shown):
+            shown.append(norm)
+    entry["edition_count"] = len(shown)
     pool = named or editions
     if not pool:
         return
@@ -295,11 +317,19 @@ def _settle_representative(entry: dict) -> None:
 _LATIN_INITIAL_RE = re.compile(r"^[a-z]$")
 # Not a person's name: a team, a house or a role. Such names never join by words ('편집부' is not
 # '다락원 편집부'; every house has its own).
-_NON_PERSON_WORDS = {"편집", "엮음", "글", "그림", "기획", "구성", "감수", "원작", "각색", "번역", "옮김", "지음", "외"}
+_NON_PERSON_WORDS = {"편집", "엮음", "글", "그림", "기획", "구성", "감수", "원작", "각색", "번역", "옮김", "지음"}
 _NON_PERSON_TAIL_RE = re.compile(
     r"(?:편집부|편집팀|편집실|편집진|편집위원회|위원회|연구소|연구회|연구원|협회|재단|학회|교실|제작팀|제작진|기획팀|"
     r"출판사|출판부|출판|북스|미디어|컴퍼니|스튜디오|콘텐츠|editorial|editors|press|books)$"
 )
+
+
+def _unnamed_team(author: str) -> bool:
+    """'편집부', '편집위원회', '기획' — a team or role with nothing before it to say whose."""
+    if author in _NON_PERSON_WORDS:
+        return True
+    match = _NON_PERSON_TAIL_RE.search(author)
+    return bool(match) and len(author[:match.start()]) < 2
 
 
 def _is_person_name(tokens) -> bool:
@@ -309,7 +339,7 @@ def _is_person_name(tokens) -> bool:
 def _name_tokens(value) -> list:
     """The author's name in words, without roles or brackets: '앙투안 드 생텍쥐페리 (지은이)' ->
     ['앙투안', '드', '생텍쥐페리']."""
-    return [normalize_text(token) for token in _primary_author(value).split() if normalize_text(token)]
+    return [normalize_text(token) for token in _comparable_author(value).split() if normalize_text(token)]
 
 
 def _author_variant_key_map(items: list) -> dict:

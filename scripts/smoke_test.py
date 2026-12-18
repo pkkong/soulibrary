@@ -745,6 +745,8 @@ def assert_author_variant_contract():
     ])
     assert len(joined) == 1, joined
     assert joined[0]["counts"]["total"] == 5 and joined[0]["author"] == "앙투안 드 생텍쥐페리", joined[0]
+    # '외 N개 판': N + 1 publishers are in the library list (더모던, 가출판).
+    assert joined[0]["edition_count"] == len({lib["edition_publisher"] for lib in joined[0]["libraries"]}) == 2
     assert {"meta:저자묶음검증|생텍쥐페리", "meta:저자묶음검증|앙투안마리드생텍쥐페리"} <= set(joined[0]["group_aliases"])
     # The card shows the lead edition's own spelling.
     short_lead = merge_live_results([record("a", "저자묶음검증", "생텍쥐페리", "나출판"),
@@ -759,6 +761,16 @@ def assert_author_variant_contract():
     assert len(cards([record(code, "저자묶음검증", "다락원 편집부") for code in "abc"] + [record("d", "저자묶음검증", "편집부", "북토피아")])) == 2
     assert len(cards([record("a", "저자묶음검증", "다락원 편집부"), record("b", "저자묶음검증", "다락원 출판 편집부")])) == 2
     assert len(cards([record("a", "저자묶음검증", "한국 문학 연구회"), record("b", "저자묶음검증", "한국 고전 문학 연구회")])) == 2
+    # A team at two houses is two writers; at one house ('(주)다락원' / '다락원') one.
+    assert len(merge_live_results([record("a", "저자묶음검증", "편집부", "다락원"), record("b", "저자묶음검증", "편집부", "북토피아")])) == 2
+    assert len(merge_live_results([record("a", "저자묶음검증", "편집부", "다락원"), record("b", "저자묶음검증", "편집부 엮음", "(주)다락원")])) == 1
+    # A team naming its house stays one card however the publisher is spelled.
+    assert len(merge_live_results([record("a", "저자묶음검증", "미디어Q 편집부", "미디어Q"), record("b", "저자묶음검증", "미디어Q 편집부", "미디어큐")])) == 1
+    # A person stays one card across houses, '외' included.
+    assert len(cards([record("a", "저자묶음검증", "최재천 외 6명", "가출판"), record("b", "저자묶음검증", "최재천", "나출판")])) == 1
+    # The screen shows the author as the lead edition writes it; role words only help comparing.
+    shown = merge_live_results([record(code, "저자묶음검증", "꽃마리쌤 엮음") for code in "ab"] + [record("c", "저자묶음검증", "꽃마리쌤")])
+    assert len(shown) == 1 and shown[0]["author"] == "꽃마리쌤 엮음", shown
     # Same surname, other person: never one card.
     assert len(cards([record("a", "저자묶음검증", "김영하"), record("b", "저자묶음검증", "김영수")])) == 2
     assert len(cards([record("a", "저자묶음검증", "김 영하"), record("b", "저자묶음검증", "김영하 지음")])) == 1

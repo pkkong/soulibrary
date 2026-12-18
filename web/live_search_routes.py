@@ -398,7 +398,8 @@ def _find_complete_live_book(target: dict, fallback: dict | None = None):
     bare = _bare_title(target["title"])
     # The search page's own card key (title | author): the book page counts the same card.
     target_key = result_group_key(target) if target.get("author") else ""
-    target_author_key = target_key.split("|", 1)[1] if target_key.startswith("meta:") and "|" in target_key else ""
+    # The author part, without the publisher a team's key carries ('편집부@다락원').
+    target_author_key = target_key.split("|", 1)[1].split("@", 1)[0] if target_key.startswith("meta:") and "|" in target_key else ""
 
     def search_title(query):
         # A bare title like '어린 왕자' finds 100+ books and only the first 100 come back: narrowing that
