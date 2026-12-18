@@ -704,6 +704,29 @@ def assert_search_deadline_contract():
         assert slow_done.wait(2)
 
 
+def assert_detail_same_card_contract():
+    """A book page opened from its address counts the card search shows (title | author), found through
+    the bare title too, and never another card of the same work by a longer author name."""
+    target = {"title": "같은카드검증 (한글판 영문판 세트) : 긴 부제", "author": "생텍", "publisher": "가출판"}
+    long_only = {**target, "group_key": "meta:같은카드검증|생텍", "counts": {"total": 1}, "libraries": [{"code": "yangcheon"}]}
+    card = {"title": "같은카드검증", "author": "생텍", "publisher": "나출판", "group_key": "meta:같은카드검증|생텍",
+            "counts": {"total": 13}, "libraries": [{"code": "mapo"}]}
+    other = {"title": "같은카드검증", "author": "앙투안 생텍", "publisher": "다출판",
+             "group_key": "meta:같은카드검증|앙투안생텍", "counts": {"total": 23}, "libraries": [{"code": "guro"}]}
+    calls = {}
+
+    def fake_search(*, query, refine="", **kwargs):
+        calls[query] = refine
+        if query == "같은카드검증":
+            return {"items": [other, card], "meta": {}}
+        return {"items": [long_only], "meta": {}}
+
+    with patch.object(live_search_routes, "live_search", side_effect=fake_search):
+        selected = live_search_routes._find_complete_live_book(target)
+    assert calls.get("같은카드검증") == "생텍", "bare title query is narrowed to the card's author"
+    assert selected["counts"]["total"] == 13 and selected["publisher"] == "나출판", "book page counts the search card"
+
+
 def assert_detail_deadline_contract():
     target = {"title": "시간예산검증책 : 부제", "author": "올바른 작가", "publisher": "출판사"}
     book = {**target, "counts": {"total": 1}, "libraries": [{"code": "mapo"}]}
@@ -714,8 +737,9 @@ def assert_detail_deadline_contract():
     queries = [target["title"], "시간예산검증책", "시간예산검증책 추가"]
 
     def fake_search(*, query, deadline, **kwargs):
-        calls.append((query, deadline, deadline - clock[0]))
-        clock[0] += 3
+        calls.append((query, deadline))
+        if query == queries[-1]:
+            raise live_service.LiveSearchDeadlineExceeded("test deadline")
         return {"items": [book, wrong], "meta": {}}
 
     with patch.object(live_search_routes, "LIVE_DETAIL_TOTAL_TIMEOUT", 5), \
@@ -723,9 +747,8 @@ def assert_detail_deadline_contract():
             patch.object(live_search_routes, "_title_search_candidates", return_value=queries), \
             patch.object(live_search_routes, "live_search", side_effect=fake_search):
         selected = live_search_routes._find_complete_live_book(target)
-    assert [call[0] for call in calls] == queries[:2], "expired detail budget must stop the next title candidate"
-    assert [call[1] for call in calls] == [105.0, 105.0]
-    assert [call[2] for call in calls] == [5.0, 2.0]
+    assert sorted(call[0] for call in calls) == sorted(queries), "every title candidate runs at once"
+    assert [call[1] for call in calls] == [105.0] * 3, "title candidates share one detail budget"
     assert selected["author"] == target["author"] and not selected["_live_detail_complete"]
     with patch.object(live_search_routes, "live_search", side_effect=live_service.LiveSearchDeadlineExceeded("test deadline")):
         unknown_author = live_search_routes._find_complete_live_book({**target, "author": ""}, book)
@@ -1142,6 +1165,7 @@ def main():
     assert_live_search_failure_contract()
     assert_search_deadline_contract()
     assert_detail_deadline_contract()
+    assert_detail_same_card_contract()
     assert_status_budget_cache_contract()
     assert_seo_public_projection_contract()
     assert_partial_provenance_contract()

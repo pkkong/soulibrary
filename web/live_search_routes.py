@@ -8,13 +8,20 @@ import threading
 import re
 import time
 import traceback
+from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote, urlencode
 
 from flask import Blueprint, Response, jsonify, render_template, request
 
 from config import library_notice_name
 
-from live_search.normalizer import author_names, normalize_author, normalize_text, normalize_title_for_group
+from live_search.normalizer import (
+    author_names,
+    normalize_author,
+    normalize_text,
+    normalize_title_for_group,
+    result_group_key,
+)
 from live_search.service import (
     COUNTS_PARTIAL_REASONS,
     LiveSearchDeadlineExceeded,
@@ -241,7 +248,24 @@ def _title_search_candidates(title: str) -> list[str]:
     if without_brackets and normalize_title_for_group(without_brackets) == family_key:
         _add_title_candidate(candidates, without_brackets)
 
+    bare = _bare_title(title)
+    if bare:
+        _add_title_candidate(candidates, bare)
+
     return candidates
+
+
+def _bare_title(title: str) -> str:
+    """The title without bracket and subtitle, when it is still the same book family. It is what people
+    search: library search boxes often answer nothing for the long full title (12-18: '어린 왕자 (한글판
+    영문판 세트) : …' found 1 library, '어린 왕자' 13)."""
+    family_key = normalize_title_for_group(title)
+    without_brackets = _collapse_spaces(_BRACKETED_TITLE_RE.sub(" ", str(title or "").strip()))
+    for separator in (":", "：", " - ", "-"):
+        left, found, _right = without_brackets.partition(separator)
+        if found and normalize_title_for_group(left) == family_key:
+            return _collapse_spaces(left)
+    return ""
 
 
 def _status_kind(lib: dict) -> str:
@@ -370,12 +394,18 @@ def _find_complete_live_book(target: dict, fallback: dict | None = None):
     deadline = time.monotonic() + LIVE_DETAIL_TOTAL_TIMEOUT
     budget_exhausted = False
     search_incomplete = False
-    for query in _title_search_candidates(target["title"]):
-        if time.monotonic() >= deadline:
-            budget_exhausted = True
-            break
+    queries = _title_search_candidates(target["title"])
+    bare = _bare_title(target["title"])
+    # The search page's own card key (title | author): the book page counts the same card.
+    target_key = result_group_key(target) if target.get("author") else ""
+    target_author_key = target_key.split("|", 1)[1] if target_key.startswith("meta:") and "|" in target_key else ""
+
+    def search_title(query):
+        # A bare title like '어린 왕자' finds 100+ books and only the first 100 come back: narrowing that
+        # answer to the card's author keeps this card from falling off the end.
+        refine = target_author_key if bare and query == _collapse_spaces(bare) else ""
         try:
-            payload = live_search(
+            return live_search(
                 query=query,
                 field="title",
                 providers_raw="",
@@ -383,10 +413,18 @@ def _find_complete_live_book(target: dict, fallback: dict | None = None):
                 limit=100,
                 offset=0,
                 deadline=deadline,
+                refine=refine,
             )
         except LiveSearchDeadlineExceeded:
+            return None
+
+    # All title candidates run at once under the one budget, so adding a candidate does not add its time.
+    with ThreadPoolExecutor(max_workers=max(1, len(queries))) as pool:
+        payloads = list(pool.map(search_title, queries))
+    for query, payload in zip(queries, payloads):
+        if payload is None:
             budget_exhausted = True
-            break
+            continue
         meta = payload.get("meta") or {}
         search_complete = not counts_partial_provenance("", {}, meta)["counts_partial"]
         search_incomplete = search_incomplete or not search_complete
@@ -396,7 +434,6 @@ def _find_complete_live_book(target: dict, fallback: dict | None = None):
             candidates.append((candidate, search_complete and not candidate["counts_partial"]))
         if not search_complete and time.monotonic() >= deadline:
             budget_exhausted = True
-            break
 
     def finish(book, complete):
         usable = bool(book and (book.get("libraries") or _library_count(book)))
@@ -412,8 +449,22 @@ def _find_complete_live_book(target: dict, fallback: dict | None = None):
             copied["counts_partial"] = True
         return copied
 
-    family_matches = [(item, complete) for item, complete in candidates if _same_book_family_with_author(target, item)]
-    if fallback and _same_book_family_with_author(target, fallback):
+    # First choice: the very card search shows (same title | author key), however many queries found it.
+    same_card = [
+        (item, complete) for item, complete in candidates
+        if target_key and (item.get("group_key") == target_key or target_key in (item.get("group_aliases") or []))
+    ]
+    if same_card:
+        best, complete = max(same_card, key=lambda entry: (_library_count(entry[0]), int(entry[1])))
+        return finish(best, complete)
+
+    # Otherwise the closest card of the same edition: the bare-title query also brings other cards of the same
+    # work by the same author ('어린 왕자' 열린책들 / 앙투안 드 생텍쥐페리), which are not this book.
+    def same_edition(item):
+        return _same_book_family_with_author(target, item) and _publishers_compatible(target, item)
+
+    family_matches = [(item, complete) for item, complete in candidates if same_edition(item)]
+    if fallback and same_edition(fallback):
         family_matches.append((fallback, _is_complete_fallback(fallback)))
     if family_matches:
         best, complete = max(
