@@ -726,6 +726,52 @@ def assert_representative_edition_contract():
     assert (title, publisher, editions) == ("판묶음검증", "나출판", 3) and image.endswith("/b.jpg")
 
 
+def assert_author_variant_contract():
+    """One writer spelled two ways joins one card on the same title; different people never do."""
+    def record(code, title, author, publisher="가출판"):
+        return {"title": title, "author": author, "publisher": publisher, "library_code": code,
+                "library_name": code, "platform": "Kyobo_New"}
+
+    def cards(records):
+        return {(card["title"], card["author"]): sorted(lib["code"] for lib in card["libraries"])
+                for card in merge_live_results(records)}
+
+    joined = merge_live_results([
+        record("a", "저자묶음검증", "앙투안 드 생텍쥐페리 (지은이)", "더모던"),
+        record("b", "저자묶음검증", "앙투안 드 생텍쥐페리 지음", "더모던"),
+        record("c", "저자묶음검증", "생텍쥐페리", "더모던"),
+        record("d", "저자묶음검증", "앙투안 마리 드 생텍쥐페리"),
+        record("e", "저자묶음검증", "앙투안 드 생텍쥐페리 엮음"),
+    ])
+    assert len(joined) == 1, joined
+    assert joined[0]["counts"]["total"] == 5 and joined[0]["author"] == "앙투안 드 생텍쥐페리", joined[0]
+    assert {"meta:저자묶음검증|생텍쥐페리", "meta:저자묶음검증|앙투안마리드생텍쥐페리"} <= set(joined[0]["group_aliases"])
+    # The card shows the lead edition's own spelling.
+    short_lead = merge_live_results([record("a", "저자묶음검증", "생텍쥐페리", "나출판"),
+                                     record("b", "저자묶음검증", "생텍쥐페리", "나출판"),
+                                     record("c", "저자묶음검증", "앙투안 드 생텍쥐페리", "다출판")])
+    assert len(short_lead) == 1 and short_lead[0]["author"] == "생텍쥐페리" and short_lead[0]["publisher"] == "나출판"
+    # A role word with or without a space is the same writer.
+    assert len(cards([record("a", "저자묶음검증", "수선재 엮음"), record("b", "저자묶음검증", "수선재엮음")])) == 1
+    # An adaptation credited to the original writer ('원작') is another book.
+    assert len(cards([record("a", "저자묶음검증", "앙투안 드 생텍쥐페리"), record("b", "저자묶음검증", "앙투안 드 생텍쥐페리 원작")])) == 2
+    # Same surname, other person: never one card.
+    assert len(cards([record("a", "저자묶음검증", "김영하"), record("b", "저자묶음검증", "김영수")])) == 2
+    assert len(cards([record("a", "저자묶음검증", "김 영하"), record("b", "저자묶음검증", "김영하 지음")])) == 1
+    assert len(cards([record("a", "저자묶음검증", "어니스트 헤밍웨이"), record("b", "저자묶음검증", "제임스 헤밍웨이")])) == 2
+    # Other title: never joined.
+    assert len(cards([record("a", "저자묶음검증", "앙투안 드 생텍쥐페리"), record("b", "저자묶음검증2", "생텍쥐페리")])) == 2
+    # A bare last name with two possible owners of near size stays apart; with one clear owner it joins.
+    split = cards([record("a", "저자묶음검증", "어니스트 헤밍웨이"), record("b", "저자묶음검증", "제임스 헤밍웨이"),
+                   record("c", "저자묶음검증", "헤밍웨이")])
+    assert len(split) == 3, split
+    clear = cards([record(code, "저자묶음검증", "어니스트 헤밍웨이") for code in "abcd"]
+                  + [record("e", "저자묶음검증", "제임스 헤밍웨이"), record("f", "저자묶음검증", "헤밍웨이")])
+    assert clear[("저자묶음검증", "어니스트 헤밍웨이")] == list("abcdf") and len(clear) == 2, clear
+    # An initial ('E. 헤밍웨이') is not enough to know the writer.
+    assert len(cards([record("a", "저자묶음검증", "어니스트 헤밍웨이"), record("b", "저자묶음검증", "E. 헤밍웨이")])) == 2
+
+
 def assert_detail_same_card_contract():
     """A book page opened from its address counts the card search shows (title | author), found through
     the bare title too, and never another card of the same work by a longer author name."""
@@ -1189,6 +1235,7 @@ def main():
     assert_detail_deadline_contract()
     assert_detail_same_card_contract()
     assert_representative_edition_contract()
+    assert_author_variant_contract()
     assert_status_budget_cache_contract()
     assert_seo_public_projection_contract()
     assert_partial_provenance_contract()

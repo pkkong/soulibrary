@@ -82,6 +82,9 @@ def _primary_author(value: str) -> str:
     text = " ".join(text.split())
     text = re.sub(rf"^{_AUTHOR_ROLES}(?:\s*[:：]\s*|\s+)", "", text)
     text = re.sub(rf"\s+{_AUTHOR_ROLES}$", "", text)
+    # "수선재 엮음" / "수선재엮음": the editor's role, with or without a space. "원작" stays: it
+    # often marks an adaptation by someone else ('김재홍 글, 스콧 피츠제럴드 원작'), another book.
+    text = re.sub(r"(?<=\S\S)\s*(?:엮음|편역|편저)$", "", text)
     tokens = text.split()
     # "팀 마샬 저김미선": the role glued to the translator's name. Only a last
     # word of role + common surname + two letters, so 말콤 글래드웰 and
@@ -251,7 +254,7 @@ def _edition_for(entry: dict, publisher: str) -> dict:
         other = edition["norm"]
         if other == norm or (norm and other and min(len(norm), len(other)) >= 3 and (norm in other or other in norm)):
             return edition
-    edition = {"norm": norm, "publishers": {}, "titles": {}, "libraries": set(), "candidates": []}
+    edition = {"norm": norm, "publishers": {}, "titles": {}, "authors": {}, "libraries": set(), "candidates": []}
     editions.append(edition)
     return edition
 
@@ -276,12 +279,88 @@ def _settle_representative(entry: dict) -> None:
         entry["title"] = _most_common(lead["titles"])
     if lead["publishers"]:
         entry["publisher"] = _most_common(lead["publishers"])
+    if lead["authors"]:
+        # The lead edition's own spelling of the writer ('생텍쥐페리' or '앙투안 드 생텍쥐페리'); ties go
+        # to the fuller name, then alphabetical.
+        counts = lead["authors"]
+        entry["author"] = min(counts, key=lambda value: (-counts[value], -_author_display_quality(value), -len(value), value))
     own = compact_cover_candidates(lead["candidates"])
     if own:
         own_urls = {candidate["url"] for candidate in own}
         rest = [candidate for candidate in entry.get("image_candidates") or [] if candidate.get("url") not in own_urls]
         entry["image_candidates"] = (own + rest)[:8]
         entry["image_url"] = own[0]["url"]
+
+
+_LATIN_INITIAL_RE = re.compile(r"^[a-z]$")
+
+
+def _name_tokens(value) -> list:
+    """The author's name in words, without roles or brackets: '앙투안 드 생텍쥐페리 (지은이)' ->
+    ['앙투안', '드', '생텍쥐페리']."""
+    return [normalize_text(token) for token in _primary_author(value).split() if normalize_text(token)]
+
+
+def _author_variant_key_map(items: list) -> dict:
+    """Same title, the same writer written two ways ('생텍쥐페리' / '앙투안 드 생텍쥐페리'): one card.
+
+    Only names written in words (foreign names) join, never a one-word Korean name:
+    - two long forms join when their first and last words match ('어니스트 헤밍웨이' /
+      '어니스트 밀러 헤밍웨이');
+    - a bare last name ('헤밍웨이') joins the long form whose last word it is, only when that writer
+      holds at least twice the libraries of any other writer with that last name on this title
+      ('제임스 헤밍웨이' stays apart, and so does a bare name with no clear owner);
+    - '김영하' and '김영수' share no word, so they never join; neither does an initial ('E. 헤밍웨이').
+    The key with the most libraries keeps its key; the others become its aliases."""
+    info = {}
+    for item in items:
+        key = item["_key"]
+        if not key.startswith("meta:") or key.count("|") != 1:
+            continue
+        title, author = key[5:].split("|", 1)
+        tokens = _name_tokens(item.get("author"))
+        if "".join(tokens) != author:
+            # The key's author was shortened against the title (team names): leave it alone.
+            continue
+        entry = info.setdefault(key, {"title": title, "tokens": tokens, "libraries": set()})
+        entry["libraries"].add(item.get("library_code") or item.get("library_name") or "")
+    by_title = {}
+    for key, entry in info.items():
+        by_title.setdefault(entry["title"], []).append(key)
+
+    def long_form(tokens):
+        return (len(tokens) >= 2 and len(tokens[-1]) >= 2 and len(tokens[0]) >= 2
+                and not _LATIN_INITIAL_RE.match(tokens[0]))
+
+    mapping = {}
+    for keys in by_title.values():
+        if len(keys) < 2:
+            continue
+        clusters = {}
+        for key in keys:
+            tokens = info[key]["tokens"]
+            if long_form(tokens):
+                clusters.setdefault((tokens[0], tokens[-1]), []).append(key)
+        groups = [members for members in clusters.values()]
+        for key in keys:
+            tokens = info[key]["tokens"]
+            if len(tokens) != 1 or len(tokens[0]) < 2:
+                continue
+            owners = [members for (first, last), members in clusters.items() if last == tokens[0]]
+            if not owners:
+                continue
+            sizes = sorted((len(set().union(*(info[k]["libraries"] for k in members))), members) for members in owners)
+            top_size, top = sizes[-1]
+            runner_up = sizes[-2][0] if len(sizes) > 1 else 0
+            if top_size >= 2 * runner_up:
+                top.append(key)
+        for members in groups:
+            if len(members) < 2:
+                continue
+            members.sort(key=lambda k: (-len(info[k]["libraries"]), k))
+            for key in members[1:]:
+                mapping[key] = members[0]
+    return mapping
 
 
 def merge_live_results(results):
@@ -293,7 +372,14 @@ def merge_live_results(results):
             continue
         item["_key"] = result_group_key(item)
         items.append(item)
-    key_map = _coauthor_key_map(items)
+    variants = _author_variant_key_map(items)
+    coauthors = _coauthor_key_map([{**item, "_key": variants.get(item["_key"], item["_key"])} for item in items])
+    key_map = {}
+    for item in items:
+        own = item["_key"]
+        final = coauthors.get(variants.get(own, own), variants.get(own, own))
+        if final != own:
+            key_map[own] = final
     for item in items:
         title = (item.get("title") or "").strip()
         author_display = clean_author_display(item.get("author")) or item.get("author") or ""
@@ -345,6 +431,9 @@ def merge_live_results(results):
         if item.get("publisher"):
             edition["publishers"][item["publisher"]] = edition["publishers"].get(item["publisher"], 0) + 1
         edition["titles"][title] = edition["titles"].get(title, 0) + 1
+        if author_display and variants.get(own_key, own_key) == key:
+            # The writer as this edition spells it; a coauthor's record keeps the card's first author.
+            edition["authors"][author_display] = edition["authors"].get(author_display, 0) + 1
         edition["libraries"].add(library_code)
         edition["candidates"].extend(item_candidates)
         if library_code and library_code in entry["_seen_library_codes"]:
