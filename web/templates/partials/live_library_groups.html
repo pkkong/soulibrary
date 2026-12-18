@@ -55,7 +55,7 @@
                data-status-order="{% if lib.service_type == 'Subscription' %}0{% else %}2{% endif %}"
                data-reserved="0">
                 <span class="lib-badge-name">{{ lib.short or lib.name }}</span>
-                <span class="lib-status{% if lib.status_supported %} is-loading{% elif lib.service_type != 'Subscription' %} is-muted{% endif %}" data-status-text{% if lib.status_supported %} aria-label="조회 중..."{% endif %}>{{ lib.status_label }}</span>
+                <span class="lib-status{% if lib.status_supported %} is-loading{% elif lib.service_type != 'Subscription' %} is-muted{% endif %}" data-status-text{% if lib.status_supported %} aria-label="조회 중..."{% endif %}>{# 12-18: a 구독형 row says it lends now; "구독형" is the small line under the name #}{{ "대출 가능" if lib.service_type == "Subscription" else lib.status_label }}</span>
             </a>
             {% endfor %}
         </div>

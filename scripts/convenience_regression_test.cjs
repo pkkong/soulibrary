@@ -181,11 +181,16 @@ async function main() {
         assert.equal(minePage.get('my-library-label').textContent, '내 도서관 강북·노원·마포');
         assert.equal(minePage.get('my-library-edit').textContent, '바꾸기');
         assert.deepEqual(sent.at(-1), ['my_library_save', {source: 'search_row', action: 'set', count: 0}]);
-        // 2-5 and the detail group match by code: '강북 구독' saved is not 강북 소장.
+        // 12-18 CEO: one library is one place. '강북 구독' saved marks 강북 소장 too; another library never.
         mine.prefs.replace(['gangbuk_subs']);
         const detailCard = (code, name) => ({dataset: {libraryCode: code, libraryName: name}, querySelector: () => null});
-        assert.equal(mine.prefs.matches(detailCard('gangbuk', '강북')), false);
+        assert.equal(mine.prefs.matches(detailCard('gangbuk', '강북')), true);
         assert.equal(mine.prefs.matches(detailCard('gangbuk_subs', '강북')), true);
+        assert.equal(mine.prefs.matches(detailCard('gangseo', '강서')), false);
+        mine.values.set(PREF_KEY, JSON.stringify({version: 1, libraries: [{code: 'seodaemun_owned', name: '서대문'}]}));
+        assert.equal(mine.prefs.matches(detailCard('seodaemun_subs', '서대문')), true);
+        assert.equal(mine.prefs.matches(detailCard('seodaemun_sam', '서대문 sam')), false, 'a separate library with a similar code stays apart');
+        assert.equal(mine.prefs.placeOf('gangdong_owned'), 'gangdong');
         mine.values.set(PREF_KEY, JSON.stringify({version: 1, libraries: [{code: '', name: '강북'}]}));
         assert.equal(mine.prefs.matches(detailCard('gangbuk', '강북')), true, 'an old name-only entry matches by name');
         assert.deepEqual(plain(mine.prefs.savedCodes()), ['gangbuk', 'gangbuk_subs'], 'and checks both boxes in the sheet');
