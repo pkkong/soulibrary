@@ -20,6 +20,7 @@ from live_search.connectors.public_api import SenConnector, SeoulLibraryConnecto
 from live_search.connectors.yes24 import Yes24Connector
 from live_search.loan import lendable_or_unknown
 from live_search.normalizer import merge_live_results, normalize_text
+from live_search.not_held import notice_for
 from live_search.relay import RelayError
 
 
@@ -504,10 +505,12 @@ def _pending_libraries(codes) -> list[dict]:
             for code in sorted(set(codes), key=list(LIBRARIES).index)]
 
 
-def _early_page(raw_results: list, refine: str, limit: int, pending=(), stage: str = "early") -> dict:
+def _early_page(raw_results: list, refine: str, limit: int, pending=(), stage: str = "early",
+                query: str = "", field: str = "title_author") -> dict:
     """First page of what has arrived so far. Never cached: counts are
     incomplete, and its detail links are replaced by the full answer's."""
-    items = [item for item in merge_live_results(raw_results) if _item_matches_refine(item, refine)]
+    merged = merge_live_results(raw_results)
+    items = [item for item in merged if _item_matches_refine(item, refine)]
     page = items[:limit]
     for item in page:
         key = _detail_cache_key(item)
@@ -521,7 +524,7 @@ def _early_page(raw_results: list, refine: str, limit: int, pending=(), stage: s
         item["counts_partial"] = True
         item["counts_partial_reasons"] = ["deadline"]
     return {"stage": stage, "items": page, "pending": _pending_libraries(pending),
-            "meta": {"mode": "live", "early": True}}
+            "meta": {"mode": "live", "early": True}, "not_held": notice_for(query, field, merged)}
 
 
 def _connector_for_library(code: str, cfg: dict):
@@ -754,16 +757,22 @@ def live_search(
     if not query:
         return {"total": 0, "items": [], "filters": {"providers": [], "libraries": []}, "meta": {"mode": "live"}}
 
+    def answer(payload, cache_hit, **kwargs):
+        # The not-held note is decided on the whole answer, not this page or the 결과 내 재검색 slice.
+        response = _slice_response(payload, refine, limit, offset, cache_hit, loan=loan, **kwargs)
+        response["not_held"] = notice_for(query, field, payload.get("items"))
+        return response
+
     cache_key = _cache_key(query, field, providers, libraries)
     cached = _CACHE.get(cache_key)
     if cached:
-        return _slice_response(cached, refine, limit, offset, True, loan=loan)
+        return answer(cached, True)
 
     with _INFLIGHT_LOCK:
         # A preceding request may have populated the cache after the first read.
         cached = _CACHE.get(cache_key)
         if cached:
-            return _slice_response(cached, refine, limit, offset, True, loan=loan)
+            return answer(cached, True)
         if deadline is not None:
             _remaining_budget(deadline)
         # Budgeted work can join normal work, but a normal request must not
@@ -788,14 +797,14 @@ def live_search(
             if deadline is not None:
                 raise LiveSearchDeadlineExceeded("live_search_deadline_exceeded") from exc
             raise
-        return _slice_response(payload, refine, limit, offset, False, loan=loan)
+        return answer(payload, False)
 
     early_keys = set()
 
     def send_early(raw, pending=()):
         # The first page is "early"; later lines ("progress") carry the same
         # page as it grows and the libraries still answering.
-        page = _early_page(raw, refine, limit, pending, "progress" if early_keys else "early")
+        page = _early_page(raw, refine, limit, pending, "progress" if early_keys else "early", query, field)
         if page["items"]:
             early_keys.update(item.get("group_key") for item in page["items"])
             on_early(page)
@@ -827,7 +836,7 @@ def live_search(
         with _INFLIGHT_LOCK:
             if _INFLIGHT.get(flight_key) is future:
                 _INFLIGHT.pop(flight_key, None)
-    return _slice_response(payload, refine, limit, offset, False, keep_keys=early_keys, loan=loan)
+    return answer(payload, False, keep_keys=early_keys)
 
 
 _seed_known_unavailable()

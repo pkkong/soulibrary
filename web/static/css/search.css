@@ -8267,3 +8267,22 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
     .page-my-shelf .shelf-items.is-list .shelf-item-link { grid-template-columns: minmax(0, 1fr); align-items: start; padding: 10px; }
     .page-my-shelf .shelf-items.is-list .shelf-remove-button { top: 62px; }
 }
+/* Not-held note (12-18): famous books no Seoul e-library holds. The notice box's own sizes: the
+   sentence 15, the line under it in grey 15, the author link as a text button with a chevron
+   (44 tall, drawn on the text's line), the check date 13 like a card's third line. */
+.not-held-box { align-items: flex-start; }
+.not-held-box .notice-box-mark { margin-top: 2px; }
+.not-held-copy > p { margin: 0; }
+.not-held-copy .not-held-below { margin-top: 2px; color: var(--sub); }
+.not-held-copy .not-held-author {
+    /* 11 above and below the words make a one-line link 44 tall and keep a wrapped one (188) as far
+       from the lines around it; the 8 at the sides hangs outside the text column. */
+    display: block; width: max-content; max-width: calc(100% + 16px); min-height: 44px;
+    margin: -9px 0 -11px -8px; padding: 11px 8px; border-radius: 8px;
+    color: var(--pine-text); font-weight: 600; text-decoration: none;
+}
+.not-held-copy .not-held-author[hidden] { display: none; }
+.not-held-copy .not-held-author:hover { background: rgba(0, 122, 79, 0.08); }
+.not-held-copy .not-held-author:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.not-held-copy .not-held-checked { margin-top: 3px; color: var(--hint); font-size: 13px; line-height: 1.38; }
+.not-held-copy .not-held-checked:empty { display: none; }

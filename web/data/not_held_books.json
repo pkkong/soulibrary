@@ -1,0 +1,459 @@
+{
+ "_note": "서울 공공 전자도서관 37곳 어디에도 원본 전자책이 없는 유명한 책(checked_at에 직접 확인). 검색어가 queries 중 하나와 맞으면(띄어쓰기·문장부호 무시) 검색 결과 위에 안내한다. 결과에 '저자(author_key) 일치 + 제목이 title 또는 alt_titles로 시작'하는 책이 하나라도 있으면 안내하지 않는다. 목록을 고칠 때는 checked_at도 바꾼다.",
+ "checked_at": "2026-12-18",
+ "books": [
+  {
+   "id": "sapiens",
+   "title": "사피엔스",
+   "author": "유발 하라리",
+   "author_key": "하라리",
+   "queries": [
+    "사피엔스"
+   ],
+   "alt_titles": [],
+   "checked_at": "2026-12-18",
+   "instead_summaries": [
+    "유발 하라리 『사피엔스』: 인류의 거대한 착각",
+    "인스타리드 유발 하라리의 사피엔스",
+    "『사피엔스』 문명 읽기 교과서"
+   ],
+   "same_title_other_books": [
+    "사피엔스의 미래 (알랭 드 보통 외)"
+   ],
+   "instead_same_author": [
+    "초예측",
+    "대담한 작전",
+    "극한의 경험",
+    "초예측 트럼프 2.0 새로운 시대"
+   ]
+  },
+  {
+   "id": "homo_deus",
+   "title": "호모 데우스",
+   "author": "유발 하라리",
+   "author_key": "하라리",
+   "queries": [
+    "호모 데우스",
+    "호모데우스"
+   ],
+   "alt_titles": [],
+   "checked_at": "2026-12-18",
+   "instead_summaries": [
+    "유발 하라리 『호모 데우스』: 신이 된 인간의 미래"
+   ],
+   "same_title_other_books": [
+    "호모데우스의 종말",
+    "호모데우스 : 인간은 신이 될수있는가?"
+   ],
+   "instead_same_author": [
+    "초예측",
+    "대담한 작전",
+    "극한의 경험",
+    "초예측 트럼프 2.0 새로운 시대"
+   ]
+  },
+  {
+   "id": "21_lessons",
+   "title": "21세기를 위한 21가지 제언",
+   "author": "유발 하라리",
+   "author_key": "하라리",
+   "queries": [
+    "21세기를 위한 21가지 제언",
+    "21가지 제언",
+    "21세기를위한21가지제언"
+   ],
+   "alt_titles": [],
+   "checked_at": "2026-12-18",
+   "instead_summaries": [],
+   "same_title_other_books": [],
+   "instead_same_author": [
+    "초예측",
+    "대담한 작전",
+    "극한의 경험",
+    "초예측 트럼프 2.0 새로운 시대"
+   ]
+  },
+  {
+   "id": "nexus",
+   "title": "넥서스",
+   "author": "유발 하라리",
+   "author_key": "하라리",
+   "queries": [
+    "넥서스"
+   ],
+   "alt_titles": [],
+   "checked_at": "2026-12-18",
+   "instead_summaries": [],
+   "same_title_other_books": [
+    "넥서스 인사이트 2025",
+    "넥서스 혁명"
+   ],
+   "instead_same_author": [
+    "초예측",
+    "대담한 작전",
+    "극한의 경험",
+    "초예측 트럼프 2.0 새로운 시대"
+   ]
+  },
+  {
+   "id": "guns_germs_steel",
+   "title": "총, 균, 쇠",
+   "author": "재레드 다이아몬드",
+   "author_key": "다이아몬드",
+   "queries": [
+    "총, 균, 쇠",
+    "총균쇠",
+    "총 균 쇠",
+    "총,균,쇠"
+   ],
+   "alt_titles": [],
+   "checked_at": "2026-12-18",
+   "instead_summaries": [
+    "재레드 다이아몬드 『총, 균, 쇠』: 문명은 왜 달라졌는가",
+    "인스타리드 재레드 다이아몬드의 총, 균, 쇠",
+    "[필독서 따라잡기] 총, 균, 쇠",
+    "총·균·쇠를 읽는 12개의 열쇠",
+    "10대를 위한 총균쇠 수업",
+    "총균쇠, 읽기 전에"
+   ],
+   "same_title_other_books": [],
+   "instead_same_author": [
+    "컬쳐쇼크",
+    "초예측"
+   ]
+  },
+  {
+   "id": "cosmos",
+   "title": "코스모스",
+   "author": "칼 세이건",
+   "author_key": "세이건",
+   "queries": [
+    "코스모스"
+   ],
+   "alt_titles": [],
+   "checked_at": "2026-12-18",
+   "instead_summaries": [
+    "칼 세이건 『코스모스』: 우주가 우리를 바라보는 법",
+    "(지적 대화를 위한 30분 고전 48) 칼 세이건의 코스모스",
+    "칼 세이건의 코스모스 쉽게읽기",
+    "코스모스 읽는 법"
+   ],
+   "same_title_other_books": [
+    "코스모스 씽킹",
+    "코스모스 마인드"
+   ],
+   "instead_same_author": []
+  },
+  {
+   "id": "justice",
+   "title": "정의란 무엇인가",
+   "author": "마이클 샌델",
+   "author_key": "샌델",
+   "queries": [
+    "정의란 무엇인가",
+    "정의란무엇인가"
+   ],
+   "alt_titles": [],
+   "checked_at": "2026-12-18",
+   "instead_summaries": [
+    "『정의란 무엇인가』 논쟁 교과서"
+   ],
+   "same_title_other_books": [
+    "정의란 무엇인가 (안정수·정연태·정완·팀 켈러·한스 켈젠 등 다른 저자)"
+   ],
+   "instead_same_author": [
+    "왜 도덕인가",
+    "마이클 샌델과의 대화",
+    "돈으로 살 수 없는 것들"
+   ]
+  },
+  {
+   "id": "factfulness",
+   "title": "팩트풀니스",
+   "author": "한스 로슬링",
+   "author_key": "로슬링",
+   "queries": [
+    "팩트풀니스"
+   ],
+   "alt_titles": [],
+   "checked_at": "2026-12-18",
+   "instead_summaries": [
+    "한스 로슬링 외 『팩트풀니스』: 세상을 바로 보는 힘"
+   ],
+   "same_title_other_books": [],
+   "instead_same_author": []
+  },
+  {
+   "id": "harry_potter_1",
+   "title": "해리 포터와 마법사의 돌",
+   "author": "J.K. 롤링",
+   "author_key": "롤링",
+   "queries": [
+    "해리 포터와 마법사의 돌",
+    "해리포터와 마법사의 돌",
+    "해리 포터",
+    "해리포터와마법사의돌"
+   ],
+   "alt_titles": [],
+   "checked_at": "2026-12-18",
+   "instead_summaries": [
+    "해리 포터의 모든 것, 조앤 롤링"
+   ],
+   "same_title_other_books": [],
+   "instead_same_author": []
+  },
+  {
+   "id": "mosun",
+   "title": "모순",
+   "author": "양귀자",
+   "author_key": "양귀자",
+   "queries": [
+    "모순"
+   ],
+   "alt_titles": [],
+   "checked_at": "2026-12-18",
+   "instead_summaries": [],
+   "same_title_other_books": [
+    "모순 안에서 역설을 찾다"
+   ],
+   "instead_same_author": [
+    "비오는 날이면 가리봉동에 가야한다"
+   ]
+  },
+  {
+   "id": "thinking_fast_slow",
+   "title": "생각에 관한 생각",
+   "author": "대니얼 카너먼",
+   "author_key": "카너먼",
+   "queries": [
+    "생각에 관한 생각",
+    "생각에관한생각"
+   ],
+   "alt_titles": [],
+   "checked_at": "2026-12-18",
+   "instead_summaries": [
+    "다니엘 카너먼 『생각에 관한 생각』: 두 개의 …",
+    "『생각에 관한 생각』 판단 교과서"
+   ],
+   "same_title_other_books": [
+    "생각에 관한 생각(How We Think) (존 듀이)"
+   ],
+   "instead_same_author": []
+  },
+  {
+   "id": "namiya",
+   "title": "나미야 잡화점의 기적",
+   "author": "히가시노 게이고",
+   "author_key": "히가시노",
+   "queries": [
+    "나미야 잡화점의 기적",
+    "나미야잡화점의기적"
+   ],
+   "alt_titles": [],
+   "checked_at": "2026-12-18",
+   "instead_summaries": [
+    "최소한의 소설 읽기 — 『나미야 잡화점의 기적』"
+   ],
+   "same_title_other_books": [],
+   "instead_same_author": [
+    "연애의 행방",
+    "비밀",
+    "숙명",
+    "장미와 나이프"
+   ]
+  },
+  {
+   "id": "kim_jiyoung_1982",
+   "title": "82년생 김지영",
+   "author": "조남주",
+   "author_key": "조남주",
+   "queries": [
+    "82년생 김지영",
+    "82년생김지영"
+   ],
+   "alt_titles": [],
+   "checked_at": "2026-12-18",
+   "instead_summaries": [],
+   "same_title_other_books": [
+    "82년생 김지영 그리고 74년생 유시민"
+   ],
+   "instead_same_author": [
+    "현남 오빠에게",
+    "서영동 이야기",
+    "그녀 이름은",
+    "재이"
+   ]
+  },
+  {
+   "id": "norwegian_wood",
+   "title": "노르웨이의 숲",
+   "author": "무라카미 하루키",
+   "author_key": "하루키",
+   "queries": [
+    "노르웨이의 숲",
+    "노르웨이의숲",
+    "상실의 시대",
+    "상실의시대"
+   ],
+   "alt_titles": [
+    "상실의 시대"
+   ],
+   "checked_at": "2026-12-18",
+   "instead_summaries": [
+    "『노르웨이의 숲』 다시 읽기: 상실은 왜 청춘…",
+    "노르웨이의 숲, 감정선 안내서",
+    "무라카미 하루키의 상실의 시대 이렇게 읽어라"
+   ],
+   "same_title_other_books": [],
+   "instead_same_author": [
+    "도시와 그 불확실한 벽",
+    "해변의 카프카 2",
+    "해변의 카프카 1",
+    "달리기를 말할 때 내가 하고 싶은 이야기"
+   ]
+  },
+  {
+   "id": "dune",
+   "title": "듄",
+   "author": "프랭크 허버트",
+   "author_key": "허버트",
+   "queries": [
+    "듄"
+   ],
+   "alt_titles": [],
+   "checked_at": "2026-12-18",
+   "instead_summaries": [],
+   "same_title_other_books": [
+    "듄: 익스포저"
+   ],
+   "instead_same_author": []
+  },
+  {
+   "id": "harry_potter_2",
+   "title": "해리 포터와 비밀의 방",
+   "author": "J.K. 롤링",
+   "author_key": "롤링",
+   "queries": [
+    "해리 포터와 비밀의 방",
+    "해리포터와 비밀의 방",
+    "해리포터와비밀의방"
+   ],
+   "alt_titles": [],
+   "checked_at": "2026-12-18",
+   "instead_summaries": [
+    "해리 포터의 모든 것, 조앤 롤링"
+   ],
+   "same_title_other_books": [],
+   "instead_same_author": []
+  },
+  {
+   "id": "harry_potter_3",
+   "title": "해리 포터와 아즈카반의 죄수",
+   "author": "J.K. 롤링",
+   "author_key": "롤링",
+   "queries": [
+    "해리 포터와 아즈카반의 죄수",
+    "해리포터와 아즈카반의 죄수",
+    "해리포터와아즈카반의죄수"
+   ],
+   "alt_titles": [],
+   "checked_at": "2026-12-18",
+   "instead_summaries": [
+    "해리 포터의 모든 것, 조앤 롤링"
+   ],
+   "same_title_other_books": [],
+   "instead_same_author": []
+  },
+  {
+   "id": "dune_messiah",
+   "title": "듄의 메시아",
+   "author": "프랭크 허버트",
+   "author_key": "허버트",
+   "queries": [
+    "듄의 메시아",
+    "듄의메시아"
+   ],
+   "alt_titles": [],
+   "checked_at": "2026-12-18",
+   "instead_summaries": [],
+   "same_title_other_books": [],
+   "instead_same_author": []
+  },
+  {
+   "id": "tyranny_of_merit",
+   "title": "공정하다는 착각",
+   "author": "마이클 샌델",
+   "author_key": "샌델",
+   "queries": [
+    "공정하다는 착각",
+    "공정하다는착각"
+   ],
+   "alt_titles": [],
+   "checked_at": "2026-12-18",
+   "instead_summaries": [
+    "공정하다는 착각의 이유, 원래는 능력의 폭정"
+   ],
+   "same_title_other_books": [],
+   "instead_same_author": [
+    "왜 도덕인가",
+    "마이클 샌델과의 대화",
+    "돈으로 살 수 없는 것들"
+   ]
+  },
+  {
+   "id": "pale_blue_dot",
+   "title": "창백한 푸른 점",
+   "author": "칼 세이건",
+   "author_key": "세이건",
+   "queries": [
+    "창백한 푸른 점",
+    "창백한푸른점"
+   ],
+   "alt_titles": [],
+   "checked_at": "2026-12-18",
+   "instead_summaries": [],
+   "same_title_other_books": [
+    "창백한 푸른 점의 도시"
+   ],
+   "instead_same_author": []
+  },
+  {
+   "id": "wonmidong",
+   "title": "원미동 사람들",
+   "author": "양귀자",
+   "author_key": "양귀자",
+   "queries": [
+    "원미동 사람들",
+    "원미동사람들"
+   ],
+   "alt_titles": [],
+   "checked_at": "2026-12-18",
+   "instead_summaries": [
+    "만화 원미동 사람들 1·2 (양귀자 원작 만화)"
+   ],
+   "same_title_other_books": [],
+   "instead_same_author": [
+    "비오는 날이면 가리봉동에 가야한다",
+    "다시 시작하는 아침",
+    "원미동시인"
+   ]
+  },
+  {
+   "id": "elegant_universe",
+   "title": "엘러건트 유니버스",
+   "author": "브라이언 그린",
+   "author_key": "그린",
+   "queries": [
+    "엘러건트 유니버스",
+    "엘러건트유니버스"
+   ],
+   "alt_titles": [],
+   "checked_at": "2026-12-18",
+   "instead_summaries": [
+    "브라이언 그린 『엘러건트 유니버스』: 끈이론…"
+   ],
+   "same_title_other_books": [],
+   "instead_same_author": []
+  }
+ ]
+}

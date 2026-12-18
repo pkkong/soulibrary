@@ -2,7 +2,7 @@
     const MEASUREMENT_ID = "G-WS1N5XY56P";
     const OPT_OUT_KEY = "soulib.analytics.optOut";
     const PRODUCTION_HOSTS = new Set(["soulib.kr", "www.soulib.kr"]);
-    const EVENTS = new Set(["search_start", "search_result", "search_error", "detail_open", "library_outbound", "library_outbound_aux", "shelf_save", "report_success", "blog_book_click", "blog_book_click_aux", "my_library_available", "my_library_available_click", "loan_filter", "my_library_save", "guide_book_click", "nav_tab_click", "more_item_click", "notice_action_click"]);
+    const EVENTS = new Set(["search_start", "search_result", "search_error", "detail_open", "library_outbound", "library_outbound_aux", "shelf_save", "report_success", "blog_book_click", "blog_book_click_aux", "my_library_available", "my_library_available_click", "loan_filter", "my_library_save", "guide_book_click", "nav_tab_click", "more_item_click", "notice_action_click", "not_held_notice_view", "not_held_author_click"]);
     const NAV_TABS = new Set(["home", "shelf", "search", "libraries", "more"]);
     const MORE_ITEMS = new Set(["how_to", "libraries", "blog", "books", "reports"]);
     const NOTICE_ACTIONS = new Set(["set_library", "change_library", "show_all", "retry", "clear_filter", "show_on_loan"]);
@@ -126,6 +126,11 @@
         else if (name === "notice_action_click") {
             // Notice-box text button (정하기, 바꾸기, 전체 보기, 다시 검색, 필터 해제, 대출 중 N권 보기): action and page kind only.
             clean.action = NOTICE_ACTIONS.has(params.action) ? params.action : "retry";
+            clean.from_page = clean.page_type;
+        }
+        else if (name === "not_held_notice_view" || name === "not_held_author_click") {
+            // Note for a famous book no Seoul e-library holds: the list's book id only, no search words.
+            clean.book_id = /^[a-z0-9_]{2,40}$/.test(String(params.book_id || "")) ? params.book_id : "unknown";
             clean.from_page = clean.page_type;
         }
         else if (name === "my_library_available") {

@@ -225,6 +225,46 @@ function showSearchOutcome() {
     }
 }
 
+// Famous books no Seoul e-library holds (library team list): one note above the results, which stay
+// as they are. Shown from the first answer on; the server drops it once the original turns up.
+let notHeldShownId = "";
+function renderNotHeld(notice) {
+    const box = document.getElementById("not-held-box");
+    if (!box) return;
+    if (!notice || !notice.text) {
+        box.hidden = true;
+        return;
+    }
+    document.getElementById("not-held-text").textContent = notice.text;
+    const below = document.getElementById("not-held-below");
+    // '요약·해설서나' is one word: the line may break before it, never at its '·'.
+    below.replaceChildren(...String(notice.below || "").split(/(\S*·\S*)/).filter(Boolean).map(part => {
+        if (!part.includes("·")) return document.createTextNode(part);
+        const word = document.createElement("span");
+        word.className = "search-feedback-keep";
+        word.textContent = part;
+        return word;
+    }));
+    below.hidden = !notice.below;
+    const link = document.getElementById("not-held-author");
+    const authorLink = notice.author_link;
+    link.hidden = !authorLink;
+    if (authorLink) {
+        link.textContent = `${authorLink.label} ›`;
+        link.href = `/search?${new URLSearchParams({q: authorLink.query, field: "author"})}`;
+        link.dataset.bookId = notice.id || "";
+    }
+    document.getElementById("not-held-checked").textContent = notice.checked || "";
+    box.hidden = false;
+    if (notHeldShownId !== notice.id) {
+        notHeldShownId = notice.id;
+        trackSearch("not_held_notice_view", {book_id: notice.id});
+    }
+}
+document.getElementById("not-held-author")?.addEventListener("click", event => {
+    trackSearch("not_held_author_click", {book_id: event.currentTarget.dataset.bookId || ""});
+});
+
 function trackSearch(name, params) {
     if (window.SoulibAnalytics) window.SoulibAnalytics.track(name, params);
 }
@@ -733,6 +773,8 @@ async function fetchSearch(query, refine) {
     setSearchEmpty(false);
     showSearchFeedback("");
     if (!keepResults) {
+        notHeldShownId = "";
+        renderNotHeld(null);
         if (searchPageEl) searchPageEl.classList.remove("has-results");
         resultsDiv.replaceChildren();
         renderIndex = 0;
@@ -756,6 +798,7 @@ async function fetchSearch(query, refine) {
     try {
         const data = await requestSearch(params, controller.signal, page => {
             if (generation !== searchGeneration || keepResults) return;
+            renderNotHeld(page.not_held);
             if (earlyShownAt) addProgressResults(page);
             else if (showEarlyResults(page)) earlyShownAt = performance.now();
             else return;
@@ -763,6 +806,7 @@ async function fetchSearch(query, refine) {
         });
         if (generation !== searchGeneration) return;
         if (data.error) throw new Error("api");
+        renderNotHeld(data.not_held);
         const items = Array.isArray(data.items) ? data.items : [];
         const pageSize = Number(data.page_size);
         serverOffset = Number.isFinite(pageSize) ? pageSize : items.length;

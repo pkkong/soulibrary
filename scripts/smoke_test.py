@@ -726,6 +726,35 @@ def assert_representative_edition_contract():
     assert (title, publisher, editions) == ("판묶음검증", "나출판", 3) and image.endswith("/b.jpg")
 
 
+def assert_not_held_notice_contract():
+    """Famous books no Seoul e-library holds: one note above the results, gone once the original shows."""
+    from live_search.not_held import notice_for, match_book
+    summary = {"title": "유발 하라리 『사피엔스』: 인류의 거대한 착각", "author": "사유의서재"}
+    note = notice_for("사피엔스", "title_author", [summary])
+    assert note == {
+        "id": "sapiens",
+        "text": "『사피엔스』(유발 하라리) 원본 전자책은 서울 공공 전자도서관에 없어요.",
+        "below": "아래 결과는 요약·해설서나 같은 제목의 다른 책이에요.",
+        "checked": "12월 18일 기준",
+        "author_link": {"label": "유발 하라리의 다른 책 보기", "query": "유발 하라리"},
+    }, note
+    # Spaces and commas do not count; author or publisher searches get no note.
+    for query in ("총균쇠", "총, 균, 쇠", "총 균 쇠", "총,균,쇠"):
+        assert (match_book(query, "title") or {}).get("id") == "guns_germs_steel", query
+    assert match_book("해리포터", "title_author")["id"] == "harry_potter_1"
+    assert match_book("사피엔스", "author") is None and match_book("사피엔스의 미래", "title") is None
+    # The original in the results (author matches, title starts with the original): no note.
+    assert notice_for("사피엔스", "title", [summary, {"title": "사피엔스 (10주년 기념판)", "author": "유발 하라리 지음, 조현욱 옮김"}]) is None
+    assert notice_for("상실의 시대", "title", [{"title": "상실의 시대", "author": "무라카미 하루키"}]) is None
+    # Another writer's book of the same name keeps the note.
+    assert notice_for("정의란 무엇인가", "title", [{"title": "정의란 무엇인가", "author": "안정수"}])["id"] == "justice"
+    # No same-author book in Seoul: no author link; nothing listed instead: no second line.
+    assert "author_link" not in notice_for("듄", "title", [])
+    assert notice_for("듄의 메시아", "title", [])["below"] == ""
+    analytics = (WEB_DIR / "static" / "js" / "analytics.js").read_text(encoding="utf-8")
+    assert '"not_held_notice_view", "not_held_author_click"' in analytics
+
+
 def assert_author_variant_contract():
     """One writer spelled two ways joins one card on the same title; different people never do."""
     def record(code, title, author, publisher="가출판"):
@@ -1252,6 +1281,7 @@ def main():
     assert_detail_same_card_contract()
     assert_representative_edition_contract()
     assert_author_variant_contract()
+    assert_not_held_notice_contract()
     assert_status_budget_cache_contract()
     assert_seo_public_projection_contract()
     assert_partial_provenance_contract()
@@ -1386,7 +1416,7 @@ def main():
     home_body = client.get("/").get_data(as_text=True)
     if '서울 전자도서관 27곳의 전자책을 한 번에 검색하고, 무료로 빌릴 수 있는 도서관을 보여 줍니다. 서울도서관에서 대출 중인 책도 구 전자도서관에서 빌릴 수 있는지 바로 확인하세요.' not in home_body:
         raise AssertionError("home page should carry the agreed search description")
-    if "search.js?v=live20261218h4" not in search_body:
+    if "search.js?v=live20261218n2" not in search_body:
         raise AssertionError("search page should use the current search asset")
     if search_body.find("my_availability.js?v=20261218b2") < 0 or search_body.find("my_availability.js") > search_body.find("search.js?v="):
         raise AssertionError("search page should load the saved-library availability line before search.js")
