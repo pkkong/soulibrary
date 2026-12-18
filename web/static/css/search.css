@@ -8218,12 +8218,19 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
 .page-blog .blog-body .blog-figure:has(img[src*="/soulib-guide/"], img[src*="/guide-screens/"]) { margin-left: 0; margin-right: 0; }
 .page-blog .blog-body .blog-figure:has(img[src*="/soulib-guide/"], img[src*="/guide-screens/"]) img { margin-left: 0; margin-right: 0; }
 .page-blog .blog-body .blog-figure:has(img[src*="/soulib-guide/"], img[src*="/guide-screens/"]) figcaption { text-align: left; }
-/* Book page cover (12-18): a fixed 104 x 152 box like the search card's, the picture filling it,
-   so a short or wide cover leaves no grey band under it. */
-.page-detail .detail-cover { box-sizing: border-box; height: 152px; min-height: 0; }
-.page-detail .detail-cover img { height: 100%; object-fit: cover; object-position: center; }
-.page-detail .detail-cover .no-img, .page-detail .detail-cover-loading { height: 100%; }
+/* Book page cover (12-18, CEO): never cropped. The picture keeps its own shape at 104 wide; one taller
+   than 104 x 152 stops at 152 high and narrows, on the left. The box hugs the picture (no grey band);
+   '이미지 없음' and loading keep the 104 x 152 box. The title keeps its place whatever the height. */
+.page-detail .detail-cover { width: fit-content; max-width: 104px; height: auto; min-height: 0; margin: 0;
+    border: 0; border-radius: 0; background: none; overflow: visible; }
+/* The line and corners sit on the picture itself, so nothing shows before it arrives. */
+.page-detail .detail-cover img { box-sizing: border-box; width: auto; height: auto; max-width: 104px; max-height: 152px;
+    border: 1px solid var(--line); border-radius: var(--r-cover); }
+.page-detail .detail-cover > .no-img, .page-detail .detail-cover > .detail-cover-loading {
+    box-sizing: border-box; width: 104px; height: 152px; border: 1px solid var(--line); border-radius: var(--r-cover); }
+.page-detail .detail-cover-wrap { height: 152px; display: flex; justify-content: flex-start; align-items: flex-end; }
 /* 200% on a phone: the cover sits above the title, so the title breaks between words, not letters. */
 @media (max-width: 300px) {
     .page-detail .detail-hero { grid-template-columns: minmax(0, 1fr); row-gap: var(--gap-near); }
+    .page-detail .detail-cover-wrap { align-items: flex-start; }
 }
