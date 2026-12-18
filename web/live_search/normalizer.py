@@ -242,6 +242,48 @@ def _coauthor_key_map(items: list) -> dict:
     return {key: root(key) for key in canonical}
 
 
+def _edition_for(entry: dict, publisher: str) -> dict:
+    """One card can hold several editions of a book (same title and author, other publishers). Records
+    whose publishers agree ('열린책들' / '(주)열린책들') are one edition."""
+    norm = normalize_text(publisher)
+    editions = entry["_editions"]
+    for edition in editions:
+        other = edition["norm"]
+        if other == norm or (norm and other and min(len(norm), len(other)) >= 3 and (norm in other or other in norm)):
+            return edition
+    edition = {"norm": norm, "publishers": {}, "titles": {}, "libraries": set(), "candidates": []}
+    editions.append(edition)
+    return edition
+
+
+def _most_common(counts: dict) -> str:
+    # The most libraries' spelling; ties go to the shorter, then the first in order: never to who answered first.
+    return min(counts, key=lambda value: (-counts[value], len(value), value)) if counts else ""
+
+
+def _settle_representative(entry: dict) -> None:
+    """The card's title, publisher and cover come from the edition most libraries hold (ties: publisher
+    order), so the same search shows the same card every time (12-18: '어린 왕자' showed 산호와진주,
+    사랑을 전수해 or 미르북스 depending on which library answered first)."""
+    editions = entry.pop("_editions", [])
+    named = [edition for edition in editions if edition["norm"]]
+    entry["edition_count"] = len(named)
+    pool = named or editions
+    if not pool:
+        return
+    lead = min(pool, key=lambda edition: (-len(edition["libraries"]), edition["norm"]))
+    if lead["titles"]:
+        entry["title"] = _most_common(lead["titles"])
+    if lead["publishers"]:
+        entry["publisher"] = _most_common(lead["publishers"])
+    own = compact_cover_candidates(lead["candidates"])
+    if own:
+        own_urls = {candidate["url"] for candidate in own}
+        rest = [candidate for candidate in entry.get("image_candidates") or [] if candidate.get("url") not in own_urls]
+        entry["image_candidates"] = (own + rest)[:8]
+        entry["image_url"] = own[0]["url"]
+
+
 def merge_live_results(results):
     grouped = {}
     items = []
@@ -273,6 +315,7 @@ def merge_live_results(results):
                 "counts": {"kyobo": 0, "yes24": 0, "other": 0, "total": 0},
                 "libraries": [],
                 "_seen_library_codes": set(),
+                "_editions": [],
             }
             grouped[key] = entry
         if own_key != key:
@@ -298,6 +341,12 @@ def merge_live_results(results):
             entry["publisher"] = item.get("publisher") or ""
 
         library_code = item.get("library_code") or item.get("library_name") or ""
+        edition = _edition_for(entry, item.get("publisher") or "")
+        if item.get("publisher"):
+            edition["publishers"][item["publisher"]] = edition["publishers"].get(item["publisher"], 0) + 1
+        edition["titles"][title] = edition["titles"].get(title, 0) + 1
+        edition["libraries"].add(library_code)
+        edition["candidates"].extend(item_candidates)
         if library_code and library_code in entry["_seen_library_codes"]:
             # Two copies of one book at one library: keep the numbers only when they agree,
             # so a second record can never make an unknown library look out.
@@ -319,6 +368,7 @@ def merge_live_results(results):
                     "service_type": item.get("service_type") or "",
                     "homepage_url": item.get("homepage_url") or "",
                     "detail_url": item.get("detail_url") or "",
+                    "edition_publisher": item.get("publisher") or "",
                     **(item.get("identifiers") or {}),
                     **({"loan": dict(item["loan"])} if item.get("loan") else {}),
                 }
@@ -328,6 +378,7 @@ def merge_live_results(results):
     for entry in grouped.values():
         entry.pop("_seen_library_codes", None)
         entry.pop("_author_is_own", None)
+        _settle_representative(entry)
         params = {
             "title": entry.get("title") or "",
             "author": entry.get("author") or "",

@@ -8240,3 +8240,15 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
 @supports (height: round(down, 10px, 1px)) {
     .page-my-shelf .shelf-items.is-card .shelf-item-cover { height: round(down, 150cqw, 1px); }
 }
+/* 200% phones (≤300): the sentence takes the whole line and its button goes under it, starting where the
+   text starts, instead of the sentence breaking every word or two beside the button (12-18 QA). */
+@media (max-width: 300px) {
+    .notice-box { flex-wrap: wrap; row-gap: 0; align-items: flex-start; }
+    /* The mark sits on the first line of the sentence (15px × 1.45 line), not the middle of three. */
+    .notice-box-mark { margin-top: 2px; }
+    .notice-box-text { flex-basis: calc(100% - 28px); }
+    .notice-box > .notice-box-action, .notice-box > .notice-box-actions { margin: 0 0 -13px 20px; }
+}
+/* '미르북스 외 N개 판' is its own line under the author, so a wrapped line never starts with '·'. */
+.page-detail .detail-desktop-summary .detail-meta-row.is-editions { flex-basis: 100%; }
+.page-detail .detail-desktop-summary .detail-meta-row.is-editions::before { content: none; }

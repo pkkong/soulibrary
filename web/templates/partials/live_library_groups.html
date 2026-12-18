@@ -44,6 +44,7 @@
                data-service-type="{{ lib.service_type }}"
                data-library-code="{{ lib.code }}"
                data-library-name="{{ lib.short or lib.name }}"
+               {% if (book.edition_count or 0) > 1 and lib.edition_publisher %}data-edition-publisher="{{ lib.edition_publisher }}"{% endif %}
                data-brcd="{{ lib.brcd }}"
                data-goods-id="{{ lib.goods_id }}"
                data-content-id="{{ lib.content_id }}"

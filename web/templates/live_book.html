@@ -116,7 +116,7 @@
                 <div class="detail-meta-row"><span class="detail-meta-k">저자</span><span class="detail-meta-v">{{ book.author }}</span></div>
                 {% endif %}
                 {% if book.publisher %}
-                    <div class="detail-meta-row"><span class="detail-meta-k">출판</span><span class="detail-meta-v">{{ book.publisher }}</span></div>
+                    <div class="detail-meta-row{% if (book.edition_count or 0) > 1 %} is-editions{% endif %}"><span class="detail-meta-k">출판</span><span class="detail-meta-v" data-detail-publisher="{{ book.publisher }}">{{ book.publisher }}{% if (book.edition_count or 0) > 1 %} 외 {{ book.edition_count - 1 }}개 판{% endif %}</span></div>
                 {% endif %}
             </div>
         </div>
@@ -137,7 +137,7 @@
                     </a>
                     {% endif %}
                     {% if book.publisher %}
-                        <div class="detail-meta-row"><span class="detail-meta-k">출판</span><span class="detail-meta-v">{{ book.publisher }}</span></div>
+                        <div class="detail-meta-row{% if (book.edition_count or 0) > 1 %} is-editions{% endif %}"><span class="detail-meta-k">출판</span><span class="detail-meta-v" data-detail-publisher="{{ book.publisher }}">{{ book.publisher }}{% if (book.edition_count or 0) > 1 %} 외 {{ book.edition_count - 1 }}개 판{% endif %}</span></div>
                     {% endif %}
                 </div>
             </div>
@@ -368,6 +368,12 @@
             return parts.join("·");
         }
 
+        // Under the name: that library's edition when the book has several ('미르북스 · 구독형').
+        function rowSub(cards) {
+            const editions = Array.from(new Set(cards.map((card) => card.dataset.editionPublisher || "").filter(Boolean)));
+            return [editions.join("·"), placeKinds(cards)].filter(Boolean).join(" · ");
+        }
+
         function libraryPlace(name) {
             const value = String(name || "").trim();
             if (/^[가-힣]{1,4}$/.test(value)) return `${value}${value.endsWith("구") ? "" : "구"} 전자도서관`;
@@ -525,7 +531,7 @@
                 leads.push(lead);
                 group.forEach((card) => {
                     card.classList.toggle("is-merged", card !== lead);
-                    setRowKinds(card, card === lead ? placeKinds(group) : "");
+                    setRowKinds(card, card === lead ? rowSub(group) : "");
                 });
             });
             cards.forEach((card) => {
@@ -786,6 +792,13 @@
                 if (!current) throw new Error("detail_container_missing");
                 current.outerHTML = data.groups_html;
                 applyHydratedBook(data.book || {}, true);
+                // One card can hold several editions (same title and author): the publisher line says so.
+                const editions = Number((data.book || {}).edition_count || 0);
+                document.querySelectorAll("[data-detail-publisher]").forEach((line) => {
+                    const base = line.dataset.detailPublisher || "";
+                    line.textContent = editions > 1 && base ? `${base} 외 ${editions - 1}개 판` : base;
+                    line.closest(".detail-meta-row")?.classList.toggle("is-editions", editions > 1 && !!base);
+                });
                 window.dispatchEvent(new CustomEvent("soulib:live-book-hydrated", {detail: data.book || {}}));
                 const reasons = [data.counts_partial_reasons, data.book && data.book.counts_partial_reasons]
                     .flatMap(value => Array.isArray(value) ? value : []);

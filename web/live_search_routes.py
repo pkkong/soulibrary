@@ -590,6 +590,7 @@ def api_live_book_detail():
                     "title": decorated.get("title") or "",
                     "author": decorated.get("author") or "",
                     "publisher": decorated.get("publisher") or "",
+                    "edition_count": int(decorated.get("edition_count") or 0),
                     "image_url": decorated.get("image_url") or "",
                     "image_candidates": decorated.get("image_candidates") or [],
                     "counts": decorated.get("counts") or {},

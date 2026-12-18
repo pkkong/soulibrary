@@ -704,6 +704,28 @@ def assert_search_deadline_contract():
         assert slow_done.wait(2)
 
 
+def assert_representative_edition_contract():
+    """A card holding several editions shows the edition most libraries hold, whichever library answers
+    first, and counts the editions for the book page."""
+    def record(code, title, publisher, image):
+        return {"title": title, "author": "생텍쥐페리", "publisher": publisher, "library_code": code,
+                "library_name": code, "platform": "Kyobo_New", "image_url": image}
+    records = [
+        record("yangcheon", "판묶음검증 (한글판 영문판 세트) : 부제", "산호와진주", "https://example.com/a.jpg"),
+        record("mapo", "판묶음검증", "나출판", "https://example.com/b.jpg"),
+        record("guro", "판묶음검증", "(주)나출판", "https://example.com/b2.jpg"),
+        record("seocho", "판묶음검증", "다출판", "https://example.com/c.jpg"),
+    ]
+    seen = set()
+    for order in (records, list(reversed(records)), records[2:] + records[:2]):
+        card = merge_live_results(order)[0]
+        seen.add((card["title"], card["publisher"], card["image_url"], card["edition_count"]))
+        assert {lib["code"]: lib["edition_publisher"] for lib in card["libraries"]}["yangcheon"] == "산호와진주"
+    assert len(seen) == 1, f"representative edition moves with answer order: {seen}"
+    title, publisher, image, editions = seen.pop()
+    assert (title, publisher, editions) == ("판묶음검증", "나출판", 3) and image.endswith("/b.jpg")
+
+
 def assert_detail_same_card_contract():
     """A book page opened from its address counts the card search shows (title | author), found through
     the bare title too, and never another card of the same work by a longer author name."""
@@ -1166,6 +1188,7 @@ def main():
     assert_search_deadline_contract()
     assert_detail_deadline_contract()
     assert_detail_same_card_contract()
+    assert_representative_edition_contract()
     assert_status_budget_cache_contract()
     assert_seo_public_projection_contract()
     assert_partial_provenance_contract()
