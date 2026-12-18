@@ -7916,3 +7916,5 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
     .page-library-guide .guide-search-field { padding: 0 12px; }
     .page-library-guide .guide-books { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* A bracket in the '이용 대상' list stays on one line where there is room (not at 200%). */
+@media (min-width: 321px) { .guide-keep { white-space: nowrap; } }

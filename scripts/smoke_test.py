@@ -2048,7 +2048,7 @@ def main():
         if f"login.do?requestOrgName=" not in page or f"requestCode={code}" not in page or 'href="https://www.bookers.life/login.do"' in page:
             raise AssertionError(f"/libraries/{key} 구독형 button should carry the Bookers library name and code {code}")
     gwangjin_page = assert_response(client, "/libraries/gwangjin").get_data(as_text=True)
-    if "12월 3일 공식 안내 기준이에요(구독형 전자책은 12월 15일 확인)." not in gwangjin_page:
+    if "12월 3일 공식 안내 기준이에요. 구독형 전자책은 12월 15일에 확인했어요." not in gwangjin_page:
         raise AssertionError("광진 guide should date the rechecked subscription line apart from the rest")
     if "구독형 전자책은" in assert_response(client, "/libraries/gangbuk").get_data(as_text=True).split("공식 안내 기준이에요")[1][:40]:
         raise AssertionError("only guides with a later subscription check show the second date")

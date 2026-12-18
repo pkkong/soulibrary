@@ -192,6 +192,14 @@ def get_library_guides():
             field: (_public_text(screen_row.get(field)) if guides[-1][field] and screen_row.get(field) else guides[-1][field])
             for field in _SCREEN_FIELDS
         }
+        # Summary card '이용 대상' is a noun list (no period); the full sentence goes below
+        # only when it says more than that list.
+        who = (screen_row.get("who") or "").strip() if guides[-1]["eligibility"] else ""
+        who_text = guides[-1]["screen"]["eligibility"] or ""
+        residue = who_text.replace(who, "", 1).strip() if who else who_text
+        guides[-1]["screen"]["who"] = who
+        guides[-1]["screen"]["who_split"] = [part for part in re.split(r"(\([^)]*\))", who) if part]
+        guides[-1]["screen"]["who_more"] = screen_row["who_more"] if isinstance(screen_row.get("who_more"), bool) else bool(who_text) and not re.fullmatch(r"(이면|면|이|가|만)?\s*이용할 수 있어요\.", residue)
     return guides
 
 

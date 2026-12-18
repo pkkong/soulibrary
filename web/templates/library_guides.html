@@ -52,7 +52,7 @@
         {% endif %}
         <dl class="guide-facts">
             {% if apps %}<div><dt>읽는 앱</dt><dd class="guide-apps-value">{% for app in apps %}<span class="guide-nowrap">{{ app }}</span>{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
-            <div><dt>이용 대상</dt><dd>{% if who_text %}{{ who_parts[0] }}{% if who_parts|length == 2 %}.{% endif %}{% else %}{{ notice_link() }}{% endif %}</dd></div>
+            <div><dt>이용 대상</dt><dd>{% if screen.who %}{% for part in screen.who_split %}{% if part.startswith('(') %}<span class="guide-keep">{{ part }}</span>{% else %}{{ part }}{% endif %}{% endfor %}{% elif who_text %}{{ who_parts[0] }}{% if who_parts|length == 2 %}.{% endif %}{% else %}{{ notice_link() }}{% endif %}</dd></div>
         </dl>
     </section>
 
@@ -135,7 +135,7 @@
 
     <section class="guide-section guide-rules" aria-labelledby="guide-rules-title">
         <h2 id="guide-rules-title" class="guide-section-title">자세한 이용 조건</h2>
-        {% if who_parts|length == 2 %}
+        {% if (screen.who and screen.who_more) or (not screen.who and who_parts|length == 2) %}
         <h3 id="guide-who-title">이용 대상</h3>
         <p>{{ who_text }}</p>
         {% endif %}
@@ -148,7 +148,7 @@
         <p>{{ screen.subscription_note or guide.subscription_note }}</p>
         {% endif %}
         <p class="guide-source">
-            {% if guide.checked_at %}{{ guide.checked_at|kdate }} 공식 안내 기준이에요{% if guide.subscription_checked_at %}(구독형 전자책은 {{ guide.subscription_checked_at|kdate }} 확인){% endif %}. {% endif %}{% if not guide.checked %}공식 안내에서 확인한 항목만 적었어요. 나머지 조건은 공식 사이트에서 확인할 수 있어요.{% else %}규정은 바뀔 수 있으니 대출 전에 <span class="guide-nowrap">한 번</span> 더 확인해 주세요.{% endif %}
+            {% if guide.checked_at %}{{ guide.checked_at|kdate }} 공식 안내 기준이에요. {% if guide.subscription_checked_at %}구독형 전자책은 {{ guide.subscription_checked_at|kdate }}에 확인했어요. {% endif %}{% endif %}{% if not guide.checked %}공식 안내에서 확인한 항목만 적었어요. 나머지 조건은 공식 사이트에서 확인할 수 있어요.{% else %}규정은 바뀔 수 있으니 대출 전에 <span class="guide-nowrap">한 번</span> 더 확인해 주세요.{% endif %}
         </p>
         <ul class="guide-other-open guide-source-links">
             {% for url in guide.sources %}<li><a href="{{ url }}" target="_blank" rel="noopener"><span class="guide-other-text">공식 안내{% if guide.sources|length > 1 %} {{ loop.index }}{% endif %}<span class="sr-only">(새 창)</span></span>{{ chevron() }}</a></li>{% else %}<li><a href="{{ guide.homepage_url }}" target="_blank" rel="noopener"><span class="guide-other-text">{{ guide.name }} 공식 사이트<span class="sr-only">(새 창)</span></span>{{ chevron() }}</a></li>{% endfor %}
