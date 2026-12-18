@@ -109,7 +109,7 @@
         </div>
 
         {% if saved_comment %}
-        <div class="blog-comment-alert success">댓글이 등록되었습니다.</div>
+        <div class="blog-comment-alert success">댓글을 등록했어요.</div>
         {% elif comment_error %}
         <div class="blog-comment-alert error">{{ comment_error }}</div>
         {% endif %}
@@ -121,9 +121,9 @@
             </label>
             <label>
                 <span>댓글</span>
-                <textarea name="message" maxlength="700" required placeholder="이 글에 대한 의견을 남겨주세요." aria-describedby="blog-comment-note"></textarea>
+                <textarea name="message" maxlength="700" required placeholder="이 글에 대한 의견을 남겨 주세요." aria-describedby="blog-comment-note"></textarea>
             </label>
-            <p class="blog-comment-note" id="blog-comment-note">이름과 댓글은 공개 GitHub 저장소에 올라가 누구나 볼 수 있습니다.</p>
+            <p class="blog-comment-note" id="blog-comment-note">이름과 댓글은 공개 GitHub 저장소에 올라가 누구나 볼 수 있어요.</p>
             <label class="report-honeypot" aria-hidden="true">
                 <span>website</span>
                 <input type="text" name="website" tabindex="-1" autocomplete="off">
@@ -150,7 +150,7 @@
             {% endfor %}
         </div>
         {% elif not comments_notice %}
-        <div class="blog-comment-empty">아직 댓글이 없습니다.</div>
+        <div class="blog-comment-empty">아직 댓글이 없어요.</div>
         {% endif %}
     </section>
 </article>
@@ -161,6 +161,5 @@
 <script src="{{ url_for('static', filename='js/blog_shelf.js', v='20261214b') }}"
         data-shelf-src="{{ url_for('static', filename='js/shelf_storage.js', v='20261208b') }}"
         data-picker-src="{{ url_for('static', filename='js/shelf_picker.js', v='20261218r1') }}" defer></script>
-<script src="{{ url_for('static', filename='js/blog_tint.js', v='20261203a') }}"></script>
 <script src="{{ url_for('static', filename='js/blog_media.js', v='20261208a') }}"></script>
 {% endblock %}

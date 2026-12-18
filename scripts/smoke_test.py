@@ -1582,11 +1582,11 @@ def main():
             data={"author": "독자", "message": "댓글 테스트입니다.", "website": ""},
             headers={"User-Agent": "SmokeBrowser/1.0 (iPhone)"},
         )
-        if comment_submit.status_code != 201 or "댓글이 등록되었습니다" not in comment_submit.get_data(as_text=True):
+        if comment_submit.status_code != 201 or "댓글을 등록했어요" not in comment_submit.get_data(as_text=True):
             raise AssertionError(f"blog comment submission failed: {comment_submit.status_code}")
         if len(posted_bodies) != 1:
             raise AssertionError("blog comment should create exactly one issue")
-        if "이름과 댓글은 공개 GitHub 저장소에 올라가 누구나 볼 수 있습니다." not in blog_with_comments.get_data(as_text=True):
+        if "이름과 댓글은 공개 GitHub 저장소에 올라가 누구나 볼 수 있어요." not in blog_with_comments.get_data(as_text=True):
             raise AssertionError("blog comment note should say only name and comment are public")
     finally:
         blog_comments.requests.get = original_blog_get
@@ -2965,7 +2965,7 @@ def main():
         raise AssertionError("reports API must send X-Robots-Tag noindex,nofollow")
     missing_recent_payload = missing_recent.get_json()
     missing_recent_html = missing_recent_payload.get("html") or ""
-    if "최근 접수 목록을 잠시 불러오지 못했습니다" not in missing_recent_html:
+    if "최근 접수 목록을 잠시 불러오지 못했어요" not in missing_recent_html:
         raise AssertionError("reports API did not show the customer-facing unavailable message")
     if "GitHub" in missing_recent_html or "GITHUB_ISSUE_TOKEN" in missing_recent_html:
         raise AssertionError("reports API leaked internal report-store details")
@@ -2982,7 +2982,7 @@ def main():
         raise AssertionError("reports page did not render GitHub issues as the report store")
     if "처리 안내" not in reports_body:
         raise AssertionError("reports page did not render customer-facing resolution heading")
-    if "신고하신 문제를 해결했습니다." not in reports_body or "해결됨" not in reports_body:
+    if "신고하신 문제를 해결했어요." not in reports_body or "해결됨" not in reports_body:
         raise AssertionError("reports page did not render customer-facing resolution message")
     if "수정 후 배포 완료했습니다" in reports_body:
         raise AssertionError("reports page leaked developer-facing issue comments")
@@ -3039,7 +3039,7 @@ def main():
         body = submission.get_data(as_text=True)[:500]
         raise AssertionError(f"report submission failed with {submission.status_code}: {body}")
     submission_body = submission.get_data(as_text=True)
-    if "신고가 접수되었습니다" not in submission_body:
+    if "신고를 접수했어요" not in submission_body:
         raise AssertionError("report saved confirmation did not render after submission")
     if "방금 접수" not in submission_body or "자동 테스트 신고 내용입니다." not in submission_body:
         raise AssertionError("newly submitted report was not shown immediately")
@@ -3082,7 +3082,7 @@ def main():
     finally:
         report_routes.requests.get = original_get
         restore_github_env()
-    if "신고가 접수되었습니다" not in saved.get_data(as_text=True):
+    if "신고를 접수했어요" not in saved.get_data(as_text=True):
         raise AssertionError("report saved confirmation did not render")
 
     shared_shelves_tmp.unlink(missing_ok=True)

@@ -1,5 +1,5 @@
 {% if reports_loading %}
-    <div class="report-empty">최근 접수 목록을 불러오는 중입니다.</div>
+    <div class="report-empty">최근 접수 목록을 불러오는 중이에요.</div>
 {% elif reports_notice %}
     <div class="report-list-notice" role="status">{{ reports_notice }}</div>
 {% endif %}
@@ -39,8 +39,8 @@
     </div>
 {% elif reports_unavailable %}
     {% if not reports_notice %}
-        <div class="report-empty">최근 접수 목록을 잠시 불러오지 못했습니다.</div>
+        <div class="report-empty">최근 접수 목록을 잠시 불러오지 못했어요.</div>
     {% endif %}
 {% elif not reports_loading %}
-    <div class="report-empty">아직 접수된 신고가 없습니다.</div>
+    <div class="report-empty">아직 접수된 신고가 없어요.</div>
 {% endif %}

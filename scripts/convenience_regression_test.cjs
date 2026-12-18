@@ -356,7 +356,7 @@ async function main() {
     await vm.runInContext('restoreShelfFile(file)', ui.context);
     assert.equal(ui.values.get(STORAGE_KEY), untouched); assert.equal(ui.io.writes, 0);
     assert.equal(restoreFocusCount, 1, 'cancel returns focus to the restore trigger');
-    ui.window.confirm = prompt => { assert.match(prompt, /既存|既|기존 서재는 그대로 유지됩니다/); return true; };
+    ui.window.confirm = prompt => { assert.match(prompt, /既存|既|기존 서재는 그대로 남아요/); return true; };
     ui.io.quota = true;
     await vm.runInContext('restoreShelfFile(file)', ui.context);
     assert.equal(ui.values.get(STORAGE_KEY), untouched);

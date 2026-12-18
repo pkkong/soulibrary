@@ -18,9 +18,9 @@ MAX_PAGE_URL_LEN = 500
 REPORT_MESSAGE_MIN_LEN = 5
 DEFAULT_GITHUB_REPO = "pkkong/soulibrary"
 REPORT_TITLE_PREFIX = "[오류신고]"
-REPORT_STORE_ERROR = "최근 접수 목록을 잠시 불러오지 못했습니다."
-REPORT_SAVE_ERROR = "신고를 접수하지 못했습니다. 잠시 후 다시 시도해주세요."
-REPORT_LIST_PARTIAL_NOTICE = "최근 접수 목록을 모두 불러오지 못했습니다. 잠시 후 다시 확인해주세요."
+REPORT_STORE_ERROR = "최근 접수 목록을 잠시 불러오지 못했어요."
+REPORT_SAVE_ERROR = "신고를 접수하지 못했어요. 잠시 후 다시 시도해 주세요."
+REPORT_LIST_PARTIAL_NOTICE = "최근 접수 목록을 모두 불러오지 못했어요. 잠시 후 다시 확인해 주세요."
 REPORT_LIST_PAGE_SIZE = 100
 REPORT_LIST_MAX_PAGES = 5
 REPORT_LIST_BUDGET_SECONDS = 8.0
@@ -53,7 +53,7 @@ def _report_form_from_mapping(values) -> dict:
 
 def _report_validation_error(form: dict) -> str:
     if len(form["message"]) < REPORT_MESSAGE_MIN_LEN:
-        return "어떤 문제가 있었는지 조금만 더 적어주세요."
+        return "어떤 문제가 있었는지 조금만 더 적어 주세요."
     return ""
 
 
@@ -231,7 +231,7 @@ def _status_label(state: str | None, resolved: bool = False) -> str:
 
 
 def _customer_resolution_message(message: str) -> str:
-    return "신고하신 문제를 해결했습니다."
+    return "신고하신 문제를 해결했어요."
 
 
 def _extract_section(body: str, heading: str) -> str:
@@ -566,7 +566,7 @@ def api_create_report():
     form = _report_form_from_mapping(payload)
     trap = str(payload.get("website") or "").strip()
     if trap:
-        return jsonify({"ok": True, "message": "신고가 접수되었습니다.", "report": None})
+        return jsonify({"ok": True, "message": "신고를 접수했어요.", "report": None})
 
     error = _report_validation_error(form)
     if error:

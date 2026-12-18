@@ -7917,3 +7917,236 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
     .page-library-guide .guide-search-field input::placeholder { font-size: 12px; }
     .page-library-guide .guide-search-field button { flex-basis: 36px; width: 36px; height: 36px; }
 }
+
+/* ===== Design ④ (12-18): blog, my shelf, reports. Values from the search result card,
+   the search empty screen and the standard tokens (sides 16, gaps 12/16/24/40). ===== */
+
+/* My shelf: the list view is the search result card (cover 72×104, title 16/600,
+   author 14 · publisher 13, one status line 13, bookmark button on the right). */
+.page-my-shelf .shelf-items.is-list { display: grid; gap: 12px; margin-top: var(--gap-in); }
+.page-my-shelf .shelf-items.is-list .shelf-item {
+    display: block; position: relative; border: 1px solid var(--fill); border-radius: 16px; background: #fff;
+}
+.page-my-shelf .shelf-items.is-list .shelf-item-link {
+    grid-template-columns: 72px minmax(0, 1fr); gap: 10px; min-height: 0; padding: 10px 56px 10px 10px;
+}
+.page-my-shelf .shelf-items.is-list .shelf-item-cover { width: 72px; height: 104px; border: 0; border-radius: var(--r-cover); }
+.page-my-shelf .shelf-book-main h3 { font-size: 16px; font-weight: 600; line-height: 1.32; text-wrap: pretty; }
+.page-my-shelf .shelf-items.is-list .shelf-book-meta { margin-top: 2px; gap: 0; }
+.page-my-shelf .shelf-book-byline { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 1.38; }
+.page-my-shelf .shelf-book-byline .shelf-book-author { color: var(--ink-2); font-size: 14px; }
+.page-my-shelf .shelf-book-byline .shelf-book-publisher { color: var(--hint); font-size: 13px; }
+.page-my-shelf .shelf-book-byline > span { display: inline; overflow: visible; white-space: normal; }
+.page-my-shelf .shelf-items.is-list .shelf-book-holding { display: block; color: var(--sub); font-size: 13px; line-height: 1.38; }
+.page-my-shelf .shelf-book-meta:has(.shelf-book-availability:not([hidden])) .shelf-book-holding { display: none; }
+.page-my-shelf .shelf-book-availability { color: var(--sub); font-size: 13px; line-height: 1.38; font-weight: 400; }
+.page-my-shelf .shelf-book-availability[data-state="available"] { color: var(--pine-text); font-weight: 600; }
+.page-my-shelf .shelf-items.is-list .shelf-remove-button {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    width: 44px; height: 44px; border-radius: var(--r-round); background: var(--fill); color: var(--ink);
+}
+.page-my-shelf .shelf-items.is-list .shelf-remove-button:hover { background: var(--line); }
+.page-my-shelf .shelf-items.is-list .shelf-remove-button svg { width: 19px; height: 19px; }
+.page-my-shelf .shelf-remove-button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.page-my-shelf .shelf-item-link:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 16px; }
+
+/* Empty shelf: the search empty screen (46 circle, 24 icon, 15 sentence, 13 text link). */
+.page-my-shelf .shelf-empty {
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    padding: var(--gap-section) 20px; border: 0; border-radius: 0; background: transparent; text-align: center;
+}
+.page-my-shelf .shelf-empty[hidden] { display: none; }
+.page-my-shelf .shelf-empty-icon { margin: 0; color: var(--sub); }
+.page-my-shelf .shelf-empty-title { margin: 0; color: var(--sub); font-size: 15px; font-weight: 400; line-height: 1.45; }
+.page-my-shelf .shelf-empty-link {
+    min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none;
+    color: var(--sub); font-size: 13px; font-weight: 400; line-height: 1.35;
+}
+.page-my-shelf .shelf-empty-link::after { content: "›"; padding-left: 5px; color: #a1a1aa; }
+.page-my-shelf .shelf-empty-link:hover { color: var(--ink); }
+
+/* Reports: the search box's 1.5px line and 14 corners on every field, one ink button,
+   recent reports split by 1px lines only. */
+.page-reports .reports-head { padding-bottom: 0; }
+.page-reports .reports-head p { margin-top: 4px; }
+.page-reports .report-form { gap: var(--gap-near); margin-top: var(--gap-group); }
+.page-reports .report-public-notice {
+    padding: var(--gap-near); border-radius: var(--r-button); background: var(--fill);
+    color: var(--ink-2); font-size: 15px; line-height: 1.5;
+}
+.page-reports .report-field { gap: 8px; }
+.page-reports .report-field > span:first-child { color: var(--ink-2); font-size: 13px; font-weight: 600; }
+.page-reports .report-field input, .page-reports .report-field select, .page-reports .report-field textarea {
+    border: 1.5px solid var(--search-line); border-radius: var(--r-button); background: #fff; box-shadow: none;
+}
+.page-reports .report-field input, .page-reports .report-field select { height: 52px; padding: 0 16px; }
+.page-reports .report-field select { padding-right: 44px; }
+.page-reports .report-field textarea { padding: 14px 16px; }
+.page-reports .report-field input:focus, .page-reports .report-field select:focus, .page-reports .report-field textarea:focus {
+    border-color: var(--ink); box-shadow: none;
+}
+.page-reports .report-field input::placeholder, .page-reports .report-field textarea::placeholder { color: var(--hint); }
+.page-reports .report-submit { height: 52px; border-radius: var(--r-button); font-size: 16px; font-weight: 600; }
+.page-reports .report-submit:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.page-reports .report-alert { margin: var(--gap-near) 0 0; padding: var(--gap-near); border-radius: var(--r-button); font-size: 15px; font-weight: 600; }
+.page-reports .report-alert.success { background: var(--fill); color: var(--pine-text); }
+.page-reports .reports-list { margin-top: var(--gap-section); padding-top: 0; border-top: 0; }
+.page-reports .reports-list-head { margin-bottom: 4px; }
+.page-reports .reports-list-head h2 { font-size: 18px; font-weight: 600; }
+.page-reports .report-items { gap: 0; }
+.page-reports .report-item { padding: var(--gap-near) 0; border: 0; border-radius: 0; background: none; }
+.page-reports .report-items .report-item + .report-item { border-top: 1px solid var(--line); }
+.page-reports .report-submitted-card { margin: var(--gap-near) 0 0; padding: var(--gap-near); border: 0; border-radius: var(--r-button); background: var(--fill); }
+.page-reports .report-item-meta { color: var(--sub); font-size: 13px; }
+.page-reports .report-item p { margin-top: 8px; font-size: 15px; line-height: 1.5; text-wrap: pretty; }
+.page-reports .report-status, .page-reports .report-issue-link { padding: 0; border-radius: 0; background: none; color: var(--sub); font-size: 13px; }
+.page-reports .report-status.is-new { background: none; color: var(--pine-text); font-weight: 600; }
+.page-reports .report-issue-link { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.page-reports .report-empty, .page-reports .report-list-notice {
+    margin: 4px 0 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--sub); font-size: 15px; line-height: 1.5;
+}
+.page-reports .report-resolution-log { margin-top: var(--gap-in); padding: var(--gap-in) var(--gap-near); border: 0; border-radius: var(--r-tile); background: var(--fill); }
+.page-reports .report-resolution-log div { color: var(--pine-text); font-size: 13px; font-weight: 600; }
+.page-reports .report-resolution-log p { margin-top: 4px; font-size: 15px; }
+
+/* ---- Blog (design ④). White paper and ink text everywhere: no cover-tinted heroes,
+   no tinted card backgrounds. Body underlines (links) stay. ---- */
+.page-blog { --blog-tint: var(--ink); --blog-tint-soft: var(--fill); --blog-line: var(--line); --blog-text: var(--ink); --blog-serif: inherit; }
+.page-blog .app-shell.blog-shell { max-width: var(--app-shell-w); }
+/* Reading column: 680 at most, on the same left line as the page title. */
+.page-blog .blog-post > :not(.blog-local-nav) { max-width: 680px; margin-left: 0; margin-right: 0; }
+
+/* List: thumbnail, title, date and summary on one rhythm in every list. */
+.page-blog .blog-rows li + li, .page-blog .blog-discoveries li + li { border-top: 1px solid var(--line); }
+.page-blog .blog-row, .page-blog .blog-discovery {
+    display: flex; align-items: flex-start; gap: var(--gap-in); min-height: 0; padding: var(--gap-near) 0;
+}
+.page-blog .blog-row-copy, .page-blog .blog-discovery-copy { gap: 4px; }
+.page-blog .blog-row-title, .page-blog .blog-discovery-title { font-size: 16px; font-weight: 600; line-height: 1.4; text-wrap: pretty; }
+.page-blog .blog-row-meta, .page-blog .blog-discovery-topic { color: var(--sub); font-size: 13px; line-height: 1.4; }
+.page-blog .blog-row-desc { color: var(--sub); font-size: 15px; line-height: 1.5; }
+.page-blog .blog-row-media, .page-blog .blog-row-media.is-photo, .page-blog .blog-row-media.is-shot,
+.page-blog .blog-discovery-thumb {
+    flex: 0 0 96px; width: 96px; height: 72px; border-radius: 8px; background: var(--fill); overflow: hidden;
+}
+.page-blog .blog-row-media.is-covers img { width: 50px; height: 72px; border-radius: var(--r-cover); box-shadow: 0 0 0 1px var(--line); }
+.page-blog .blog-row-media.is-covers img:first-child { right: 8px; }
+.page-blog .blog-row-media.is-covers img:nth-child(2) { left: 8px; bottom: 0; opacity: 1; }
+.page-blog .blog-row-media.is-covers[data-count="1"] img { right: 23px; }
+.page-blog .blog-row-media.is-covers { background: var(--fill); }
+.page-blog .blog-discovery-thumb { object-fit: contain; }
+.page-blog .blog-discovery-thumb.is-photo { object-fit: cover; }
+.page-blog .blog-discoveries { margin-top: var(--gap-group); }
+.page-blog .blog-recent-heading { margin: var(--gap-section) 0 0; font-size: 18px; font-weight: 600; }
+.page-blog .blog-rows .blog-month { padding: var(--gap-group) 0 4px; color: var(--sub); font-size: 13px; font-weight: 600; }
+
+/* Three newest posts: the same white card, title and date in ink and grey. */
+.page-blog .blog-feature-card, .page-blog .blog-feature-slide:nth-child(n) .blog-feature-card {
+    --card-bg: #fff; --card-ink: var(--ink); --card-tag: var(--sub); --card-meta: var(--sub);
+    border: 1px solid var(--line); border-radius: 16px; background: #fff;
+}
+.page-blog .blog-feature-label { padding: 0; border-radius: 0; background: none; color: var(--sub); font-size: 13px; font-weight: 600; }
+.page-blog .blog-feature-title { font-size: 20px; line-height: 1.4; text-wrap: pretty; }
+.page-blog .blog-feature-photo { background: var(--fill); }
+.page-blog .blog-feature-media.is-covers img { border-radius: var(--r-cover); background: var(--fill); }
+.page-blog .blog-feature-media.is-shot { background: var(--fill); border-radius: 8px; }
+@media (min-width: 640px) { .page-blog .blog-feature-title, .page-blog .blog-feature-card.has-photo .blog-feature-title { font-size: 22px; } }
+
+/* Post head on white. */
+.page-blog .blog-post-hero {
+    margin: 0; padding: var(--gap-near) 0 0; background: none; color: var(--ink); transition: none;
+}
+.page-blog .blog-post-hero .blog-back { color: var(--sub); font-size: 13px; }
+.page-blog .blog-post-hero .blog-back::before { content: "‹"; padding-right: 4px; }
+.page-blog .blog-post-hero .blog-post-meta { margin: var(--gap-near) 0 8px; color: var(--sub); font-size: 13px; }
+.page-blog .blog-post-hero .blog-post-meta a.blog-card-category { color: var(--ink); font-weight: 600; }
+.page-blog .blog-post-kicker { color: var(--sub); }
+.page-blog .blog-post-hero h1 { color: var(--ink); font-size: 24px; font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; text-wrap: pretty; }
+.page-blog .blog-post-hero .blog-post-dek { margin-top: var(--gap-in); color: var(--sub); font-size: 16px; line-height: 1.6; text-wrap: pretty; }
+@media (min-width: 720px) {
+    .page-blog .blog-post-hero { padding-top: var(--gap-group); padding-bottom: 0; }
+    .page-blog .blog-post-hero h1 { font-size: 28px; }
+    .page-blog .blog-post-hero .blog-post-dek { font-size: 16px; }
+}
+.page-blog .blog-post-hero .blog-post-photo { margin-top: var(--gap-group); }
+.page-blog .blog-post-hero .blog-post-photo img { border-radius: var(--r-tile); background: var(--fill); }
+.page-blog .blog-post-hero .blog-post-photo figcaption { color: var(--sub); font-size: 13px; }
+.page-blog .blog-post-hero .blog-post-photo figcaption a { color: var(--sub); }
+.page-blog .blog-post-photo figcaption :is(a, summary):focus-visible { outline-color: var(--ink); }
+.page-blog .blog-cover-fan { margin-top: var(--gap-group); }
+.page-blog .blog-cover-fan img { border-radius: var(--r-cover); box-shadow: 0 0 0 1px var(--line); }
+.page-blog .blog-verified-note { margin: var(--gap-in) 0 0; color: var(--sub); font-size: 13px; text-align: center; }
+.page-blog .blog-post-hero .blog-post-cover { border-radius: var(--r-tile); background: var(--fill); }
+
+/* Body: 16/400, line height 1.7, section titles 20/600 with 40 above. */
+.page-blog .blog-body { padding-top: var(--gap-section); }
+.page-blog .blog-body p, .page-blog .blog-body li { color: var(--ink); font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: 0; }
+.page-blog .blog-body p { margin: 0 0 1em; }
+.page-blog .blog-body h2 { margin: var(--gap-section) 0 var(--gap-in); font-size: 20px; font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; text-wrap: pretty; }
+.page-blog .blog-body h3 { margin: var(--gap-group) 0 8px; font-size: 17px; font-weight: 600; line-height: 1.45; }
+.page-blog .blog-body strong { font-weight: 600; }
+.page-blog .blog-book-section { margin-top: var(--gap-section); }
+.page-blog .blog-book-section > h2 { margin: 0 0 var(--gap-in); }
+.page-blog .blog-book-section > h2::before { color: var(--sub); font-size: 13px; font-weight: 600; }
+.page-blog .blog-body p:has(> mark.blog-highlight:first-child) { margin: var(--gap-section) 0; }
+.page-blog .blog-body p > mark.blog-highlight:first-child { font-size: 18px; font-weight: 600; line-height: 1.6; }
+.page-blog .blog-body figure figcaption, .page-blog .blog-body .blog-figure-credit { color: var(--sub); font-size: 13px; }
+
+/* Book cards in the text: the search result card (white, 1px line, 16 corners). */
+.page-blog .blog-search-card, .page-blog .blog-search-card.is-feature,
+.page-blog .blog-search-card:hover, .page-blog .blog-search-card:focus-visible, .page-blog .blog-search-card.is-feature:hover {
+    border: 1px solid var(--fill); border-radius: 16px; background: #fff; padding: var(--gap-in);
+}
+.page-blog .blog-search-card:hover { border-color: var(--line); }
+.page-blog .blog-search-card-cover, .page-blog .blog-search-card.is-feature .blog-search-card-cover { border-radius: var(--r-cover); background: var(--fill); }
+.page-blog .blog-search-card strong, .page-blog .blog-search-card.is-feature strong { font-size: 16px; font-weight: 600; line-height: 1.32; }
+.page-blog .blog-search-card-meta, .page-blog .blog-search-card.is-feature .blog-search-card-meta { color: var(--ink-2); font-size: 14px; }
+.page-blog .blog-search-card-note, .page-blog .blog-search-card.is-feature .blog-search-card-note { color: var(--sub); font-size: 13px; }
+.page-blog .blog-search-card-cta, .page-blog .blog-search-card.is-feature .blog-search-card-cta {
+    border-radius: var(--r-tile); background: var(--ink); color: #fff; font-size: 13px; font-weight: 600;
+}
+
+/* After the text: one guidance box, then related posts and comments in the list rhythm. */
+.page-blog .blog-post-cta {
+    margin: var(--gap-section) 0 0; padding: var(--gap-near); border-radius: var(--r-button); background: var(--fill); color: var(--ink); text-align: left;
+}
+.page-blog .blog-post-cta strong { display: block; color: var(--ink); font-size: 16px; font-weight: 600; line-height: 1.45; }
+.page-blog .blog-post-cta p { margin: 4px 0 var(--gap-in); color: var(--sub); font-size: 15px; line-height: 1.5; text-align: left; }
+.page-blog .blog-post-cta a { display: inline-flex; align-items: center; padding: 0; border-radius: 0; background: none; color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; }
+.page-blog .blog-post-cta a::after { content: "›"; padding-left: 4px; color: var(--hint); }
+.page-blog .blog-guide-links, .page-blog .blog-related, .page-blog .blog-comments { margin-top: var(--gap-section); }
+.page-blog .blog-guide-links h2, .page-blog .blog-comments-head h2 { font-size: 18px; font-weight: 600; }
+.page-blog .blog-related-list { border-top: 0; }
+.page-blog .blog-related-list .blog-card { grid-template-columns: minmax(0, 1fr) 96px; gap: var(--gap-in); padding: var(--gap-near) 0; border-bottom: 1px solid var(--line); }
+.page-blog .blog-related-list .blog-card-thumb { flex: 0 0 96px; width: 96px; height: 72px; border-radius: 8px; background: var(--fill); }
+.page-blog .blog-related-list .blog-card strong { font-size: 16px; font-weight: 600; line-height: 1.4; text-wrap: pretty; }
+.page-blog .blog-related-list .blog-card small { color: var(--sub); font-size: 15px; line-height: 1.5; }
+.page-blog .blog-related-list .blog-card-meta { color: var(--sub); font-size: 13px; }
+.page-blog .blog-comment-form { gap: var(--gap-near); }
+.page-blog .blog-comment-form label span { color: var(--ink-2); font-size: 13px; font-weight: 600; }
+.page-blog .blog-comment-form input, .page-blog .blog-comment-form textarea {
+    border: 1.5px solid var(--search-line); border-radius: var(--r-button); background: #fff; font-size: 16px; box-shadow: none;
+}
+.page-blog .blog-comment-form input { height: 52px; padding: 0 16px; }
+.page-blog .blog-comment-form textarea { padding: 14px 16px; }
+.page-blog .blog-comment-form input:focus, .page-blog .blog-comment-form textarea:focus { border-color: var(--ink); outline: none; box-shadow: none; }
+.page-blog .blog-comment-form button { height: 52px; border-radius: var(--r-button); background: var(--ink); color: #fff; font-size: 16px; font-weight: 600; }
+.page-blog .blog-comment-note { color: var(--sub); font-size: 13px; }
+.page-blog .blog-comment-alert { border-radius: var(--r-button); padding: var(--gap-near); font-size: 15px; font-weight: 600; }
+.page-blog .blog-comment-alert.success { background: var(--fill); color: var(--pine-text); }
+.page-blog .blog-comment { padding: var(--gap-near) 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+.page-blog .blog-comment p { font-size: 15px; line-height: 1.6; }
+.page-blog .blog-comment-empty { padding: 0; border: 0; background: none; color: var(--sub); font-size: 15px; }
+/* Every section after the text: 40 above its line, 24 below it. */
+.page-blog .blog-body > :last-child { margin-bottom: 0; }
+.page-blog .blog-related, .page-blog .blog-comments { padding-top: var(--gap-group); }
+.page-blog .blog-related-list .blog-card:last-child { padding-bottom: 0; }
+/* 200% text size (a 188 wide screen): the book card stacks cover over words, the button wraps. */
+.page-blog .blog-search-card-copy { min-width: 0; }
+.page-blog .blog-search-card-cta { max-width: 100%; white-space: normal; }
+@media (max-width: 300px) {
+    .page-blog .blog-search-card, .page-blog .blog-search-card.is-feature { flex-direction: column; align-items: flex-start; }
+    .page-blog .blog-search-card-copy, .page-blog .blog-search-card.is-feature .blog-search-card-copy { width: 100%; }
+}
+/* 200%: '블로그' and its two round buttons no longer fit one line; the buttons go under it. */
+@media (max-width: 300px) { .page-blog .blog-local-head { flex-wrap: wrap; row-gap: 8px; } }

@@ -1327,7 +1327,7 @@ def blog_post_page(slug):
             print(f"[blog comment error] create failed for {post['slug']}: {exc}")
             return _blog_post_response(
                 post,
-                comment_error="댓글을 저장하지 못했습니다. 잠시 후 다시 시도해주세요.",
+                comment_error="댓글을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.",
                 status_code=500,
             )
     return _blog_post_response(post)

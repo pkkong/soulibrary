@@ -542,10 +542,10 @@ console.log('frontend status-copy regression: ok (complete zero, real failures, 
         assert.equal((await run([yes('down')])).text, '확인 실패 · 상세에서 확인');
         assert.equal((await run([])).reason, 'legacy');
         responses.set(urlFor('c'), {status: {total: 1, loaned: 0, reserved: 0}});
-        assert.equal((await run([yes('a'), yes('c')])).text, '대출 가능 · c');
+        assert.equal((await run([yes('a'), yes('c')])).text, 'c 대출 가능');
         // 서울도서관·교육청 '전자책(구독형)' answer: subscription wording (CEO 2026-12-16).
         responses.set(urlFor('s'), {status: {total: 1, loaned: 23, reserved: 0, subscription: true}});
-        assert.equal((await run([yes('a'), yes('s')])).text, '구독형으로 바로 읽기 · s');
+        assert.equal((await run([yes('a'), yes('s')])).text, 's 바로 읽기');
         const budget = {left: 1};
         assert.equal((await run([yes('a'), yes('c')], budget)).text, '확인한 곳은 대출 중 · 최소 대기 4명');
         assert.equal(budget.left, 0);

@@ -44,11 +44,13 @@ const VIEW_MODE_KEY = "soulib.myShelf.viewMode";
 const VIEW_MODES = new Set(["grid3", "grid2", "list"]);
 const MIN_COVER_SOURCE_WIDTH = 170;
 const ICONS = {
-    remove: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6 6 18"></path></svg>',
+    // Same bookmark as a saved search card: pressing it takes the book off this shelf.
+    remove: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1Z"></path></svg>',
 };
 
 let activeListId = localStorage.getItem(ACTIVE_LIST_KEY) || "";
-let shelfViewMode = localStorage.getItem(VIEW_MODE_KEY) || "grid3";
+// A list like the search results unless the reader picked another view.
+let shelfViewMode = localStorage.getItem(VIEW_MODE_KEY) || "list";
 let manageOpen = false;
 if (!VIEW_MODES.has(shelfViewMode)) shelfViewMode = "grid3";
 
@@ -185,7 +187,7 @@ function setManageOpen(open) {
 }
 
 function updateShelfViewState() {
-    const mode = VIEW_MODES.has(shelfViewMode) ? shelfViewMode : "grid3";
+    const mode = VIEW_MODES.has(shelfViewMode) ? shelfViewMode : "list";
     shelfItems.classList.toggle("is-card", mode !== "list");
     shelfItems.classList.toggle("is-list", mode === "list");
     shelfItems.classList.toggle("is-grid-2", mode === "grid2");
@@ -259,8 +261,7 @@ function renderShelf() {
                     <div class="shelf-book-main">
                         <h3 title="${escapeAttr(title)}">${escapeHtml(title)}</h3>
                         <div class="shelf-book-meta">
-                            ${author ? `<span class="shelf-book-author">${escapeHtml(author)}</span>` : ""}
-                            ${publisher ? `<span class="shelf-book-publisher">${escapeHtml(publisher)}</span>` : ""}
+                            ${author || publisher ? `<span class="shelf-book-byline">${author ? `<span class="shelf-book-author">${escapeHtml(author)}</span>` : ""}${publisher ? `<span class="shelf-book-publisher">${author ? " · " : ""}${escapeHtml(publisher)}</span>` : ""}</span>` : ""}
                             <span class="shelf-book-holding">${escapeHtml(holding)}</span>
                             <span class="shelf-book-availability" data-availability-key="${escapeAttr(book.key)}" hidden></span>
                         </div>
@@ -298,7 +299,7 @@ async function checkBookAvailability(book, budget) {
     const libraries = Array.isArray(book.libraries) ? book.libraries : [];
     if (!libraries.length) return {state: "unknown", reason: "legacy", text: "상세에서 확인해 주세요"};
     const subscription = libraries.find(lib => libraryStatus.isSubscription(lib));
-    if (subscription) return {state: "available", text: `구독형으로 바로 읽기 · ${libraryLabel(subscription)}`};
+    if (subscription) return {state: "available", text: `${libraryLabel(subscription)} 바로 읽기`};
     const targets = libraries.filter(lib => libraryStatus.supported(lib));
     if (!targets.length) return {state: "unknown", reason: "legacy", text: "상세에서 확인해 주세요"};
     let checked = 0;
@@ -314,8 +315,8 @@ async function checkBookAvailability(book, budget) {
             if (!result) continue;
             checked += 1;
             // 서울도서관·교육청 '전자책(구독형)': same wording as a subscription library.
-            if (result.subscription) return {state: "available", text: `구독형으로 바로 읽기 · ${libraryLabel(lib)}`};
-            if (result.available) return {state: "available", text: `대출 가능 · ${libraryLabel(lib)}`};
+            if (result.subscription) return {state: "available", text: `${libraryLabel(lib)} 바로 읽기`};
+            if (result.available) return {state: "available", text: `${libraryLabel(lib)} 대출 가능`};
             minWait = minWait === null ? result.reserved : Math.min(minWait, result.reserved);
         } catch (err) {
             // One library failing does not decide the book; keep asking the rest.
@@ -520,7 +521,7 @@ shelfRename.addEventListener("click", () => {
 shelfDeleteList.addEventListener("click", () => {
     const activeList = shelf.getList(activeListId);
     if (!activeList) return;
-    if (!window.confirm(`'${activeList.name}' 서재를 삭제할까요? 이 서재에만 담긴 책은 함께 사라집니다.`)) return;
+    if (!window.confirm(`'${activeList.name}' 서재를 삭제할까요? 이 서재에만 담긴 책은 함께 사라져요.`)) return;
     shelf.deleteList(activeList.id);
     activeListId = "";
     ensureActiveList();
@@ -576,13 +577,13 @@ async function restoreShelfFile(file) {
             shelfBackupStatus.textContent = "이미 가져온 서재예요.";
             return;
         }
-        if (!window.confirm(`서재 ${plan.listCount}개, 책 ${plan.bookCount}권을 추가할까요? 기존 서재는 그대로 유지됩니다.`)) return;
+        if (!window.confirm(`서재 ${plan.listCount}개, 책 ${plan.bookCount}권을 추가할까요? 기존 서재는 그대로 남아요.`)) return;
         const result = shelf.restoreBackup(plan);
         shelfBackupStatus.textContent = result.status === "duplicate" ? "이미 가져온 서재예요." : `서재 ${result.listCount}개를 추가했어요.`;
     } catch (error) {
         shelfBackupStatus.textContent = error.message === "backup_save_failed"
             ? "서재를 저장하지 못했어요. 기존 서재는 그대로예요."
-            : "Soulib에서 저장한 백업 파일을 선택해주세요.";
+            : "Soulib에서 저장한 백업 파일을 선택해 주세요.";
     } finally {
         shelfRestore.disabled = false;
         shelfRestoreFile.value = "";

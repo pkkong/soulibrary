@@ -155,7 +155,7 @@ class ReportIntegrityTests(unittest.TestCase):
         result = reports._issue_to_report(closed, resolution_at)
         self.assertEqual(result["status_label"], "해결됨")
         self.assertEqual(result["resolution_at"].strftime("%Y-%m-%d %H:%M"), "2026-10-19 11:00")
-        self.assertEqual(result["resolution_message"], "신고하신 문제를 해결했습니다.")
+        self.assertEqual(result["resolution_message"], "신고하신 문제를 해결했어요.")
         self.assertNotIn("운영자 설명", result["resolution_message"])
 
     def test_result_requires_exact_marker_trusted_author_and_valid_timestamp(self):
@@ -295,7 +295,7 @@ class ReportIntegrityTests(unittest.TestCase):
         self.assertTrue(payload["unavailable"])
         self.assertIn("검증 신고 1", payload["html"])
         self.assertIn(reports.REPORT_LIST_PARTIAL_NOTICE, payload["html"])
-        self.assertNotIn("아직 접수된 신고가 없습니다", payload["html"])
+        self.assertNotIn("아직 접수된 신고가 없어요", payload["html"])
 
     def test_api_failed_empty_and_actual_empty_are_distinct(self):
         with patch.object(reports, "_recent_github_reports", side_effect=reports.ReportListUnavailable([])):
@@ -304,8 +304,8 @@ class ReportIntegrityTests(unittest.TestCase):
             empty = self.client.get("/api/reports/recent")
         self.assertEqual(failed.status_code, 503)
         self.assertEqual(empty.status_code, 200)
-        self.assertNotIn("아직 접수된 신고가 없습니다", failed.get_json()["html"])
-        self.assertIn("아직 접수된 신고가 없습니다", empty.get_json()["html"])
+        self.assertNotIn("아직 접수된 신고가 없어요", failed.get_json()["html"])
+        self.assertIn("아직 접수된 신고가 없어요", empty.get_json()["html"])
 
     def test_result_comments_never_appear_in_public_html(self):
         closed = issue(1, "closed", state_reason="completed", comments=1)
@@ -316,7 +316,7 @@ class ReportIntegrityTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         html = response.get_json()["html"]
         self.assertIn("해결됨", html)
-        self.assertIn("신고하신 문제를 해결했습니다.", html)
+        self.assertIn("신고하신 문제를 해결했어요.", html)
         self.assertNotIn(secret_text, html)
         self.assertNotIn("admin@example.com", html)
 
