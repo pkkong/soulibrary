@@ -97,7 +97,8 @@
                 </div>
             </div>
         </section>
-        {% if book.author %}
+        {# 12-18 CEO: with the same-author section below, its title is the author's link instead. #}
+        {% if book.author and not (seo_book and related_books and not related_from_posts) %}
         <section class="detail-panel detail-author-more">
             <div class="detail-inner">
                 <a class="detail-more-link" href="/search?q={{ book.author|urlencode }}&field=author">
