@@ -453,14 +453,16 @@
             const cards = Array.from(root.querySelectorAll(".lib-card"));
             // One tile per library: its best way to read it stands for it, the others step aside.
             groupPlaces(cards).forEach((group, place) => {
-                const lead = bestCard(group);
+                const best = bestCard(group);
                 const slot = SLOTS.get(place);
                 const shown = group.find((card) => card.dataset.slot)
                     || (slot && group.find((card) => card.dataset.analyticsProvider === slot.provider))
-                    || lead;
-                // Under another provider's name the two can't trade places: the tile in view stays and
-                // the one that lends now opens in its own group.
-                const together = shown.parentElement === lead.parentElement;
+                    || best;
+                // Under another provider's name the two can't trade places: the tile in view stands for the
+                // library, and only when it can't lend does the one that can open in its own group.
+                const together = shown.parentElement === best.parentElement;
+                const opens = cardState(best) === "available" && cardState(shown) !== "available";
+                const lead = together || opens ? best : shown;
                 if (shown !== lead && together) swapCards(shown, lead);
                 const stays = together ? lead : shown;
                 group.forEach((card) => {
@@ -477,6 +479,58 @@
             fitNames(root);
             updateSummary(cards);
         }
+
+        // Once every library has answered, the tiles that lend now come first in their group: one time,
+        // and only if the reader has not started on the list (scrolled, pressed a tile, focus on one).
+        const ORDER = {started: false, guardUntil: 0, guardedPress: false};
+
+        function settleOrder() {
+            updateLibraryList();
+            if (ORDER.started || document.activeElement?.closest(".lib-card")) return;
+            let moved = false;
+            // A library showing under two providers goes back to one tile, the one that lends.
+            document.querySelectorAll("[data-lib-group] .lib-card:not(.is-merged):not([data-slot])").forEach((card) => {
+                const place = cardPlace(card);
+                document.querySelectorAll("[data-lib-group] .lib-card[data-slot]").forEach((shown) => {
+                    if (cardPlace(shown) === place) delete shown.dataset.slot;
+                });
+                card.dataset.slot = "1";
+                SLOTS.get(place).provider = card.dataset.analyticsProvider;
+                moved = true;
+            });
+            if (moved) updateLibraryList();
+            document.querySelectorAll("[data-lib-group]").forEach((group) => {
+                const cards = Array.from(group.querySelectorAll(".lib-card:not(.is-merged)"));
+                const lends = (card) => cardState(card) === "available";
+                const ordered = cards.filter(lends).concat(cards.filter((card) => !lends(card)));
+                if (ordered.every((card, index) => card === cards[index])) return;
+                ordered.forEach((card) => group.appendChild(card));
+                moved = true;
+            });
+            if (!moved) return;
+            document.querySelectorAll("[data-lib-group] .lib-card[data-slot]").forEach((card, index) => {
+                SLOTS.get(cardPlace(card)).index = index;
+            });
+            ORDER.guardUntil = performance.now() + 400;
+        }
+
+        // A press aimed at the old order must not open another library.
+        function guardPress(event) {
+            if (!event.target.closest?.(".lib-card")) return;
+            const guarded = performance.now() < ORDER.guardUntil;
+            if (event.type === "pointerdown") {
+                ORDER.started = true;
+                ORDER.guardedPress = guarded;
+                return;
+            }
+            if (guarded || ORDER.guardedPress) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            ORDER.guardedPress = false;
+        }
+        ["pointerdown", "click", "auxclick"].forEach((type) => document.addEventListener(type, guardPress, true));
+        window.addEventListener("scroll", () => { ORDER.started = true; }, {passive: true, once: true});
 
         function scheduleListUpdate() {
             if (LIST.frame) return;
@@ -636,15 +690,18 @@
             });
             sortGroups();
             updateLibraryList();
-            runStatusQueue(cards);
+            return runStatusQueue(cards);
         }
 
         function runStatusQueue(cards) {
             const queue = cards.slice();
             const maxConcurrent = 6;
             let active = 0;
+            let finish;
+            const finished = new Promise((resolve) => { finish = resolve; });
 
             function next() {
+                if (!active && !queue.length) finish();
                 while (active < maxConcurrent && queue.length) {
                     const card = queue.shift();
                     active += 1;
@@ -658,6 +715,7 @@
             }
 
             next();
+            return finished;
         }
 
         function applyHydratedBook(book, hydrated) {
@@ -810,13 +868,10 @@
         document.fonts?.ready.then(scheduleListUpdate);
 
         if (DETAIL_HYDRATE_URL) {
-            initStatuses(document);
-            hydrateFullDetail().then((updated) => {
-                if (!updated) return;
-                initStatuses(document);
-            });
+            const first = initStatuses(document);
+            hydrateFullDetail().then((updated) => updated ? initStatuses(document) : first).then(settleOrder);
         } else {
-            initStatuses(document);
+            initStatuses(document).then(settleOrder);
             updateDetailFailureNote(INITIAL_PARTIAL_REASONS);
         }
     })();
