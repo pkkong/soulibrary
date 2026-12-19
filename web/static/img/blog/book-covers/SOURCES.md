@@ -271,3 +271,7 @@ Local files in this directory are used to compose Soulib blog recommendation her
 | `where-the-crawdads-sing-delia-owens.jpg` | `https://image.yes24.com/goods/74394249/XL` |
 | `only-one-person-choi-jinyoung.jpg` | `https://image.yes24.com/goods/122544941/XL` |
 | `my-perfect-funeral-jo-hyunsun.jpg` | `https://image.yes24.com/goods/173082175/XL` |
+| `seoneulhan-daehwa-jeong-jaeseung.jpg` | `https://image.yes24.com/goods/197648352/XL` |
+| `science-concert-jeong-jaeseung.jpg` | `https://image.yes24.com/goods/90959711/XL` |
+| `physicist-movies-science-jeong-jaeseung.jpg` | `https://image.yes24.com/goods/7319544/XL` |
+| `cool-apology-jeong-kim.jpg` | `https://image.yes24.com/goods/4729694/XL` |
