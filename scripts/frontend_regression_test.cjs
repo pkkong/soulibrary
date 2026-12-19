@@ -464,7 +464,7 @@ console.log('frontend status-copy regression: ok (complete zero, real failures, 
     assert.equal(fmt.formatAvailability({total: 2, loaned: 1, reserved: 0}), '대출 가능', 'no fractions on screen');
     assert.equal(fmt.formatAvailability({total: 2, loaned: 2, reserved: 0}), '대출 중');
     assert.equal(fmt.formatAvailability({total: 2, loaned: 2, reserved: 19}), '대출 중 · 대기 19명');
-    assert.equal(fmt.formatAvailability({total: 2, loaned: 1, reserved: 3}), '예약 대기 3명');
+    assert.equal(fmt.formatAvailability({total: 2, loaned: 1, reserved: 3}), '예약 중 · 대기 3명');
     // Status parts wrap as whole blocks: "대출 중 ·" / "대기 1명", same text for readers.
     const node = text => ({text, className: '', set textContent(value) { this.text = value; }, get textContent() { return this.text; }});
     const wrap = vm.createContext({document: {createElement: () => node(''), createTextNode: text => node(text)}});

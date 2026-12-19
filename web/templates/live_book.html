@@ -130,10 +130,8 @@
                     {% if book.author %}
                     <a class="detail-meta-row detail-meta-link" href="/search?q={{ book.author|urlencode }}&field=author">
                         <span class="detail-meta-k">저자</span>
-                        <span class="detail-meta-v detail-meta-v-link">
-                            <span class="detail-meta-text">{{ book.author }}</span>
-                            <span class="detail-meta-chevron">›</span>
-                        </span>
+                        <span class="detail-meta-v"><span class="detail-meta-text">{{ book.author }}</span></span>
+                    {#- No space before </a>: the '·' after it is drawn by the style sheet. -#}
                     </a>
                     {% endif %}
                     {% if book.publisher %}
@@ -191,7 +189,7 @@
         const DETAIL_HYDRATE_URL = {{ (detail_hydrate_url or "")|tojson }};
         const INITIAL_PARTIAL_REASONS = {{ (book.counts_partial_reasons or [])|tojson }};
         const TEXT = {
-            checkLibrary: "도서관에서 확인",
+            checkLibrary: "확인 필요",  // one line in a tile; the summary says to check at the library
             subscription: "대출 가능"  // 12-18: the row says it lends; "구독형" is the small line under the name
         };
 
@@ -209,12 +207,12 @@
             // No fractions on screen: the counts stay in the data.
             if (total > loaned && reserved === 0) return "대출 가능";
             // Returned copies are held for people already waiting.
-            if (total > loaned) return `예약 대기 ${reserved}명`;
+            if (total > loaned) return `예약 중 · 대기 ${reserved}명`;
             return reserved > 0 ? `대출 중 · 대기 ${reserved}명` : "대출 중";
         }
 
-        // "대출 중 · 대기 1명" shows as two lines, "대출 중" over "대기 1명", in the narrow tiles:
-        // the dot stays in the text (for screen readers and copying) but is not drawn.
+        // "대출 중 · 대기 1명" draws only "대기 1명" in the tiles (one line each);
+        // the whole text stays for screen readers.
         function setStatusText(holder, text) {
             const parts = String(text || "").split(" · ");
             if (parts.length < 2) {
@@ -436,6 +434,14 @@
             sub.hidden = !text;
         }
 
+        // Names stay on one line: four tiles to a row, three when one name in the book needs more room.
+        function fitNames(root) {
+            root.classList.remove("has-long-name");
+            const long = Array.from(root.querySelectorAll(".lib-card:not(.is-merged) .lib-badge-name"))
+                .some((name) => name.scrollWidth > name.clientWidth);
+            root.classList.toggle("has-long-name", long);
+        }
+
         function updateLibraryList() {
             const root = document.querySelector("[data-live-library-groups]");
             if (!root) return;
@@ -448,6 +454,7 @@
                     setRowKinds(card, card === lead ? rowSub(group) : "");
                 });
             });
+            fitNames(root);
             updateSummary(cards);
         }
 
@@ -775,8 +782,13 @@
         let foldTimer = 0;
         window.addEventListener("resize", () => {
             window.clearTimeout(foldTimer);
-            foldTimer = window.setTimeout(foldHoldings, 120);
+            foldTimer = window.setTimeout(() => {
+                foldHoldings();
+                updateLibraryList();
+            }, 120);
         });
+        // The web font is wider than the fallback: measure the names again once it is in.
+        document.fonts?.ready.then(scheduleListUpdate);
 
         if (DETAIL_HYDRATE_URL) {
             initStatuses(document);

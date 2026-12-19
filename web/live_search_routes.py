@@ -315,7 +315,7 @@ def _status_label(lib: dict) -> str:
         return "구독형"
     if _status_supported(lib):
         return ""
-    return "도서관에서 확인"
+    return "확인 필요"
 
 
 def _group_label(lib: dict) -> str:
