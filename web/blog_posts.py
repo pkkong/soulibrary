@@ -346,6 +346,10 @@ BLOG_SEARCH_CARD_COVERS = {
     "가재가 노래하는 곳": "/static/img/blog/book-covers/where-the-crawdads-sing-delia-owens.jpg",
     "단 한 사람": "/static/img/blog/book-covers/only-one-person-choi-jinyoung.jpg",
     "나의 완벽한 장례식": "/static/img/blog/book-covers/my-perfect-funeral-jo-hyunsun.jpg",
+    "서늘한 대화": "/static/img/blog/book-covers/seoneulhan-daehwa-jeong-jaeseung.jpg",
+    "정재승의 과학콘서트": "/static/img/blog/book-covers/science-concert-jeong-jaeseung.jpg",
+    "물리학자는 영화에서 과학을 본다": "/static/img/blog/book-covers/physicist-movies-science-jeong-jaeseung.jpg",
+    "쿨하게 사과하라": "/static/img/blog/book-covers/cool-apology-jeong-kim.jpg",
 }
 CATEGORY_ALIASES = {
     "이용 안내": "guide",
