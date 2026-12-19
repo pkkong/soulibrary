@@ -480,11 +480,15 @@
             updateSummary(cards);
         }
 
-        // Once every library has answered, the tiles that lend now come first in their group: one time,
-        // and only if the reader has not started on the list (scrolled, pressed a tile, focus on one).
-        const ORDER = {started: false, guardUntil: 0, guardedPress: false};
+        // The tiles that lend now come first in their group: one time, when every library has answered or
+        // 4 seconds after the tiles showed, and only if the reader has not started on the list (scrolled,
+        // pressed a tile, focus on one). Later answers change a tile's status, not its place.
+        const ORDER = {wait: 4000, timer: 0, settled: false, started: false, guardUntil: 0, guardedPress: false};
 
         function settleOrder() {
+            if (ORDER.settled) return;
+            ORDER.settled = true;
+            window.clearTimeout(ORDER.timer);
             updateLibraryList();
             if (ORDER.started || document.activeElement?.closest(".lib-card")) return;
             let moved = false;
@@ -690,6 +694,7 @@
             });
             sortGroups();
             updateLibraryList();
+            if (!ORDER.timer && scope.querySelector(".lib-card")) ORDER.timer = window.setTimeout(settleOrder, ORDER.wait);
             return runStatusQueue(cards);
         }
 
