@@ -426,6 +426,94 @@ for (const [reasons, names, text] of [
     assert.equal(sctx.placeKinds([waitA, waitB]), '교보·YES24');
     assert.equal(sctx.placeKinds([seocho]), '', 'one plain way needs no note');
 }
+// 12-20 QA: 광진's 구독형 (기타) joins late while its 소장 (교보) is on loan. One tile must be left, the one
+// that lends, when (a) the reader scrolled before the order settled, (b) the full list came after it settled.
+{
+    class Tile {
+        constructor(name, code, provider, state, type = 'Owned') {
+            this.name = {textContent: name, scrollWidth: 1, clientWidth: 1};
+            this.dataset = {libraryCode: code, analyticsProvider: provider, serviceType: type, reserved: '0', statusOrder: state === 'available' ? '0' : '2'};
+            this.classes = new Set(['status-' + state]);
+            this.classList = {contains: c => this.classes.has(c), toggle: (c, on) => { on ? this.classes.add(c) : this.classes.delete(c); }};
+        }
+        querySelector(s) { return s === '.lib-badge-name' ? this.name : s === '.lib-status.is-loading' ? (this.classes.has('status-pending') ? {} : null) : null; }
+        closest(s) { return s === '.lib-card' ? this : null; }
+        focus() { this.page.document.activeElement = this; }
+        get label() { return `${this.parentElement.label} ${this.name.textContent}`; }
+    }
+    const openPage = () => {
+        const page = {clock: 1000, timers: [], groups: [], listeners: {}};
+        const all = () => page.groups.flatMap(group => group.tiles);
+        const root = {classList: {add() {}, remove() {}, toggle() {}},
+            querySelectorAll: s => (s.includes('.lib-badge-name') ? [] : s === '.lib-card[data-slot]' ? all().filter(t => t.dataset.slot) : all())};
+        page.document = {activeElement: null, createComment: () => ({}),
+            querySelector: s => (s === '[data-live-library-groups]' ? root : null),
+            querySelectorAll: s => (s === '[data-lib-group]' ? page.groups : s.includes('[data-slot]') ? all().filter(t => t.dataset.slot) : all())};
+        const context = vm.createContext({document: page.document, performance: {now: () => page.clock}, Map, Array, String, Number, Math, setRowKinds() {},
+            rowSub: () => '', updateSummary() {}, window: {setTimeout: f => page.timers.push(f), clearTimeout() {}}});
+        const constant = name => detailSource.match(new RegExp(`const ${name} = .*;`))[0].replace('const', 'var');
+        vm.runInContext([constant('SLOTS'), constant('ORDER')].concat(['cardName', 'cardState', 'stateRank', 'cardPlace', 'bestCard', 'groupPlaces',
+            'compareStatus', 'sortGroup', 'nextSlot', 'holdSlots', 'sortGroups', 'fitNames', 'updateLibraryList', 'joinTwins', 'settleOrder', 'guardPress', 'endPress']
+            .map(name => copyFunction(detailSource, name))).join('\n'), context);
+        page.context = context;
+        page.list = groups => {  // what the page does each time a list is drawn
+            page.groups = groups.map(([label, tiles]) => {
+                const group = {label, tiles, closest: () => null,
+                    querySelectorAll: s => group.tiles.filter(t => !s.includes(':not(.is-merged)') || !t.classes.has('is-merged')),
+                    appendChild(t) { group.tiles = group.tiles.filter(x => x !== t).concat(t); t.parentElement = group; }};
+                tiles.forEach(t => { t.parentElement = group; t.page = page; });
+                return group;
+            });
+            context.sortGroups();
+            context.updateLibraryList();
+        };
+        page.shown = () => all().filter(t => !t.classes.has('is-merged')).map(t => t.label);
+        page.tile = label => all().find(t => t.label === label);
+        page.press = (type, tile) => { const event = {type, target: tile, stopped: false, preventDefault() { this.stopped = true; }, stopPropagation() {}}; context.guardPress(event); return event.stopped; };
+        return page;
+    };
+    const first = () => [['교보', [new Tile('강서', 'gangseo', '교보', 'reserved'), new Tile('광진', 'gwangjin', '교보', 'reserved'), new Tile('노원', 'nowon', '교보', 'reserved')]],
+        ['기타', [new Tile('금천', 'geumcheon', '기타', 'reserved')]]];
+    const full = () => { const list = first(); list[1][1].unshift(new Tile('광진', 'gwangjin_subs', '기타', 'available', 'Subscription')); return list; };
+    const one = ['교보 강서', '교보 노원', '기타 금천', '기타 광진'];
+
+    const scrolled = openPage();
+    scrolled.list(first());
+    scrolled.context.ORDER.started = true;
+    scrolled.list(full());
+    scrolled.context.settleOrder();
+    assert.deepEqual(scrolled.shown(), one, '(a) scrolled first: one 광진, the one that lends, and nothing else re-ordered');
+
+    const late = openPage();
+    late.list(first());
+    late.context.settleOrder();
+    late.list(full());
+    assert.deepEqual(late.shown(), one, '(b) full list after the order settled: one 광진');
+    assert.equal(late.press('click', late.tile('교보 노원')), true, 'a press right after the tiles close up is ignored');
+    late.clock += 401;
+    assert.equal(late.press('click', late.tile('교보 노원')), false, 'and works again 0.4s later');
+
+    const pressed = openPage();
+    pressed.list(first());
+    pressed.context.settleOrder();
+    pressed.press('pointerdown', pressed.tile('교보 노원'));
+    pressed.list(full());
+    assert.equal(pressed.shown().length, 5, 'no tile moves under a finger');
+    pressed.tile('교보 광진').focus();
+    pressed.context.endPress();
+    assert.equal(pressed.press('click', pressed.tile('교보 노원')), false, 'the press in progress goes through');
+    pressed.timers.pop()();
+    assert.deepEqual(pressed.shown(), one, 'joined once the press is over');
+    assert.equal(pressed.document.activeElement.label, '기타 광진', 'focus moves to the tile that stays');
+
+    const asking = openPage();
+    asking.list(first());
+    asking.context.settleOrder();
+    const waiting = full();
+    waiting[0][1][1] = new Tile('광진', 'gwangjin', '교보', 'pending');
+    asking.list(waiting);
+    assert.deepEqual(asking.shown(), ['교보 강서', '교보 광진', '교보 노원', '기타 금천'], 'nothing opens while the tile in view is still asking');
+}
 console.log('frontend status-copy regression: ok (complete zero, real failures, diagnostic compatibility, scope/pending, detail provenance, known unavailable libraries)');
 
 

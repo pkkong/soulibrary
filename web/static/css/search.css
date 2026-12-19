@@ -7576,6 +7576,8 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
 .lib-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 6px; }
 
 .page-detail .lib-groups { gap: var(--gap-near); }
+/* No list at all: the sentence stands where the summary would, and reads like it. */
+.page-detail .lib-groups-placeholder.is-error:not(.has-holdings) { padding: 0; color: var(--ink); font-size: 18px; line-height: 1.35; font-weight: 600; text-align: center; word-break: keep-all; }
 .page-detail .lib-group-row { gap: 0; padding: 0; border-top: 0; }
 /* A provider whose libraries all show under another one has nothing to draw. */
 .page-detail .lib-group-row:not(:has(.lib-card:not(.is-merged))) { display: none; }

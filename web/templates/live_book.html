@@ -312,7 +312,7 @@
         }
 
         // Owner 12-19: libraries are tiles under 교보·YES24·기타, all in view at once, on loan included.
-        const LIST = {frame: 0};
+        const LIST = {frame: 0, focusPlace: ""};
 
         function cardState(card) {
             if (card.querySelector(".lib-status.is-loading")) return "pending";
@@ -420,8 +420,17 @@
         // the complete list replaces the first one; libraries found later go after the ones in view.
         const SLOTS = new Map();
 
+        function nextSlot() {
+            return Math.max(-1, ...Array.from(SLOTS.values(), (slot) => slot.index)) + 1;
+        }
+
         function holdSlots(group) {
-            const order = (card) => SLOTS.get(cardPlace(card))?.index ?? SLOTS.size;
+            const last = nextSlot();
+            const order = (card) => {
+                const slot = SLOTS.get(cardPlace(card));
+                // A library in view under another provider's name is new to this group: it goes last.
+                return slot && slot.provider === card.dataset.analyticsProvider ? slot.index : last;
+            };
             Array.from(group.querySelectorAll(".lib-card"))
                 .sort((a, b) => order(a) - order(b))
                 .forEach((card) => group.appendChild(card));
@@ -459,9 +468,10 @@
                     || (slot && group.find((card) => card.dataset.analyticsProvider === slot.provider))
                     || best;
                 // Under another provider's name the two can't trade places: the tile in view stands for the
-                // library, and only when it can't lend does the one that can open in its own group.
+                // library, and only when it has answered that it can't lend does the one that can open in
+                // its own group.
                 const together = shown.parentElement === best.parentElement;
-                const opens = cardState(best) === "available" && cardState(shown) !== "available";
+                const opens = cardState(best) === "available" && !["available", "pending"].includes(cardState(shown));
                 const lead = together || opens ? best : shown;
                 if (shown !== lead && together) swapCards(shown, lead);
                 const stays = together ? lead : shown;
@@ -474,16 +484,38 @@
             });
             root.querySelectorAll(".lib-card[data-slot]").forEach((card) => {
                 const place = cardPlace(card);
-                if (!SLOTS.has(place)) SLOTS.set(place, {index: SLOTS.size, provider: card.dataset.analyticsProvider});
+                if (!SLOTS.has(place)) SLOTS.set(place, {index: nextSlot(), provider: card.dataset.analyticsProvider});
             });
+            if (ORDER.settled && joinTwins(cards)) {
+                updateLibraryList();
+                return;
+            }
             fitNames(root);
             updateSummary(cards);
+        }
+
+        // Once the order is settled a library showing under two providers goes back to one tile, the one
+        // that lends, also when the list was already scrolled or pressed. A press in progress ends first.
+        function joinTwins(cards) {
+            if (ORDER.pressed) return false;
+            const twins = cards.filter((card) => !card.classList.contains("is-merged") && !card.dataset.slot);
+            twins.forEach((card) => {
+                const place = cardPlace(card);
+                const gone = cards.find((other) => other.dataset.slot && cardPlace(other) === place);
+                const focused = document.activeElement === gone;
+                delete gone.dataset.slot;
+                card.dataset.slot = "1";
+                SLOTS.set(place, {index: nextSlot(), provider: card.dataset.analyticsProvider});
+                if (focused) card.focus({preventScroll: true});
+            });
+            if (twins.length) ORDER.guardUntil = performance.now() + 400;
+            return twins.length > 0;
         }
 
         // The tiles that lend now come first in their group: one time, when every library has answered or
         // 4 seconds after the tiles showed, and only if the reader has not started on the list (scrolled,
         // pressed a tile, focus on one). Later answers change a tile's status, not its place.
-        const ORDER = {wait: 4000, timer: 0, settled: false, started: false, guardUntil: 0, guardedPress: false};
+        const ORDER = {wait: 4000, timer: 0, settled: false, started: false, pressed: false, release: 0, guardUntil: 0, guardedPress: false};
 
         function settleOrder() {
             if (ORDER.settled) return;
@@ -492,17 +524,6 @@
             updateLibraryList();
             if (ORDER.started || document.activeElement?.closest(".lib-card")) return;
             let moved = false;
-            // A library showing under two providers goes back to one tile, the one that lends.
-            document.querySelectorAll("[data-lib-group] .lib-card:not(.is-merged):not([data-slot])").forEach((card) => {
-                const place = cardPlace(card);
-                document.querySelectorAll("[data-lib-group] .lib-card[data-slot]").forEach((shown) => {
-                    if (cardPlace(shown) === place) delete shown.dataset.slot;
-                });
-                card.dataset.slot = "1";
-                SLOTS.get(place).provider = card.dataset.analyticsProvider;
-                moved = true;
-            });
-            if (moved) updateLibraryList();
             document.querySelectorAll("[data-lib-group]").forEach((group) => {
                 const cards = Array.from(group.querySelectorAll(".lib-card:not(.is-merged)"));
                 const lends = (card) => cardState(card) === "available";
@@ -524,6 +545,8 @@
             const guarded = performance.now() < ORDER.guardUntil;
             if (event.type === "pointerdown") {
                 ORDER.started = true;
+                ORDER.pressed = true;
+                window.clearTimeout(ORDER.release);
                 ORDER.guardedPress = guarded;
                 return;
             }
@@ -534,6 +557,17 @@
             ORDER.guardedPress = false;
         }
         ["pointerdown", "click", "auxclick"].forEach((type) => document.addEventListener(type, guardPress, true));
+
+        // A touch's click comes a moment after the finger lifts: the press is over after that.
+        function endPress() {
+            if (!ORDER.pressed) return;
+            window.clearTimeout(ORDER.release);
+            ORDER.release = window.setTimeout(() => {
+                ORDER.pressed = false;
+                updateLibraryList();
+            }, 300);
+        }
+        ["pointerup", "pointercancel"].forEach((type) => document.addEventListener(type, endPress, true));
         window.addEventListener("scroll", () => { ORDER.started = true; }, {passive: true, once: true});
 
         function scheduleListUpdate() {
@@ -694,6 +728,11 @@
             });
             sortGroups();
             updateLibraryList();
+            if (LIST.focusPlace) {
+                Array.from(scope.querySelectorAll(".lib-card[data-slot]"))
+                    .find((card) => cardPlace(card) === LIST.focusPlace)?.focus({preventScroll: true});
+                LIST.focusPlace = "";
+            }
             if (!ORDER.timer && scope.querySelector(".lib-card")) ORDER.timer = window.setTimeout(settleOrder, ORDER.wait);
             return runStatusQueue(cards);
         }
@@ -787,6 +826,9 @@
                 if (!data || !data.groups_html) throw new Error("detail_missing");
                 const current = document.querySelector("[data-live-library-groups]");
                 if (!current) throw new Error("detail_container_missing");
+                // The complete list replaces the first one: focus on a tile stays with its library.
+                const focused = document.activeElement?.closest(".lib-card");
+                LIST.focusPlace = focused ? cardPlace(focused) : "";
                 current.outerHTML = data.groups_html;
                 applyHydratedBook(data.book || {}, true);
                 // One card can hold several editions (same title and author): the publisher line says so.
