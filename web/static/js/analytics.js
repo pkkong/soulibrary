@@ -106,8 +106,6 @@
             if (name === "search_error") clean.error_type = ERRORS.has(params.error_type) ? params.error_type : "unknown";
         } else if (name === "library_outbound" || name === "library_outbound_aux") {
             clean.provider = new Set(["교보", "YES24", "기타"]).has(params.provider) ? params.provider : "기타";
-            // The book page's main borrow button says so; library row clicks send no source, as before.
-            if (params.source === "borrow_button") clean.source = "borrow_button";
         } else if (name === "shelf_save") {
             clean.list_count = number(params.list_count);
             // Position of the blog card it was saved from (1 = first card in the post).
@@ -253,9 +251,7 @@
         try {
             const url = new URL(link.href, window.location.href);
             if (/^https?:$/.test(url.protocol) && url.origin !== window.location.origin) {
-                const params = {provider: link.dataset.analyticsProvider};
-                if (link.dataset.analyticsSource) params.source = link.dataset.analyticsSource;
-                track("library_outbound" + suffix, params);
+                track("library_outbound" + suffix, {provider: link.dataset.analyticsProvider});
             }
         } catch (_) {}
     }

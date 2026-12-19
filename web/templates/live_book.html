@@ -140,16 +140,15 @@
                 </div>
                 <div class="detail-summary" data-detail-summary hidden>
                     <p class="detail-summary-line" data-summary-line role="status" aria-live="polite"></p>
-                    <p class="detail-summary-sub" data-summary-sub></p>
-                    <a class="detail-primary" data-detail-primary data-analytics-source="borrow_button" target="_blank" rel="noopener noreferrer" hidden></a>
                 </div>
             </div>
         </section>
 
         <section class="detail-panel detail-libs">
             <div class="detail-inner">
+                {# 12-20: read out, not drawn; the sentence above and the provider names say it on screen. #}
                 <div class="detail-section-head">
-                    <div class="detail-section-title">소장 도서관</div>
+                    <div class="detail-section-title" role="heading" aria-level="2">소장 도서관</div>
                 </div>
                 {% include "partials/live_library_groups.html" %}
                 <div class="notice-box detail-note">
@@ -308,12 +307,12 @@
 
         function refreshPreferredLibraries() {
             placeMyLibraries();
-            document.querySelectorAll("[data-lib-group]").forEach(sortGroup);
+            sortGroups();
             scheduleListUpdate();
         }
 
         // Owner 12-19: libraries are tiles under 교보·YES24·기타, all in view at once, on loan included.
-        const LIST = {checkedAt: null, frame: 0};
+        const LIST = {frame: 0};
 
         function cardState(card) {
             if (card.querySelector(".lib-status.is-loading")) return "pending";
@@ -370,19 +369,6 @@
             return [editions.join("·"), placeKinds(cards)].filter(Boolean).join(" · ");
         }
 
-        function libraryPlace(name) {
-            const value = String(name || "").trim();
-            if (/^[가-힣]{1,4}$/.test(value)) return `${value}${value.endsWith("구") ? "" : "구"} 전자도서관`;
-            if (value === "서울교육청") return "서울교육청 전자도서관";
-            return value;
-        }
-
-        function checkedLabel(date) {
-            const hours = date.getHours();
-            const minutes = String(date.getMinutes()).padStart(2, "0");
-            return `${date.getMonth() + 1}월 ${date.getDate()}일 ${hours < 12 ? "오전" : "오후"} ${hours % 12 || 12}:${minutes}`;
-        }
-
         // Counted by library, every provider together.
         function updateSummary(cards) {
             const box = document.querySelector("[data-detail-summary]");
@@ -393,8 +379,6 @@
             const states = leads.map(cardState);
             const lend = states.filter((state) => state === "available").length;
             const pending = states.includes("pending");
-            if (pending) LIST.checkedAt = null;
-            else if (!LIST.checkedAt) LIST.checkedAt = new Date();
             const line = box.querySelector("[data-summary-line]");
             if (lend) {
                 const count = document.createElement("em");
@@ -406,19 +390,6 @@
                 line.textContent = "대출 상태는 도서관에서 확인해 주세요";
             } else {
                 line.textContent = "지금은 모두 대출 중이에요";
-            }
-            box.querySelector("[data-summary-sub]").textContent =
-                `소장 ${leads.length}곳${LIST.checkedAt ? ` · ${checkedLabel(LIST.checkedAt)} 확인` : ""}`;
-            // The one button: a saved library that lends now (its row comes first), else the first that does.
-            const primary = box.querySelector("[data-detail-primary]");
-            const pick = cards.find((card) => cardState(card) === "available" && (card.getAttribute("href") || "#") !== "#");
-            primary.hidden = !pick;
-            if (pick) {
-                primary.href = pick.href;
-                primary.dataset.analyticsProvider = pick.dataset.analyticsProvider || "";
-                primary.textContent = `${libraryPlace(cardName(pick))}에서 빌리기`;
-            } else {
-                primary.removeAttribute("href");
             }
         }
 
@@ -435,11 +406,45 @@
         }
 
         // Names stay on one line: four tiles to a row, three when one name in the book needs more room.
+        // Measured in the bold of '대출 가능', so an answer never changes the columns.
         function fitNames(root) {
             root.classList.remove("has-long-name");
+            root.classList.add("is-measuring");
             const long = Array.from(root.querySelectorAll(".lib-card:not(.is-merged) .lib-badge-name"))
                 .some((name) => name.scrollWidth > name.clientWidth);
+            root.classList.remove("is-measuring");
             root.classList.toggle("has-long-name", long);
+        }
+
+        // 12-20: a tile keeps the place it first showed in, whatever the libraries answer and when
+        // the complete list replaces the first one; libraries found later go after the ones in view.
+        const SLOTS = new Map();
+
+        function holdSlots(group) {
+            const order = (card) => SLOTS.get(cardPlace(card))?.index ?? SLOTS.size;
+            Array.from(group.querySelectorAll(".lib-card"))
+                .sort((a, b) => order(a) - order(b))
+                .forEach((card) => group.appendChild(card));
+        }
+
+        function sortGroups() {
+            document.querySelectorAll("[data-lib-group]").forEach((group) => {
+                sortGroup(group);
+                holdSlots(group);
+            });
+        }
+
+        // A library's better way to read it (구독형) takes over the tile already in view.
+        function swapCards(shown, lead) {
+            const focused = document.activeElement === shown;
+            const mark = document.createComment("");
+            shown.replaceWith(mark);
+            lead.replaceWith(shown);
+            mark.replaceWith(lead);
+            if (focused) {
+                lead.classList.remove("is-merged");
+                lead.focus({preventScroll: true});
+            }
         }
 
         function updateLibraryList() {
@@ -447,12 +452,27 @@
             if (!root) return;
             const cards = Array.from(root.querySelectorAll(".lib-card"));
             // One tile per library: its best way to read it stands for it, the others step aside.
-            groupPlaces(cards).forEach((group) => {
+            groupPlaces(cards).forEach((group, place) => {
                 const lead = bestCard(group);
+                const slot = SLOTS.get(place);
+                const shown = group.find((card) => card.dataset.slot)
+                    || (slot && group.find((card) => card.dataset.analyticsProvider === slot.provider))
+                    || lead;
+                // Under another provider's name the two can't trade places: the tile in view stays and
+                // the one that lends now opens in its own group.
+                const together = shown.parentElement === lead.parentElement;
+                if (shown !== lead && together) swapCards(shown, lead);
+                const stays = together ? lead : shown;
                 group.forEach((card) => {
-                    card.classList.toggle("is-merged", card !== lead);
+                    if (card === stays) card.dataset.slot = "1";
+                    else delete card.dataset.slot;
+                    card.classList.toggle("is-merged", card !== lead && card !== stays);
                     setRowKinds(card, card === lead ? rowSub(group) : "");
                 });
+            });
+            root.querySelectorAll(".lib-card[data-slot]").forEach((card) => {
+                const place = cardPlace(card);
+                if (!SLOTS.has(place)) SLOTS.set(place, {index: SLOTS.size, provider: card.dataset.analyticsProvider});
             });
             fitNames(root);
             updateSummary(cards);
@@ -600,7 +620,6 @@
             const left = Math.max(Number(group.dataset.pendingCount || 1) - 1, 0);
             group.dataset.pendingCount = String(left);
             if (left > 0) return;
-            sortGroup(group);
             const groupRow = group.closest(".lib-group-row");
             if (groupRow) groupRow.classList.remove("is-pending");
         }
@@ -615,7 +634,7 @@
             scope.querySelectorAll("[data-lib-group]").forEach((group) => {
                 group.dataset.pendingCount = String(group.querySelectorAll("[data-live-status]").length);
             });
-            document.querySelectorAll("[data-lib-group]").forEach(sortGroup);
+            sortGroups();
             updateLibraryList();
             runStatusQueue(cards);
         }

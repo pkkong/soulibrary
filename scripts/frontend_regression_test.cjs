@@ -166,15 +166,12 @@ outboundPage.listeners.auxclick({button: 1, defaultPrevented: false, target: {cl
 outboundPage.listeners.auxclick({button: 2, defaultPrevented: false, target: {closest: onLibrary}});
 assert.deepEqual(outboundPage.events.slice(outboundBefore).map(e => [e[1], e[2].provider]), [['library_outbound', 'YES24'], ['library_outbound_aux', 'YES24']]);
 assert.equal('source' in outboundPage.events.at(-1)[2], false, 'library row clicks keep the old values');
-const borrowLink = {href: 'https://elib.example.go.kr/book?id=2', dataset: {analyticsProvider: '교보', analyticsSource: 'borrow_button'}};
-outboundPage.listeners.click({defaultPrevented: false, target: {closest: selector => selector === 'a[data-analytics-provider]' ? borrowLink : null}});
-assert.deepEqual([outboundPage.events.at(-1)[1], outboundPage.events.at(-1)[2].provider, outboundPage.events.at(-1)[2].source], ['library_outbound', '교보', 'borrow_button'], 'the borrow button adds source');
 const oddSource = {href: 'https://elib.example.go.kr/book?id=3', dataset: {analyticsProvider: 'YES24', analyticsSource: 'PRIVATE_X'}};
 outboundPage.listeners.click({defaultPrevented: false, target: {closest: selector => selector === 'a[data-analytics-provider]' ? oddSource : null}});
-assert.equal('source' in outboundPage.events.at(-1)[2], false, 'only borrow_button passes');
+assert.equal('source' in outboundPage.events.at(-1)[2], false, 'a tile click sends the provider only');
 const sameSite = {href: 'https://www.soulib.kr/live_book#', dataset: {analyticsProvider: '교보'}};
 outboundPage.listeners.auxclick({button: 1, defaultPrevented: false, target: {closest: selector => selector === 'a[data-analytics-provider]' ? sameSite : null}});
-assert.equal(outboundPage.events.length, outboundBefore + 4, 'cards without a library address stay unrecorded');
+assert.equal(outboundPage.events.length, outboundBefore + 3, 'cards without a library address stay unrecorded');
 assert(!JSON.stringify(blogPost.events).includes('PRIVATE_QUERY'));
 production.analytics.track('my_library_available', {available_count: 4, loan_count: 3, read_count: 1, library_count: 2, kind: 'read', title: 'PRIVATE_TITLE', library: '강남'});
 assert.deepEqual([production.events.at(-1)[1], production.events.at(-1)[2].available_count, production.events.at(-1)[2].loan_count,
@@ -392,43 +389,32 @@ for (const [reasons, names, text] of [
     assert.equal(note.hidden, false);
     assert.equal(note.textContent, text);
 }
-// 2026-12-18 design ②: one button names the library; the summary counts libraries, not tiles.
+// The summary counts libraries, not tiles (12-18); the button and the line under it are gone (12-20).
 {
-    const ctx = vm.createContext({});
-    vm.runInContext(copyFunction(detailSource, 'libraryPlace'), ctx);
-    assert.equal(ctx.libraryPlace('동대문'), '동대문구 전자도서관');
-    assert.equal(ctx.libraryPlace('중구'), '중구 전자도서관');
-    assert.equal(ctx.libraryPlace('서울도서관'), '서울도서관');
-    assert.equal(ctx.libraryPlace('서울교육청'), '서울교육청 전자도서관');
     const el = () => ({hidden: false, textContent: '', dataset: {}, children: [], removeAttribute() {}, replaceChildren(...c) { this.children = c; this.textContent = c.map(x => x.textContent).join(''); }});
-    const parts = {line: el(), sub: el(), primary: el()};
-    const box = {hidden: true, querySelector: s => (s.includes('line') ? parts.line : s.includes('sub') ? parts.sub : parts.primary)};
+    const parts = {line: el()};
+    const box = {hidden: true, querySelector: s => { assert.equal(s, '[data-summary-line]'); return parts.line; }};
     const card = (name, state, href = 'https://lib.example/' + name) => ({href, dataset: {analyticsProvider: '교보'},
         getAttribute: () => href, querySelector: s => (s === '.lib-status.is-loading' ? (state === 'pending' ? {} : null) : {textContent: name}),
         classList: {contains: c => c === 'status-' + state}});
     const sctx = vm.createContext({document: {querySelector: () => box, createElement: () => ({textContent: ''}), createTextNode: text => ({textContent: text})},
-        LIST: {checkedAt: null}, Date, Map, Array, String, Set});
-    vm.runInContext(['cardName', 'cardState', 'stateRank', 'cardPlace', 'bestCard', 'groupPlaces', 'libraryPlace', 'checkedLabel', 'updateSummary'].map(name => copyFunction(detailSource, name)).join('\n'), sctx);
+        Map, Array, String, Set});
+    vm.runInContext(['cardName', 'cardState', 'stateRank', 'cardPlace', 'bestCard', 'groupPlaces', 'updateSummary'].map(name => copyFunction(detailSource, name)).join('\n'), sctx);
     sctx.updateSummary([card('양천', 'reserved'), card('양천', 'available'), card('동작', 'available'), card('광진', 'reserved')]);
     assert.equal(parts.line.textContent, '2곳에서 지금 빌릴 수 있어요', 'one library with two tiles counts once');
-    assert.match(parts.sub.textContent, /^소장 3곳 · \d+월 \d+일 오[전후] \d+:\d\d 확인$/);
-    assert.equal(parts.primary.hidden, false);
-    assert.equal(parts.primary.textContent, '양천구 전자도서관에서 빌리기');
-    sctx.LIST.checkedAt = null;
     sctx.updateSummary([card('광진', 'reserved'), card('구로', 'reserved')]);
     assert.equal(parts.line.textContent, '지금은 모두 대출 중이에요');
-    assert.equal(parts.primary.hidden, true);
     sctx.updateSummary([card('광진', 'pending'), card('구로', 'reserved')]);
-    assert.equal(parts.sub.textContent, '소장 2곳', 'no checked time while a library is still answering');
+    assert.equal(parts.line.textContent, '빌릴 수 있는 곳을 찾고 있어요');
+    sctx.updateSummary([card('광진', 'unknown'), card('구로', 'reserved')]);
+    assert.equal(parts.line.textContent, '대출 상태는 도서관에서 확인해 주세요');
     // 12-18 CEO: one library is one place. 서초 소장 on loan + 서초 구독형 = 서초 lends now, counted once.
     const coded = (name, code, state, extra = {}) => Object.assign(card(name, state), {dataset: Object.assign({analyticsProvider: '교보', libraryCode: code, reserved: '0'}, extra)});
     const seocho = coded('서초', 'seocho', 'reserved', {reserved: '4'});
     const seochoSubs = coded('서초', 'seocho_subs', 'available', {serviceType: 'Subscription'});
     const gangdong = coded('강동', 'gangdong_owned', 'reserved', {reserved: '1'});
-    sctx.LIST.checkedAt = null;
     sctx.updateSummary([seocho, seochoSubs, gangdong]);
     assert.equal(parts.line.textContent, '1곳에서 지금 빌릴 수 있어요');
-    assert.match(parts.sub.textContent, /^소장 2곳 · /);
     assert.equal(sctx.bestCard([seocho, seochoSubs]), seochoSubs, 'the row stands for the way that lends now');
     const waitA = coded('도봉', 'dobong', 'reserved', {reserved: '3'});
     const waitB = coded('도봉', 'dobong', 'reserved', {reserved: '1', analyticsProvider: 'YES24'});
