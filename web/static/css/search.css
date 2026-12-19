@@ -7515,63 +7515,35 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
 .lib-pick-head > span { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--ink-2); font-size: 13px; font-weight: 600; }
 .lib-pick-head small { color: var(--sub); font-size: 13px; line-height: 1.3; font-weight: 400; }
 
-/* Book page (design ②, 12-18): white head, cover 104 beside the title, one 16px line on both
-   sides, a summary sentence with one ink button, provider tabs over one list where only the
-   libraries that lend now are rows and the rest fold into one line. Sections 40 apart. */
-.page-detail .detail-hero {
-    position: static; height: auto; overflow: visible; width: auto; max-width: var(--app-shell-w);
-    margin: 0 auto; padding: 0 var(--page-x);
-    display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: var(--gap-near); align-items: end;
-}
-.page-detail .detail-bg { display: none; }
-.page-detail .detail-topbar {
-    position: static; grid-column: 1 / -1; padding: 4px 0 var(--gap-in);
-    display: flex; justify-content: space-between; align-items: center;
-}
-.page-detail .detail-icon-btn,
-.page-detail .detail-shelf-btn.is-saved {
-    width: 44px; height: 44px; margin: 0 -16px; border-radius: var(--r-round);
-    background: transparent; color: var(--ink); backdrop-filter: none;
+/* Book page (owner 12-19): the look before 12-18 — the cover's own colours blurred behind a big centred
+   cover, title and 저자·출판 rows under it, libraries as tiles by 교보·YES24·기타. From 12-18 it keeps the
+   one summary with one ink button, one tile per library, and 16 on both sides. */
+.page-detail .detail-cover-wrap { top: calc(50% - 11px); }
+/* Never cropped: the picture keeps its own shape inside 180 x 272 (phone) or 120 x 180 (wide). */
+.page-detail .detail-cover { width: auto; height: auto; overflow: visible; }
+.page-detail .detail-cover img { box-sizing: border-box; width: auto; height: auto; max-width: 180px; max-height: 272px; border: 1px solid var(--line); border-radius: var(--r-cover); }
+.page-detail .detail-cover > .no-img, .page-detail .detail-cover > .detail-cover-loading {
+    box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 180px; height: 264px; padding: 8px;
+    border: 1px solid var(--line); border-radius: var(--r-cover); background: var(--fill); color: var(--sub); font-size: 13px; line-height: 1.4;
 }
 .page-detail .detail-shelf-btn.is-saved { color: var(--pine); }
-.page-detail .detail-icon-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
-.page-detail .detail-cover-wrap { position: static; transform: none; display: block; padding: 0; height: auto; }
-.page-detail .detail-cover {
-    width: 104px; height: auto; min-height: 140px; border: 1px solid var(--line); border-radius: var(--r-cover);
-    overflow: hidden; background: var(--fill);
-}
-.page-detail .detail-cover img { width: 100%; height: auto; display: block; }
-.page-detail .detail-cover .no-img,
-.page-detail .detail-cover-loading {
-    display: flex; align-items: center; justify-content: center; height: 150px; padding: 8px;
-    color: var(--sub); font-size: 13px; line-height: 1.4; background: var(--fill); backdrop-filter: none;
-}
-.page-detail .detail-desktop-summary { display: block; min-width: 0; padding-bottom: 2px; }
-.page-detail .detail-desktop-summary .detail-title { margin: 0 0 4px; font: var(--t-title); color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
-.page-detail .detail-desktop-summary .detail-meta { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0; margin: 0; }
-.page-detail .detail-desktop-summary .detail-meta-row { display: inline; }
-.page-detail .detail-desktop-summary .detail-meta-k {
-    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
-}
-.page-detail .detail-desktop-summary .detail-meta-v,
-.page-detail .detail-desktop-summary .detail-meta-text { color: var(--sub); font: var(--t-sub); }
-.page-detail .detail-desktop-summary .detail-meta-v-link { gap: 2px; }
-.page-detail .detail-desktop-summary .detail-meta-chevron { color: var(--hint); font-size: 15px; }
-.page-detail .detail-desktop-summary .detail-meta-row + .detail-meta-row::before { content: "·"; margin: 0 6px 0 4px; color: var(--hint); }
-.page-detail .detail-info { display: none; }
+.page-detail .detail-icon-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-.page-detail .detail-sheet { margin: 0 auto; }
 .page-detail .detail-inner { padding: 0 var(--page-x); }
 .page-detail .detail-panel { padding: 0; margin-top: var(--gap-section); }
 .page-detail .detail-panel + .detail-panel { border-top: 0; }
-.page-detail .detail-panel.detail-libs { margin-top: var(--gap-group); }
+.page-detail .detail-panel.detail-info { margin-top: 0; padding-top: 20px; }
+.page-detail .detail-panel.detail-libs { margin-top: var(--gap-group); padding-top: var(--gap-group); border-top: 1px solid var(--line); }
+.page-detail .detail-title { margin: 0 0 var(--gap-in); font: var(--t-title); color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.page-detail .detail-meta { gap: 6px; margin: 0; }
+.page-detail .detail-meta-k { color: var(--sub); font-size: 15px; line-height: 1.4; }
+.page-detail .detail-meta-v { min-width: 0; color: var(--ink); font-size: 15px; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
 .page-detail .detail-section-head { margin: 0; }
-.page-detail .detail-libs .detail-section-head {
-    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
-}
 .page-detail .detail-section-title { margin: 0 0 var(--gap-near); font: var(--t-section); color: var(--ink); }
+.page-detail .detail-section-head .detail-section-title { margin: 0; }
 
-.detail-summary[hidden], .detail-primary[hidden], .lib-tabs[hidden], .lib-fold[hidden] { display: none; }
+.page-detail .detail-summary { margin-top: var(--gap-group); }
+.detail-summary[hidden], .detail-primary[hidden], .lib-tabs[hidden] { display: none; }
 .detail-summary-line { margin: 0; color: var(--ink); font-size: 18px; line-height: 1.35; font-weight: 600; word-break: keep-all; }
 .detail-summary-line em { font-style: normal; color: var(--pine-text); }
 .detail-summary-sub { margin: 4px 0 0; color: var(--sub); font: var(--t-label); }
@@ -7589,59 +7561,44 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
 .lib-tab.is-active { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
 .lib-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 6px; }
 
-.page-detail .lib-groups { display: flex; flex-direction: column; gap: 0; margin-top: var(--gap-in); }
-.page-detail .lib-group-row, .page-detail .lib-grid { display: contents; }
-.page-detail .lib-group-title, .page-detail .lib-loading { display: none; }
-.page-detail .lib-card,
-.page-detail .lib-card.status-available,
-.page-detail .lib-card.status-reserved,
-.page-detail .lib-card.status-unknown {
-    order: 3; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name status" "sub status";
-    align-items: center; align-content: center; column-gap: 12px;
-    min-height: 56px; padding: 6px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
-    background: transparent; color: var(--ink); text-align: left; transform: none; transition: none;
-}
-.page-detail .lib-card.status-available { order: 1; }
-.page-detail .lib-card:has(.lib-status.is-loading) { order: 2; }
-.page-detail .lib-card.status-reserved { order: 5; display: none; }
-.page-detail .lib-groups.is-fold-open .lib-card.status-reserved:not(.is-off-tab):not(.is-merged) { display: grid; }
-.page-detail .lib-groups .lib-card.is-merged { display: none; }
-.page-detail .lib-groups .lib-card.is-off-tab { display: none; }
-.page-detail .lib-card:hover { transform: none; background: transparent; }
-.page-detail .lib-card:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 8px; }
-.page-detail .lib-row-sub { grid-area: sub; margin-top: 1px; color: var(--sub); font-size: 13px; line-height: 1.3; }
-.page-detail .lib-row-sub[hidden] { display: none; }
-.page-detail .lib-badge-name {
-    grid-area: name; justify-self: start;
-    display: inline-flex; align-items: center; gap: 6px; min-width: 0;
-    color: var(--ink); font-size: 16px; line-height: 1.4; font-weight: 400;
-}
-.page-detail [data-my-library-row] .lib-badge-name::before {
+.page-detail .lib-groups { gap: 0; }
+.page-detail .lib-group-row { gap: 0; padding: var(--gap-near) 0; border-top: 0; }
+/* A line only between two providers in view, never under the section title. */
+.page-detail .lib-group-row:has(.lib-card:not(.is-merged)) ~ .lib-group-row { border-top: 1px solid var(--fill); }
+.page-detail .lib-group-row:last-child { padding-bottom: 0; }
+/* A provider whose libraries all show under another one has nothing to draw. */
+.page-detail .lib-group-row:not(:has(.lib-card:not(.is-merged))) { display: none; }
+.page-detail .lib-group-title { display: flex; align-items: center; gap: 6px; margin: 0 0 var(--gap-in); font-size: 15px; line-height: 1.4; font-weight: 600; }
+.page-detail [data-my-library-row] .lib-group-title::before {
     content: ""; flex: none; width: 14px; height: 18px; background: var(--pine);
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M2 1.5h12a.5.5 0 0 1 .5.5v16.2a.4.4 0 0 1-.65.3L8 14.4l-5.85 4.1a.4.4 0 0 1-.65-.3V2a.5.5 0 0 1 .5-.5Z'/%3E%3C/svg%3E") center / contain no-repeat;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M2 1.5h12a.5.5 0 0 1 .5.5v16.2a.4.4 0 0 1-.65.3L8 14.4l-5.85 4.1a.4.4 0 0 1-.65-.3V2a.5.5 0 0 1 .5-.5Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.page-detail [data-my-library-row] .lib-badge-name::after { content: "내 도서관"; color: var(--sub); font: var(--t-label); }
-.page-detail .lib-status,
-.page-detail .lib-status.is-muted {
-    grid-area: status; flex: none; min-height: 0; color: var(--sub); font-size: 15px; line-height: 1.4; font-weight: 400; text-align: right; white-space: nowrap;
+/* Every tile is as tall as one with two status lines (대출 중 / 대기 2명), so rows match. */
+.page-detail .lib-card { box-sizing: border-box; min-height: 68px; justify-content: center; gap: 2px; padding: 6px 4px; border-radius: 10px; }
+.page-detail .lib-card.is-merged { display: none; }
+.page-detail .lib-card.status-reserved, .page-detail .lib-card.status-unknown { color: var(--sub); }
+.page-detail .lib-card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.page-detail .lib-badge-name { max-width: 100%; font-size: 14px; line-height: 1.3; font-weight: 600; overflow-wrap: anywhere; }
+.page-detail .lib-status { max-width: 100%; min-height: 17px; font-size: 13px; line-height: 17px; font-weight: 400; }
+.page-detail .lib-status.is-muted { color: inherit; }
+/* Edition and 구독형 are read out, not drawn: '외 N개 판' above is enough on screen. */
+.page-detail .lib-row-sub { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 359px) { .page-detail .lib-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 860px) {
+    .page-detail .detail-cover img { max-width: 120px; max-height: 180px; }
+    .page-detail .detail-cover > .no-img, .page-detail .detail-cover > .detail-cover-loading { width: 120px; height: 176px; }
 }
-.page-detail .lib-card.status-available .lib-status:not(.is-loading) { color: var(--pine-text); font-weight: 600; }
-.page-detail .lib-status.is-loading { color: var(--hint); justify-content: flex-end; }
-.page-detail .lib-status-sep { display: inline; }
-.page-detail .lib-status:not(.is-loading) { display: block; }
-.page-detail .lib-status-part { display: inline; }
-.lib-fold {
-    order: 4; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
-    min-height: 56px; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent;
-    color: var(--ink-2); font: inherit; text-align: left; cursor: pointer;
+/* 200% on a phone: the cover goes under the two buttons and the tiles stand two to a row. */
+@media (max-width: 300px) {
+    .page-detail .detail-hero { height: auto; padding: 72px 0 46px; }
+    .page-detail .detail-cover-wrap { position: relative; top: auto; transform: none; }
+    .page-detail .detail-cover img { max-width: 120px; max-height: 180px; }
+    .page-detail .detail-cover > .no-img, .page-detail .detail-cover > .detail-cover-loading { width: 120px; height: 176px; }
+    .page-detail .detail-meta-row { grid-template-columns: 32px 1fr; }
+    .page-detail .detail-primary { padding: 12px 16px; line-height: 1.35; }
+    .page-detail .lib-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.lib-fold-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.lib-fold-head { font-size: 15px; line-height: 1.4; }
-.lib-fold-names { color: var(--sub); font: var(--t-label); word-break: keep-all; }
-.lib-fold-action { flex: none; color: var(--pine-text); font-size: 15px; font-weight: 600; }
-.lib-fold:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 8px; }
-.page-detail .lib-groups-placeholder { order: 0; }
 .page-detail .book-holdings-head { color: var(--ink); font-size: 15px; font-weight: 600; }
 .page-detail .book-holdings-names { color: var(--sub); }
 .page-detail .detail-note { margin-top: var(--gap-near); }
@@ -8219,22 +8176,6 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
 .page-blog .blog-body .blog-figure:has(img[src*="/soulib-guide/"], img[src*="/guide-screens/"]) { margin-left: 0; margin-right: 0; }
 .page-blog .blog-body .blog-figure:has(img[src*="/soulib-guide/"], img[src*="/guide-screens/"]) img { margin-left: 0; margin-right: 0; }
 .page-blog .blog-body .blog-figure:has(img[src*="/soulib-guide/"], img[src*="/guide-screens/"]) figcaption { text-align: left; }
-/* Book page cover (12-18, CEO): never cropped. The picture keeps its own shape at 104 wide; one taller
-   than 104 x 152 stops at 152 high and narrows, on the left. The box hugs the picture (no grey band);
-   '이미지 없음' and loading keep the 104 x 152 box. The title keeps its place whatever the height. */
-.page-detail .detail-cover { width: fit-content; max-width: 104px; height: auto; min-height: 0; margin: 0;
-    border: 0; border-radius: 0; background: none; overflow: visible; }
-/* The line and corners sit on the picture itself, so nothing shows before it arrives. */
-.page-detail .detail-cover img { box-sizing: border-box; width: auto; height: auto; max-width: 104px; max-height: 152px;
-    border: 1px solid var(--line); border-radius: var(--r-cover); }
-.page-detail .detail-cover > .no-img, .page-detail .detail-cover > .detail-cover-loading {
-    box-sizing: border-box; width: 104px; height: 152px; border: 1px solid var(--line); border-radius: var(--r-cover); }
-.page-detail .detail-cover-wrap { height: 152px; display: flex; justify-content: flex-start; align-items: flex-end; }
-/* 200% on a phone: the cover sits above the title, so the title breaks between words, not letters. */
-@media (max-width: 300px) {
-    .page-detail .detail-hero { grid-template-columns: minmax(0, 1fr); row-gap: var(--gap-near); }
-    .page-detail .detail-cover-wrap { height: auto; }
-}
 /* Shelf grid views: a cover's height snaps to a whole pixel, so a cover and an '이미지 없음' box in
    neighbouring columns (102.33 / 102.34 wide) end on the same line. Browsers without round() keep 2:3. */
 .page-my-shelf .shelf-items.is-card .shelf-item-link { container-type: inline-size; }
@@ -8254,10 +8195,6 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
     /* Two buttons that do not fit side by side stack, both on the text's start line. */
     .notice-box > .notice-box-actions { flex-wrap: wrap; row-gap: 0; max-width: calc(100% - 20px); }
 }
-/* '미르북스 외 N개 판' is its own line under the author, so a wrapped line never starts with '·'. */
-.page-detail .detail-desktop-summary .detail-meta-row.is-editions { flex-basis: 100%; }
-.page-detail .detail-desktop-summary .detail-meta-row.is-editions::before { content: none; }
-
 /* 200% phones (12-18): search cards and my shelf's list view. Beside a 72 cover and the 44 bookmark the card's text column was 6 wide and the
    title broke letter by letter. Below 300 the cover sits on top and the text takes the full width under
    it, like the book page; the bookmark stays on the right, level with the cover's middle. */

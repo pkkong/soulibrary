@@ -1442,6 +1442,9 @@ def main():
     live_detail_template = (ROOT_DIR / "web" / "templates" / "live_book.html").read_text(encoding="utf-8")
     if "내 도서관 먼저" in live_detail_template or 'title.textContent = "내 도서관";' not in live_detail_template:
         raise AssertionError("detail page should show saved libraries in their own 내 도서관 row")
+    # Owner 12-19: every library is a tile in view, on loan included; no list, tabs or fold.
+    if "data-lib-tabs" in live_detail_template or "libFold" in live_detail_template:
+        raise AssertionError("book page should show every library as a tile, without tabs or a fold")
 
     blog = assert_response(client, "/blog")
     blog_body = blog.get_data(as_text=True)

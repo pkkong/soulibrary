@@ -26,7 +26,7 @@
         {% endif %}
 
         <div class="detail-topbar">
-            <button class="detail-icon-btn" type="button" aria-label="검색 결과로 돌아가기" onclick="history.length > 1 ? history.back() : (location.href='/search')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+            <button class="detail-icon-btn" type="button" aria-label="검색 결과로 돌아가기" onclick="history.length > 1 ? history.back() : (location.href='/search')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
             <button class="detail-icon-btn detail-shelf-btn" type="button" data-detail-shelf aria-label="내 서재에 담기"></button>
         </div>
 
@@ -108,7 +108,7 @@
             </div>
         </div>
 
-        <div class="detail-desktop-summary">
+        <div class="detail-desktop-summary" aria-hidden="true">
             <h1 class="detail-title">{{ book.title }}</h1>
             <div class="detail-meta">
                 {% if book.author %}
@@ -123,7 +123,7 @@
     </div>
 
     <div class="detail-sheet">
-        <section class="detail-panel detail-info" aria-hidden="true">
+        <section class="detail-panel detail-info">
             <div class="detail-inner">
                 <h1 class="detail-title">{{ book.title }}</h1>
                 <div class="detail-meta">
@@ -140,6 +140,11 @@
                         <div class="detail-meta-row{% if (book.edition_count or 0) > 1 %} is-editions{% endif %}"><span class="detail-meta-k">출판</span><span class="detail-meta-v" data-detail-publisher="{{ book.publisher }}">{{ book.publisher }}{% if (book.edition_count or 0) > 1 %} 외 {{ book.edition_count - 1 }}개 판{% endif %}</span></div>
                     {% endif %}
                 </div>
+                <div class="detail-summary" data-detail-summary hidden>
+                    <p class="detail-summary-line" data-summary-line role="status" aria-live="polite"></p>
+                    <p class="detail-summary-sub" data-summary-sub></p>
+                    <a class="detail-primary" data-detail-primary data-analytics-source="borrow_button" target="_blank" rel="noopener noreferrer" hidden></a>
+                </div>
             </div>
         </section>
 
@@ -148,12 +153,6 @@
                 <div class="detail-section-head">
                     <div class="detail-section-title">소장 도서관</div>
                 </div>
-                <div class="detail-summary" data-detail-summary hidden>
-                    <p class="detail-summary-line" data-summary-line role="status" aria-live="polite"></p>
-                    <p class="detail-summary-sub" data-summary-sub></p>
-                    <a class="detail-primary" data-detail-primary data-analytics-source="borrow_button" target="_blank" rel="noopener noreferrer" hidden></a>
-                </div>
-                <div class="lib-tabs" role="tablist" aria-label="공급사" data-lib-tabs hidden></div>
                 {% include "partials/live_library_groups.html" %}
                 <div class="notice-box detail-note">
                     <svg class="notice-box-mark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.5h.01"></path></svg>
@@ -207,7 +206,7 @@
             const loaned = Number(status.loaned || 0);
             const total = Number(status.total ?? status.owned ?? 0);
             const reserved = Number(status.reserved || 0);
-            // No fractions on screen (design ②): the counts stay in the data.
+            // No fractions on screen: the counts stay in the data.
             if (total > loaned && reserved === 0) return "대출 가능";
             // Returned copies are held for people already waiting.
             if (total > loaned) return `예약 대기 ${reserved}명`;
@@ -315,9 +314,8 @@
             scheduleListUpdate();
         }
 
-        // Design ②: one list. Libraries that lend now are rows; the ones on loan fold into one
-        // line that opens in place (no new requests); 교보·YES24·기타 become tabs over the list.
-        const LIST = {tab: "all", open: false, checkedAt: null, frame: 0};
+        // Owner 12-19: libraries are tiles under 교보·YES24·기타, all in view at once, on loan included.
+        const LIST = {checkedAt: null, frame: 0};
 
         function cardState(card) {
             if (card.querySelector(".lib-status.is-loading")) return "pending";
@@ -358,7 +356,7 @@
             return places;
         }
 
-        // What the one row stands for, under the name: '구독형', '소장·구독형', '교보·YES24'.
+        // What the one tile stands for, read out but not drawn: '구독형', '소장·구독형', '교보·YES24'.
         function placeKinds(cards) {
             const subs = cards.some((card) => card.dataset.serviceType === "Subscription");
             const owned = cards.filter((card) => card.dataset.serviceType !== "Subscription");
@@ -368,7 +366,7 @@
             return parts.join("·");
         }
 
-        // Under the name: that library's edition when the book has several ('미르북스 · 구독형').
+        // For screen readers: that library's edition when the book has several ('미르북스 · 구독형').
         function rowSub(cards) {
             const editions = Array.from(new Set(cards.map((card) => card.dataset.editionPublisher || "").filter(Boolean)));
             return [editions.join("·"), placeKinds(cards)].filter(Boolean).join(" · ");
@@ -385,10 +383,6 @@
             const hours = date.getHours();
             const minutes = String(date.getMinutes()).padStart(2, "0");
             return `${date.getMonth() + 1}월 ${date.getDate()}일 ${hours < 12 ? "오전" : "오후"} ${hours % 12 || 12}:${minutes}`;
-        }
-
-        function uniqueNames(cards) {
-            return Array.from(new Set(cards.map(cardName).filter(Boolean)));
         }
 
         // Counted by library, every provider together.
@@ -430,82 +424,6 @@
             }
         }
 
-        function updateTabs(root, cards) {
-            const tabs = document.querySelector("[data-lib-tabs]");
-            const providers = Array.from(root.querySelectorAll(".lib-group-row:not([data-my-library-row]) .lib-group-title"))
-                .map((title) => title.textContent.trim()).filter(Boolean);
-            if (LIST.tab !== "all" && !providers.includes(LIST.tab)) LIST.tab = "all";
-            if (!tabs) return;
-            tabs.hidden = providers.length < 2;
-            const keys = ["all", ...providers];
-            if (tabs.dataset.keys !== keys.join("|")) {
-                tabs.dataset.keys = keys.join("|");
-                tabs.replaceChildren(...keys.map((key) => {
-                    const button = document.createElement("button");
-                    button.type = "button";
-                    button.className = "lib-tab";
-                    button.setAttribute("role", "tab");
-                    button.dataset.tab = key;
-                    const label = document.createElement("span");
-                    label.textContent = key === "all" ? "전체" : key;
-                    const count = document.createElement("span");
-                    count.className = "lib-tab-count";
-                    button.append(label, document.createTextNode(" "), count);
-                    button.addEventListener("click", () => {
-                        LIST.tab = key;
-                        updateLibraryList();
-                    });
-                    return button;
-                }));
-            }
-            tabs.querySelectorAll("[data-tab]").forEach((button) => {
-                const key = button.dataset.tab;
-                const selected = key === LIST.tab;
-                button.setAttribute("aria-selected", String(selected));
-                button.classList.toggle("is-active", selected);
-                // Libraries, not tiles: 서초 소장 and 구독형 are one.
-                const inTab = key === "all" ? cards : cards.filter((card) => card.dataset.analyticsProvider === key);
-                button.querySelector(".lib-tab-count").textContent = String(groupPlaces(inTab).size);
-            });
-        }
-
-        // Only libraries where nothing lends now: a library whose 구독형 reads now is a row, not here.
-        function updateFold(root, leads) {
-            const loaned = leads.filter((card) => cardState(card) === "reserved");
-            let fold = root.querySelector("[data-lib-fold]");
-            if (!fold) {
-                fold = document.createElement("button");
-                fold.type = "button";
-                fold.className = "lib-fold";
-                fold.dataset.libFold = "";
-                const text = document.createElement("span");
-                text.className = "lib-fold-text";
-                const head = document.createElement("span");
-                head.className = "lib-fold-head";
-                const names = document.createElement("span");
-                names.className = "lib-fold-names";
-                text.append(head, names);
-                const action = document.createElement("span");
-                action.className = "lib-fold-action";
-                fold.append(text, action);
-                fold.addEventListener("click", () => {
-                    LIST.open = !LIST.open;
-                    updateLibraryList();
-                });
-                root.appendChild(fold);
-            }
-            fold.hidden = !loaned.length;
-            const names = uniqueNames(loaned);
-            const waiting = loaned.filter((card) => Number(card.dataset.reserved || 0) > 0).length;
-            fold.querySelector(".lib-fold-head").textContent =
-                `대출 중 ${loaned.length}곳${waiting ? ` · 대기 있는 곳 ${waiting}곳` : ""}`;
-            const listed = names.slice(0, 6).join("·");
-            fold.querySelector(".lib-fold-names").textContent = names.length > 6 ? `${listed} 외 ${names.length - 6}곳` : listed;
-            fold.querySelector(".lib-fold-action").textContent = LIST.open ? "접기" : "펼치기";
-            fold.setAttribute("aria-expanded", String(LIST.open));
-            root.classList.toggle("is-fold-open", LIST.open);
-        }
-
         function setRowKinds(card, text) {
             let sub = card.querySelector(".lib-row-sub");
             if (!sub && !text) return;
@@ -514,7 +432,7 @@
                 sub.className = "lib-row-sub";
                 card.querySelector(".lib-badge-name")?.after(sub);
             }
-            sub.textContent = text;
+            sub.textContent = text ? ` ${text} ` : "";  // spaces keep it apart from the name when read out
             sub.hidden = !text;
         }
 
@@ -522,24 +440,14 @@
             const root = document.querySelector("[data-live-library-groups]");
             if (!root) return;
             const cards = Array.from(root.querySelectorAll(".lib-card"));
-            updateTabs(root, cards);
-            const inTab = (card) => LIST.tab === "all" || card.dataset.analyticsProvider === LIST.tab;
-            const leads = [];
-            // One row per library: its best tile in this tab stands for it, the others step aside.
-            groupPlaces(cards.filter(inTab)).forEach((group) => {
+            // One tile per library: its best way to read it stands for it, the others step aside.
+            groupPlaces(cards).forEach((group) => {
                 const lead = bestCard(group);
-                leads.push(lead);
                 group.forEach((card) => {
                     card.classList.toggle("is-merged", card !== lead);
                     setRowKinds(card, card === lead ? rowSub(group) : "");
                 });
             });
-            cards.forEach((card) => {
-                const off = !inTab(card);
-                card.classList.toggle("is-off-tab", off);
-                if (off) card.classList.remove("is-merged");
-            });
-            updateFold(root, leads);
             updateSummary(cards);
         }
 
