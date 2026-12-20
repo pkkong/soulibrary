@@ -350,6 +350,12 @@ BLOG_SEARCH_CARD_COVERS = {
     "정재승의 과학콘서트": "/static/img/blog/book-covers/science-concert-jeong-jaeseung.jpg",
     "물리학자는 영화에서 과학을 본다": "/static/img/blog/book-covers/physicist-movies-science-jeong-jaeseung.jpg",
     "쿨하게 사과하라": "/static/img/blog/book-covers/cool-apology-jeong-kim.jpg",
+    "소년이 온다": "/static/img/blog/book-covers/human-acts-han-kang.jpg",
+    "달려라 아비": "/static/img/blog/book-covers/run-dad-run-kim-aeran.jpg",
+    "고래": "/static/img/blog/book-covers/whale-cheon-myeong-kwan.jpg",
+    "안녕 주정뱅이": "/static/img/blog/book-covers/hello-drunkard-kwon-yeo-sun.jpg",
+    "채식주의자(개정판)": "/static/img/blog/book-covers/vegetarian-han-kang.jpg",
+    "디디의 우산": "/static/img/blog/book-covers/didis-umbrella-hwang-jungeun.jpg",
 }
 CATEGORY_ALIASES = {
     "이용 안내": "guide",

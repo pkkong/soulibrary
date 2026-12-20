@@ -21,6 +21,22 @@
         {"rank": 9, "title": "나나 올리브에게", "author": "루리", "ebook": true},
         {"rank": 10, "title": "딸기 이론", "author": "김숨", "ebook": false}
       ]
+    },
+    "ebs-21st-century-best-korean-novels": {
+      "name": "EBS 선정 21세기 최고의 한국소설 50",
+      "source_name": "EBS",
+      "basis": "2001~2025년 국내 출간 한국소설 단행본(장편·소설집) 대상, 평론가·소설가·편집자·출판인 101명이 1인당 10권 추천한 뒤 득표 상위 50권 선호도 조사로 순위 확정(득표수는 보도되지 않음)",
+      "announced": "2026-12-17",
+      "source_url": "https://www.khan.co.kr/article/202612201144001/",
+      "source_label": "경향신문 보도",
+      "checked": "2026-12-21",
+      "items": [
+        {"rank": 1, "title": "소년이 온다", "author": "한강", "ebook": true},
+        {"rank": 2, "title": "달려라 아비", "author": "김애란", "ebook": true},
+        {"rank": 3, "title": "百의 그림자", "author": "황정은", "ebook": true},
+        {"rank": 4, "title": "고래", "author": "천명관", "ebook": true},
+        {"rank": 5, "title": "안녕 주정뱅이", "author": "권여선", "ebook": true}
+      ]
     }
   }
 }

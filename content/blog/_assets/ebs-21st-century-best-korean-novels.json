@@ -1,0 +1,58 @@
+{
+  "post": "content/blog/ebs-21st-century-best-korean-novels.md",
+  "hero": "web/static/img/blog/recommendations/ebs-21st-century-best-korean-novels/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "소년이 온다",
+      "file": "web/static/img/blog/book-covers/human-acts-han-kang.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/13137546/XL",
+        "https://image.yes24.com/goods/13137546/L"
+      ]
+    },
+    {
+      "title": "달려라 아비",
+      "file": "web/static/img/blog/book-covers/run-dad-run-kim-aeran.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/79180933/XL",
+        "https://image.yes24.com/goods/79180933/L",
+        "https://image.yes24.com/goods/1812875/XL",
+        "https://image.yes24.com/goods/1812875/L"
+      ]
+    },
+    {
+      "title": "고래",
+      "file": "web/static/img/blog/book-covers/whale-cheon-myeong-kwan.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/118856232/XL",
+        "https://image.yes24.com/goods/118856232/L",
+        "https://image.yes24.com/goods/11936050/XL",
+        "https://image.yes24.com/goods/11936050/L"
+      ]
+    },
+    {
+      "title": "안녕 주정뱅이",
+      "file": "web/static/img/blog/book-covers/hello-drunkard-kwon-yeo-sun.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/27645980/XL",
+        "https://image.yes24.com/goods/27645980/L"
+      ]
+    },
+    {
+      "title": "채식주의자(개정판)",
+      "file": "web/static/img/blog/book-covers/vegetarian-han-kang.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/108422348/XL",
+        "https://image.yes24.com/goods/108422348/L"
+      ]
+    },
+    {
+      "title": "디디의 우산",
+      "file": "web/static/img/blog/book-covers/didis-umbrella-hwang-jungeun.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/68210307/XL",
+        "https://image.yes24.com/goods/68210307/L"
+      ]
+    }
+  ]
+}
