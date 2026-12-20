@@ -275,3 +275,9 @@ Local files in this directory are used to compose Soulib blog recommendation her
 | `science-concert-jeong-jaeseung.jpg` | `https://image.yes24.com/goods/90959711/XL` |
 | `physicist-movies-science-jeong-jaeseung.jpg` | `https://image.yes24.com/goods/7319544/XL` |
 | `cool-apology-jeong-kim.jpg` | `https://image.yes24.com/goods/4729694/XL` |
+| `human-acts-han-kang.jpg` | `https://image.yes24.com/goods/13137546/XL` |
+| `run-dad-run-kim-aeran.jpg` | `https://image.yes24.com/goods/79180933/XL` |
+| `whale-cheon-myeong-kwan.jpg` | `https://image.yes24.com/goods/118856232/XL` |
+| `hello-drunkard-kwon-yeo-sun.jpg` | `https://image.yes24.com/goods/27645980/XL` |
+| `vegetarian-han-kang.jpg` | `https://image.yes24.com/goods/108422348/XL` |
+| `didis-umbrella-hwang-jungeun.jpg` | `https://image.yes24.com/goods/68210307/XL` |
