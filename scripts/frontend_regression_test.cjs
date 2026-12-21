@@ -369,24 +369,28 @@ records = searchCopy({...knownGap, successful_libraries: 0}, 0);
 assert.equal(records['search-retry'].hidden, false);
 assert.equal(records['search-feedback-text'].textContent, '검색 결과를 불러오지 못했어요.');
 const detailSource = fs.readFileSync(path.join(__dirname, '../web/templates/live_book.html'), 'utf8');
-const detailHelper = copyFunction(detailSource, 'updateDetailFailureNote');
+const detailHelper = ['cardName', 'namesWithoutTile', 'updateDetailFailureNote'].map(name => copyFunction(detailSource, name)).join('\n');
 for (const [reasons, hidden] of [[[], true], [['scope_limited'], true], [['query_scope'], true],
     [['upstream_failure'], false], [['deadline'], false], [['scope_limited', 'upstream_failure', 'deadline'], false]]) {
     const note = {hidden: false, textContent: ''};
-    const context = vm.createContext({document: {querySelector: () => note}, reasons});
+    const context = vm.createContext({document: {querySelector: () => note, querySelectorAll: () => []}, reasons});
     vm.runInContext(detailHelper + '\nupdateDetailFailureNote(reasons);', context);
     assert.equal(note.hidden, hidden);
     assert.equal(note.textContent, hidden ? '' : '일부 도서관의 소장 정보를 불러오지 못했어요.');
 }
-for (const [reasons, names, text] of [
+for (const [reasons, names, text, tiles = []] of [
+    // 12-20: '송파 not checked' stood under a 송파 tile that lends (its other e-library).
+    [['library_unavailable'], ['송파'], '', ['강남', '송파']],
+    [['library_unavailable'], ['송파', '성동'], '현재 연결되지 않는 도서관(성동)의 소장 여부는 확인하지 못했어요.', ['송파']],
     [['library_unavailable'], ['송파', '성동'], '현재 연결되지 않는 도서관(송파·성동)의 소장 여부는 확인하지 못했어요.'],
     [['library_unavailable'], undefined, '현재 연결되지 않는 일부 도서관의 소장 여부는 확인하지 못했어요.'],
     [['library_unavailable', 'deadline'], ['송파'], '일부 도서관의 소장 정보를 불러오지 못했어요.'],
 ]) {
     const note = {hidden: true, textContent: ''};
-    const context = vm.createContext({document: {querySelector: () => note}, reasons, names});
+    const context = vm.createContext({document: {querySelector: () => note,
+        querySelectorAll: () => tiles.map(name => ({querySelector: () => ({textContent: name})}))}, reasons, names});
     vm.runInContext(detailHelper + '\nupdateDetailFailureNote(reasons, names);', context);
-    assert.equal(note.hidden, false);
+    assert.equal(note.hidden, !text);
     assert.equal(note.textContent, text);
 }
 // The summary counts libraries, not tiles (12-18); the button and the line under it are gone (12-20).
@@ -505,6 +509,22 @@ for (const [reasons, names, text] of [
     pressed.timers.pop()();
     assert.deepEqual(pressed.shown(), one, 'joined once the press is over');
     assert.equal(pressed.document.activeElement.label, '기타 광진', 'focus moves to the tile that stays');
+
+    // Sorted after 4 seconds, and once more when the slow libraries have answered.
+    const slow = openPage();
+    const [[, tiles]] = first();
+    slow.list([['교보', tiles]]);
+    slow.context.settleOrder();
+    const lends = new Tile('노원', 'nowon', '교보', 'available');
+    slow.list([['교보', [tiles[0], tiles[1], lends]]]);
+    assert.deepEqual(slow.shown(), ['교보 강서', '교보 광진', '교보 노원'], 'an answer alone moves nothing');
+    slow.context.settleOrder();
+    assert.deepEqual(slow.shown(), ['교보 노원', '교보 강서', '교보 광진'], 'the late library that lends comes first at the end');
+    slow.list([['교보', [new Tile('강서', 'gangseo', '교보', 'available'), tiles[1], lends]]]);
+    slow.context.ORDER.started = true;
+    const before = slow.shown();
+    slow.context.settleOrder();
+    assert.deepEqual(slow.shown(), before, 'not once the reader has started on the list');
 
     const asking = openPage();
     asking.list(first());

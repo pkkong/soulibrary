@@ -2093,16 +2093,6 @@ body.has-topbar .search-top {
 .search-empty-state[hidden] {
     display: none;
 }
-.search-empty-icon {
-    width: 46px;
-    height: 46px;
-    border-radius: 999px;
-    background: var(--fill);
-    color: var(--sub);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
 .search-empty-state p {
     margin: 0;
     color: var(--sub);
@@ -7559,11 +7549,15 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
 .page-detail .detail-meta-link::before { content: ""; position: absolute; inset: -10px -8px; }
 .page-detail .detail-meta-link:has(+ .detail-meta-row)::after { content: "\00a0·"; color: var(--sub); }
 .page-detail .detail-meta-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+.page-detail .detail-meta-author { color: var(--ink); }
+.page-detail .detail-meta-author:has(+ .detail-meta-row)::after { content: "\00a0·"; color: var(--sub); }
 .page-detail .detail-section-head { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .page-detail .detail-section-title { margin: 0 0 var(--gap-near); font: var(--t-section); color: var(--ink); }
 .page-detail .detail-section-head .detail-section-title { margin: 0; }
 
 .page-detail .detail-summary { margin-top: var(--gap-near); }
+/* Not drawn or read out: it keeps the room the first sentence takes, two lines at 200% too. */
+.detail-summary-line:empty::before { content: "빌릴 수 있는 곳을 찾고 있어요"; visibility: hidden; }
 .detail-summary[hidden], .lib-tabs[hidden] { display: none; }
 .detail-summary-line { margin: 0; color: var(--ink); font-size: 18px; line-height: 1.35; font-weight: 600; word-break: keep-all; }
 .detail-summary-line em { font-style: normal; color: var(--pine-text); }
