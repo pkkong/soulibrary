@@ -128,17 +128,15 @@
                 <h1 class="detail-title">{{ book.title }}</h1>
                 <div class="detail-meta">
                     {% if book.author %}
-                    <a class="detail-meta-row detail-meta-link" href="/search?q={{ book.author|urlencode }}&field=author">
-                        <span class="detail-meta-k">저자</span>
-                        <span class="detail-meta-v"><span class="detail-meta-text">{{ book.author }}</span></span>
-                    {#- No space before </a>: the '·' after it is drawn by the style sheet. -#}
-                    </a>
+                    {# Plain text: the author's link is '…의 다른 책' further down. No space before </div>: the '·' after it is drawn by the style sheet. #}
+                    <div class="detail-meta-row detail-meta-author"><span class="detail-meta-k">저자</span><span class="detail-meta-v">{{ book.author }}</span></div>
                     {% endif %}
                     {% if book.publisher %}
                         <div class="detail-meta-row{% if (book.edition_count or 0) > 1 %} is-editions{% endif %}"><span class="detail-meta-k">출판</span><span class="detail-meta-v" data-detail-publisher="{{ book.publisher }}">{{ book.publisher }}{% if (book.edition_count or 0) > 1 %} 외 {{ book.edition_count - 1 }}개 판{% endif %}</span></div>
                     {% endif %}
                 </div>
-                <div class="detail-summary" data-detail-summary hidden>
+                {# While the libraries are asked its line is kept free, so the tiles do not move down when the sentence comes. #}
+                <div class="detail-summary" data-detail-summary{% if not detail_hydrate_url %} hidden{% endif %}>
                     <p class="detail-summary-line" data-summary-line role="status" aria-live="polite"></p>
                 </div>
             </div>
@@ -190,7 +188,7 @@
 <script src="{{ url_for('static', filename='js/library_preferences.js', v='20261221a') }}"></script>
 <script>window.SoulibLibraryPreferences.configure({{ library_registry|default([])|tojson|safe }});</script>
 <script src="{{ url_for('static', filename='js/library_status.js', v='20261216a') }}"></script>
-<script src="{{ url_for('static', filename='js/shelf_storage.js', v='20261208b') }}"></script>
+<script src="{{ url_for('static', filename='js/shelf_storage.js', v='20261221a') }}"></script>
 <script src="{{ url_for('static', filename='js/shelf_picker.js', v='20261218r1') }}"></script>
 <script>
     (function () {
@@ -384,7 +382,8 @@
             const box = document.querySelector("[data-detail-summary]");
             if (!box) return;
             const leads = Array.from(groupPlaces(cards).values()).map(bestCard);
-            box.hidden = !leads.length;
+            const asking = !leads.length && !!document.querySelector("[data-library-placeholder].is-loading");
+            box.hidden = !leads.length && !asking;
             if (!leads.length) return;
             const states = leads.map(cardState);
             const lend = states.filter((state) => state === "available").length;
@@ -522,13 +521,12 @@
             return twins.length > 0;
         }
 
-        // The tiles that lend now come first in their group: one time, when every library has answered or
-        // 4 seconds after the tiles showed, and only if the reader has not started on the list (scrolled,
-        // pressed a tile, focus on one). Later answers change a tile's status, not its place.
+        // The tiles that lend now come first in their group: 4 seconds after the tiles showed, and once more
+        // when every library has answered (slow ones take 7 to 12 seconds), and only while the reader has not
+        // started on the list (scrolled, pressed a tile, focus on one). In between a tile keeps its place.
         const ORDER = {wait: 4000, timer: 0, settled: false, started: false, pressed: false, release: 0, guardUntil: 0, guardedPress: false};
 
         function settleOrder() {
-            if (ORDER.settled) return;
             ORDER.settled = true;
             window.clearTimeout(ORDER.timer);
             updateLibraryList();
@@ -749,7 +747,8 @@
 
         function runStatusQueue(cards) {
             const queue = cards.slice();
-            const maxConcurrent = 6;
+            // Every library is asked once either way; six at a time left a third unanswered after 4 seconds.
+            const maxConcurrent = 12;
             let active = 0;
             let finish;
             const finished = new Promise((resolve) => { finish = resolve; });
@@ -808,16 +807,23 @@
             }
         }
 
+        // 송파 has two e-libraries: one that can't be reached is not "송파 not checked" under a 송파 tile.
+        function namesWithoutTile(names) {
+            const shown = new Set(Array.from(document.querySelectorAll("[data-live-library-groups] .lib-card")).map(cardName));
+            return names.filter((name) => !shown.has(name));
+        }
+
         function updateDetailFailureNote(reasons, unavailableNames) {
             const note = document.querySelector("[data-detail-status-note]");
             if (!note) return;
             const list = Array.isArray(reasons) ? reasons : [];
             const failed = list.some(reason => reason === "upstream_failure" || reason === "deadline");
-            const names = Array.isArray(unavailableNames) ? unavailableNames.filter(Boolean) : [];
+            const all = Array.isArray(unavailableNames) ? unavailableNames.filter(Boolean) : [];
+            const names = all.length ? namesWithoutTile(all) : [];
             let text = "";
             if (failed) {
                 text = "일부 도서관의 소장 정보를 불러오지 못했어요.";
-            } else if (list.includes("library_unavailable")) {
+            } else if (list.includes("library_unavailable") && (names.length || !all.length)) {
                 text = names.length
                     ? `현재 연결되지 않는 도서관(${names.join("·")})의 소장 여부는 확인하지 못했어요.`
                     : "현재 연결되지 않는 일부 도서관의 소장 여부는 확인하지 못했어요.";

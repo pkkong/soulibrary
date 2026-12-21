@@ -175,14 +175,7 @@
         const counts = (book && book.counts) || {};
         const total = Number(counts.total || 0);
         if (!Number.isFinite(total) || total <= 0) return "소장 정보 확인 필요";
-        const parts = [];
-        const kyobo = Number(counts.kyobo || 0);
-        const yes24 = Number(counts.yes24 || 0);
-        const other = Number(counts.other || 0);
-        if (kyobo > 0) parts.push(`교보 ${kyobo}`);
-        if (yes24 > 0) parts.push(`YES24 ${yes24}`);
-        if (other > 0) parts.push(`기타 ${other}`);
-        return `도서관 ${total}곳${parts.length ? ` · ${parts.join(" · ")}` : ""}`;
+        return `도서관 ${total}곳`;
     }
 
     function normalizeCoverCandidates(book) {

@@ -228,7 +228,9 @@ function showSearchOutcome() {
 // Famous books no Seoul e-library holds (library team list): one note above the results, which stay
 // as they are. Shown from the first answer on; the server drops it once the original turns up.
 let notHeldShownId = "";
+let notHeldNotice = null;
 function renderNotHeld(notice) {
+    notHeldNotice = notice || null;
     const box = document.getElementById("not-held-box");
     if (!box) return;
     if (!notice || !notice.text) {
@@ -388,6 +390,7 @@ function handOffCover(url, img) {
 
 function navigateToDetail(url) {
     if (!url) return;
+    saveSearchReturn();
     window.location.href = url;
 }
 
@@ -707,6 +710,7 @@ function mergeFinalIntoEarly(data) {
     const resultsDiv = document.getElementById('results');
     const cards = new Map([...resultsDiv.querySelectorAll(".js-book-card[data-group-key]")]
         .map(card => [card.dataset.groupKey, card]));
+    holdingsPending = false; // before the cards are filled, or their line would keep the "still asking" words
     const placedKeys = new Set();
     const placedFinal = new Set();
     const placed = currentResults.map(book => {
@@ -734,7 +738,6 @@ function mergeFinalIntoEarly(data) {
         }
         return finalBook || book;
     }).filter(Boolean);
-    holdingsPending = false;
     const added = finalItems.filter(book => !placedKeys.has(bookKey(book)));
     currentResults = placed.concat(added);
     filteredResults = currentResults.slice();
@@ -745,7 +748,7 @@ function mergeFinalIntoEarly(data) {
     keepLoanCardsInPlace();
 }
 
-async function fetchSearch(query, refine) {
+async function fetchSearch(query, refine, {resume = false} = {}) {
     const retryButton = document.getElementById("search-retry");
     let restoreRetryFocus = document.activeElement === retryButton;
     if (searchController) searchController.abort();
@@ -772,7 +775,7 @@ async function fetchSearch(query, refine) {
     const keepResults = params.toString() === lastSuccessParams && currentResults.length > 0;
     setSearchEmpty(false);
     showSearchFeedback("");
-    if (!keepResults) {
+    if (!keepResults && !resume) {
         notHeldShownId = "";
         renderNotHeld(null);
         if (searchPageEl) searchPageEl.classList.remove("has-results");
@@ -784,17 +787,21 @@ async function fetchSearch(query, refine) {
         renderedBooksByShelfKey.clear();
         summaryHydrateStarted.clear();
         resultsDiv.innerHTML = skeletonCardsHtml(3);
+        if (window.scrollY > 0) window.scrollTo({top: 0, behavior: "instant"}); // a new list starts at its first book
     }
-    holdingsPending = false;
+    // resume: the reader left before every library had answered. The cards that came back stay
+    // where they are, as after an early answer, and this answer fills them in.
+    holdingsPending = resume;
     loanTotal = null;
-    let earlyShownAt = 0;
+    let earlyShownAt = resume ? started : 0;
     let fillLoanAfter = false;
-    statusDiv.textContent = "검색 중…";
+    if (resume) showPendingLibraries(lastPending);
+    else statusDiv.textContent = "검색 중…";
     resultsDiv.setAttribute("aria-busy", "true");
     loader.style.display = "none";
     loadMoreBtn.style.display = "none";
     syncSearchPageUrl(query, refine);
-    trackSearch("search_start", searchMetrics);
+    if (!resume) trackSearch("search_start", searchMetrics);
     try {
         const data = await requestSearch(params, controller.signal, page => {
             if (generation !== searchGeneration || keepResults) return;
@@ -833,7 +840,8 @@ async function fetchSearch(query, refine) {
         startMyAvailability();
         const finishedAt = performance.now();
         const failedLibraries = currentMeta.failed_libraries;
-        trackSearch("search_result", {...searchMetrics, result_count: totalCount, duration_ms: finishedAt - started,
+        // A resumed search is not a new one, and its times would not say how long a search takes.
+        if (!resume) trackSearch("search_result", {...searchMetrics, result_count: totalCount, duration_ms: finishedAt - started,
             first_result_ms: (earlyShownAt || finishedAt) - started, streamed: !!earlyShownAt,
             partial: !!currentMeta.partial, failed_library_count: Array.isArray(failedLibraries) ? failedLibraries.length : Number(failedLibraries || 0),
             real_failed_library_count: currentMeta.partial ? realFailedLibraryCount() : 0});
@@ -884,7 +892,7 @@ function syncSearchPageUrl(query, refine) {
     if (selectedLibraries.size > 0 || librariesExplicit) params.set("libraries", [...selectedLibraries].join(","));
     if (loanOnly) params.set("loan", "1");
     const nextUrl = params.toString() ? `/search?${params.toString()}` : "/search";
-    window.history.replaceState({}, "", nextUrl);
+    window.history.replaceState({}, "", nextUrl); // a new list: the place kept for the old one no longer applies
     if (window.SoulibPageLoading && typeof window.SoulibPageLoading.syncReportLinks === "function") {
         window.SoulibPageLoading.syncReportLinks();
     }
@@ -1142,6 +1150,152 @@ function restartMyAvailability() {
         updateAvailLine(card, books.get(card.dataset.groupKey));
     });
     if (currentResults.length && !searchController && !holdingsPending) startMyAvailability();
+}
+
+// ---- Coming back to the list (book page closed, browser back).
+// The list, how far it was opened and the place on it are kept in this tab, tied to this one history
+// entry, so nothing is searched again and a new search never inherits an old place. The browser's own
+// memory of the page is a bonus only: it drops this page often.
+const RETURN_KEY = "soulib.searchReturn";
+const RETURN_KEEP = 3;                    // search -> book -> another search -> book -> back, back, back
+const RETURN_MAX_AGE_MS = 30 * 60 * 1000; // older loan states are not worth showing: search again
+
+function readSearchReturns() {
+    try {
+        const saved = JSON.parse(sessionStorage.getItem(RETURN_KEY) || "[]");
+        return Array.isArray(saved) ? saved.filter(entry => entry && entry.id) : [];
+    } catch (err) {
+        return [];
+    }
+}
+
+function savedLibrarySignature() {
+    return mySavedLibraries.map(lib => lib.code || lib.name || "").sort().join(",");
+}
+
+function saveSearchReturn() {
+    if (!currentQueryText || !currentResults.length || !renderIndex) return;
+    try {
+        const state = window.history.state || {};
+        const id = state.soulibSearch || `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+        if (!state.soulibSearch) window.history.replaceState({...state, soulibSearch: id}, "");
+        const cards = [...document.querySelectorAll("#results .js-book-card[data-group-key]")];
+        const lead = cards.find(card => !card.hidden && card.getBoundingClientRect().bottom > 0);
+        const entry = {
+            id, at: Date.now(), query: currentQueryText, refine: refineQueryText,
+            refining: isRefineMode(), input: searchTopInput ? searchTopInput.value : "",
+            unfinished: !!searchController || holdingsPending, pending: lastPending,
+            results: currentResults, shown: renderIndex, total: totalCount, offset: serverOffset,
+            meta: currentMeta, filters: currentFilters, params: lastSuccessParams, notHeld: notHeldNotice,
+            loanTotal, prefixKeys: [...serverPrefixKeys], loanKeys: [...loanPageKeys],
+            libraries: savedLibrarySignature(),
+            cards: cards.map(card => ({key: card.dataset.groupKey, kind: card.dataset.myAvailKind || "",
+                holdings: card.dataset.myAvailHoldings || "",
+                text: card.dataset.myAvailKind ? card.querySelector(".meta-avail-text")?.textContent || "" : ""})),
+            // The first card on screen and where its top edge was; the page may be a little taller next time.
+            place: window.scrollY > 0 && lead ? {key: lead.dataset.groupKey, top: lead.getBoundingClientRect().top} : null,
+        };
+        const others = readSearchReturns().filter(item => item.id !== id);
+        for (let keep = RETURN_KEEP - 1; keep >= 0; keep -= 1) {
+            try {
+                sessionStorage.setItem(RETURN_KEY, JSON.stringify([entry, ...others.slice(0, keep)]));
+                return;
+            } catch (err) { /* storage full: keep fewer */ }
+        }
+    } catch (err) { /* private mode: coming back searches again, as before */ }
+}
+
+function findSearchReturn() {
+    // Only back and forward: a reload or a new visit asks the libraries afresh.
+    const id = window.history && window.history.state && window.history.state.soulibSearch;
+    if (!id) return null;
+    const visit = window.performance.getEntriesByType("navigation")[0];
+    if (!visit || visit.type !== "back_forward") return null;
+    const entry = readSearchReturns().find(item => item.id === id);
+    if (!entry || entry.query !== currentQueryText || entry.refine !== refineQueryText) return null;
+    if (!Array.isArray(entry.results) || !entry.results.length || !(entry.shown > 0)) return null;
+    return Date.now() - entry.at > RETURN_MAX_AGE_MS ? null : entry;
+}
+
+function restoreSearchReturn() {
+    const entry = findSearchReturn();
+    if (!entry) return false;
+    mySavedLibraries = libraryPreferences ? libraryPreferences.read() : [];
+    myAvailSummary = {done: true, seen: true, pending: 0, sent: true}; // already counted before leaving
+    currentResults = entry.results;
+    filteredResults = currentResults.slice();
+    totalCount = entry.total;
+    serverOffset = entry.offset;
+    currentMeta = entry.meta || {};
+    currentFilters = entry.filters || currentFilters;
+    lastSuccessParams = entry.params || "";
+    lastPending = entry.pending || [];
+    loanTotal = entry.loanTotal;
+    serverPrefixKeys = new Set(entry.prefixKeys);
+    loanPageKeys = new Set(entry.loanKeys);
+    holdingsPending = !!entry.unfinished;
+    if (searchTopInput && refineToggle) {
+        refineToggle.checked = !!entry.refining;
+        searchTopInput.value = entry.input;
+        searchTopInput.placeholder = entry.refining ? "결과 내 재검색" : "검색어를 입력하세요";
+        if (searchTopBtn) searchTopBtn.textContent = entry.refining ? "재검색" : "검색";
+    }
+    setSearchEmpty(false);
+    if (searchPageEl) searchPageEl.classList.add("has-results");
+    const resultsDiv = document.getElementById("results");
+    resultsDiv.replaceChildren();
+    renderIndex = 0;
+    renderMore({limit: entry.shown});
+    restoreCards(resultsDiv, entry);
+    if (entry.notHeld) notHeldShownId = entry.notHeld.id; // seen before leaving
+    renderNotHeld(entry.notHeld);
+    updateFilterSummary();
+    document.getElementById("load-more").onclick = loadMoreFromServer;
+    if (entry.unfinished) fetchSearch(currentQueryText, refineQueryText, {resume: true});
+    else {
+        showLoanOutcome();
+        renderMoreButton();
+        startMyAvailability();
+    }
+    keepReturnPlace(entry.place);
+    return true;
+}
+
+// The cards' order on screen and the 내 도서관 answers they already had.
+function restoreCards(resultsDiv, entry) {
+    const cards = new Map([...resultsDiv.querySelectorAll(".js-book-card[data-group-key]")].map(card => [card.dataset.groupKey, card]));
+    const sameLibraries = entry.libraries === savedLibrarySignature();
+    entry.cards.forEach(saved => {
+        const card = cards.get(saved.key);
+        if (!card) return;
+        resultsDiv.appendChild(card);
+        if (!sameLibraries || !saved.kind) return;
+        card.dataset.myAvailAsked = "1";
+        card.dataset.myAvailSent = "1";
+        card.dataset.myAvailHoldings = saved.holdings;
+        card.dataset.myAvailKind = saved.kind;
+        setAvailLine(card, saved.text, saved.kind !== "wait");
+        card.querySelector(".meta-avail-text")?.classList.remove("is-fresh");
+    });
+}
+
+function keepReturnPlace(place) {
+    if (!place) return;
+    const card = [...document.querySelectorAll("#results .js-book-card[data-group-key]")].find(item => item.dataset.groupKey === place.key);
+    if (!card) return;
+    let at = null;
+    const hold = () => {
+        if (at !== null && Math.abs(window.scrollY - at) > 1) return; // the reader has moved since
+        window.scrollBy({top: card.getBoundingClientRect().top - place.top, behavior: "instant"});
+        at = window.scrollY;
+    };
+    window.history.scrollRestoration = "manual";
+    hold();
+    // Once more when fonts and pictures are in, then the browser takes over again.
+    window.addEventListener("load", () => setTimeout(() => {
+        hold();
+        window.history.scrollRestoration = "auto";
+    }, 0), {once: true});
 }
 
 function renderMoreButton() {
@@ -1531,7 +1685,27 @@ document.addEventListener("DOMContentLoaded", () => {
     const input = document.getElementById("query");
     if (input) input.value = q;
     currentQueryText = q;
-    fetchSearch(q, refineQueryText);
+    if (!restoreSearchReturn()) fetchSearch(q, refineQueryText);
+});
+let leftUnfinished = false;
+let leftLibraries = "";
+window.addEventListener("pagehide", () => {
+    saveSearchReturn();
+    leftUnfinished = !!searchController || holdingsPending;
+    leftLibraries = savedLibrarySignature();
+    // Asked again once on return; a broken connection would otherwise retry on its own as well.
+    if (searchController) searchController.abort();
+});
+// The browser brought the whole page back as it was: only what changed meanwhile is brought up to date.
+window.addEventListener("pageshow", event => {
+    if (!event.persisted || !currentQueryText) return;
+    syncShelfButtons();
+    mySavedLibraries = libraryPreferences ? libraryPreferences.read() : [];
+    if (savedLibrarySignature() !== leftLibraries) {
+        updateMyLibraryRow();
+        restartMyAvailability();
+    }
+    if (leftUnfinished) fetchSearch(currentQueryText, refineQueryText, {resume: currentResults.length > 0});
 });
 
 const refineToggle = document.getElementById("refine-toggle");
