@@ -6959,6 +6959,10 @@ figure.blog-chart ol li::before { content: none; }
 .page-blog .blog-feature-media.is-covers img:nth-child(3) { right: 80px; z-index: 1; }
 .page-blog .blog-feature-media.is-shot { width: 140px; height: 92px; border-radius: 10px; background: #ffffff; overflow: hidden; }
 .page-blog .blog-feature-media.is-shot img { width: 100%; height: 100%; object-fit: contain; }
+.page-blog .blog-feature-media.is-photo { width: 104px; border-radius: 8px; background: var(--fill); overflow: hidden; }
+.page-blog .blog-feature-media.is-photo img { width: 100%; height: 100%; object-fit: cover; }
+/* At 200% on a phone the date fills the row: no room for a photo inside the card. */
+@media (max-width: 240px) { .page-blog .blog-feature-media.is-photo { display: none; } }
 .page-blog .blog-feature-controls:not([hidden]) {
     display: flex; align-items: center; justify-content: flex-end; gap: 2px; padding: 2px 10px 0;
 }
@@ -7012,15 +7016,10 @@ figure.blog-chart ol li::before { content: none; }
     .page-blog .blog-feature-media.is-covers img:nth-child(2) { right: 52px; }
     .page-blog .blog-feature-media.is-covers img:nth-child(3) { right: 104px; }
     .page-blog .blog-feature-media.is-shot { width: 180px; height: 118px; }
+    .page-blog .blog-feature-media.is-photo { width: 132px; }
 }
 
 /* Featured photos link to the article, where the credit sits below the photo. */
-.page-blog .blog-feature-card.has-photo { justify-content: flex-start; gap: 12px; padding-top: 0; overflow: hidden; }
-.page-blog .blog-feature-photo { display: block; flex: 0 0 auto; height: 132px; margin: 0 -18px 2px; background: rgba(0, 0, 0, 0.08); }
-.page-blog .blog-feature-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.page-blog .blog-feature-card.has-photo .blog-feature-foot { flex-direction: column; align-items: flex-start; gap: 6px; margin-top: auto; }
-.page-blog .blog-feature-card.has-photo .blog-row-meta { flex-direction: row; gap: 0 6px; }
-.page-blog .blog-feature-card.has-photo .blog-row-meta > * + *::before { content: "·"; margin-right: 6px; }
 .page-blog .blog-row-media.is-photo { flex-basis: 96px; width: 96px; height: 72px; border-radius: 8px; overflow: hidden; background: var(--fill); }
 .page-blog .blog-row-media.is-photo img { width: 100%; height: 100%; object-fit: cover; }
 .page-blog .blog-post-hero .blog-post-photo { margin: 24px 0 0; }
@@ -7036,13 +7035,6 @@ figure.blog-chart ol li::before { content: none; }
 .page-blog .blog-photo-terms[open] { flex-basis: 100%; }
 .page-blog .blog-photo-terms > div { margin-top: 2px; }
 .page-blog .blog-post-photo figcaption :is(a, summary):focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; border-radius: 2px; }
-@media (min-width: 640px) {
-    .page-blog .blog-feature-card.has-photo { display: flex; padding-top: 0; }
-    .page-blog .blog-feature-card.has-photo .blog-feature-foot { display: flex; }
-    .page-blog .blog-feature-card.has-photo .blog-feature-desc { display: none; }
-    .page-blog .blog-feature-card.has-photo .blog-feature-title { font-size: 24px; -webkit-line-clamp: 2; }
-    .page-blog .blog-feature-photo { height: 240px; margin: 0 -26px 4px; }
-}
 
 .page-blog .blog-rows .blog-month { padding: 22px 2px 6px; border-top: 0; color: var(--sub); font-size: 13px; font-weight: var(--fw-title); }
 .page-blog .blog-rows .blog-month + li { border-top: 0; }
@@ -8013,10 +8005,9 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
 }
 .page-blog .blog-feature-label { padding: 0; border-radius: 0; background: none; color: var(--sub); font-size: 13px; font-weight: 600; }
 .page-blog .blog-feature-title { font-size: 20px; line-height: 1.4; text-wrap: pretty; }
-.page-blog .blog-feature-photo { background: var(--fill); }
 .page-blog .blog-feature-media.is-covers img { border-radius: var(--r-cover); background: var(--fill); }
 .page-blog .blog-feature-media.is-shot { background: var(--fill); border-radius: 8px; }
-@media (min-width: 640px) { .page-blog .blog-feature-title, .page-blog .blog-feature-card.has-photo .blog-feature-title { font-size: 22px; } }
+@media (min-width: 640px) { .page-blog .blog-feature-title { font-size: 22px; } }
 
 /* Post head on white. */
 .page-blog .blog-post-hero {
