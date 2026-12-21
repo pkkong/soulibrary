@@ -7,6 +7,7 @@ topic: celebrity
 date: 2026-12-19
 image: /static/img/blog/recommendations/seolhyun-recommended-books/hero-cover-set.png
 image_alt: 프로젝트 헤일메리, 지구 끝의 온실, 가재가 노래하는 곳, 단 한 사람, 나의 완벽한 장례식 책 표지 세트
+photo: /static/img/blog/photos/featured/seolhyun-fansign-2016.jpg
 ---
 
 배우 김설현이 9월 6일 자기 유튜브 채널 '김설현 KIMSEOLHYUN'에 「상반기(?) 독서 결산」을 올렸습니다. 올해 상반기에 읽은 [책 열 권을 하나씩 소개하고 그중 BEST 3를 골랐습니다](https://sports.khan.co.kr/article/202609080304003). 영상을 만든 까닭은 책을 좋아하는 독자로서 [읽고 느낀 것을 함께 나누고 싶어서](https://enews.imbc.com/News/RetrieveNewsInfo/517437)였다고 합니다.
