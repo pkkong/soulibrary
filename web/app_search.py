@@ -529,18 +529,24 @@ def _public_url(path="/"):
 
 
 def _seo_book_live_detail_url(book):
+    pinned = (book.get("link_title") or book["title"]) != book["title"]
+    # The recorded card's full title: '… 1: 김부장 편' and '… 1' are separate search cards.
+    title = book["snapshot"]["matched_title"] if pinned else book["title"]
     params = {
-        "title": book["title"],
+        "title": title,
         "author": book.get("author") or "",
         "publisher": book.get("publisher") or "",
     }
+    if pinned:
+        # Many library search boxes find '토지. 15(4부 3권)' by '토지' but not by '토지 15'.
+        params["work"] = book["title"]
     return f"/api/live_book_detail?{urlencode(params)}"
 
 
 def _seo_book_structured_data(book, canonical_url):
     data = {
         "@type": "Book",
-        "name": book["title"],
+        "name": book.get("link_title") or book["title"],
         "url": canonical_url,
         "description": book["summary"],
         "inLanguage": "ko",
@@ -558,7 +564,7 @@ def _seo_book_structured_data(book, canonical_url):
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Soulib", "item": _public_url("/")},
             {"@type": "ListItem", "position": 2, "name": "전자책", "item": _public_url("/books")},
-            {"@type": "ListItem", "position": 3, "name": book["title"], "item": canonical_url},
+            {"@type": "ListItem", "position": 3, "name": book.get("link_title") or book["title"], "item": canonical_url},
         ],
     }
     return {"@context": "https://schema.org", "@graph": [data, breadcrumbs]}
@@ -1553,8 +1559,9 @@ def seo_book_page(slug):
 
     canonical_url = _public_url(f"/books/{slug}")
     snapshot_view = _snapshot_view(seo_book)
+    page_title = seo_book.get("link_title") or seo_book["title"]
     target = {
-        "title": seo_book["title"],
+        "title": page_title,
         "author": seo_book.get("author") or "",
         "publisher": seo_book.get("publisher") or "",
     }
@@ -1579,14 +1586,14 @@ def seo_book_page(slug):
         holdings = _holdings_view(seo_book)
     meta_description = seo_book["summary"]
     if holdings:
-        meta_description = _holdings_summary(seo_book["title"], holdings)
+        meta_description = _holdings_summary(page_title, holdings)
     if book_story:
         first = re.sub(r"\s+", " ", book_story["text"]).strip()
         meta_description = (first[:150].rsplit(" ", 1)[0] + "…") if len(first) > 150 else first
     if snapshot_view["count"]:
-        meta_title = f"{seo_book['title']} 전자책 무료 대출 - 서울 전자도서관 {snapshot_view['count']}곳 소장"
+        meta_title = f"{page_title} 전자책 무료 대출 - 서울 전자도서관 {snapshot_view['count']}곳 소장"
     else:
-        meta_title = f"{seo_book['title']} 전자도서관 검색 - 서울 전자도서관 통합검색"
+        meta_title = f"{page_title} 전자도서관 검색 - 서울 전자도서관 통합검색"
     return render_template(
         "live_book.html",
         book=book,
@@ -1659,7 +1666,7 @@ def _related_for_book(seo_book, blog_related, limit=8):
         related.append(
             {
                 "href": f"/books/{quote(other['slug'])}",
-                "title": other["title"],
+                "title": other.get("link_title") or other["title"],
                 "author": other.get("author") or "",
                 "cover": (other.get("snapshot") or {}).get("image_url") or "",
             }

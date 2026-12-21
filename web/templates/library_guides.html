@@ -119,7 +119,7 @@
                 <a href="/books/{{ book.slug }}" data-guide-book="{{ loop.index }}" data-tag="{{ 'morning_available' if guide_check and book.guide_state == 'available' else 'none' }}">
                     <span class="seo-book-related-cover"><img src="{{ book.snapshot.image_url }}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
                     {% if guide_check %}<span class="guide-book-mark{% if book.guide_state == 'loaned' %} is-loaned{% endif %}"{% if book.guide_status_lib %} data-status-lib="{{ book.guide_status_lib|tojson|forceescape }}"{% endif %}>{% if book.guide_state == 'available' %}대출 가능{% elif book.guide_state == 'loaned' %}대출 중{% endif %}</span>{% endif %}
-                    <span class="seo-book-related-title">{{ book.title }}</span>
+                    <span class="seo-book-related-title">{{ book.link_title or book.title }}</span>
                     {% if book.author %}<span class="seo-book-related-author">{{ book.author }}</span>{% endif %}
                 </a>
             </li>
@@ -203,7 +203,7 @@
         <h2 id="guide-today-books-title">{{ today_books_title }}</h2>
         <ul class="today-book-list">
             {% for book in today_books %}
-            <li><a href="/books/{{ book.slug }}"><span class="today-book-title">{{ book.title }}</span><svg class="today-book-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a></li>
+            <li><a href="/books/{{ book.slug }}"><span class="today-book-title">{{ book.link_title or book.title }}</span><svg class="today-book-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a></li>
             {% endfor %}
         </ul>
     </section>
@@ -219,7 +219,7 @@
 
 {% block scripts %}
 {% if guide %}
-<script src="{{ url_for('static', filename='js/library_preferences.js', v='20261218b2') }}"></script>
+<script src="{{ url_for('static', filename='js/library_preferences.js', v='20261221a') }}"></script>
 <script>window.SoulibLibraryPreferences.configure({{ library_registry|default([])|tojson|safe }});</script>
 <script src="{{ url_for('static', filename='js/library_status.js', v='20261216a') }}"></script>
 {% endif %}

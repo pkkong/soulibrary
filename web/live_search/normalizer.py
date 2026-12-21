@@ -61,6 +61,48 @@ def normalize_title_for_group(value: str) -> str:
     return normalize_text(title) or normalize_text(value)
 
 
+# A volume at the end of a title: '토지. 15', '골든아워 1', '개미2', '악령 (상)', '삼국지 제3권'.
+# Not a volume: a year (1984, 트렌드 코리아 2018) or a version (거의 모든 것의 역사 2.0).
+_VOLUME_END_RE = re.compile(
+    r"^(?P<stem>.*?)(?:[\s.,\-]*(?:제\s*)?(?<!\d)(?<!\d\.)(?P<number>\d{1,2})\s*권?|[\s.,]+(?P<part>[상중하])(?:\s*권)?)$")
+_VOLUME_BRACKET_RE = re.compile(r"[(\[]\s*(?:제\s*)?(\d{1,2}|[상중하])\s*권?(?:\s*,?\s*완결)?\s*[)\]]")
+_VOLUME_ONLY_RE = re.compile(r"(?:제\s*)?(\d{1,2}|[상중하])\s*권?")
+
+
+def _title_volume(value: str) -> tuple[str, str, str]:
+    """(whole main title, title without its volume, volume or '')."""
+    text = _VOLUME_BRACKET_RE.sub(r" \1 ", str(value or ""))
+    text = _BRACKET_RE.sub(" ", text)
+    main, separator, rest = re.sub(r"[：|ㅣ]|\s-\s", ":", text).partition(":")
+    if separator and _VOLUME_ONLY_RE.fullmatch(rest.strip()):
+        main = f"{main} {rest}"
+    main = main.strip(" .,-")
+    match = _VOLUME_END_RE.match(main)
+    if not match or not normalize_text(match.group("stem")):
+        return normalize_text(main), normalize_text(main), ""
+    number = match.group("number")
+    return normalize_text(main), normalize_text(match.group("stem")), str(int(number)) if number else match.group("part")
+
+
+def title_volume(title: str, other: str) -> str:
+    """The volume `other` adds to `title` ('토지', '토지. 15(4부 3권)' -> '15'), or ''."""
+    whole = _title_volume(title)[0]
+    _other_whole, stem, volume = _title_volume(other)
+    return volume if whole and whole == stem else ""
+
+
+def volumes_differ(left: str, right: str) -> bool:
+    """True when only one title names a volume ('토지' / '동화 토지 1부 1' too), or one work's
+    numbers differ. Such books are never taken for each other, whatever the cover."""
+    left_whole, left_stem, left_volume = _title_volume(left)
+    right_whole, right_stem, right_volume = _title_volume(right)
+    if not left_whole or not right_whole or left_whole == right_whole:
+        return False
+    if bool(left_volume) != bool(right_volume) or title_volume(left, right) or title_volume(right, left):
+        return True
+    return left_stem == right_stem and left_volume != right_volume
+
+
 _AUTHOR_ROLES = r"(?:지은이|글쓴이|옮긴이|지음|옮김|저자|역자|공저|공역|저|글|역)"
 _COMMON_SURNAMES = "김이박최정강조윤장임한오서신권황안송류유전홍고문양손배백허남심노하곽성차주우구민진나엄채원천방"
 _GLUED_TRANSLATOR_RE = re.compile(rf"(?:저|지음|글|엮음)[{_COMMON_SURNAMES}][가-힣]{{2}}")

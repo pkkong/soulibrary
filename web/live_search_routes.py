@@ -20,6 +20,8 @@ from live_search.normalizer import (
     normalize_author,
     normalize_text,
     normalize_title_for_group,
+    title_volume,
+    volumes_differ,
     result_group_key,
 )
 from live_search.service import (
@@ -219,7 +221,18 @@ def _publishers_compatible(target: dict, item: dict) -> bool:
     )
 
 
+class LiveVolumesOnly(LookupError):
+    """The libraries hold this title only as numbered volumes, and the reader named none."""
+
+
+def _same_work_other_volume(target: dict, item: dict) -> bool:
+    return (bool(title_volume(target.get("title"), item.get("title")))
+            and (not _author_key(target) or _authors_compatible(target, item)))
+
+
 def _safe_loose_detail_match(target: dict, item: dict) -> bool:
+    if volumes_differ(target.get("title"), item.get("title")):
+        return False
     if _match_score(target, item) < 70:
         return False
     if _author_key(target) and not _authors_compatible(target, item):
@@ -395,6 +408,10 @@ def _find_complete_live_book(target: dict, fallback: dict | None = None):
     budget_exhausted = False
     search_incomplete = False
     queries = _title_search_candidates(target["title"])
+    # A /books page of one volume also searches the work's own title (work=토지 for '토지 15').
+    work = _collapse_spaces(target.get("work"))
+    if work and title_volume(work, target["title"]) and work not in queries:
+        queries.append(work)
     bare = _bare_title(target["title"])
     # The search page's own card key (title | author): the book page counts the same card.
     target_key = result_group_key(target) if target.get("author") else ""
@@ -404,7 +421,7 @@ def _find_complete_live_book(target: dict, fallback: dict | None = None):
     def search_title(query):
         # A bare title like '어린 왕자' finds 100+ books and only the first 100 come back: narrowing that
         # answer to the card's author keeps this card from falling off the end.
-        refine = target_author_key if bare and query == _collapse_spaces(bare) else ""
+        refine = target_author_key if (bare and query == _collapse_spaces(bare)) or query == work else ""
         try:
             return live_search(
                 query=query,
@@ -462,7 +479,8 @@ def _find_complete_live_book(target: dict, fallback: dict | None = None):
     # Otherwise the closest card of the same edition: the bare-title query also brings other cards of the same
     # work by the same author ('어린 왕자' 열린책들 / 앙투안 드 생텍쥐페리), which are not this book.
     def same_edition(item):
-        return _same_book_family_with_author(target, item) and _publishers_compatible(target, item)
+        return (_same_book_family_with_author(target, item) and _publishers_compatible(target, item)
+                and not volumes_differ(target.get("title"), item.get("title")))
 
     family_matches = [(item, complete) for item, complete in candidates if same_edition(item)]
     if fallback and same_edition(fallback):
@@ -481,6 +499,8 @@ def _find_complete_live_book(target: dict, fallback: dict | None = None):
     )
     best, complete = ranked[0] if ranked else (None, False)
     if not best:
+        if not fallback and any(_same_work_other_volume(target, item) for item, _complete in candidates):
+            raise LiveVolumesOnly(target["title"])
         return finish(fallback, _is_complete_fallback(fallback))
     if fallback and _library_count(fallback) > _library_count(best) and _same_book_family_with_author(target, fallback):
         return finish(fallback, _is_complete_fallback(fallback))
@@ -549,6 +569,8 @@ def api_live_book_summary():
                 "live_detail_key": book.get("live_detail_key") or "",
             }
         )
+    except LiveVolumesOnly:
+        return jsonify({"error": "이 책은 권별로 나뉘어 있어요.", "volumes_only": True}), 404
     except Exception as exc:
         print(f"[live_book_summary error] {exc}")
         print(traceback.format_exc())
@@ -574,6 +596,7 @@ def api_live_book_detail():
         "author": (request.args.get("author") or "").strip() or ((fallback or {}).get("author") or ""),
         "publisher": (request.args.get("publisher") or "").strip() or ((fallback or {}).get("publisher") or ""),
     }
+    target["work"] = (request.args.get("work") or "").strip()[:160]
     if not target["title"]:
         return jsonify({"error": "도서 정보가 부족해요."}), 400
 
@@ -611,6 +634,8 @@ def api_live_book_detail():
                 "live_detail_key": decorated.get("live_detail_key") or cache_key,
             }
         )
+    except LiveVolumesOnly:
+        return jsonify({"error": "이 책은 권별로 나뉘어 있어요.", "volumes_only": True}), 404
     except Exception as exc:
         print(f"[live_book_detail error] {exc}")
         print(traceback.format_exc())

@@ -342,7 +342,8 @@ async function checkOwnLibraries(book, holdings, budget) {
 }
 
 async function checkBookAvailability(book, budget) {
-    const libraries = Array.isArray(book.libraries) ? book.libraries : [];
+    const prefs = window.SoulibLibraryPreferences;
+    const libraries = (Array.isArray(book.libraries) ? book.libraries : []).filter(lib => !prefs?.isRetired?.(lib.code));
     if (!libraries.length) return {state: "unknown", reason: "legacy", text: "상세에서 확인해 주세요"};
     const holdings = savedLibraryHoldings(book);
     const own = holdings.length ? await checkOwnLibraries(book, holdings, budget) : null;

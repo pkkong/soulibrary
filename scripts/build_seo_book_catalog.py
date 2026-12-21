@@ -101,7 +101,9 @@ def _snapshot_libraries(item):
     return libraries
 
 
-def _check(candidate):
+def _check(candidate, known=None):
+    """known: this title's present record. When only numbered volumes are held, the volume it
+    already names is checked again, so the page keeps its address; a new title gets no page."""
     payload = live_search(
         query=candidate["title"],
         field="title",
@@ -111,7 +113,15 @@ def _check(candidate):
         offset=0,
     )
     items = (payload or {}).get("items") or []
-    best, score, reasons = seo_books._best_validation_match(candidate, items)
+    record, rejection = _judge(candidate, candidate["title"], items)
+    pinned = seo_books.link_title(candidate["title"], known)
+    if not record and pinned != candidate["title"]:
+        record, rejection = _judge(candidate, pinned, items)
+    return record, rejection
+
+
+def _judge(candidate, title, items):
+    best, score, reasons = seo_books._best_validation_match({**candidate, "title": title}, items)
     if not best:
         return None, {"score": -1, "reason": "no_result"}
     libraries = _snapshot_libraries(best)
@@ -193,7 +203,7 @@ def main():
     started = time.time()
     done = 0
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-        futures = {pool.submit(_check, candidate): candidate for candidate in todo}
+        futures = {pool.submit(_check, candidate, books.get(seo_books._book_key(candidate))): candidate for candidate in todo}
         for future in as_completed(futures):
             candidate = futures[future]
             key = seo_books._book_key(candidate)
