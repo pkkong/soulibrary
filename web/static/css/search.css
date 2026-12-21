@@ -6868,6 +6868,15 @@ figure.blog-chart ol li::before { content: none; }
     scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
 .page-blog .blog-topics::-webkit-scrollbar { display: none; }
+/* List pages: the '블로그' line scrolls away and the topic row stays at the top, whole.
+   (With the line stuck instead, the row slid under it and only its underline showed.) */
+.page-blog .blog-home .blog-local-nav { position: relative; }
+.page-blog .blog-home .blog-topics {
+    position: sticky; top: 0; z-index: 14; margin-top: calc(2px - env(safe-area-inset-top));
+    padding-top: env(safe-area-inset-top); background: #ffffff;
+    box-shadow: -16px 0 #ffffff, 16px 0 #ffffff;
+}
+@media (max-width: 300px), (max-height: 500px) { .page-blog .blog-home .blog-topics { position: static; } }
 .page-blog .blog-topics.has-more {
     -webkit-mask-image: none;
     mask-image: none;
@@ -7072,22 +7081,35 @@ figure.blog-chart ol li::before { content: none; }
     position: relative; isolation: isolate; display: grid; align-items: end;
     overflow: hidden; border-radius: 14px; background: #292827; color: white; text-decoration: none;
 }
-.page-blog .blog-person-card.has-portrait { min-height: 125cqi; padding-top: 62%; }
-.page-blog .blog-person-card:not(.has-portrait) { min-height: 144px; }
+.page-blog .blog-person-card:is(.has-portrait, .has-covers) { min-height: 125cqi; padding-top: 62%; }
+.page-blog .blog-person-card:not(.has-portrait, .has-covers) { padding-top: clamp(20px, 7vw, 34px); background: var(--fill); color: var(--ink); }
 .page-blog .blog-person-card:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .page-blog .blog-person-portrait {
-    position: absolute; inset: 0; z-index: -2; display: block; width: 100%; height: 100%; object-fit: cover;
+    position: absolute; inset: 0 0 auto; z-index: -2; display: block; width: 100%; height: 125cqi; object-fit: cover;
 }
+/* No checked photo of the person: covers from the post fill the same 4:5 card, over the first cover blurred. */
+.page-blog .blog-person-covers { position: absolute; inset: 0 0 auto; z-index: -2; height: 125cqi; overflow: hidden; }
+.page-blog .blog-person-covers img { position: absolute; display: block; }
+.page-blog .blog-person-covers .blog-person-blur { inset: -12%; width: 124%; height: 124%; object-fit: cover; filter: blur(28px) saturate(1.1); }
+.page-blog .blog-person-cover { top: 9%; left: 50%; width: 44%; height: auto; border-radius: var(--r-cover); transform: translateX(-50%); }
 .page-blog .blog-person-title {
     position: relative; min-width: 0; padding: 0 clamp(18px, 6vw, 30px) clamp(20px, 7vw, 34px);
     font-size: clamp(1.45rem, 6.4vw, 2.125rem); line-height: 1.23; font-weight: var(--fw-display);
     letter-spacing: -0.025em; word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty;
 }
-.page-blog .blog-person-card.has-portrait .blog-person-title::before {
-    position: absolute; z-index: -1; inset: 0; content: "";
-    background: rgb(19 18 18 / 88%);
+.page-blog .blog-person-card:is(.has-portrait, .has-covers) .blog-person-title::before {
+    position: absolute; z-index: -1; inset: -76px 0 0; content: "";
+    background: linear-gradient(to bottom, transparent, rgb(19 18 18 / 78%) 76px, rgb(19 18 18 / 95%));
 }
 .page-blog .blog-person-card:hover .blog-person-title { text-decoration: underline; text-underline-offset: 4px; }
+/* 200%: the title starts under the chin and the card grows below the picture, so the words never cover the face. */
+@media (max-width: 300px) {
+    .page-blog .blog-person-card:is(.has-portrait, .has-covers) { padding-top: 98%; background: rgb(19 18 18); }
+    .page-blog .blog-person-title { padding: 0 14px 16px; font-size: 18px; line-height: 1.35; }
+    .page-blog .blog-person-card:is(.has-portrait, .has-covers) .blog-person-title::before {
+        inset: -36px 0 0; background: linear-gradient(to bottom, transparent, rgb(19 18 18 / 82%) 36px, rgb(19 18 18) 76px);
+    }
+}
 
 .page-blog .blog-awards { margin: 6px 0 0; padding: 0; list-style: none; }
 .page-blog .blog-awards > li { min-width: 0; padding: 18px 2px 20px; }

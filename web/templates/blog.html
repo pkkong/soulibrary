@@ -166,10 +166,16 @@
         {% elif topic == "celebrity" and list_posts %}
         <ul class="blog-people" aria-label="인물별 글">
             {% for post in list_posts %}
+            {% set covers = post.books|selectattr("cover")|list %}
             <li>
-                <a class="blog-person-card{% if post.photo %} has-portrait{% endif %}" href="/blog/{{ post.slug }}" data-slug="{{ post.slug }}">
+                <a class="blog-person-card{% if post.photo %} has-portrait{% elif covers %} has-covers{% endif %}" href="/blog/{{ post.slug }}" data-slug="{{ post.slug }}">
                     {% if post.photo %}
                     <img class="blog-person-portrait" src="{{ post.photo.file_thumb }}" alt="" width="640" height="800" style="object-position: {{ post.photo.focus }}"{% if loop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+                    {% elif covers %}
+                    <span class="blog-person-covers" aria-hidden="true">
+                        <img class="blog-person-blur" src="{{ covers[0].cover }}" alt="" decoding="async">
+                        <img class="blog-person-cover" src="{{ covers[0].cover }}" alt="" decoding="async">
+                    </span>
                     {% endif %}
                     <strong class="blog-person-title">{{ post.title|keep_particles }}</strong>
                 </a>

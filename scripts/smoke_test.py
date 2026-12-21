@@ -282,26 +282,33 @@ def assert_blog_topic_formats(client, posts):
 
     celebrity = [post for post in posts if post.get("topic") == "celebrity"]
     body = assert_response(client, "/blog/category/celebrity").get_data(as_text=True)
-    if len(re.findall(r'<a class="blog-person-card(?: has-portrait)?"', body)) != len(celebrity) or 'class="blog-row"' in body:
+    if len(re.findall(r'<a class="blog-person-card(?: has-portrait| has-covers)?"', body)) != len(celebrity) or 'class="blog-row"' in body:
         raise AssertionError("celebrity should list every post as one person card, not as rows")
     if any(token in body for token in ("blog-person-book", "blog-person-name", "blog-photo-credit", "blog-photo-source", "사진 출처")):
-        raise AssertionError("celebrity listing should not show book covers, separate names or photo credits")
+        raise AssertionError("celebrity listing should not show separate names or photo credits")
     for post in celebrity:
         photo = post.get("photo")
-        card_class = "blog-person-card has-portrait" if photo else "blog-person-card"
+        covers = [book["cover"] for book in post.get("books") or [] if book.get("cover")]
+        if not photo and not covers:
+            raise AssertionError(f"celebrity post {post['slug']} needs a checked photo or a book cover for its card")
+        card_class = "blog-person-card has-portrait" if photo else "blog-person-card has-covers"
         card = body.split(f'<a class="{card_class}" href="/blog/{post["slug"]}"', 1)
         if len(card) != 2:
             raise AssertionError(f"celebrity card for {post['slug']} should be one link to its post")
         card_html = card[1].split("</a>", 1)[0]
         if f'<strong class="blog-person-title">{escape(post["title"])}</strong>' not in card_html or "<time" in card_html:
             raise AssertionError(f"celebrity card for {post['slug']} should show its exact article title without a date")
-        if image_sources(card_html) != ([photo["file_thumb"]] if photo else []):
-            raise AssertionError(f"celebrity card for {post['slug']} should show only its portrait, or text when there is no portrait")
+        if image_sources(card_html) != ([photo["file_thumb"]] if photo else [covers[0]] * 2):
+            raise AssertionError(f"celebrity card for {post['slug']} should show only its portrait, or its first book cover when there is no portrait")
         if photo:
             if 'class="blog-person-portrait"' not in card_html or f'object-position: {photo["focus"]}' not in card_html:
                 raise AssertionError(f"celebrity card for {post['slug']} should use the portrait's registered focus")
             assert_response(client, photo["file_thumb"])
     css = (WEB_DIR / "static" / "css" / "search.css").read_text(encoding="utf-8")
+    # The shade behind the title fades in; a flat band cuts the picture (2026-12-17 to 12-21).
+    shade = re.search(r"\.blog-person-card:is\(\.has-portrait, \.has-covers\) \.blog-person-title::before \{([^}]*)\}", css)
+    if not shade or "linear-gradient(to bottom, transparent" not in shade.group(1):
+        raise AssertionError("celebrity card titles should sit on a soft shade, not a flat band")
     people_rules = re.findall(r"\.blog-people\s*\{([^}]*)\}", css)
     columns = [value.strip() for rule in people_rules for value in re.findall(r"grid-template-columns\s*:\s*([^;]+)", rule)]
     if columns != ["minmax(0, 1fr)"]:
