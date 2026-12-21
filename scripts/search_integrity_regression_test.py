@@ -1014,6 +1014,89 @@ class VolumeTitleGroupingTests(unittest.TestCase):
                 self.assertEqual(keys[0] == keys[1], same)
 
 
+class VolumeLinkTests(unittest.TestCase):
+    """12-21: '토지' opened volume 15. One side only, or another number, is never the same book."""
+
+    def test_volume_rule(self):
+        from live_search.normalizer import volumes_differ
+        cases = [
+            ("토지", "토지. 15(4부 3권)", True),
+            ("토지 1", "토지 15", True),
+            ("고구려", "고구려 6 : 한의 바다", True),
+            ("카라마조프가의 형제들", "카라마조프가의 형제들2", True),
+            ("무궁화꽃이 피었습니다", "무궁화꽃이 피었습니다. 1권", True),
+            ("1Q84", "1Q84. 1", True),
+            ("고양이", "고양이: 1", True),
+            ("장미의 이름", "장미의 이름(하)", True),
+            ("푸코의 진자", "푸코의 진자(상)ㅣ세계문학 267", True),
+            ("전쟁과 평화", "전쟁과 평화(6권,완결)", True),
+            ("토지", "동화 토지 1부 1", True),
+            ("토지 15", "토지. 15(4부 3권)", False),
+            ("고구려 6", "고구려. 6: 구부의 꿈", False),
+            ("장미의 이름 하", "장미의 이름(하)", False),
+            ("1984", "1984", False),
+            ("1984", "1984 (한글판)", False),
+            ("1Q84", "1Q84", False),
+            ("트렌드 코리아", "트렌드 코리아 2018", False),
+            ("거의 모든 것의 역사", "거의 모든 것의 역사 2.0", False),
+            ("변신", "변신 (BESTSELLER WORLDBOOK 56)", False),
+        ]
+        for left, right, differ in cases:
+            with self.subTest(left=left, right=right):
+                self.assertEqual(volumes_differ(left, right), differ)
+                self.assertEqual(volumes_differ(right, left), differ)
+
+    def find(self, target, titles):
+        import live_search_routes
+        items = [{"title": title, "author": "박경리", "publisher": "출판사", "image_url": "https://same/cover.jpg",
+                  "libraries": [{"code": "mapo"}], "counts": {"total": 1},
+                  "group_key": result_group_key({"title": title, "author": "박경리"})} for title in titles]
+        queries = []
+
+        def search(**kwargs):
+            queries.append(kwargs["query"])
+            return {"items": items, "meta": {}}
+
+        with patch.object(live_search_routes, "live_search", side_effect=search):
+            return live_search_routes._find_complete_live_book(target), queries
+
+    def test_book_page_never_takes_another_volume(self):
+        import live_search_routes
+        target = {"title": "토지", "author": "박경리", "publisher": "출판사"}
+        with self.assertRaises(live_search_routes.LiveVolumesOnly):
+            self.find(target, ["토지. 1", "토지. 15(4부 3권)"])
+        self.assertEqual(self.find(target, ["토지. 1", "토지"])[0]["title"], "토지")
+        book, queries = self.find({**target, "title": "토지 15", "work": "토지"}, ["토지. 1", "토지. 15(4부 3권)"])
+        self.assertEqual(book["title"], "토지. 15(4부 3권)")
+        self.assertIn("토지", queries)
+        self.assertNotIn("소설", self.find({**target, "title": "토지 15", "work": "소설"}, ["토지 15"])[1])
+
+    def test_book_pages_say_the_volume_their_links_open(self):
+        import app_search
+        import seo_books
+        from live_search.normalizer import volumes_differ
+        client = app_search.app.test_client()
+        page = client.get("/books/토지").get_data(as_text=True)
+        self.assertIn('<h1 class="detail-title">토지 15</h1>', page)
+        self.assertIn("토지 다른 권", page)
+        for book in seo_books.get_seo_books():
+            matched = (book.get("snapshot") or {}).get("matched_title")
+            if matched:
+                self.assertFalse(volumes_differ(book["link_title"], matched), (book["link_title"], matched))
+        self.assertEqual(seo_books.get_seo_book_by_slug("1984")["link_title"], "1984")
+
+    def test_catalog_check_keeps_a_page_and_its_volume(self):
+        import build_seo_book_catalog as builder
+        libraries = [{"code": "mapo", "short": "마포"}, {"code": "gangnam", "short": "강남"}, {"code": "nowon", "short": "노원"}]
+        items = [{"title": title, "author": "박경리", "publisher": "출판사", "image_url": "https://same/cover.jpg",
+                  "libraries": libraries, "counts": {}} for title in ("토지. 1", "토지. 15(4부 3권)")]
+        candidate = {"title": "토지", "author": "박경리"}
+        with patch.object(builder, "live_search", return_value={"items": items}):
+            self.assertIsNone(builder._check(candidate)[0], "a new title is not tied to a volume")
+            kept = builder._check(candidate, {"matched_title": "토지 15"})[0]
+        self.assertEqual((kept["title"], kept["matched_title"]), ("토지", "토지. 15(4부 3권)"))
+
+
 class LibraryRegistryContextTests(unittest.TestCase):
     def test_search_and_detail_have_only_public_library_codes_and_names(self):
         import app_search

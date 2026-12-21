@@ -58,6 +58,7 @@ from flask import Flask  # noqa: E402
 import seo_books  # noqa: E402
 from config import LIBRARIES  # noqa: E402
 from library_guides import get_library_guides  # noqa: E402
+from live_search.normalizer import volumes_differ  # noqa: E402
 from live_search.service import live_search  # noqa: E402
 from live_search_routes import STATUS_REQUIRED_FIELDS, _status_kind  # noqa: E402
 from status_api_routes import status_api_bp  # noqa: E402
@@ -242,7 +243,7 @@ def find_book_id(code, book):
         _set_failure(failure_stage(errors + " " + "".join(printed)), time.monotonic() - started)
         return None, True
     items = (payload or {}).get("items") or []
-    best, _score, _reasons = seo_books._best_validation_match({"title": book["title"], "author": book.get("author") or ""}, items)
+    best, _score, _reasons = seo_books._best_validation_match({"title": book.get("link_title") or book["title"], "author": book.get("author") or ""}, items)
     if not best:
         return None, False
     for lib in best.get("libraries") or []:
@@ -320,6 +321,9 @@ def check_library(code, books, ids, delay, deadline):
     in_a_row = 0
     for book in books:
         known = ids.get(book["slug"])
+        # A number recorded for another volume than the page's is looked up again.
+        if known and volumes_differ(book.get("link_title") or book["title"], (known.get("fields") or {}).get("title")):
+            known = None
         if known and (known.get("fields") or _days_since(known.get("searched_at"), today) < MISSING_RETRY_DAYS):
             continue
         if time.monotonic() > deadline or not pacer.wait(deadline):

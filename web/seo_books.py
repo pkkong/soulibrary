@@ -4,6 +4,8 @@ import re
 import threading
 import time
 
+from live_search.normalizer import title_volume, volumes_differ
+
 
 CUSTOM_SLUGS = {
     "프로젝트 헤일메리": "project-hail-mary",
@@ -284,6 +286,9 @@ def _best_validation_match(candidate, items):
     for item in items or []:
         if not isinstance(item, dict):
             continue
+        # '토지' is never taken for '토지. 15': one side only, or another number, is another book.
+        if volumes_differ(candidate.get("title"), item.get("title")):
+            continue
         score, reasons = _score_match(candidate, item)
         if score > best_score:
             best = item
@@ -434,6 +439,13 @@ def _snapshot_from_catalog(entry):
     }
 
 
+def link_title(title, snapshot):
+    """The title of the book the libraries' links open. A page named '토지' whose recorded
+    book is '토지. 15(4부 3권)' says '토지 15'; the page address stays."""
+    volume = title_volume(title, (snapshot or {}).get("matched_title"))
+    return f"{title} {volume}" if volume else title
+
+
 def _catalog_summary(title, snapshot):
     count = snapshot.get("holding_count") or snapshot.get("library_count") or 0
     if count:
@@ -467,7 +479,8 @@ def get_seo_books():
         entry = catalog_by_key.get(key)
         if entry:
             book["snapshot"] = _snapshot_from_catalog(entry)
-            book["summary"] = _catalog_summary(book["title"], book["snapshot"])
+            book["link_title"] = link_title(book["title"], book["snapshot"])
+            book["summary"] = _catalog_summary(book["link_title"], book["snapshot"])
             if not book.get("publisher"):
                 book["publisher"] = entry.get("publisher") or ""
         used_slugs.add(book["slug"])
@@ -487,7 +500,8 @@ def get_seo_books():
         used_slugs.add(slug)
         book = _book(slug, title, clean_author(entry.get("author")), _clean_text(entry.get("publisher"), 160))
         book["snapshot"] = _snapshot_from_catalog(entry)
-        book["summary"] = _catalog_summary(title, book["snapshot"])
+        book["link_title"] = link_title(title, book["snapshot"])
+        book["summary"] = _catalog_summary(book["link_title"], book["snapshot"])
         books.append(book)
 
     if not dynamic:

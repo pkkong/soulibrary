@@ -158,13 +158,23 @@
             </div>
         </section>
         {# 12-18 CEO: with the same-author section below, its title is the author's link instead. #}
-        {% if book.author and not (seo_book and related_books and not related_from_posts) %}
+        {% set other_volumes = seo_book and seo_book.link_title and seo_book.link_title != seo_book.title %}
+        {% set author_line = book.author and not (seo_book and related_books and not related_from_posts) %}
+        {% if other_volumes or author_line %}
         <section class="detail-panel detail-author-more">
             <div class="detail-inner">
+                {% if other_volumes %}
+                <a class="detail-more-link" href="/search?q={{ seo_book.title|urlencode }}&field=title{% if book.author %}&refine={{ book.author|urlencode }}{% endif %}">
+                    <span>{{ seo_book.title }} 다른 권</span>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+                </a>
+                {% endif %}
+                {% if author_line %}
                 <a class="detail-more-link" href="/search?q={{ book.author|urlencode }}&field=author">
                     <span>{{ book.author }}의 다른 책</span>
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
                 </a>
+                {% endif %}
             </div>
         </section>
         {% endif %}
@@ -816,12 +826,35 @@
             note.textContent = text;
         }
 
+        // The libraries hold this title only as numbered volumes: the reader picks one from the list.
+        function showVolumesOnly() {
+            const placeholder = document.querySelector("[data-library-placeholder]");
+            if (!placeholder) return false;
+            const link = document.createElement("a");
+            link.className = "detail-more-link";
+            const params = new URLSearchParams({q: BOOK_TITLE, field: "title"});
+            const author = new URL(DETAIL_HYDRATE_URL, window.location.origin).searchParams.get("author");
+            if (author) params.set("refine", author);
+            link.href = `/search?${params}`;
+            link.textContent = "권별로 나뉜 책이에요. 권별로 보기";
+            placeholder.classList.remove("is-loading");
+            placeholder.classList.add("is-error");
+            placeholder.removeAttribute("aria-hidden");
+            placeholder.replaceChildren(link);
+            applyHydratedBook({}, true);
+            return false;
+        }
+
         async function hydrateFullDetail() {
             if (!DETAIL_HYDRATE_URL) return false;
             const note = document.querySelector("[data-detail-status-note]");
             try {
                 const res = await fetch(DETAIL_HYDRATE_URL);
-                if (!res.ok) throw new Error("detail_fetch_failed");
+                if (!res.ok) {
+                    const failure = await res.json().catch(() => null);
+                    if (failure && failure.volumes_only) return showVolumesOnly();
+                    throw new Error("detail_fetch_failed");
+                }
                 const data = await res.json();
                 if (!data || !data.groups_html) throw new Error("detail_missing");
                 const current = document.querySelector("[data-live-library-groups]");
