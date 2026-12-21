@@ -10682,143 +10682,6 @@
    "checked_at": "2026-12-03"
   },
   {
-   "title": "너를 아끼며 살아라",
-   "author": "나태주",
-   "publisher": "더블북",
-   "matched_title": "너를 아끼며 살아라",
-   "image_url": "https://image.yes24.com/goods/148406405/XL",
-   "library_count": 20,
-   "counts": {
-    "kyobo": 15,
-    "yes24": 3,
-    "other": 2
-   },
-   "libraries": [
-    {
-     "code": "gangnam",
-     "short": "강남",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "gangdong_owned",
-     "short": "강동",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "gangbuk",
-     "short": "강북",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "gangseo",
-     "short": "강서",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "gwangjin",
-     "short": "광진",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "guro",
-     "short": "구로",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "geumcheon",
-     "short": "금천",
-     "service_type": "Owned",
-     "provider": "교보문고전자책"
-    },
-    {
-     "code": "nowon",
-     "short": "노원",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "dobong",
-     "short": "도봉",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "dongdaemun",
-     "short": "동대문",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "dongjak",
-     "short": "동작",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "mapo",
-     "short": "마포",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seodaemun_owned",
-     "short": "서대문",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seocho",
-     "short": "서초",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seongdong",
-     "short": "성동",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "songpa_bookmuseum",
-     "short": "송파 책박물관",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yangcheon_owned",
-     "short": "양천",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yongsan",
-     "short": "용산",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "jongno",
-     "short": "종로",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "jungnang",
-     "short": "중랑",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    }
-   ],
-   "score": 96,
-   "checked_at": "2026-12-21"
-  },
-  {
    "title": "노멀 피플",
    "author": "샐리 루니",
    "publisher": "아르테(arte)",
@@ -18766,6 +18629,137 @@
    ],
    "score": 96,
    "checked_at": "2026-12-03"
+  },
+  {
+   "title": "너를 아끼며 살아라",
+   "author": "나태주",
+   "publisher": "더블북",
+   "matched_title": "너를 아끼며 살아라",
+   "image_url": "https://image.yes24.com/goods/148406405/XL",
+   "library_count": 19,
+   "counts": {
+    "kyobo": 14,
+    "yes24": 3,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "gangdong_owned",
+     "short": "강동",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "gangbuk",
+     "short": "강북",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "gangseo",
+     "short": "강서",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "gwangjin",
+     "short": "광진",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "guro",
+     "short": "구로",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "geumcheon",
+     "short": "금천",
+     "service_type": "Owned",
+     "provider": "교보문고전자책"
+    },
+    {
+     "code": "nowon",
+     "short": "노원",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "dobong",
+     "short": "도봉",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "dongdaemun",
+     "short": "동대문",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "dongjak",
+     "short": "동작",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "mapo",
+     "short": "마포",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seodaemun_owned",
+     "short": "서대문",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seongdong",
+     "short": "성동",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "yangcheon_owned",
+     "short": "양천",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "yongsan",
+     "short": "용산",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "jongno",
+     "short": "종로",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "jungnang",
+     "short": "중랑",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 96,
+   "checked_at": "2026-12-21"
   },
   {
    "title": "느리게 나이 드는 습관",

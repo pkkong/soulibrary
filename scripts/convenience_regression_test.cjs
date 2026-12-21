@@ -191,6 +191,15 @@ async function main() {
         assert.equal(mine.prefs.matches(detailCard('seodaemun_subs', '서대문')), true);
         assert.equal(mine.prefs.matches(detailCard('seodaemun_sam', '서대문 sam')), false, 'a separate library with a similar code stays apart');
         assert.equal(mine.prefs.placeOf('gangdong_owned'), 'gangdong');
+        // 12-21: two places left the service. A list saved with them reads on without them.
+        mine.values.set(PREF_KEY, JSON.stringify({version: 1, libraries: [{code: 'songpa_bookmuseum', name: '송파 책박물관'}, {code: 'mapo', name: '마포'}, {code: '', name: '서대문 sam'}]}));
+        assert.deepEqual(plain(mine.prefs.names()), ['마포']);
+        assert.deepEqual(plain(mine.prefs.savedCodes()), ['mapo']);
+        mine.values.set(PREF_KEY, JSON.stringify({version: 1, libraries: [{code: 'seodaemun_sam', name: '서대문 sam'}]}));
+        minePage.run('updateMyLibraryRow()');
+        assert.equal(minePage.get('my-library-edit').textContent, '정하기', 'only a removed place saved: the row asks again');
+        assert.deepEqual(plain(mine.prefs.selection(new URLSearchParams('libraries=songpa_bookmuseum'))), [], 'an old link searches everywhere');
+        assert.deepEqual(plain(mine.prefs.selection(new URLSearchParams('libraries=seodaemun_sam,mapo'))), ['mapo']);
         mine.values.set(PREF_KEY, JSON.stringify({version: 1, libraries: [{code: '', name: '강북'}]}));
         assert.equal(mine.prefs.matches(detailCard('gangbuk', '강북')), true, 'an old name-only entry matches by name');
         assert.deepEqual(plain(mine.prefs.savedCodes()), ['gangbuk', 'gangbuk_subs'], 'and checks both boxes in the sheet');

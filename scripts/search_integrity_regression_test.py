@@ -1041,8 +1041,10 @@ class LibraryRegistryContextTests(unittest.TestCase):
         kinds = {}
         for entry in expected:
             kinds.setdefault(entry["name"], set()).add(entry["kind"])
-        self.assertEqual(len(expected), 37)
-        self.assertEqual(len(kinds), 29)
+        self.assertEqual(len(expected), 35)
+        # 12-21: taken out, no official notice on who may join.
+        self.assertFalse({"songpa_bookmuseum", "seodaemun_sam"} & {entry["code"] for entry in expected})
+        self.assertEqual(len(kinds), 27)
         self.assertEqual(sorted(name for name, found in kinds.items() if found == {"owned", "subs"}),
                          sorted(["강동", "강북", "광진", "서대문", "서울교육청", "서초", "송파", "양천"]))
         self.assertEqual(captured[0][1]["lib_url_map"], {})

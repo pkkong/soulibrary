@@ -1,7 +1,14 @@
 (function () {
     const STORAGE_KEY = "soulib.libraryPreferences.v1";
+    // Taken out of the service on 12-21: no official notice says who may join and how.
+    // Lists and shelves saved before then still name them; every reader skips them here.
+    const RETIRED = new Map([["songpa_bookmuseum", "송파 책박물관"], ["seodaemun_sam", "서대문 sam"]]);
     let registry = [];
     const clean = value => typeof value === "string" ? value.trim().slice(0, 100) : "";
+
+    function isRetired(value) {
+        return RETIRED.has(value) || [...RETIRED.values()].includes(value);
+    }
 
     function configure(values) {
         registry = (Array.isArray(values) ? values : []).filter(value => value && typeof value === "object")
@@ -15,7 +22,8 @@
             if (!value || value.version !== 1 || !Array.isArray(value.libraries) || value.libraries.length > 100) return [];
             return value.libraries.filter(item => item && typeof item === "object")
                 .map(item => ({code: clean(item.code), name: clean(item.name)}))
-                .filter(item => item.name && (!item.code || /^[a-z0-9_]+$/.test(item.code)));
+                .filter(item => item.name && (!item.code || /^[a-z0-9_]+$/.test(item.code)))
+                .filter(item => !isRetired(item.code || item.name));
         } catch (_) { return []; }
     }
 
@@ -24,7 +32,7 @@
     // Library codes. An older link's name (libraries=강북) means every library
     // of that name (강북 소장 and 구독); an unknown value is kept as it is.
     function codesFor(values) {
-        return [...new Set(Array.from(values || []).map(clean).filter(Boolean).flatMap(value => {
+        return [...new Set(Array.from(values || []).map(clean).filter(value => value && !isRetired(value)).flatMap(value => {
             if (registry.some(item => item.code === value)) return [value];
             const named = registry.filter(item => item.name === value).map(item => item.code);
             return named.length ? named : [value];
@@ -137,7 +145,7 @@
     }
 
     // One library, however many ways it lends: seocho and seocho_subs, gangdong_owned and
-    // gangdong_subs are one place (12-18 CEO: "한 도서관은 한 줄"). seodaemun_sam stays its own.
+    // gangdong_subs are one place (12-18 CEO: "한 도서관은 한 줄").
     function placeOf(code) {
         return clean(code).replace(/_(owned|subs)$/, "");
     }
@@ -158,5 +166,5 @@
         }
     });
     window.SoulibLibraryPreferences = {configure, read, names, selection, save, options, matches, compareCards,
-        add, remove, hasAll, storable, rows, nameOf, codesFor, savedCodes, replace, placeOf};
+        add, remove, hasAll, storable, rows, nameOf, codesFor, savedCodes, replace, placeOf, isRetired};
 })();
