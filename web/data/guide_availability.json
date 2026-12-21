@@ -143,6 +143,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "니체의-초월자": {
+    "fields": {
+     "brcd": "4801192559101",
+     "code": "dobong",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000035601",
+     "title": "니체의 초월자"
+    },
+    "found_at": "2026-12-21"
+   },
    "달러구트-꿈-백화점": {
     "fields": {
      "brcd": "450D000222504",
@@ -651,6 +664,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "니체의-초월자": {
+    "fields": {
+     "brcd": "4801192559101",
+     "code": "dongdaemun",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000035601",
+     "title": "니체의 초월자"
+    },
+    "found_at": "2026-12-21"
+   },
    "달러구트-꿈-백화점": {
     "fields": {
      "brcd": "480D200426480",
@@ -1121,6 +1147,19 @@
      "title": "녹나무의 여신"
     },
     "found_at": "2026-12-16"
+   },
+   "니체의-초월자": {
+    "fields": {
+     "brcd": "4801192559101",
+     "code": "dongjak",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000035601",
+     "title": "니체의 초월자"
+    },
+    "found_at": "2026-12-21"
    },
    "달러구트-꿈-백화점": {
     "fields": {
@@ -1996,6 +2035,19 @@
      "title": "노랜드"
     },
     "found_at": "2026-12-15"
+   },
+   "니체의-초월자": {
+    "fields": {
+     "brcd": "4801192559101",
+     "code": "gangbuk",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000035601",
+     "title": "니체의 초월자"
+    },
+    "found_at": "2026-12-21"
    },
    "달러구트-꿈-백화점": {
     "fields": {
@@ -3275,6 +3327,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "니체의-초월자": {
+    "fields": {
+     "code": "gangseo",
+     "goods_id": "177150859",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "니체의 초월자"
+    },
+    "found_at": "2026-12-21"
+   },
    "달러구트-꿈-백화점": {
     "fields": {
      "code": "gangseo",
@@ -3686,6 +3748,16 @@
      "title": "녹나무의 여신"
     },
     "found_at": "2026-12-15"
+   },
+   "니체의-초월자": {
+    "fields": {
+     "code": "geumcheon",
+     "content_id": "F0000705",
+     "platform_code": "Bookcube",
+     "service_type": "Owned",
+     "title": "니체의 초월자"
+    },
+    "found_at": "2026-12-21"
    },
    "달러구트-꿈-백화점": {
     "fields": {
@@ -4112,6 +4184,19 @@
      "title": "녹나무의 여신"
     },
     "found_at": "2026-12-15"
+   },
+   "니체의-초월자": {
+    "fields": {
+     "brcd": "4801192559101",
+     "code": "guro",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000035601",
+     "title": "니체의 초월자"
+    },
+    "found_at": "2026-12-21"
    },
    "달러구트-꿈-백화점": {
     "fields": {
@@ -4989,6 +5074,19 @@
     },
     "found_at": "2026-12-16"
    },
+   "니체의-초월자": {
+    "fields": {
+     "brcd": "4801192559101",
+     "code": "gwangjin",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000035601",
+     "title": "니체의 초월자"
+    },
+    "found_at": "2026-12-21"
+   },
    "달러구트-꿈-백화점": {
     "fields": {
      "brcd": "480D200426480",
@@ -5443,6 +5541,16 @@
     },
     "found_at": "2026-12-16"
    },
+   "니체의-초월자": {
+    "fields": {
+     "code": "jongno",
+     "goods_id": "177150859",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "니체의 초월자"
+    },
+    "found_at": "2026-12-21"
+   },
    "달러구트-꿈-백화점": {
     "fields": {
      "code": "jongno",
@@ -5890,6 +5998,19 @@
      "title": "녹나무의 여신"
     },
     "found_at": "2026-12-15"
+   },
+   "니체의-초월자": {
+    "fields": {
+     "brcd": "4801192559101",
+     "code": "junggu",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000035601",
+     "title": "니체의 초월자"
+    },
+    "found_at": "2026-12-21"
    },
    "달러구트-꿈-백화점": {
     "fields": {
@@ -6397,6 +6518,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "니체의-초월자": {
+    "fields": {
+     "brcd": "4801192559101",
+     "code": "jungnang",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000035601",
+     "title": "니체의 초월자"
+    },
+    "found_at": "2026-12-21"
+   },
    "달러구트-꿈-백화점": {
     "fields": {
      "brcd": "480D200426480",
@@ -6893,6 +7027,19 @@
      "title": "녹나무의 여신"
     },
     "found_at": "2026-12-16"
+   },
+   "니체의-초월자": {
+    "fields": {
+     "brcd": "4801192559101",
+     "code": "mapo",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000035601",
+     "title": "니체의 초월자"
+    },
+    "found_at": "2026-12-21"
    },
    "달러구트-꿈-백화점": {
     "fields": {
@@ -7398,6 +7545,19 @@
      "title": "녹나무의 여신"
     },
     "found_at": "2026-12-15"
+   },
+   "니체의-초월자": {
+    "fields": {
+     "brcd": "4801192559101",
+     "code": "nowon",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000035601",
+     "title": "니체의 초월자"
+    },
+    "found_at": "2026-12-21"
    },
    "달러구트-꿈-백화점": {
     "fields": {
@@ -9162,6 +9322,19 @@
   },
   "seongbuk": {},
   "seongdong": {
+   "너를-아끼며-살아라": {
+    "fields": {
+     "brcd": "4801193153711",
+     "code": "seongdong",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000134901",
+     "title": "너를 아끼며 살아라"
+    },
+    "found_at": "2026-12-21"
+   },
    "우리들의-블루스": {
     "fields": {
      "brcd": "4801168030337",
@@ -9700,6 +9873,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "니체의-초월자": {
+    "fields": {
+     "brcd": "4801192559101",
+     "code": "yangcheon_owned",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000035601",
+     "title": "니체의 초월자"
+    },
+    "found_at": "2026-12-21"
+   },
    "달러구트-꿈-백화점": {
     "fields": {
      "brcd": "480D200426480",
@@ -10208,6 +10394,19 @@
     },
     "found_at": "2026-12-16"
    },
+   "니체의-초월자": {
+    "fields": {
+     "brcd": "4801192559101",
+     "code": "yongsan",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000035601",
+     "title": "니체의 초월자"
+    },
+    "found_at": "2026-12-21"
+   },
    "달러구트-꿈-백화점": {
     "fields": {
      "brcd": "480D200426480",
@@ -10584,7 +10783,7 @@
    }
   }
  },
- "generated_at": "2026-12-20T08:59+09:00",
+ "generated_at": "2026-12-21T09:42+09:00",
  "libraries": {
   "dobong": {
    "books": [
@@ -10627,8 +10826,9 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "어서-오세요-휴남동-서점입니다",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "reserved": 0,
@@ -10674,7 +10874,7 @@
      "status": "available"
     },
     {
-     "reserved": 3,
+     "reserved": 2,
      "slug": "위버멘쉬",
      "status": "loaned"
     },
@@ -10751,16 +10951,16 @@
      "status": "loaned"
     },
     {
-     "slug": "방금-떠나온-세계",
-     "status": "available"
+     "reserved": 3,
+     "slug": "니체의-초월자",
+     "status": "loaned"
     },
     {
-     "reserved": 0,
-     "slug": "부의-추월차선",
-     "status": "loaned"
+     "slug": "방금-떠나온-세계",
+     "status": "available"
     }
    ],
-   "checked_at": "2026-12-20T08:59+09:00",
+   "checked_at": "2026-12-21T09:42+09:00",
    "guide": "dobong"
   },
   "dongdaemun": {
@@ -10795,8 +10995,9 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "불편한-편의점-2",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "달러구트-꿈-백화점",
@@ -10824,8 +11025,9 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "도파민네이션",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "도시는-무엇으로-사는가",
@@ -10926,11 +11128,12 @@
      "status": "available"
     },
     {
-     "slug": "방금-떠나온-세계",
-     "status": "available"
+     "reserved": 0,
+     "slug": "니체의-초월자",
+     "status": "loaned"
     }
    ],
-   "checked_at": "2026-12-20T08:59+09:00",
+   "checked_at": "2026-12-21T09:42+09:00",
    "guide": "dongdaemun"
   },
   "dongjak": {
@@ -10983,8 +11186,9 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "하쿠바산장-살인사건",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "골든아워",
@@ -10995,8 +11199,9 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "도파민네이션",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "도시는-무엇으로-사는가",
@@ -11015,17 +11220,17 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "위버멘쉬",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "싱크-어게인",
      "status": "available"
     },
     {
-     "reserved": 0,
      "slug": "군주론",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "slug": "방구석-미술관",
@@ -11059,6 +11264,11 @@
     {
      "slug": "녹나무의-여신",
      "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "니체의-초월자",
+     "status": "loaned"
     },
     {
      "slug": "방금-떠나온-세계",
@@ -11100,13 +11310,9 @@
     {
      "slug": "작은-아씨들",
      "status": "available"
-    },
-    {
-     "slug": "창문-넘어-도망친-100세-노인",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-20T08:59+09:00",
+   "checked_at": "2026-12-21T09:42+09:00",
    "guide": "dongjak"
   },
   "eunpyeong": {
@@ -11132,7 +11338,7 @@
      "status": "available"
     },
     {
-     "reserved": 5,
+     "reserved": 4,
      "slug": "저주토끼",
      "status": "loaned"
     },
@@ -11260,7 +11466,7 @@
      "status": "available"
     },
     {
-     "reserved": 42,
+     "reserved": 41,
      "slug": "project-hail-mary",
      "status": "loaned"
     },
@@ -11283,7 +11489,7 @@
      "status": "loaned"
     }
    ],
-   "checked_at": "2026-12-20T08:59+09:00",
+   "checked_at": "2026-12-21T09:42+09:00",
    "guide": "eunpyeong"
   },
   "gangbuk": {
@@ -11427,6 +11633,10 @@
      "status": "available"
     },
     {
+     "slug": "니체의-초월자",
+     "status": "available"
+    },
+    {
      "slug": "방금-떠나온-세계",
      "status": "available"
     },
@@ -11445,13 +11655,9 @@
     {
      "slug": "어른의-어휘력",
      "status": "available"
-    },
-    {
-     "slug": "오늘-밤-세계에서-이-사랑이-사라진다-해도",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-20T08:59+09:00",
+   "checked_at": "2026-12-21T09:42+09:00",
    "guide": "gangbuk"
   },
   "gangdong_owned": {
@@ -11488,7 +11694,7 @@
      "status": "loaned"
     },
     {
-     "reserved": 0,
+     "reserved": 1,
      "slug": "불편한-편의점-2",
      "status": "loaned"
     },
@@ -11598,7 +11804,7 @@
      "status": "available"
     },
     {
-     "reserved": 0,
+     "reserved": 1,
      "slug": "슬픔을-공부하는-슬픔",
      "status": "loaned"
     },
@@ -11629,22 +11835,22 @@
      "status": "loaned"
     }
    ],
-   "checked_at": "2026-12-20T08:59+09:00",
+   "checked_at": "2026-12-21T09:42+09:00",
    "guide": "gangdong"
   },
   "gangnam": {
    "books": [
     {
      "slug": "bulpyeonhan-pyeonuijeom",
-     "status": "available"
+     "status": "failed"
     },
     {
      "slug": "이어령의-마지막-수업",
-     "status": "available"
+     "status": "failed"
     },
     {
      "slug": "공간이-만든-공간",
-     "status": "available"
+     "status": "failed"
     },
     {
      "slug": "돈의-속성",
@@ -11667,7 +11873,7 @@
      "status": "available"
     },
     {
-     "reserved": 2,
+     "reserved": 1,
      "slug": "달러구트-꿈-백화점",
      "status": "loaned"
     },
@@ -11716,8 +11922,9 @@
      "status": "available"
     },
     {
+     "reserved": 2,
      "slug": "위버멘쉬",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "마흔에-읽는-니체",
@@ -11736,17 +11943,17 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "군주론",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "그냥-하지-말라",
      "status": "available"
     },
     {
-     "reserved": 1,
      "slug": "물고기는-존재하지-않는다",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "slug": "방구석-미술관",
@@ -11777,8 +11984,9 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "내면소통",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "reserved": 1,
@@ -11792,13 +12000,9 @@
     {
      "slug": "녹나무의-여신",
      "status": "available"
-    },
-    {
-     "slug": "방금-떠나온-세계",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-20T08:59+09:00",
+   "checked_at": "2026-12-21T09:42+09:00",
    "guide": "gangnam"
   },
   "gangseo": {
@@ -11893,8 +12097,9 @@
      "status": "loaned"
     },
     {
+     "reserved": 0,
      "slug": "비가-오면-열리는-상점",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "싱크-어게인",
@@ -11913,7 +12118,7 @@
      "status": "available"
     },
     {
-     "reserved": 0,
+     "reserved": 1,
      "slug": "물고기는-존재하지-않는다",
      "status": "loaned"
     },
@@ -11959,20 +12164,20 @@
      "status": "available"
     },
     {
+     "reserved": 0,
+     "slug": "니체의-초월자",
+     "status": "loaned"
+    },
+    {
      "slug": "방금-떠나온-세계",
      "status": "available"
     },
     {
      "slug": "부의-추월차선",
      "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "비하인드-도어",
-     "status": "loaned"
     }
    ],
-   "checked_at": "2026-12-20T08:59+09:00",
+   "checked_at": "2026-12-21T09:42+09:00",
    "guide": "gangseo"
   },
   "geumcheon": {
@@ -11991,8 +12196,9 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "돈의-속성",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "멋진-신세계",
@@ -12012,8 +12218,9 @@
      "status": "loaned"
     },
     {
+     "reserved": 0,
      "slug": "어서-오세요-휴남동-서점입니다",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "저주토끼",
@@ -12090,8 +12297,9 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "사장학개론",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "트로피컬-나이트",
@@ -12126,6 +12334,11 @@
      "status": "available"
     },
     {
+     "reserved": 1,
+     "slug": "니체의-초월자",
+     "status": "loaned"
+    },
+    {
      "slug": "방금-떠나온-세계",
      "status": "available"
     },
@@ -12136,13 +12349,9 @@
     {
      "slug": "비하인드-도어",
      "status": "available"
-    },
-    {
-     "slug": "슬픔을-공부하는-슬픔",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-20T08:59+09:00",
+   "checked_at": "2026-12-21T09:42+09:00",
    "guide": "geumcheon"
   },
   "guro": {
@@ -12180,8 +12389,9 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "달러구트-꿈-백화점",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "어서-오세요-휴남동-서점입니다",
@@ -12292,9 +12502,8 @@
      "status": "loaned"
     },
     {
-     "reserved": 0,
      "slug": "가재가-노래하는-곳",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "slug": "내가-원하는-것을-나도-모를-때",
@@ -12306,15 +12515,16 @@
      "status": "loaned"
     },
     {
-     "slug": "방금-떠나온-세계",
-     "status": "available"
+     "reserved": 0,
+     "slug": "니체의-초월자",
+     "status": "loaned"
     },
     {
-     "slug": "부의-추월차선",
+     "slug": "방금-떠나온-세계",
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-20T08:59+09:00",
+   "checked_at": "2026-12-21T09:42+09:00",
    "guide": "guro"
   },
   "gwanak": {
@@ -12352,8 +12562,9 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "달러구트-꿈-백화점",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "어서-오세요-휴남동-서점입니다",
@@ -12404,8 +12615,9 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "마흔에-읽는-니체",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "비가-오면-열리는-상점",
@@ -12480,7 +12692,7 @@
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-20T08:59+09:00",
+   "checked_at": "2026-12-21T09:42+09:00",
    "guide": "gwanak"
   },
   "gwangjin": {
@@ -12633,6 +12845,11 @@
      "status": "available"
     },
     {
+     "reserved": 1,
+     "slug": "니체의-초월자",
+     "status": "loaned"
+    },
+    {
      "slug": "방금-떠나온-세계",
      "status": "available"
     },
@@ -12643,13 +12860,9 @@
     {
      "slug": "비하인드-도어",
      "status": "available"
-    },
-    {
-     "slug": "슬픔을-공부하는-슬픔",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-20T08:59+09:00",
+   "checked_at": "2026-12-21T09:42+09:00",
    "guide": "gwangjin"
   },
   "jongno": {
@@ -12728,9 +12941,8 @@
      "status": "available"
     },
     {
-     "reserved": 0,
      "slug": "마흔에-읽는-니체",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "slug": "비가-오면-열리는-상점",
@@ -12785,6 +12997,11 @@
      "status": "available"
     },
     {
+     "reserved": 0,
+     "slug": "니체의-초월자",
+     "status": "loaned"
+    },
+    {
      "slug": "방금-떠나온-세계",
      "status": "available"
     },
@@ -12811,13 +13028,9 @@
     {
      "slug": "숙명",
      "status": "available"
-    },
-    {
-     "slug": "숨결이-바람-될-때",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-20T08:59+09:00",
+   "checked_at": "2026-12-21T09:42+09:00",
    "guide": "jongno"
   },
   "junggu": {
@@ -12972,46 +13185,48 @@
      "status": "available"
     },
     {
+     "slug": "니체의-초월자",
+     "status": "available"
+    },
+    {
      "slug": "방금-떠나온-세계",
      "status": "available"
     },
     {
      "slug": "부의-추월차선",
      "status": "available"
-    },
-    {
-     "slug": "비하인드-도어",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-20T08:59+09:00",
+   "checked_at": "2026-12-21T09:42+09:00",
    "guide": "junggu"
   },
   "jungnang": {
    "books": [
     {
+     "reserved": 0,
      "slug": "bulpyeonhan-pyeonuijeom",
-     "status": "failed"
+     "status": "loaned"
     },
     {
      "slug": "공간이-만든-공간",
-     "status": "failed"
+     "status": "available"
     },
     {
      "slug": "돈의-속성",
-     "status": "failed"
+     "status": "available"
     },
     {
      "slug": "멋진-신세계",
-     "status": "failed"
+     "status": "available"
     },
     {
      "slug": "어디서-살-것인가",
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "여덟-단어",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "reserved": 2,
@@ -13023,8 +13238,9 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "어서-오세요-휴남동-서점입니다",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "저주토끼",
@@ -13101,9 +13317,8 @@
      "status": "available"
     },
     {
-     "reserved": 0,
      "slug": "방구석-미술관",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "slug": "사장학개론",
@@ -13130,7 +13345,7 @@
      "status": "available"
     },
     {
-     "reserved": 1,
+     "reserved": 0,
      "slug": "내면소통",
      "status": "loaned"
     },
@@ -13148,15 +13363,16 @@
      "status": "loaned"
     },
     {
-     "slug": "방금-떠나온-세계",
-     "status": "available"
+     "reserved": 14,
+     "slug": "니체의-초월자",
+     "status": "loaned"
     },
     {
-     "slug": "부의-추월차선",
+     "slug": "방금-떠나온-세계",
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-20T08:59+09:00",
+   "checked_at": "2026-12-21T09:42+09:00",
    "guide": "jungnang"
   },
   "mapo": {
@@ -13292,7 +13508,7 @@
      "status": "available"
     },
     {
-     "reserved": 5,
+     "reserved": 4,
      "slug": "내면소통",
      "status": "loaned"
     },
@@ -13309,6 +13525,11 @@
      "status": "available"
     },
     {
+     "reserved": 0,
+     "slug": "니체의-초월자",
+     "status": "loaned"
+    },
+    {
      "slug": "방금-떠나온-세계",
      "status": "available"
     },
@@ -13319,13 +13540,9 @@
     {
      "slug": "슬픔을-공부하는-슬픔",
      "status": "available"
-    },
-    {
-     "slug": "어른의-어휘력",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-20T08:59+09:00",
+   "checked_at": "2026-12-21T09:42+09:00",
    "guide": "mapo"
   },
   "nowon": {
@@ -13445,7 +13662,7 @@
      "status": "available"
     },
     {
-     "reserved": 19,
+     "reserved": 18,
      "slug": "물고기는-존재하지-않는다",
      "status": "loaned"
     },
@@ -13486,6 +13703,11 @@
      "status": "loaned"
     },
     {
+     "reserved": 10,
+     "slug": "니체의-초월자",
+     "status": "loaned"
+    },
+    {
      "reserved": 0,
      "slug": "방금-떠나온-세계",
      "status": "loaned"
@@ -13502,21 +13724,17 @@
     {
      "slug": "슬픔을-공부하는-슬픔",
      "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "어른의-어휘력",
-     "status": "loaned"
     }
    ],
-   "checked_at": "2026-12-20T08:59+09:00",
+   "checked_at": "2026-12-21T09:42+09:00",
    "guide": "nowon"
   },
   "sen_owned": {
    "books": [
     {
+     "reserved": 0,
      "slug": "bulpyeonhan-pyeonuijeom",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "이어령의-마지막-수업",
@@ -13527,8 +13745,9 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "돈의-속성",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "멋진-신세계",
@@ -13547,7 +13766,7 @@
      "status": "available"
     },
     {
-     "reserved": 5,
+     "reserved": 4,
      "slug": "달러구트-꿈-백화점",
      "status": "loaned"
     },
@@ -13645,13 +13864,13 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "방금-떠나온-세계",
-     "status": "available"
+     "status": "loaned"
     },
     {
-     "reserved": 0,
      "slug": "부의-추월차선",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "slug": "슬픔을-공부하는-슬픔",
@@ -13662,11 +13881,12 @@
      "status": "available"
     },
     {
+     "reserved": 2,
      "slug": "오만과-편견",
-     "status": "available"
+     "status": "loaned"
     },
     {
-     "reserved": 2,
+     "reserved": 1,
      "slug": "이기적-유전자",
      "status": "loaned"
     },
@@ -13679,7 +13899,7 @@
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-20T08:59+09:00",
+   "checked_at": "2026-12-21T09:42+09:00",
    "guide": "sen"
   },
   "seocho": {
@@ -13720,14 +13940,13 @@
      "status": "loaned"
     },
     {
-     "reserved": 1,
+     "reserved": 0,
      "slug": "달러구트-꿈-백화점",
      "status": "loaned"
     },
     {
-     "reserved": 0,
      "slug": "어서-오세요-휴남동-서점입니다",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "reserved": 2,
@@ -13748,7 +13967,7 @@
      "status": "loaned"
     },
     {
-     "reserved": 0,
+     "reserved": 1,
      "slug": "도파민네이션",
      "status": "loaned"
     },
@@ -13804,7 +14023,7 @@
      "status": "available"
     },
     {
-     "reserved": 10,
+     "reserved": 9,
      "slug": "물고기는-존재하지-않는다",
      "status": "loaned"
     },
@@ -13844,7 +14063,7 @@
      "status": "loaned"
     },
     {
-     "reserved": 3,
+     "reserved": 4,
      "slug": "가재가-노래하는-곳",
      "status": "loaned"
     },
@@ -13862,7 +14081,7 @@
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-20T08:59+09:00",
+   "checked_at": "2026-12-21T09:42+09:00",
    "guide": "seocho"
   },
   "seodaemun_owned": {
@@ -14030,17 +14249,22 @@
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-20T08:59+09:00",
+   "checked_at": "2026-12-21T09:42+09:00",
    "guide": "seodaemun"
   },
   "seongdong": {
    "books": [
     {
+     "reserved": 0,
+     "slug": "너를-아끼며-살아라",
+     "status": "loaned"
+    },
+    {
      "slug": "우리들의-블루스",
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-20T08:59+09:00",
+   "checked_at": "2026-12-21T09:42+09:00",
    "guide": "seongdong"
   },
   "seoul": {
@@ -14094,7 +14318,7 @@
      "status": "loaned"
     },
     {
-     "reserved": 9,
+     "reserved": 10,
      "slug": "project-hail-mary",
      "status": "loaned"
     },
@@ -14125,7 +14349,7 @@
      "status": "available"
     },
     {
-     "reserved": 1,
+     "reserved": 3,
      "slug": "망원동-브라더스",
      "status": "loaned"
     },
@@ -14139,7 +14363,7 @@
      "status": "available"
     },
     {
-     "reserved": 3,
+     "reserved": 4,
      "slug": "마션",
      "status": "loaned"
     },
@@ -14148,7 +14372,7 @@
      "status": "available"
     },
     {
-     "reserved": 4,
+     "reserved": 5,
      "slug": "잊기-좋은-이름",
      "status": "loaned"
     },
@@ -14166,7 +14390,7 @@
      "status": "available"
     },
     {
-     "reserved": 4,
+     "reserved": 5,
      "slug": "죽은-왕녀를-위한-파반느",
      "status": "loaned"
     },
@@ -14220,7 +14444,7 @@
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-20T08:59+09:00",
+   "checked_at": "2026-12-21T09:42+09:00",
    "guide": "seoul"
   },
   "yangcheon_owned": {
@@ -14377,19 +14601,19 @@
      "status": "available"
     },
     {
+     "slug": "니체의-초월자",
+     "status": "available"
+    },
+    {
      "slug": "방금-떠나온-세계",
      "status": "available"
     },
     {
      "slug": "부의-추월차선",
      "status": "available"
-    },
-    {
-     "slug": "비하인드-도어",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-20T08:59+09:00",
+   "checked_at": "2026-12-21T09:42+09:00",
    "guide": "yangcheon"
   },
   "yongsan": {
@@ -14475,9 +14699,8 @@
      "status": "available"
     },
     {
-     "reserved": 0,
      "slug": "위버멘쉬",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "slug": "마흔에-읽는-니체",
@@ -14537,9 +14760,8 @@
      "status": "available"
     },
     {
-     "reserved": 0,
      "slug": "가재가-노래하는-곳",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "slug": "내가-원하는-것을-나도-모를-때",
@@ -14550,19 +14772,20 @@
      "status": "available"
     },
     {
+     "reserved": 0,
+     "slug": "니체의-초월자",
+     "status": "loaned"
+    },
+    {
      "slug": "방금-떠나온-세계",
      "status": "available"
     },
     {
      "slug": "부의-추월차선",
      "status": "available"
-    },
-    {
-     "slug": "비하인드-도어",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-20T08:59+09:00",
+   "checked_at": "2026-12-21T09:42+09:00",
    "guide": "yongsan"
   }
  },
