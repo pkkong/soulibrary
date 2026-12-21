@@ -478,6 +478,23 @@
       "changes": "4:5로 자르기, 크기 조정",
       "focus": "50% 20%",
       "verified": "2026-12-16"
+    },
+    {
+      "file": "/static/img/blog/photos/featured/seolhyun-fansign-2016.jpg",
+      "file_small": "/static/img/blog/photos/featured/seolhyun-fansign-2016-640.jpg",
+      "file_thumb": "/static/img/blog/photos/featured/seolhyun-fansign-2016-640.jpg",
+      "alt": "2016년 9월 팬 사인회에서 마이크를 들고 손을 흔드는 김설현",
+      "people": "김설현",
+      "event": "동탄 엔터식스 팬 사인회(2016-09-11)",
+      "credit": "려상",
+      "source_name": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:160911_동탄_엔터식스_설현_팬싸인회_(6).jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/160911_%EB%8F%99%ED%83%84_%EC%97%94%ED%84%B0%EC%8B%9D%EC%8A%A4_%EC%84%A4%ED%98%84_%ED%8C%AC%EC%8B%B8%EC%9D%B8%ED%9A%8C_%286%29.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "4:5로 자르기, 크기 조정",
+      "focus": "50% 20%",
+      "verified": "2026-12-21"
     }
   ]
 }
