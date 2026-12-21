@@ -2319,7 +2319,7 @@ def main():
                 raise AssertionError(f"/libraries/{key} meta leaked internal label {label}")
     expected_meta = {
         "eunpyeong": (("리브로피아", "10권·7일", "| Soulib"), ("리브로피아", "10권·7일", "PC에서 은평구립전자도서관에 로그인")),
-        "sen": (("정회원 가입", "소장형 10권·7일", "부커스", "| Soulib"), ("서울에 살거나 서울에서 일하거나 학교에 다니면", "정회원", "소장형 전자책은 1인 10권, 7일, 1회 연장", "부커스 앱 구독형", "따로")),
+        "sen": (("책 검색·이용방법", "소장형 10권·7일", "정회원 가입", "| Soulib"), ("서울에 살거나 서울에서 일하거나 학교에 다니면", "통합도서관", "정회원", "소장형 전자책은 1인 10권, 7일, 1회 연장", "구독형은 부커스 앱에서 따로")),
         # Matches the searches "서울도서관 전자책 (이용 방법)", "서울도서관 정회원".
         "seoul": (("서울도서관 전자책 이용방법", "정회원 가입", "소장형 20권(오디오북 포함)·15일", "| Soulib"), ("서울도서관 정회원", "전자책", "비대면 자격확인", "1인 20권, 15일, 1회 7일 연장", "대출 수 제한 없이")),
     }
@@ -2353,6 +2353,25 @@ def main():
         or "한 번 연장" not in (sen_row["loan_limit"] or "")
     ):
         raise AssertionError("sen meta override no longer matches library_guides_research.json")
+    # The four district overrides of 12-21: every rule they state is still in the research row,
+    # and the page really has the book search they promise.
+    for key, facts in {
+        "dongdaemun": (("eligibility", "정회원만"), ("loan_limit", "1인 최대 5권, 7일(1회 7일 연장 가능)")),
+        "yangcheon": (("eligibility", "회원카드"), ("subscription", "월 5권(매월 초기화), 14일")),
+        "gangdong": (("eligibility", "정회원"), ("subscription", "월 8권, 15일")),
+        "mapo": (("eligibility", "회원증 소지자(정회원)"), ("signup", "방문해 회원증 발급"), ("signup", "서울온 앱으로 모바일 회원증")),
+    }.items():
+        for field, fact in facts:
+            if fact not in (guide_research[key][field] or ""):
+                raise AssertionError(f"{key} meta override no longer matches library_guides_research.json: {fact}")
+    if guide_research["mapo"]["loan_limit"]:
+        raise AssertionError("mapo now has a loan rule: put it in the meta override")
+    for key in ("eunpyeong", "dongdaemun", "yangcheon", "sen", "gangdong", "mapo"):
+        title, desc = _guide_meta(f"/libraries/{key}")
+        if "전자도서관 책 검색·이용방법 - " not in title or "제목이나 저자로 찾을 수 있습니다" not in desc:
+            raise AssertionError(f"/libraries/{key} meta should name the book search: {title}")
+        if 'class="guide-search" action="/search"' not in client.get(f"/libraries/{key}").get_data(as_text=True):
+            raise AssertionError(f"/libraries/{key} meta promises a book search the page does not have")
     seoul_row = guide_research["seoul"]
     if (
         "서울 소재 직장·학교" not in (seoul_row["eligibility"] or "")
@@ -2382,10 +2401,10 @@ def main():
         if guide["loan_limit"] and guide["loan_limit"].split(".")[0] not in desc:
             raise AssertionError(f"/libraries/{guide['key']} description should quote the loan rule: {desc}")
     expected_titles = {
-        "yangcheon": "양천구 전자도서관 이용방법 - 소장형 3권·14일, 교보문고·북큐브 앱 | Soulib",
+        "yangcheon": "양천구 전자도서관 책 검색·이용방법 - 소장형 3권·14일, 교보문고·북큐브 앱 | Soulib",
         "gwangjin": "광진구 전자도서관 이용방법 - 소장형 7권·15일, 교보문고·부커스 앱 | Soulib",
         "junggu": "서울 중구 전자도서관 이용방법 - 대출 5권·14일, 교보문고 앱 | Soulib",
-        "dongdaemun": "동대문구 전자도서관 이용방법 - 대출 5권·7일, 교보문고·YES24 앱 | Soulib",
+        "dongdaemun": "동대문구 전자도서관 책 검색·이용방법 - 대출 5권·7일, 교보문고·YES24 앱 | Soulib",
         "yeongdeungpo": "영등포구 전자도서관 이용방법 - 소장형 3권·5일, 교보문고·YES24 앱 | Soulib",
         # Temporary limit (3권, 임시 7권): no number in the title.
         "seodaemun": "서대문구 전자도서관 이용방법 - 회원가입, 대출 권수, 전자책 앱 | Soulib",
