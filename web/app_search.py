@@ -178,7 +178,20 @@ def add_html_no_cache_headers(response):
         response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
         response.headers["Pragma"] = "no-cache"
         response.headers["Expires"] = "0"
+    elif response.status_code == 200 and request.path.startswith("/static/"):
+        response.headers["Cache-Control"] = static_cache_control(request.path, request.args)
     return response
+
+
+def static_cache_control(path, args):
+    """Browser cache for files the app serves itself (on Vercel the CDN serves public/ and this never runs).
+    A file asked for with ?v= changes its address whenever it changes, so it is kept a year; an image
+    without one is kept a day; anything else (data files) only five minutes."""
+    if args.get("v"):
+        return "public, max-age=31536000, immutable"
+    if path.startswith("/static/img/"):
+        return "public, max-age=86400"
+    return "public, max-age=300"
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHARED_SHELVES_FILE = os.environ.get("SHARED_SHELVES_FILE", os.path.join(ROOT_DIR, "data", "shared_shelves.json"))
@@ -271,7 +284,8 @@ def _shared_shelves_use_postgres():
         return False
     if SHARED_SHELVES_STORAGE != "auto":
         raise RuntimeError(f"Unsupported SHARED_SHELVES_STORAGE value: {SHARED_SHELVES_STORAGE}")
-    if os.environ.get("VERCEL") and not using_postgres():
+    # On Vercel and Cloud Run (K_SERVICE) the disk is thrown away, so a JSON file would lose shelves.
+    if (os.environ.get("VERCEL") or os.environ.get("K_SERVICE")) and not using_postgres():
         raise RuntimeError("Vercel shared shelves require DATABASE_URL or DB_HOST.")
     return using_postgres()
 

@@ -1,0 +1,19 @@
+# Keep the image to what the app needs, and keep local and private files out of it.
+.git
+.github
+.venv
+.env
+.env.*
+.secrets
+.devcontainer
+artifacts
+automations
+apps-in-toss
+crawler
+data
+docs
+supabase
+tmp_ux_review
+**/__pycache__
+**/*.pyc
+node_modules

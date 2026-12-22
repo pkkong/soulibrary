@@ -1313,6 +1313,12 @@ def assert_usage_limits_contract(client):
     robots = client.get("/robots.txt").get_data(as_text=True)
     assert "Disallow: /api/" in robots and "Disallow: /live_book" in robots and "Sitemap:" in robots
     assert client.get("/favicon.ico").status_code == 200
+    # Served by the app itself (Cloud Run has no CDN in front): versioned files are kept a year,
+    # images a day, other files five minutes; pages are never kept.
+    assert client.get("/static/css/search.css?v=1").headers["Cache-Control"] == "public, max-age=31536000, immutable"
+    assert client.get("/static/img/app-icon-600.png").headers["Cache-Control"] == "public, max-age=86400"
+    assert client.get("/static/robots.txt").headers["Cache-Control"] == "public, max-age=300"
+    assert "no-store" in client.get("/").headers["Cache-Control"]
 
 
 
@@ -1815,7 +1821,7 @@ def main():
         raise AssertionError("shared shelf page did not render expected markup")
 
     original_shared_storage = app_search.SHARED_SHELVES_STORAGE
-    original_shared_env = {name: os.environ.get(name) for name in ("VERCEL", "DATABASE_URL", "DB_HOST")}
+    original_shared_env = {name: os.environ.get(name) for name in ("VERCEL", "K_SERVICE", "DATABASE_URL", "DB_HOST")}
     try:
         app_search.SHARED_SHELVES_STORAGE = "auto"
         os.environ["VERCEL"] = "1"
@@ -1828,6 +1834,17 @@ def main():
                 raise
         else:
             raise AssertionError("Vercel shared shelves used JSON fallback without PostgreSQL env")
+        os.environ.pop("VERCEL", None)
+        os.environ["K_SERVICE"] = "soulib"
+        try:
+            app_search._shared_shelves_use_postgres()
+        except RuntimeError as exc:
+            if "shared shelves require" not in str(exc):
+                raise
+        else:
+            raise AssertionError("Cloud Run shared shelves used JSON fallback without PostgreSQL env")
+        os.environ.pop("K_SERVICE", None)
+        os.environ["VERCEL"] = "1"
 
         os.environ["DATABASE_URL"] = "postgres://user:pass@example.supabase.co:5432/postgres"
         if not app_search._shared_shelves_use_postgres():

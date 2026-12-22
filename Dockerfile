@@ -13,4 +13,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 # 5. web 폴더로 이동해서 검색 앱을 실행한다
 WORKDIR /app/web
 ENV LIBRARY_SEARCH_PORT=5000
-CMD ["sh", "-c", "gunicorn --no-control-socket --bind 0.0.0.0:${PORT:-5000} --workers ${WEB_CONCURRENCY:-2} --threads ${GUNICORN_THREADS:-4} --timeout ${GUNICORN_TIMEOUT:-120} app_search:app"]
+# One process with many threads: most requests only wait on library sites, and one book page alone
+# asks for 12 answers at once. Keep Cloud Run's concurrency equal to GUNICORN_THREADS.
+CMD ["sh", "-c", "exec gunicorn --no-control-socket --bind 0.0.0.0:${PORT:-5000} --workers ${WEB_CONCURRENCY:-1} --threads ${GUNICORN_THREADS:-32} --timeout ${GUNICORN_TIMEOUT:-120} app_search:app"]
