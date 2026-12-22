@@ -2,6 +2,7 @@ import os
 import re
 import time
 import traceback
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 
 from flask import Blueprint, jsonify, request
@@ -343,21 +344,43 @@ def api_gangnam_status():
         return jsonify(cached)
 
     attempted = []
-    status = None
-    try:
-        session = get_status_session()
-        base_url = bookcube_base_url(library_code)
+    base_url = bookcube_base_url(library_code)
+
+    def from_detail():
         headers = dict(DEFAULT_HEADERS)
         if base_url:
             headers["Referer"] = f"{base_url}/elibbook/book_info.asp"
         detail_url = f"{base_url}/elibbook/book_detail.asp?book_num={content_id}"
         attempted.append(detail_url)
-        res = session.get(detail_url, timeout=7, headers=headers, verify=False)
+        res = get_status_session().get(detail_url, timeout=7, headers=headers, verify=False)
         res.raise_for_status()
-        status = parse_gangnam_detail_status(res.content.decode("euc-kr", "replace"), content_id)
-    except Exception as e:
-        print(f"[status error] {e}")
-        print(traceback.format_exc())
+        return parse_gangnam_detail_status(res.content.decode("euc-kr", "replace"), content_id)
+
+    def from_title_search():
+        search_url = f"{base_url}/elibbook/book_info.asp?{urlencode({'search': 'title', 'strSearch': title}, encoding='euc-kr')}"
+        attempted.append(search_url)
+        headers = dict(DEFAULT_HEADERS)
+        headers["Referer"] = base_url
+        res = get_status_session().get(search_url, timeout=7, headers=headers, verify=False)
+        res.raise_for_status()
+        return parse_gangnam_status(res.content.decode("euc-kr", "replace"), content_id)
+
+    # The detail page answers in about 5s, the title search in about 2s, and both read the counts
+    # of this very book (matched by its id). Ask both at once and take the first that has them.
+    status = None
+    lookups = [from_detail] + ([from_title_search] if title else [])
+    pool = ThreadPoolExecutor(max_workers=len(lookups))
+    try:
+        for future in as_completed([pool.submit(lookup) for lookup in lookups]):
+            try:
+                status = future.result()
+            except Exception as e:
+                print(f"[status error] {e}")
+                print(traceback.format_exc())
+            if status:
+                break
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)
 
     if not status:
         try:
@@ -367,20 +390,6 @@ def api_gangnam_status():
                 res = get_status_session().get(list_url, timeout=7, headers=DEFAULT_HEADERS, verify=False)
                 res.raise_for_status()
                 status = parse_gangnam_status(res.content.decode("euc-kr", "replace"), content_id)
-        except Exception as e:
-            print(f"[status error] {e}")
-            print(traceback.format_exc())
-
-    if not status and title:
-        try:
-            base_url = bookcube_base_url(library_code)
-            search_url = f"{base_url}/elibbook/book_info.asp?{urlencode({'search': 'title', 'strSearch': title}, encoding='euc-kr')}"
-            attempted.append(search_url)
-            headers = dict(DEFAULT_HEADERS)
-            headers["Referer"] = base_url
-            res = get_status_session().get(search_url, timeout=7, headers=headers, verify=False)
-            res.raise_for_status()
-            status = parse_gangnam_status(res.content.decode("euc-kr", "replace"), content_id)
         except Exception as e:
             print(f"[status error] {e}")
             print(traceback.format_exc())

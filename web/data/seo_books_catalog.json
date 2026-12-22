@@ -92725,10 +92725,10 @@
    "author": "박경리",
    "publisher": "마로니에북스",
    "matched_title": "토지. 15(4부 3권)",
-   "image_url": "https://ebook.yangcheon.or.kr/upload/22911/content/ebook/4808960532557/L4808960532557.jpg",
-   "library_count": 8,
+   "image_url": "https://ebook.dongjak.go.kr/upload/24295/content/ebook/4808960532557/L4808960532557.jpg",
+   "library_count": 10,
    "counts": {
-    "kyobo": 8,
+    "kyobo": 10,
     "yes24": 0,
     "other": 0
    },
@@ -92764,6 +92764,18 @@
      "provider": "교보문고"
     },
     {
+     "code": "seongdong",
+     "short": "성동",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seongbuk",
+     "short": "성북",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
      "code": "yangcheon_owned",
      "short": "양천",
      "service_type": "Owned",
@@ -92782,8 +92794,8 @@
      "provider": "교보문고"
     }
    ],
-   "score": 77,
-   "checked_at": "2026-12-03"
+   "score": 81,
+   "checked_at": "2026-12-22"
   },
   {
    "title": "팡세",

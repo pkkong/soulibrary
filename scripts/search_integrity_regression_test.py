@@ -687,6 +687,34 @@ class OtherStatusRouteTests(unittest.TestCase):
                 self.assertEqual(value.status_code, 200); self.assertEqual(value.json["status"], expected)
                 self.assertEqual(self.get(route).json, value.json); self.assertEqual(self.session.get.call_count, 2)
 
+    def test_gangnam_title_search_answers_while_slow_detail_is_still_loading(self):
+        import threading, time
+        release = threading.Event()
+        self.addCleanup(release.set)
+
+        def fake_get(url, **kwargs):
+            if "book_detail.asp" in url:
+                release.wait(5)  # the slow detail page
+                return gangnam_response(gangnam_detail())
+            if "book_info.asp" in url:
+                return gangnam_response(gangnam_list(gangnam_card("111"), gangnam_card()))
+            raise AssertionError(url)
+
+        self.session.get.reset_mock(); self.session.get.side_effect = fake_get
+        started = time.monotonic()
+        value = self.get("/api/gangnam_status?library_code=gangnam&content_id=222&title=%EA%B2%80%EC%A6%9D")
+        self.assertLess(time.monotonic() - started, 2, "the title search must not wait for the detail page")
+        self.assertEqual(value.status_code, 200)
+        self.assertEqual(value.json["status"], {"owned": 3, "loaned": 1, "reserved": 2})
+        release.set()
+
+        # The title search finds only another book: the detail page's answer is still used.
+        status_api_routes.STATUS_CACHE.clear()
+        self.session.get.side_effect = lambda url, **kwargs: gangnam_response(
+            gangnam_detail() if "book_detail.asp" in url else gangnam_list(gangnam_card("111")))
+        value = self.get("/api/gangnam_status?library_code=gangnam&content_id=222&title=%EA%B2%80%EC%A6%9D")
+        self.assertEqual(value.json["status"], {"owned": 3, "loaned": 1, "reserved": 2})
+
     def test_public_api_wrong_missing_or_duplicate_record_is_failure_not_cached_zero(self):
         for route, key in (("/api/seoul_status?content_id=222", "seoul:222"), ("/api/sen_status?library_code=sen_owned&content_id=222", "sen:sen_owned:222")):
             for data in ({"Contents": {}}, {"Contents": content_record("2220")}, {"Contents": [content_record(), content_record()]}, {"Contents": {"contentsKey": "222"}}):
