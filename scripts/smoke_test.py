@@ -1473,13 +1473,37 @@ class _FakeFirestore:
                 raise RuntimeError("firestore down")
             return _FakeFirestore._Snapshot(self.db.docs.get(self.key))
 
-        def update(self, fields):
-            self.db.writes += 1
+        def _apply(self, fields):
+            target = self.db.docs.setdefault(self.key, {})
             for name, value in fields.items():
                 if isinstance(value, tuple) and value[0] == "increment":
-                    self.db.docs[self.key][name] = self.db.docs[self.key].get(name, 0) + value[1]
+                    target[name] = target.get(name, 0) + value[1]
                 else:
-                    self.db.docs[self.key][name] = value
+                    target[name] = value
+
+        def update(self, fields):
+            if self.db.fail_updates:
+                raise RuntimeError("write refused")
+            self.db.writes += 1
+            self._apply(fields)
+
+        def set(self, fields, merge=False):
+            assert merge, "the store only merges counters"
+            self.db.writes += 1
+            self._apply(fields)
+
+    class _Query:
+        def __init__(self, db, name, field, value):
+            self.db, self.name, self.field, self.value, self.count = db, name, field, value, None
+
+        def limit(self, count):
+            self.count = count
+            return self
+
+        def stream(self):
+            found = [data for (name, _), data in self.db.docs.items() if name == self.name and data.get(self.field) == self.value]
+            self.db.reads += max(1, len(found[:self.count]))
+            return [_FakeFirestore._Snapshot(data) for data in found[:self.count]]
 
     class _Collection:
         def __init__(self, db, name):
@@ -1488,45 +1512,122 @@ class _FakeFirestore:
         def document(self, key):
             return _FakeFirestore._Doc(self.db, (self.name, key))
 
+        def where(self, field=None, op=None, value=None, filter=None):
+            if filter is not None:
+                field, op, value = filter.field_path, filter.op_string, filter.value
+            assert op == "=="
+            return _FakeFirestore._Query(self.db, self.name, field, value)
+
     def __init__(self):
-        self.docs, self.reads, self.writes, self.fail = {}, 0, 0, False
+        self.docs, self.reads, self.writes, self.fail, self.fail_updates = {}, 0, 0, False, False
 
     def collection(self, name):
         return _FakeFirestore._Collection(self, name)
+
+    def shelves(self):
+        return {key: copy.deepcopy(data) for (name, key), data in self.docs.items() if name == "shared_shelves"}
 
 
 def assert_shared_shelf_firestore_contract(client):
     import contextlib
     import io
     import shared_shelf_firestore as fs_store
+    import shared_shelf_guard as guard
     sys.path.insert(0, str(ROOT_DIR / "scripts"))
     import migrate_shared_shelves_to_firestore as migrate_tool
 
-    # The default choice never picks Firestore, and nothing loads its library unless chosen.
+    def share(name, visitor, books=None):
+        body = {"list": {"name": name}, "books": books or [{"title": "프로젝트 헤일메리", "author": "앤디 위어"}]}
+        return client.post("/api/shelves/share", json=body, headers={"X-Forwarded-For": visitor})
+
+    # The default choice never picks Firestore, loads nothing of it, and keeps no limit.
     for value in ("auto", "json", "postgres"):
         with patch.object(app_search, "SHARED_SHELVES_STORAGE", value):
             assert not app_search._shared_shelves_use_firestore()
     assert "google.cloud.firestore" not in sys.modules, "Firestore library must load only when chosen"
+    with patch.object(guard, "CREATES", guard.RateLimiter(1, 3600)):
+        for i in range(3):
+            assert share(f"기본 저장 {i}", "203.0.113.9").status_code == 201, "no limit unless Firestore is chosen"
 
     fake = _FakeFirestore()
+    budget = guard.DailyWriteBudget(lambda day, block, limit: fs_store.reserve_writes(day, block, limit, client=fake),
+                                    limit=1000, block=50)
     with patch.object(app_search, "SHARED_SHELVES_STORAGE", "firestore"), \
             patch.object(fs_store, "_CLIENT", fake), \
-            patch.object(fs_store, "increment", lambda amount: ("increment", amount)):
-        made = client.post("/api/shelves/share", json={"list": {"name": "파이어스토어 서재"},
-                                                        "books": [{"title": "프로젝트 헤일메리", "author": "앤디 위어"}]})
+            patch.object(fs_store, "increment", lambda amount: ("increment", amount)), \
+            patch.object(app_search, "_FIRESTORE_WRITES", budget), \
+            patch.object(guard, "CREATES", guard.RateLimiter(10, 3600)), \
+            patch.object(guard, "CREATES_ALL", guard.RateLimiter(60, 3600)), \
+            patch.object(guard, "VIEWS", guard.RecentViews(6 * 3600)), \
+            contextlib.redirect_stdout(io.StringIO()):
+        made = share("파이어스토어 서재", "198.51.100.1")
         assert made.status_code == 201, made.get_data(as_text=True)
         slug = made.get_json()["slug"]
         stored = fake.docs[("shared_shelves", slug)]
         assert stored["slug"] == slug and json.loads(stored["books_json"])[0]["title"] == "프로젝트 헤일메리"
-        page = client.get(f"/shelf/{slug}")
-        assert page.status_code == 200 and "파이어스토어 서재" in page.get_data(as_text=True)
-        assert fake.docs[("shared_shelves", slug)]["view_count"] == 1, "the view is counted"
+
+        # 2) Same content -> the same address, nothing written; nobody else's shelf changes.
+        before, writes = fake.shelves(), fake.writes
+        again = share("파이어스토어 서재", "198.51.100.2")
+        assert again.status_code == 201 and again.get_json()["slug"] == slug and fake.writes == writes
+        assert fake.shelves() == before
+        other = share("다른 서재", "198.51.100.2")
+        assert other.get_json()["slug"] != slug and fake.shelves()[slug] == before[slug]
+        slugs = iter([slug, "freshslug01"])
+        fresh = fs_store.create_shelf("둘째", "", [{"title": "책"}], lambda: next(slugs), client=fake)
+        assert fresh["slug"] == "freshslug01" and fake.shelves()[slug] == before[slug], "a taken slug is never overwritten"
+
+        # 3) Views: a visitor's refreshes count once; a refused count still shows the shelf.
+        writes = fake.writes
+        for _ in range(5):
+            page = client.get(f"/shelf/{slug}", headers={"X-Forwarded-For": "198.51.100.7"})
+            assert page.status_code == 200 and "파이어스토어 서재" in page.get_data(as_text=True)
+        assert fake.docs[("shared_shelves", slug)]["view_count"] == 1 and fake.writes == writes + 1
+        fake.fail_updates = True
+        assert client.get(f"/shelf/{slug}", headers={"X-Forwarded-For": "198.51.100.8"}).status_code == 200
+        fake.fail_updates = False
         assert client.get("/shelf/nosuchshelf1").status_code == 404
 
-        # A taken slug is never overwritten: the next slug is tried.
-        slugs = iter([slug, "freshslug01"])
-        again = fs_store.create_shelf("둘째", "", [{"title": "책"}], lambda: next(slugs), client=fake)
-        assert again["slug"] == "freshslug01" and fake.docs[("shared_shelves", slug)]["title"] == "파이어스토어 서재"
+        # 1) Ten shares an hour per visitor. Entries a visitor adds in front do not make a new visitor.
+        for i in range(8):
+            assert share(f"한도 {i}", "192.0.2.5").status_code == 201
+        assert share("한도 8", "192.0.2.5").status_code == 201
+        assert share("한도 9", "192.0.2.5").status_code == 201
+        blocked = share("한도 10", "192.0.2.5")
+        assert blocked.status_code == 429 and blocked.get_json()["error"] == "잠시 후 다시 시도해 주세요."
+        assert share("한도 11", "10.9.9.9, 192.0.2.5").status_code == 429, "forged leading entries are ignored"
+        assert share("다른 사람", "192.0.2.6").status_code == 201
+        # With SHARED_SHELVES_CLIENT_HOP=2 the second entry from the right is the visitor.
+        environ = {"HTTP_X_FORWARDED_FOR": "1.1.1.1, 192.0.2.5, 35.0.0.1"}
+        assert guard.client_key(environ, hop=2) == guard.client_key({"HTTP_X_FORWARDED_FOR": "192.0.2.5"}, hop=1)
+        # Whatever the header says, one server takes at most CREATE_LIMIT_ALL shares an hour.
+        with patch.object(guard, "CREATES_ALL", guard.RateLimiter(2, 3600)):
+            assert share("모두 1", "192.0.2.21").status_code == 201
+            assert share("모두 2", "192.0.2.22").status_code == 201
+            assert share("모두 3", "192.0.2.23").status_code == 429
+
+        # 4) The day's write budget, shared by every server through one counter.
+        day = ["2026-12-23"]
+        reserve = lambda d, block, limit: fs_store.reserve_writes(d, block, limit, client=fake)  # noqa: E731
+        server_a = guard.DailyWriteBudget(reserve, limit=100, block=50, today=lambda: day[0])
+        server_b = guard.DailyWriteBudget(reserve, limit=100, block=50, today=lambda: day[0])
+        assert sum(server_a.take() for _ in range(50)) == 50
+        assert sum(server_b.take() for _ in range(60)) == 50, "the second server gets only what is left"
+        assert fake.docs[("shared_shelf_usage", "2026-12-23")]["reserved"] == 100
+        reads, writes = fake.reads, fake.writes
+        assert not any(server_a.take() for _ in range(100)) and fake.writes == writes, "a full day writes nothing more"
+        assert not any(server_b.take() for _ in range(100)) and fake.reads <= reads + 1
+        restarted = guard.DailyWriteBudget(reserve, limit=100, block=50, today=lambda: day[0])
+        assert not restarted.take() and fake.writes == writes, "a restarted server cannot take more"
+        day[0] = "2026-12-24"
+        assert server_a.take(), "a new quota day starts again"
+        day[0] = "2026-12-23"
+        other_server = server_b
+        with patch.object(app_search, "_FIRESTORE_WRITES", other_server):
+            full = share("예산 초과", "192.0.2.30")
+            assert full.status_code == 503 and full.get_json()["error"] == "잠시 후 다시 시도해 주세요."
+            shown = client.get(f"/shelf/{slug}", headers={"X-Forwarded-For": "192.0.2.31"})
+            assert shown.status_code == 200, "a full budget still shows shelves, without counting"
 
         # A shelf copied from the old store opens at its old address; hidden ones stay hidden.
         source = {
@@ -1548,15 +1649,24 @@ def assert_shared_shelf_firestore_contract(client):
             log = out.getvalue()
             assert "copied: 2" in log and "copied: 0" in log and "mismatched: 0" in log
             assert "옛 서재" not in log and "토지" not in log, "the tool never prints shelf contents"
-        old = client.get("/shelf/OldSlug123")
-        assert old.status_code == 200 and "옛 서재" in old.get_data(as_text=True)
-        assert fake.docs[("shared_shelves", "OldSlug123")]["view_count"] == 8
-        assert client.get("/shelf/GoneSlug12").status_code == 404
+            # 5) A broken shelf is named by its address only.
+            broken = dict(source, BadTime0001={"slug": "BadTime0001", "title": "깨진 서재", "books": "[]",
+                                                "created_at": "어제 저녁 7시쯤"})
+            path.write_text(json.dumps(broken, ensure_ascii=False), encoding="utf-8")
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                assert migrate_tool.main(["--from-json", str(path)]) == 1
+            assert "unreadable: BadTime0001" in out.getvalue()
+            assert "어제" not in out.getvalue() and "깨진" not in out.getvalue()
+        with patch.object(app_search, "_FIRESTORE_WRITES", guard.DailyWriteBudget(lambda *a: True)):
+            old = client.get("/shelf/OldSlug123", headers={"X-Forwarded-For": "192.0.2.40"})
+            assert old.status_code == 200 and "옛 서재" in old.get_data(as_text=True)
+            assert fake.docs[("shared_shelves", "OldSlug123")]["view_count"] == 8
+            assert client.get("/shelf/GoneSlug12").status_code == 404
 
         # Store trouble is the same 503 as before.
         fake.fail = True
-        with contextlib.redirect_stdout(io.StringIO()):
-            assert client.get(f"/shelf/{slug}").status_code == 503
+        assert client.get(f"/shelf/{slug}").status_code == 503
 
 
 def main():

@@ -10,6 +10,7 @@ from urllib.parse import quote, unquote_to_bytes, urlencode
 
 from db import get_db, using_postgres
 import shared_shelf_firestore
+import shared_shelf_guard
 from flask import Flask, render_template, request, jsonify, send_from_directory, Response, abort, url_for, redirect
 from werkzeug.middleware.proxy_fix import ProxyFix
 from blog_comments import create_blog_comment, get_blog_comments
@@ -491,9 +492,21 @@ def _get_shared_shelf_postgres(slug, increment_view=False):
         conn.close()
 
 
+SHARE_RETRY_LATER = "잠시 후 다시 시도해 주세요."
+_FIRESTORE_WRITES = None
+
+
+def _firestore_write_budget():
+    global _FIRESTORE_WRITES
+    if _FIRESTORE_WRITES is None:
+        _FIRESTORE_WRITES = shared_shelf_guard.DailyWriteBudget(shared_shelf_firestore.reserve_writes)
+    return _FIRESTORE_WRITES
+
+
 def _create_shared_shelf(title, description, books):
     if _shared_shelves_use_firestore():
-        return shared_shelf_firestore.create_shelf(title, description, books, _generate_shared_shelf_slug)
+        return shared_shelf_firestore.create_shelf(title, description, books, _generate_shared_shelf_slug,
+                                                   take_write=_firestore_write_budget().take)
     if _shared_shelves_use_postgres():
         return _create_shared_shelf_postgres(title, description, books)
     return _create_shared_shelf_json(title, description, books)
@@ -501,7 +514,11 @@ def _create_shared_shelf(title, description, books):
 
 def _get_shared_shelf(slug, increment_view=False):
     if _shared_shelves_use_firestore():
-        return shared_shelf_firestore.get_shelf(slug, increment_view=increment_view)
+        # A visitor's repeat views within a few hours are not counted again.
+        count = increment_view and shared_shelf_guard.VIEWS.first_view(
+            shared_shelf_guard.client_key(request.environ), slug)
+        return shared_shelf_firestore.get_shelf(slug, increment_view=count,
+                                                take_write=_firestore_write_budget().take)
     if _shared_shelves_use_postgres():
         return _get_shared_shelf_postgres(slug, increment_view=increment_view)
     return _get_shared_shelf_json(slug, increment_view=increment_view)
@@ -2140,6 +2157,10 @@ def my_shelf_page():
 
 @app.route("/api/shelves/share", methods=["POST"])
 def api_share_shelf():
+    if _shared_shelves_use_firestore():
+        visitor = shared_shelf_guard.client_key(request.environ)
+        if not shared_shelf_guard.CREATES.allow(visitor or "unknown") or not shared_shelf_guard.CREATES_ALL.allow("all"):
+            return jsonify({"error": SHARE_RETRY_LATER}), 429
     payload = request.get_json(silent=True) or {}
     list_meta = payload.get("list") if isinstance(payload.get("list"), dict) else {}
     books_raw = payload.get("books") if isinstance(payload.get("books"), list) else []
@@ -2161,6 +2182,8 @@ def api_share_shelf():
     description = _clean_shared_text(list_meta.get("description") or payload.get("description"), 300)
     try:
         shelf = _create_shared_shelf(title, description, books)
+    except shared_shelf_firestore.WriteBudgetExceeded:
+        return jsonify({"error": SHARE_RETRY_LATER}), 503
     except Exception as e:
         print(f"[shelf error] shared shelf create failed: {e}")
         print(traceback.format_exc())

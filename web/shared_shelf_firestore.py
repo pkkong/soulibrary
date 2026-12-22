@@ -8,6 +8,7 @@ On Cloud Run the client signs in as the service's own account (no password or ke
 The library is imported only when this storage is chosen.
 """
 
+import hashlib
 import json
 import os
 from datetime import datetime, timezone
@@ -16,6 +17,11 @@ COLLECTION_ENV = "SHARED_SHELVES_FIRESTORE_COLLECTION"
 DATABASE_ENV = "SHARED_SHELVES_FIRESTORE_DATABASE"
 PROJECT_ENV = "SHARED_SHELVES_FIRESTORE_PROJECT"
 DEFAULT_COLLECTION = "shared_shelves"
+USAGE_COLLECTION = "shared_shelf_usage"  # one small counter per quota day, no visitor data
+
+
+class WriteBudgetExceeded(RuntimeError):
+    """Today's write budget is used up."""
 
 _CLIENT = None
 
@@ -62,6 +68,14 @@ def _timestamp(value):
     return str(value)
 
 
+def content_hash(title, description, books):
+    """Same title, description and books (in order) -> same hash."""
+    if isinstance(books, str):
+        books = json.loads(books or "[]")
+    basis = json.dumps([title or "공유 서재", description or "", books], ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256(basis.encode("utf-8")).hexdigest()
+
+
 def to_document(shelf):
     """A shelf (as the Postgres or JSON stores give it) -> the stored Firestore fields."""
     books = shelf.get("books") or []
@@ -74,6 +88,7 @@ def to_document(shelf):
         "title": shelf.get("title") or "공유 서재",
         "description": shelf.get("description") or "",
         "books_json": books_json,
+        "content_hash": content_hash(shelf.get("title"), shelf.get("description"), books_json),
         "view_count": int(shelf.get("view_count") or 0),
         "created_at": shelf.get("created_at"),
         "updated_at": shelf.get("updated_at"),
@@ -108,8 +123,38 @@ def _is_already_exists(exc):
     return type(exc).__name__ in {"AlreadyExists", "Conflict"}
 
 
-def create_shelf(title, description, books, make_slug, client=None):
+def _equals(collection, field, value):
+    try:
+        from google.cloud.firestore_v1.base_query import FieldFilter
+    except ImportError:  # the library is not installed (in-memory tests)
+        return collection.where(field, "==", value)
+    return collection.where(filter=FieldFilter(field, "==", value))
+
+
+def find_same(title, description, books, client=None):
+    """A shelf already shared with exactly this content, read only."""
     client = client or get_client()
+    digest = content_hash(title, description, books)
+    query = _equals(client.collection(collection_name()), "content_hash", digest).limit(5)
+    for snapshot in query.stream():
+        shelf = from_document(snapshot.to_dict())
+        if shelf is not None:
+            return shelf
+    return None
+
+
+def create_shelf(title, description, books, make_slug, client=None, take_write=None):
+    """Reuse the address of an identical shelf; otherwise add a new one.
+
+    Nothing already stored is ever changed here. take_write() says whether today's
+    write budget allows one more write.
+    """
+    client = client or get_client()
+    same = find_same(title, description, books, client=client)
+    if same is not None:
+        return same
+    if take_write is not None and not take_write():
+        raise WriteBudgetExceeded("daily shared shelf write budget used up")
     collection = client.collection(collection_name())
     now = datetime.now(timezone.utc)
     for _ in range(5):
@@ -126,7 +171,19 @@ def create_shelf(title, description, books, make_slug, client=None):
     raise RuntimeError("shared shelf slug generation failed")
 
 
-def get_shelf(slug, increment_view=False, client=None):
+def reserve_writes(day, block, limit, client=None):
+    """Take `block` writes from the day's budget. False once it is full."""
+    client = client or get_client()
+    ref = client.collection(USAGE_COLLECTION).document(day)
+    snapshot = ref.get()
+    used = int((snapshot.to_dict() or {}).get("reserved") or 0) if getattr(snapshot, "exists", False) else 0
+    if used + block > limit:
+        return False
+    ref.set({"reserved": increment(block)}, merge=True)
+    return True
+
+
+def get_shelf(slug, increment_view=False, client=None, take_write=None):
     client = client or get_client()
     ref = client.collection(collection_name()).document(slug)
     snapshot = ref.get()
@@ -135,8 +192,11 @@ def get_shelf(slug, increment_view=False, client=None):
     shelf = from_document(snapshot.to_dict())
     if shelf is None:
         return None
-    if increment_view:
-        # Same as the Postgres store: count this view and show the new count.
-        ref.update({"view_count": increment(1)})
-        shelf["view_count"] += 1
+    if increment_view and (take_write is None or take_write()):
+        # Count this view. If that fails, the shelf is still shown.
+        try:
+            ref.update({"view_count": increment(1)})
+            shelf["view_count"] += 1
+        except Exception as exc:
+            print(f"[shelf warning] view count not saved: {type(exc).__name__}")
     return shelf

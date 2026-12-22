@@ -10,7 +10,8 @@ With --apply each shelf is created once; a slug already in Firestore is left as 
 can be run again safely. --apply also reads every copied shelf back and compares it.
 Hidden (deleted) shelves are copied with their deleted mark, so they stay hidden.
 
-It never prints shelf titles, descriptions or books: only counts and slugs that failed.
+It never prints shelf titles, descriptions, books or broken values: only counts and the slugs
+of shelves it could not read or check.
 Firestore project/database/collection follow SHARED_SHELVES_FIRESTORE_* like the app.
 """
 
@@ -38,21 +39,18 @@ def _when(value):
         text = text.replace(" ", "T", 1)
     if len(text) >= 3 and text[-3] in "+-" and ":" not in text[-6:]:
         text += ":00"  # Postgres CSV writes +00
-    try:
-        return datetime.fromisoformat(text)
-    except ValueError:
-        raise ValueError(f"unreadable time {value!r}")
+    return datetime.fromisoformat(text)  # the caller reports only the shelf's slug
 
 
 def _clean(row):
     shelf = {key: row.get(key) for key in COLUMNS}
     if not shelf["slug"]:
-        raise ValueError("a shelf without slug")
+        raise ValueError("no slug")
     books = shelf["books"]
     if isinstance(books, str):
         books = json.loads(books or "[]")
     if not isinstance(books, list):
-        raise ValueError(f"{shelf['slug']}: books is not a list")
+        raise ValueError("books is not a list")
     shelf["books"] = books
     shelf["view_count"] = int(shelf["view_count"] or 0)
     for key in ("created_at", "updated_at", "deleted_at"):
@@ -93,8 +91,9 @@ def migrate(rows, client, apply=False, out=print):
     for row in rows:
         try:
             shelves.append(_clean(row))
-        except Exception as exc:
-            unreadable.append(str(exc).split(":")[0][:40])
+        except Exception:
+            # Only the address: never the broken value itself.
+            unreadable.append(str(row.get("slug") or "(no slug)")[:40])
     slugs = [shelf["slug"] for shelf in shelves]
     if len(set(slugs)) != len(slugs):
         raise SystemExit("the source has the same slug twice; nothing copied")
