@@ -1,10 +1,10 @@
 {
   "post": "content/blog/after-suneung-first-books.md",
-  "hero": "web/static/img/blog/recommendations/after-suneung-books/hero-cover-set.png",
+  "hero": "public/static/img/blog/recommendations/after-suneung-books/hero-cover-set.png",
   "covers": [
     {
       "title": "데미안",
-      "file": "web/static/img/blog/book-covers/demian-hesse.jpg",
+      "file": "public/static/img/blog/book-covers/demian-hesse.jpg",
       "urls": [
         "https://image.yes24.com/goods/176787/XL",
         "https://image.yes24.com/goods/176787/L",
@@ -15,7 +15,7 @@
     },
     {
       "title": "호밀밭의 파수꾼",
-      "file": "web/static/img/blog/book-covers/catcher-in-the-rye.jpg",
+      "file": "public/static/img/blog/book-covers/catcher-in-the-rye.jpg",
       "urls": [
         "https://image.yes24.com/goods/204300/XL",
         "https://image.yes24.com/goods/204300/L",
@@ -27,7 +27,7 @@
     },
     {
       "title": "공부란 무엇인가",
-      "file": "web/static/img/blog/book-covers/what-is-studying-kim-youngmin.jpg",
+      "file": "public/static/img/blog/book-covers/what-is-studying-kim-youngmin.jpg",
       "urls": [
         "https://image.yes24.com/goods/92338212/XL",
         "https://elib.seoul.go.kr/Resources/images/OPMS/Lsize/9791190030663.jpg",
@@ -36,7 +36,7 @@
     },
     {
       "title": "열두 발자국",
-      "file": "web/static/img/blog/book-covers/twelve-footsteps.jpg",
+      "file": "public/static/img/blog/book-covers/twelve-footsteps.jpg",
       "urls": [
         "https://image.yes24.com/goods/61557678/XL",
         "https://image.yes24.com/goods/61557678/L",
@@ -48,7 +48,7 @@
     },
     {
       "title": "어떻게 살 것인가",
-      "file": "web/static/img/blog/book-covers/how-to-live-yu-simin.jpg",
+      "file": "public/static/img/blog/book-covers/how-to-live-yu-simin.jpg",
       "urls": [
         "https://image.yes24.com/goods/8638926/XL",
         "https://elib.seoul.go.kr/Resources/images/YES24/Lsize/8638926.jpg",

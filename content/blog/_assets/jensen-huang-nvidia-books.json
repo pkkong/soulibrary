@@ -1,10 +1,10 @@
 {
   "post": "content/blog/jensen-huang-nvidia-books.md",
-  "hero": "web/static/img/blog/recommendations/jensen-huang-nvidia-books/hero-cover-set.png",
+  "hero": "public/static/img/blog/recommendations/jensen-huang-nvidia-books/hero-cover-set.png",
   "covers": [
     {
       "title": "엔비디아 젠슨 황, 생각하는 기계",
-      "file": "web/static/img/blog/book-covers/thinking-machine-nvidia.jpg",
+      "file": "public/static/img/blog/book-covers/thinking-machine-nvidia.jpg",
       "urls": [
         "https://image.yes24.com/goods/146344342/XL",
         "https://image.yes24.com/goods/146344342/L",
@@ -15,7 +15,7 @@
     },
     {
       "title": "엔비디아 웨이",
-      "file": "web/static/img/blog/book-covers/nvidia-way.jpg",
+      "file": "public/static/img/blog/book-covers/nvidia-way.jpg",
       "urls": [
         "https://image.yes24.com/goods/128939491/XL",
         "https://image.yes24.com/goods/128939491/L",
@@ -25,7 +25,7 @@
     },
     {
       "title": "칩 워, 누가 반도체 전쟁의 최후 승자가 될 것인가",
-      "file": "web/static/img/blog/book-covers/chip-war.jpg",
+      "file": "public/static/img/blog/book-covers/chip-war.jpg",
       "urls": [
         "https://image.yes24.com/goods/118614823/XL",
         "https://image.yes24.com/goods/118614823/L",
@@ -34,7 +34,7 @@
     },
     {
       "title": "반도체 삼국지",
-      "file": "web/static/img/blog/book-covers/semiconductor-three-kingdoms.jpg",
+      "file": "public/static/img/blog/book-covers/semiconductor-three-kingdoms.jpg",
       "urls": [
         "https://image.yes24.com/goods/114338366/XL",
         "https://image.yes24.com/goods/114338366/L",
@@ -45,7 +45,7 @@
     },
     {
       "title": "혁신기업의 딜레마",
-      "file": "web/static/img/blog/book-covers/innovators-dilemma.jpg",
+      "file": "public/static/img/blog/book-covers/innovators-dilemma.jpg",
       "urls": [
         "https://image.yes24.com/goods/89641356/XL",
         "https://image.yes24.com/goods/89641356/L",

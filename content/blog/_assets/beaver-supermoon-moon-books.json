@@ -1,10 +1,10 @@
 {
   "post": "content/blog/beaver-supermoon-moon-books.md",
-  "hero": "web/static/img/blog/recommendations/supermoon-moon-books/hero-cover-set.png",
+  "hero": "public/static/img/blog/recommendations/supermoon-moon-books/hero-cover-set.png",
   "covers": [
     {
       "title": "천문학자는 별을 보지 않는다",
-      "file": "web/static/img/blog/book-covers/astronomer-no-stars.jpg",
+      "file": "public/static/img/blog/book-covers/astronomer-no-stars.jpg",
       "urls": [
         "https://image.yes24.com/goods/101327793/XL",
         "https://elib.dobong.kr/upload/23364/content/ebook/4808954677257/L4808954677257.jpg"
@@ -12,7 +12,7 @@
     },
     {
       "title": "위험한 과학책",
-      "file": "web/static/img/blog/book-covers/what-if-munroe.jpg",
+      "file": "public/static/img/blog/book-covers/what-if-munroe.jpg",
       "urls": [
         "https://image.yes24.com/goods/167459210/XL",
         "https://image.yes24.com/goods/167459210/L",
@@ -23,7 +23,7 @@
     },
     {
       "title": "별의 계승자",
-      "file": "web/static/img/blog/book-covers/inherit-the-stars.jpg",
+      "file": "public/static/img/blog/book-covers/inherit-the-stars.jpg",
       "urls": [
         "https://image.yes24.com/goods/29807898/XL",
         "https://image.yes24.com/goods/29807898/L",
@@ -34,7 +34,7 @@
     },
     {
       "title": "달의 궁전",
-      "file": "web/static/img/blog/book-covers/moon-palace-auster.jpg",
+      "file": "public/static/img/blog/book-covers/moon-palace-auster.jpg",
       "urls": [
         "https://image.yes24.com/goods/106722/XL",
         "https://image.yes24.com/goods/106722/L",

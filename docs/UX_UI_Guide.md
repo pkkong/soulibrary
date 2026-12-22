@@ -183,13 +183,13 @@ Soulib은 모바일 사용자가 빠르게 책을 검색하고, 어느 전자도
 - 실시간 상세 템플릿: `web/templates/live_book.html`
 - 내 서재 템플릿: `web/templates/my_shelf.html`
 - 공유 서재 템플릿: `web/templates/shared_shelf.html`
-- 공통 UI 스타일: `web/static/css/search.css`
-- 검색 결과 렌더링: `web/static/js/search.js`
-- 내 서재 저장소: `web/static/js/shelf_storage.js`
-- 내 서재 화면: `web/static/js/my_shelf.js`
-- 내 서재 담기 sheet: `web/static/js/shelf_picker.js`
-- 공유 서재 화면: `web/static/js/shared_shelf.js`
-- 상세 진입 로딩: `web/static/js/page_transition.js`
+- 공통 UI 스타일: `public/static/css/search.css`
+- 검색 결과 렌더링: `public/static/js/search.js`
+- 내 서재 저장소: `public/static/js/shelf_storage.js`
+- 내 서재 화면: `public/static/js/my_shelf.js`
+- 내 서재 담기 sheet: `public/static/js/shelf_picker.js`
+- 공유 서재 화면: `public/static/js/shared_shelf.js`
+- 상세 진입 로딩: `public/static/js/page_transition.js`
 - 실시간 검색 공급사 분류: `web/live_search/service.py`, `web/live_search/normalizer.py`
 - 오류 신고 라우트: `web/report_routes.py`
 - 오류 신고 템플릿: `web/templates/reports.html`

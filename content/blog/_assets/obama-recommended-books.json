@@ -1,10 +1,10 @@
 {
   "post": "content/blog/obama-recommended-books.md",
-  "hero": "web/static/img/blog/recommendations/obama-recommended-books/hero-cover-set.png",
+  "hero": "public/static/img/blog/recommendations/obama-recommended-books/hero-cover-set.png",
   "covers": [
     {
       "title": "삼체 1부",
-      "file": "web/static/img/blog/book-covers/three-body.jpg",
+      "file": "public/static/img/blog/book-covers/three-body.jpg",
       "urls": [
         "https://image.yes24.com/goods/107477481/XL",
         "https://image.yes24.com/goods/107477481/L"
@@ -12,7 +12,7 @@
     },
     {
       "title": "노멀 피플",
-      "file": "web/static/img/blog/book-covers/normal-people-rooney.jpg",
+      "file": "public/static/img/blog/book-covers/normal-people-rooney.jpg",
       "urls": [
         "https://image.yes24.com/goods/90395665/XL",
         "https://image.yes24.com/goods/90395665/L"
@@ -20,7 +20,7 @@
     },
     {
       "title": "여자 없는 남자들",
-      "file": "web/static/img/blog/book-covers/men-without-women-murakami.jpg",
+      "file": "public/static/img/blog/book-covers/men-without-women-murakami.jpg",
       "urls": [
         "https://image.yes24.com/goods/14170073/XL",
         "https://image.yes24.com/goods/14170073/L",
@@ -29,7 +29,7 @@
     },
     {
       "title": "숨",
-      "file": "web/static/img/blog/book-covers/exhalation.jpg",
+      "file": "public/static/img/blog/book-covers/exhalation.jpg",
       "urls": [
         "https://image.yes24.com/goods/72349693/XL",
         "https://image.yes24.com/goods/72349693/L"
@@ -37,7 +37,7 @@
     },
     {
       "title": "랩걸",
-      "file": "web/static/img/blog/book-covers/lab-girl-jahren.jpg",
+      "file": "public/static/img/blog/book-covers/lab-girl-jahren.jpg",
       "urls": [
         "https://image.yes24.com/goods/36390807/XL",
         "https://image.yes24.com/goods/36390807/L",
@@ -46,7 +46,7 @@
     },
     {
       "title": "H마트에서 울다",
-      "file": "web/static/img/blog/book-covers/crying-in-h-mart-zauner.jpg",
+      "file": "public/static/img/blog/book-covers/crying-in-h-mart-zauner.jpg",
       "urls": [
         "https://image.yes24.com/goods/107663360/XL",
         "https://image.yes24.com/goods/107663360/L"

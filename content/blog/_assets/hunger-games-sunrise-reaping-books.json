@@ -1,10 +1,10 @@
 {
   "post": "content/blog/hunger-games-sunrise-reaping-books.md",
-  "hero": "web/static/img/blog/recommendations/hunger-games-books/hero-cover-set.png",
+  "hero": "public/static/img/blog/recommendations/hunger-games-books/hero-cover-set.png",
   "covers": [
     {
       "title": "헝거 게임",
-      "file": "web/static/img/blog/book-covers/hunger-games-1.jpg",
+      "file": "public/static/img/blog/book-covers/hunger-games-1.jpg",
       "urls": [
         "https://image.yes24.com/goods/123914915/XL",
         "https://image.yes24.com/goods/123914915/L",
@@ -15,7 +15,7 @@
     },
     {
       "title": "캣칭 파이어",
-      "file": "web/static/img/blog/book-covers/hunger-games-catching-fire.jpg",
+      "file": "public/static/img/blog/book-covers/hunger-games-catching-fire.jpg",
       "urls": [
         "https://image.yes24.com/goods/123914929/XL",
         "https://image.yes24.com/goods/123914929/L",
@@ -24,7 +24,7 @@
     },
     {
       "title": "모킹제이",
-      "file": "web/static/img/blog/book-covers/hunger-games-mockingjay.jpg",
+      "file": "public/static/img/blog/book-covers/hunger-games-mockingjay.jpg",
       "urls": [
         "https://image.yes24.com/goods/123914939/XL",
         "https://image.yes24.com/goods/123914939/L",
@@ -33,7 +33,7 @@
     },
     {
       "title": "파리대왕",
-      "file": "web/static/img/blog/book-covers/lord-of-the-flies.jpg",
+      "file": "public/static/img/blog/book-covers/lord-of-the-flies.jpg",
       "urls": [
         "https://image.yes24.com/goods/17396/XL",
         "https://image.yes24.com/goods/17396/L",

@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const source = fs.readFileSync(path.join(__dirname, '../web/static/js/analytics.js'), 'utf8');
+const source = fs.readFileSync(path.join(__dirname, '../public/static/js/analytics.js'), 'utf8');
 
 function page(url, referrer = '', options = {}) {
     const events = [];
@@ -236,7 +236,7 @@ function copyFunction(text, name) {
     assert.equal(depth, 0);
     return text.slice(start, end + 1);
 }
-const searchSource = fs.readFileSync(path.join(__dirname, '../web/static/js/search.js'), 'utf8');
+const searchSource = fs.readFileSync(path.join(__dirname, '../public/static/js/search.js'), 'utf8');
 const searchHelpers = ['setFeedbackText', 'showSearchFeedback', 'hasSearchFilters', 'failedSearchLibraryCount', 'unavailableLibraryNote',
     'realFailedLibraryCount', 'showSearchOutcome']
     .map(name => copyFunction(searchSource, name)).join('\n');
@@ -539,7 +539,7 @@ console.log('frontend status-copy regression: ok (complete zero, real failures, 
 
 // 2026-12-08: holdings count, status copy, shelf availability helper.
 {
-    const searchSource = fs.readFileSync(path.join(__dirname, '../web/static/js/search.js'), 'utf8');
+    const searchSource = fs.readFileSync(path.join(__dirname, '../public/static/js/search.js'), 'utf8');
     const ctx = vm.createContext({loanOnly: false, holdingsPending: false, loanStatus: null});
     vm.runInContext(['placeKey', 'holdingLibraryCount', 'holdingsLabel', 'libraryLoanState', 'bookLoanState', 'loanLibraryCount'].map(name => copyFunction(searchSource, name)).join('\n'), ctx);
     assert.equal(ctx.holdingLibraryCount({libraries: [{code: 'gwanak'}, {code: 'mapo'}, {code: 'gwanak'}]}), 2);
@@ -576,7 +576,7 @@ console.log('frontend status-copy regression: ok (complete zero, real failures, 
 
     // The shelf helper must build the same status URL as the detail page.
     const statusContext = vm.createContext({window: {}, URLSearchParams});
-    vm.runInContext(fs.readFileSync(path.join(__dirname, '../web/static/js/library_status.js'), 'utf8'), statusContext);
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '../public/static/js/library_status.js'), 'utf8'), statusContext);
     const helper = statusContext.window.SoulibLibraryStatus;
     const detailUrl = vm.createContext({URLSearchParams, BOOK_TITLE: '검증 도서'});
     vm.runInContext(copyFunction(detailSource, 'statusUrl'), detailUrl);
@@ -617,9 +617,9 @@ console.log('frontend status-copy regression: ok (complete zero, real failures, 
     assert.equal(helper.compact(null).length, 0);
 }
 {
-    const shelfUi = fs.readFileSync(path.join(__dirname, '../web/static/js/my_shelf.js'), 'utf8');
-    const statusSrc = fs.readFileSync(path.join(__dirname, '../web/static/js/library_status.js'), 'utf8');
-    const myAvailSrc = fs.readFileSync(path.join(__dirname, '../web/static/js/my_availability.js'), 'utf8');
+    const shelfUi = fs.readFileSync(path.join(__dirname, '../public/static/js/my_shelf.js'), 'utf8');
+    const statusSrc = fs.readFileSync(path.join(__dirname, '../public/static/js/library_status.js'), 'utf8');
+    const myAvailSrc = fs.readFileSync(path.join(__dirname, '../public/static/js/my_availability.js'), 'utf8');
     const responses = new Map();
     let savedLibraries = [];
     const ctx = vm.createContext({window: {SoulibLibraryPreferences: {read: () => savedLibraries}}, URLSearchParams, Map, Set, Promise, Error, availabilityByKey: new Map(),
@@ -678,8 +678,8 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
 
 // 2-7 "대출 가능만" (loan-filter-design 2026-12-16).
 {
-    const searchSource = fs.readFileSync(path.join(__dirname, '../web/static/js/search.js'), 'utf8');
-    const statusSrc = fs.readFileSync(path.join(__dirname, '../web/static/js/library_status.js'), 'utf8');
+    const searchSource = fs.readFileSync(path.join(__dirname, '../public/static/js/search.js'), 'utf8');
+    const statusSrc = fs.readFileSync(path.join(__dirname, '../public/static/js/library_status.js'), 'utf8');
     const names = ['bookKey', 'placeKey', 'holdingLibraryCount', 'holdingsLabel', 'setAvailLine', 'updateAvailLine', 'libraryLoanState', 'bookLoanState',
         'loanLibraryCount', 'loanHides', 'loanVisibleCount', 'booksByCardKey', 'setCardHoldings', 'applyLoanToCards',
         'keepLoanCardsInPlace', 'loanRenderSpan', 'noteServerPage', 'loanListOffset', 'loanMoreOnServer'];
@@ -784,7 +784,7 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
 
 {
     // Notice copy keeps Korean words whole, so a last syllable never sits alone on a line.
-    const css = fs.readFileSync(path.join(__dirname, '../web/static/css/search.css'), 'utf8');
+    const css = fs.readFileSync(path.join(__dirname, '../public/static/css/search.css'), 'utf8');
     for (const selector of ['.detail-status-note', '.search-feedback']) {
         const rule = css.match(new RegExp(`^${selector.replace('.', '\\.')} \\{([^}]*)\\}`, 'm'));
         assert.ok(rule, `${selector} rule exists`);
@@ -796,7 +796,7 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
 
 (async () => {
     // 2-3: streamed search answer. Real helpers, fake network.
-    const src = fs.readFileSync(path.join(__dirname, '../web/static/js/search.js'), 'utf8');
+    const src = fs.readFileSync(path.join(__dirname, '../public/static/js/search.js'), 'utf8');
     const helpers = ['fallbackShelfKey', 'bookKey', 'readSearchLines', 'requestSearch']
         .map(name => (src.includes(`async function ${name}(`) ? 'async ' : '') + copyFunction(src, name)).join('\n');
     const encoder = new TextEncoder();
@@ -958,7 +958,7 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
 (async () => {
     // Blog card shelf button: shelf code loads on idle or first tap, then the
     // shared picker opens with the card's book; a failed load falls back to the book page.
-    const source = fs.readFileSync(path.join(__dirname, '../web/static/js/blog_shelf.js'), 'utf8');
+    const source = fs.readFileSync(path.join(__dirname, '../public/static/js/blog_shelf.js'), 'utf8');
     function setup(loadOk) {
         const listeners = {};
         const added = [];
@@ -1024,8 +1024,8 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
 (async () => {
     // 2-5: saved-library availability line under search cards.
     const context = vm.createContext({window: {}, URLSearchParams, Map, Set, Promise, JSON, Number, String, Math, Array, Object, Error, Date});
-    vm.runInContext(fs.readFileSync(path.join(__dirname, '../web/static/js/library_status.js'), 'utf8'), context);
-    vm.runInContext(fs.readFileSync(path.join(__dirname, '../web/static/js/my_availability.js'), 'utf8'), context);
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '../public/static/js/library_status.js'), 'utf8'), context);
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '../public/static/js/my_availability.js'), 'utf8'), context);
     const api = context.window.SoulibMyAvailability;
     const tick = () => new Promise(resolve => setImmediate(resolve));
     const kyobo = (code, short, brcd = 'b1') => ({code, short, platform_code: 'Kyobo_New', brcd});
@@ -1175,7 +1175,7 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     assert.equal(late, 'unset');
 
     // Search page wiring: off without saved libraries, starts after the full answer, line reserved at render.
-    const searchSrc = fs.readFileSync(path.join(__dirname, '../web/static/js/search.js'), 'utf8');
+    const searchSrc = fs.readFileSync(path.join(__dirname, '../public/static/js/search.js'), 'utf8');
     assert.match(searchSrc, /mySavedLibraries\.length > 0/);
     assert.match(searchSrc, /loadMoreBtn\.onclick = loadMoreFromServer;\n\s*startMyAvailability\(\);/, 'starts only after the search finished');
     assert.doesNotMatch(copyFunction(searchSrc, 'showEarlyResults'), /startMyAvailability/, 'never during the early answer');
@@ -1407,7 +1407,7 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     }
     searchPage.analytics.track('notice_action_click', {action: 'something_else'});
     assert.equal(searchPage.events.at(-1)[2].action, 'retry', 'unknown actions fold into a fixed value');
-    const searchSrc = fs.readFileSync(path.join(__dirname, '../web/static/js/search.js'), 'utf8');
+    const searchSrc = fs.readFileSync(path.join(__dirname, '../public/static/js/search.js'), 'utf8');
     for (const action of ['set_library', 'change_library', 'show_all', 'retry', 'clear_filter', 'show_on_loan']) {
         assert.match(searchSrc, new RegExp(`"${action}"`), `search.js sends ${action}`);
     }

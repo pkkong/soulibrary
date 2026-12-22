@@ -7,7 +7,7 @@
 - 현재 사용자 승인 범위에 따라 검색어, 방문자, 서비스 이용 데이터를 수집한다.
 - 연락처, 공유 서재 slug, 원문 전체 URL 등 분석에 불필요한 값은 보내지 않는다. 페이지 분류와 정제된 경로를 사용하고 referrer와 동적 페이지 제목도 검수한다.
 - production canonical domain에서 수집하고 로컬·preview·admin·ops 방문과 검수 트래픽의 혼입을 확인한다. 분석 전송 실패가 제품 기능을 막으면 안 된다.
-- 구현은 `web/static/js/analytics.js`의 `SoulibAnalytics`를 사용한다. 정제된 수동 `page_view`와 허용된 이용 이벤트를 보내고 GA 기본 세션·참여 지표를 유지한다. 웹 stream의 enhanced measurement는 OFF로 유지하여 자동 search/outbound/form 이벤트의 중복·원문 전송을 방지한다.
+- 구현은 `public/static/js/analytics.js`의 `SoulibAnalytics`를 사용한다. 정제된 수동 `page_view`와 허용된 이용 이벤트를 보내고 GA 기본 세션·참여 지표를 유지한다. 웹 stream의 enhanced measurement는 OFF로 유지하여 자동 search/outbound/form 이벤트의 중복·원문 전송을 방지한다.
 - 공유 서재 방문은 `page_type=shared_shelf`, page URL과 내부 referrer의 경로 `/shelf/shared`로 집계한다. 실제 slug는 보내지 않는다. 공개 블로그와 SEO landing 경로는 보존하고 query string·fragment는 제거한다. 책 페이지 `/books/<slug>`(`page_type=book_page`)와 도서관 안내 `/libraries/<key>`(`page_type=library_guide`)도 공개 경로라 그대로 보낸다. 2026-12-06 이전에는 각각 `/live_book`, `/`로 합쳐져 따로 셀 수 없었다.
 - 수집 승인과 공개는 별개다. 실제 traffic 숫자, 개별 query, 페이지별 성과, account/property 식별자, 자세한 감사 보고서는 ignored 로컬 artifact 또는 승인된 분석 저장소에서만 다룬다.
 - 공개 JSON·Markdown·`--public-summary` 표준 출력은 같은 명시적 allowlist를 사용하고 private 원본은 보존한다. 검색어에서 파생한 id·title, unknown fields, encoded query와 traffic metric bucket의 간접 누출도 fixture 회귀로 검사한다.
@@ -99,7 +99,7 @@
 - 건너뛴 기관은 숨기지 않는다. `failed_libraries`에 그대로 남고 `unavailable_libraries`·`unavailable_library_names`로 따로 표시하며, 화면은 이름과 함께 "확인하지 못했습니다"를 재시도 없이 보여 준다. 실패가 건너뛴 기관뿐인 응답은 provenance가 `library_unavailable`이고, 그 기관들의 breaker가 다시 시도되기 전까지(`min(LIVE_SEARCH_TTL_SEC, 남은 cooldown)`)만 cache한다. 실제 실패가 하나라도 섞이면 기존 `upstream_failure`·짧은 partial TTL·재시도를 유지한다.
 - 검색 connector는 connect 단계만 `LIVE_SEARCH_CONNECT_TIMEOUT`(기본 3.5초; urllib3는 TLS handshake도 이 값으로 제한하며 2초에서는 중랑 handshake가 초과했다)으로 제한하고 read는 기존 기관 예산을 쓴다. relay(`fetch_upstream`/`fetch_page`)와 상태 API session에는 적용하지 않는다. 교보·북큐브·강남 직접 조회의 제목/저자 요청은 동시에 시작하되 제목 결과 우선 규칙은 같다(상류 요청 수는 늘 수 있음).
 - 상태 API 8개는 `STATUS_CACHE_SIZE`(기본 1024)와 기존 `KYOBO_STATUS_TTL`(기본 120초)을 사용하는 TTLMemoryCache를 공유한다. 만료·상한 eviction·deep copy·`clear()`와 성공 응답 재사용을 확인하고, 실패 상태는 cache하지 않는다.
-- 도봉 상태 fallback은 `DOBONG_STATUS_TOTAL_TIMEOUT`(기본 12초)의 monotonic 예산을 공유한다. 각 HTTP 시도의 timeout은 남은 예산과 `DOBONG_STATUS_ATTEMPT_TIMEOUT`(기본 4.5초) 중 작은 값이다. 기존 후보 순서·product/category 매개변수와 status schema를 유지한다.
+- 도봉 상태 fallback은 `DOBONG_STATUS_TOTAL_TIMEOUT`(기본 8초)의 monotonic 예산을 공유한다. 각 HTTP 시도의 timeout은 남은 예산과 `DOBONG_STATUS_ATTEMPT_TIMEOUT`(기본 4.5초) 중 작은 값이다. 기존 후보 순서·product/category 매개변수와 status schema를 유지한다.
 - Requests timeout은 socket에 데이터가 오지 않는 시간을 제한하므로 HTTP 다운로드 전체의 hard wall이 아니다. 이미 실행 중인 thread/HTTP 작업은 마감 뒤에도 남을 수 있다. 동작 보장과 남은 한계를 구분하고 실제 경과 시간을 별도로 측정한다. [Requests 공식 timeout 설명](https://requests.readthedocs.io/en/latest/user/quickstart/#timeouts).
 
 관련 smoke 회귀는 일반/예산 검색 분리, 공유 flight follower timeout, partial cache 비오염, 상세 후보 공통 deadline·동일 제목 다른 저자 거절·usable partial fallback·502/404 구분, 도봉 남은 timeout 감소·후보 순서·실패 재시도, 상태 cache TTL/상한/복사/clear를 포함한다. mock clock 검증 통과와 실제 공급사 HTTP 경과 시간 검증을 구분한다.

@@ -1,10 +1,10 @@
 {
   "post": "content/blog/remarried-empress-original-novel-books.md",
-  "hero": "web/static/img/blog/recommendations/remarried-empress-books/hero-cover-set.png",
+  "hero": "public/static/img/blog/recommendations/remarried-empress-books/hero-cover-set.png",
   "covers": [
     {
       "title": "레베카",
-      "file": "web/static/img/blog/book-covers/rebecca-du-maurier.jpg",
+      "file": "public/static/img/blog/book-covers/rebecca-du-maurier.jpg",
       "urls": [
         "https://image.yes24.com/goods/8247213/M",
         "https://ebook.gangnam.go.kr/images/bookimg/YES24/24653342.jpg"
@@ -12,7 +12,7 @@
     },
     {
       "title": "제인 에어",
-      "file": "web/static/img/blog/book-covers/jane-eyre.jpg",
+      "file": "public/static/img/blog/book-covers/jane-eyre.jpg",
       "urls": [
         "https://image.yes24.com/goods/195223032/XL",
         "https://image.yes24.com/goods/195223032/L",
@@ -22,7 +22,7 @@
     },
     {
       "title": "안나 카레니나",
-      "file": "web/static/img/blog/book-covers/anna-karenina.jpg",
+      "file": "public/static/img/blog/book-covers/anna-karenina.jpg",
       "urls": [
         "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/540/480D261047540/L480D261047540.jpg",
         "https://image.yes24.com/goods/8675521/M"
@@ -30,7 +30,7 @@
     },
     {
       "title": "마리 앙투아네트",
-      "file": "web/static/img/blog/book-covers/marie-antoinette-zweig.jpg",
+      "file": "public/static/img/blog/book-covers/marie-antoinette-zweig.jpg",
       "urls": [
         "https://image.yes24.com/goods/1785730/XL",
         "https://image.yes24.com/goods/1785730/L",

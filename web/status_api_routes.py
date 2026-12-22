@@ -27,10 +27,23 @@ from utils.http import DEFAULT_HEADERS, DOBONG_HEADERS, get_status_session
 
 status_api_bp = Blueprint("status_api", __name__)
 
+# A library's answer is good for a minute: the CDN keeps it so the next reader of the same book is
+# answered without starting the function. Failures (4xx/5xx) and answers without a status are not kept.
+STATUS_CDN_CACHE = "public, max-age=0, s-maxage=60"
+
+
+@status_api_bp.after_request
+def cache_good_status_answers(response):
+    if response.status_code == 200 and response.is_json:
+        body = response.get_json(silent=True) or {}
+        if body.get("status") is not None:
+            response.headers["Cache-Control"] = STATUS_CDN_CACHE
+    return response
+
 STATUS_TTL_SEC = int(os.environ.get("KYOBO_STATUS_TTL", "120"))
 STATUS_CACHE_SIZE = max(1, int(os.environ.get("STATUS_CACHE_SIZE", "1024")))
 STATUS_CACHE = TTLMemoryCache(ttl_seconds=STATUS_TTL_SEC, max_items=STATUS_CACHE_SIZE)
-DOBONG_STATUS_TOTAL_TIMEOUT = max(0.1, float(os.environ.get("DOBONG_STATUS_TOTAL_TIMEOUT", "12")))
+DOBONG_STATUS_TOTAL_TIMEOUT = max(0.1, float(os.environ.get("DOBONG_STATUS_TOTAL_TIMEOUT", "8")))
 DOBONG_STATUS_ATTEMPT_TIMEOUT = max(0.1, float(os.environ.get("DOBONG_STATUS_ATTEMPT_TIMEOUT", "4.5")))
 
 
@@ -409,7 +422,7 @@ def api_seoul_status():
     try:
         session = get_status_session()
         url = f"https://elib.seoul.go.kr/api/contents/{content_id}"
-        res = session.get(url, timeout=15, headers=DEFAULT_HEADERS, verify=False)
+        res = session.get(url, timeout=8, headers=DEFAULT_HEADERS, verify=False)
         res.raise_for_status()
         data = res.json(object_pairs_hook=_unique_status_object)
         status = parse_seoul_status(data, content_id)
@@ -444,7 +457,7 @@ def api_sen_status():
     try:
         session = get_status_session()
         url = f"https://e-lib.sen.go.kr/api/contents/{content_id}/TY01"
-        res = session.get(url, timeout=15, headers=DEFAULT_HEADERS, verify=False)
+        res = session.get(url, timeout=8, headers=DEFAULT_HEADERS, verify=False)
         res.raise_for_status()
         status = None
         data = None
@@ -490,7 +503,7 @@ def api_eunpyeong_status():
         url = "https://epbook.eplib.or.kr/api/service/content/detail"
         params = {"contentType": content_type, "id": content_id, "libCode": "111042"}
         attempted.append(url)
-        res = session.get(url, params=params, timeout=15, headers=DEFAULT_HEADERS, verify=False)
+        res = session.get(url, params=params, timeout=8, headers=DEFAULT_HEADERS, verify=False)
         res.raise_for_status()
         status = None
         data = None

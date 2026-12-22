@@ -1,10 +1,10 @@
 {
   "post": "content/blog/samsung-lions-korean-series-baseball-books.md",
-  "hero": "web/static/img/blog/recommendations/korean-series-baseball-books/hero-cover-set.png",
+  "hero": "public/static/img/blog/recommendations/korean-series-baseball-books/hero-cover-set.png",
   "covers": [
     {
       "title": "야구 교과서",
-      "file": "web/static/img/blog/book-covers/baseball-textbook-hample.jpg",
+      "file": "public/static/img/blog/book-covers/baseball-textbook-hample.jpg",
       "urls": [
         "https://image.yes24.com/goods/117613318/XL",
         "https://image.yes24.com/goods/117613318/L",
@@ -14,7 +14,7 @@
     },
     {
       "title": "스마트 베이스볼",
-      "file": "web/static/img/blog/book-covers/smart-baseball.jpg",
+      "file": "public/static/img/blog/book-covers/smart-baseball.jpg",
       "urls": [
         "https://image.yes24.com/goods/90081669/XL",
         "https://image.yes24.com/goods/90081669/L",
@@ -23,7 +23,7 @@
     },
     {
       "title": "야구X수학",
-      "file": "web/static/img/blog/book-covers/baseball-x-math.jpg",
+      "file": "public/static/img/blog/book-covers/baseball-x-math.jpg",
       "urls": [
         "https://image.yes24.com/goods/145220263/XL",
         "https://image.yes24.com/goods/145220263/L",
@@ -34,7 +34,7 @@
     },
     {
       "title": "인생은 순간이다",
-      "file": "web/static/img/blog/book-covers/life-is-a-moment-kim-sunggeun.jpg",
+      "file": "public/static/img/blog/book-covers/life-is-a-moment-kim-sunggeun.jpg",
       "urls": [
         "https://image.yes24.com/goods/123664943/XL",
         "https://image.yes24.com/goods/123664943/L",

@@ -1,10 +1,10 @@
 {
   "post": "content/blog/winter-vacation-books-middle-school.md",
-  "hero": "web/static/img/blog/recommendations/winter-vacation-books-middle-school/hero-cover-set.png",
+  "hero": "public/static/img/blog/recommendations/winter-vacation-books-middle-school/hero-cover-set.png",
   "covers": [
     {
       "title": "체리새우: 비밀글입니다",
-      "file": "web/static/img/blog/book-covers/cherry-shrimp-secret-post.jpg",
+      "file": "public/static/img/blog/book-covers/cherry-shrimp-secret-post.jpg",
       "urls": [
         "https://image.yes24.com/goods/69240128/XL",
         "https://image.yes24.com/goods/69240128/L",
@@ -13,7 +13,7 @@
     },
     {
       "title": "아무도 들어오지 마시오",
-      "file": "web/static/img/blog/book-covers/nobody-come-in-choi-nami.jpg",
+      "file": "public/static/img/blog/book-covers/nobody-come-in-choi-nami.jpg",
       "urls": [
         "https://image.yes24.com/goods/68882987/XL",
         "https://image.yes24.com/goods/68882987/L",
@@ -23,7 +23,7 @@
     },
     {
       "title": "푸른 사다리",
-      "file": "web/static/img/blog/book-covers/blue-ladder-lee-oksu.jpg",
+      "file": "public/static/img/blog/book-covers/blue-ladder-lee-oksu.jpg",
       "urls": [
         "https://image.yes24.com/goods/139935691/XL",
         "https://image.yes24.com/goods/139935691/L",
@@ -32,7 +32,7 @@
     },
     {
       "title": "수레바퀴 아래서",
-      "file": "web/static/img/blog/book-covers/beneath-the-wheel-hesse.jpg",
+      "file": "public/static/img/blog/book-covers/beneath-the-wheel-hesse.jpg",
       "urls": [
         "https://image.yes24.com/goods/9111970/XL",
         "https://image.yes24.com/goods/9111970/L",
@@ -41,7 +41,7 @@
     },
     {
       "title": "설이",
-      "file": "web/static/img/blog/book-covers/seol-i-sim-yunkyung.jpg",
+      "file": "public/static/img/blog/book-covers/seol-i-sim-yunkyung.jpg",
       "urls": [
         "https://image.yes24.com/goods/68753155/XL",
         "https://image.yes24.com/goods/68753155/L",
@@ -52,7 +52,7 @@
     },
     {
       "title": "훌훌",
-      "file": "web/static/img/blog/book-covers/hulhul-moon-kyungmin.jpg",
+      "file": "public/static/img/blog/book-covers/hulhul-moon-kyungmin.jpg",
       "urls": [
         "https://image.yes24.com/goods/106735400/XL",
         "https://image.yes24.com/goods/106735400/L",

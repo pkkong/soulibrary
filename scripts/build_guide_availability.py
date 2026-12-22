@@ -66,7 +66,7 @@ from status_api_routes import status_api_bp  # noqa: E402
 KST = timezone(timedelta(hours=9))
 DATA_PATH = WEB_DIR / "data" / "guide_availability.json"
 VERSION = 1
-# Fields needed to ask a library for one book's status (web/static/js/library_status.js KEEP).
+# Fields needed to ask a library for one book's status (public/static/js/library_status.js KEEP).
 ID_FIELDS = ("code", "platform_code", "service_type", "brcd", "ctts_dvsn_code", "ctgr_id",
              "sntn_auth_code", "goods_id", "content_id", "product_cd", "category_id")
 REQUEST_LIMIT_SEC = 20
@@ -168,7 +168,7 @@ def log_failure(code, step, detail, in_a_row, next_wait):
 
 
 def _status_url(lib, title):
-    """Python twin of SoulibLibraryStatus.url (web/static/js/library_status.js)."""
+    """Python twin of SoulibLibraryStatus.url (public/static/js/library_status.js)."""
     kind = _status_kind(lib)
     required = STATUS_REQUIRED_FIELDS.get(kind)
     if lib.get("service_type") == "Subscription" or not required:

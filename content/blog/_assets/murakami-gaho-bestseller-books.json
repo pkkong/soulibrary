@@ -1,10 +1,10 @@
 {
   "post": "content/blog/murakami-gaho-bestseller-books.md",
-  "hero": "web/static/img/blog/recommendations/murakami-gaho-books/hero-cover-set.png",
+  "hero": "public/static/img/blog/recommendations/murakami-gaho-books/hero-cover-set.png",
   "covers": [
     {
       "title": "바람의 노래를 들어라",
-      "file": "web/static/img/blog/book-covers/hear-the-wind-sing.jpg",
+      "file": "public/static/img/blog/book-covers/hear-the-wind-sing.jpg",
       "urls": [
         "https://image.yes24.com/goods/127942103/XL",
         "https://e-lib.sen.go.kr/OPENS/ALADIN/cover/341588053.jpg",
@@ -13,7 +13,7 @@
     },
     {
       "title": "해변의 카프카 1",
-      "file": "web/static/img/blog/book-covers/kafka-on-the-shore-1.jpg",
+      "file": "public/static/img/blog/book-covers/kafka-on-the-shore-1.jpg",
       "urls": [
         "https://image.yes24.com/goods/128657849/XL",
         "https://image.yes24.com/goods/128657849/M",
@@ -22,7 +22,7 @@
     },
     {
       "title": "1Q84 1",
-      "file": "web/static/img/blog/book-covers/1q84-vol1.jpg",
+      "file": "public/static/img/blog/book-covers/1q84-vol1.jpg",
       "urls": [
         "https://image.yes24.com/goods/89904043/XL",
         "https://elib.seoul.go.kr/Resources/images/OPMS/Lsize/9788954657334.jpg",
@@ -31,7 +31,7 @@
     },
     {
       "title": "기사단장 죽이기 1",
-      "file": "web/static/img/blog/book-covers/killing-commendatore-1.jpg",
+      "file": "public/static/img/blog/book-covers/killing-commendatore-1.jpg",
       "urls": [
         "https://image.yes24.com/goods/43306988/XL",
         "https://image.yes24.com/goods/43306988/L",
@@ -42,7 +42,7 @@
     },
     {
       "title": "도시와 그 불확실한 벽",
-      "file": "web/static/img/blog/book-covers/city-uncertain-walls.jpg",
+      "file": "public/static/img/blog/book-covers/city-uncertain-walls.jpg",
       "urls": [
         "https://image.yes24.com/goods/122090075/XL",
         "https://image.yes24.com/goods/122090075/L",

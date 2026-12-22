@@ -1,10 +1,10 @@
 {
   "post": "content/blog/kimjang-cost-lowest-food-books.md",
-  "hero": "web/static/img/blog/recommendations/kimjang-cost-books/hero-cover-set.png",
+  "hero": "public/static/img/blog/recommendations/kimjang-cost-books/hero-cover-set.png",
   "covers": [
     {
       "title": "사계절 김치 레시피",
-      "file": "web/static/img/blog/book-covers/four-seasons-kimchi-recipe.jpg",
+      "file": "public/static/img/blog/book-covers/four-seasons-kimchi-recipe.jpg",
       "urls": [
         "https://image.yes24.com/goods/178437118/L",
         "https://image.yes24.com/goods/178437118/M"
@@ -12,7 +12,7 @@
     },
     {
       "title": "우리 음식의 언어",
-      "file": "web/static/img/blog/book-covers/language-of-korean-food.jpg",
+      "file": "public/static/img/blog/book-covers/language-of-korean-food.jpg",
       "urls": [
         "https://image.yes24.com/goods/32992000/XL",
         "https://image.yes24.com/goods/32992000/M",
@@ -21,7 +21,7 @@
     },
     {
       "title": "식탁 위의 한국사",
-      "file": "web/static/img/blog/book-covers/korean-history-on-the-table.jpg",
+      "file": "public/static/img/blog/book-covers/korean-history-on-the-table.jpg",
       "urls": [
         "https://image.yes24.com/goods/10847671/XL",
         "https://image.yes24.com/goods/10847671/L",
@@ -31,7 +31,7 @@
     },
     {
       "title": "내가 백년식당에서 배운 것들",
-      "file": "web/static/img/blog/book-covers/hundred-year-restaurant-lessons.jpg",
+      "file": "public/static/img/blog/book-covers/hundred-year-restaurant-lessons.jpg",
       "urls": [
         "https://image.yes24.com/goods/97247052/XL",
         "https://image.yes24.com/goods/97247052/L",
@@ -42,7 +42,7 @@
     },
     {
       "title": "오늘 뭐 먹지?",
-      "file": "web/static/img/blog/book-covers/kwon-yeoseon-what-to-eat.jpg",
+      "file": "public/static/img/blog/book-covers/kwon-yeoseon-what-to-eat.jpg",
       "urls": [
         "https://image.yes24.com/goods/119271298/XL",
         "https://image.yes24.com/goods/119271298/L",

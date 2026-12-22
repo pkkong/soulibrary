@@ -30,7 +30,10 @@ from status_api_routes import (
     yes24_base_url,
 )
 
-app = Flask(__name__)
+# Static files live in public/static: on Vercel the CDN serves public/ itself, so /static/... never
+# starts the function. Locally Flask serves the same folder at the same address.
+STATIC_ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public", "static")
+app = Flask(__name__, static_folder=STATIC_ROOT, static_url_path="/static")
 
 
 @app.template_filter("kdate")
@@ -2160,12 +2163,12 @@ def shared_shelf_page(slug):
 
 @app.route('/robots.txt')
 def robots_txt():
-    return send_from_directory(os.path.join(app.root_path, "static"), "robots.txt")
+    return send_from_directory(STATIC_ROOT, "robots.txt")
 
 
 @app.route("/favicon.ico")
 def favicon_ico():
-    return send_from_directory(os.path.join(app.root_path, "static", "img"), "favicon.ico")
+    return send_from_directory(os.path.join(STATIC_ROOT, "img"), "favicon.ico")
 
 
 @app.route("/sitemap.xml")
@@ -2288,12 +2291,12 @@ def sitemap_books(page: int):
 
 @app.route('/naver502d24e941f50b3d3341745ef4de5f43.html')
 def naver_verify():
-    return send_from_directory(os.path.join(app.root_path, "static"), "naver502d24e941f50b3d3341745ef4de5f43.html")
+    return send_from_directory(STATIC_ROOT, "naver502d24e941f50b3d3341745ef4de5f43.html")
 
 
 @app.route('/naver520d24e941f50b3d3341745ef4de5f43.html')
 def naver_verify_alt():
-    return send_from_directory(os.path.join(app.root_path, "static"), "naver520d24e941f50b3d3341745ef4de5f43.html")
+    return send_from_directory(STATIC_ROOT, "naver520d24e941f50b3d3341745ef4de5f43.html")
 
 
 @app.route('/book/<int:book_id>')

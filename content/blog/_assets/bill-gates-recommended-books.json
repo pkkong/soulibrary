@@ -1,10 +1,10 @@
 {
   "post": "content/blog/bill-gates-recommended-books.md",
-  "hero": "web/static/img/blog/recommendations/bill-gates-recommended-books/hero-cover-set.png",
+  "hero": "public/static/img/blog/recommendations/bill-gates-recommended-books/hero-cover-set.png",
   "covers": [
     {
       "title": "어번던스",
-      "file": "web/static/img/blog/book-covers/abundance-klein-thompson.jpg",
+      "file": "public/static/img/blog/book-covers/abundance-klein-thompson.jpg",
       "urls": [
         "https://image.yes24.com/goods/177556933/XL",
         "https://image.yes24.com/goods/177556933/L",
@@ -14,7 +14,7 @@
     },
     {
       "title": "더 커밍 웨이브",
-      "file": "web/static/img/blog/book-covers/coming-wave-suleyman.jpg",
+      "file": "public/static/img/blog/book-covers/coming-wave-suleyman.jpg",
       "urls": [
         "https://image.yes24.com/goods/124406515/XL",
         "https://image.yes24.com/goods/124406515/L",
@@ -24,7 +24,7 @@
     },
     {
       "title": "세포의 노래",
-      "file": "web/static/img/blog/book-covers/song-of-the-cell-mukherjee.jpg",
+      "file": "public/static/img/blog/book-covers/song-of-the-cell-mukherjee.jpg",
       "urls": [
         "https://image.yes24.com/goods/125132023/XL",
         "https://image.yes24.com/goods/125132023/L",
@@ -34,7 +34,7 @@
     },
     {
       "title": "코드 브레이커",
-      "file": "web/static/img/blog/book-covers/code-breaker-isaacson.jpg",
+      "file": "public/static/img/blog/book-covers/code-breaker-isaacson.jpg",
       "urls": [
         "https://image.yes24.com/goods/107509918/XL",
         "https://image.yes24.com/goods/107509918/L",
@@ -44,7 +44,7 @@
     },
     {
       "title": "프로젝트 헤일메리",
-      "file": "web/static/img/blog/book-covers/project-hail-mary.jpg",
+      "file": "public/static/img/blog/book-covers/project-hail-mary.jpg",
       "urls": [
         "https://image.yes24.com/goods/101375755/XL",
         "https://image.yes24.com/goods/101375755/L",
@@ -53,7 +53,7 @@
     },
     {
       "title": "우리는 왜 잠을 자야 할까",
-      "file": "web/static/img/blog/book-covers/why-we-sleep-walker.jpg",
+      "file": "public/static/img/blog/book-covers/why-we-sleep-walker.jpg",
       "urls": [
         "https://image.yes24.com/goods/69761743/XL",
         "https://image.yes24.com/goods/69761743/L",
@@ -63,7 +63,7 @@
     },
     {
       "title": "배움의 발견",
-      "file": "web/static/img/blog/book-covers/educated-westover.jpg",
+      "file": "public/static/img/blog/book-covers/educated-westover.jpg",
       "urls": [
         "https://image.yes24.com/goods/85122333/XL",
         "https://image.yes24.com/goods/85122333/L",

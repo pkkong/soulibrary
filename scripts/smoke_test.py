@@ -19,6 +19,7 @@ from unittest.mock import patch
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 WEB_DIR = ROOT_DIR / "web"
+STATIC_DIR = ROOT_DIR / "public" / "static"
 sys.path.insert(0, str(WEB_DIR))
 
 # Keep smoke tests DB-free and fast unless the caller explicitly sets values.
@@ -304,7 +305,7 @@ def assert_blog_topic_formats(client, posts):
             if 'class="blog-person-portrait"' not in card_html or f'object-position: {photo["focus"]}' not in card_html:
                 raise AssertionError(f"celebrity card for {post['slug']} should use the portrait's registered focus")
             assert_response(client, photo["file_thumb"])
-    css = (WEB_DIR / "static" / "css" / "search.css").read_text(encoding="utf-8")
+    css = (STATIC_DIR / "css" / "search.css").read_text(encoding="utf-8")
     # The shade behind the title fades in; a flat band cuts the picture (2026-12-17 to 12-21).
     shade = re.search(r"\.blog-person-card:is\(\.has-portrait, \.has-covers\) \.blog-person-title::before \{([^}]*)\}", css)
     if not shade or "linear-gradient(to bottom, transparent" not in shade.group(1):
@@ -736,7 +737,7 @@ def assert_representative_edition_contract():
 def assert_css_braces_balanced():
     """Every '{' in the style sheets has its '}' (QA 12-18: one lost in a merge put the next rules inside
     the rule above, and the browser dropped them without a word)."""
-    for path in sorted((WEB_DIR / "static" / "css").glob("*.css")):
+    for path in sorted((STATIC_DIR / "css").glob("*.css")):
         text = re.sub(r"/\*.*?\*/", "", path.read_text(encoding="utf-8"), flags=re.S)
         text = re.sub(r"\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'", "", text)
         depth = 0
@@ -776,7 +777,7 @@ def assert_not_held_notice_contract():
     # One sentence that is always true, whatever the results are (CEO 12-18, after QA).
     for query, title, author in (("상실의 시대", "집중력 상실의 시대", "홋타 슈고"), ("원미동 사람들", "만화 원미동 사람들 1", "양귀자")):
         assert notice_for(query, "title", [{"title": title, "author": author}])["below"] == "아래 결과에는 원본이 없어요."
-    analytics = (WEB_DIR / "static" / "js" / "analytics.js").read_text(encoding="utf-8")
+    analytics = (STATIC_DIR / "js" / "analytics.js").read_text(encoding="utf-8")
     assert '"not_held_notice_view", "not_held_author_click"' in analytics
 
 
@@ -981,6 +982,14 @@ def assert_status_budget_cache_contract():
             cache.clear()
             assert cache.get(key) is None
             assert client.get(route).status_code == 200 and len(calls) == 8
+            # A good answer is kept by the CDN for a minute; a failure never is.
+            assert client.get(route).headers.get("Cache-Control") == status_api_routes.STATUS_CDN_CACHE
+        with patch.object(status_api_routes, "parse_dobong_status", return_value=None):
+            cache.clear()
+            clock["mono"] = 200
+            failed = client.get(route)
+            assert failed.status_code == 502 and "s-maxage" not in (failed.headers.get("Cache-Control") or "")
+
 
         cache.clear()
         value = {"status": {"owned": 2}}
@@ -1295,6 +1304,17 @@ def assert_book_holdings_contract(client):
         else:
             os.environ["SEO_BOOKS_CATALOG_PATH"] = previous_catalog
 
+def assert_usage_limits_contract(client):
+    """Static files come from public/ (served by the CDN on Vercel) at the same /static address;
+    crawlers stay off the API and the search detail page."""
+    response = client.get("/static/css/search.css")
+    assert response.status_code == 200 and response.data == (STATIC_DIR / "css" / "search.css").read_bytes()
+    assert not (WEB_DIR / "static").exists(), "static files belong in public/static"
+    robots = client.get("/robots.txt").get_data(as_text=True)
+    assert "Disallow: /api/" in robots and "Disallow: /live_book" in robots and "Sitemap:" in robots
+    assert client.get("/favicon.ico").status_code == 200
+
+
 
 def main():
     shared_shelves_tmp = Path(os.environ["SHARED_SHELVES_FILE"])
@@ -1312,6 +1332,7 @@ def main():
     assert_seo_public_projection_contract()
     assert_partial_provenance_contract()
     assert_book_holdings_contract(client)
+    assert_usage_limits_contract(client)
 
     cover_choice = merge_live_results(
         [

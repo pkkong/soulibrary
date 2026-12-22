@@ -1,10 +1,10 @@
 {
   "post": "content/blog/sebit-rocket-relaunch-books.md",
-  "hero": "web/static/img/blog/recommendations/sebit-rocket-books/hero-cover-set.png",
+  "hero": "public/static/img/blog/recommendations/sebit-rocket-books/hero-cover-set.png",
   "covers": [
     {
       "title": "리프트오프",
-      "file": "web/static/img/blog/book-covers/liftoff.jpg",
+      "file": "public/static/img/blog/book-covers/liftoff.jpg",
       "urls": [
         "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/706/4801197739706/L4801197739706.jpg",
         "https://elib.dobong.kr/upload/23364/content/ebook/4801197739706/L4801197739706.jpg"
@@ -12,7 +12,7 @@
     },
     {
       "title": "변두리 로켓",
-      "file": "web/static/img/blog/book-covers/downtown-rocket.jpg",
+      "file": "public/static/img/blog/book-covers/downtown-rocket.jpg",
       "urls": [
         "https://elib.dobong.kr/upload/23364/content/ebook/4801191056274/L4801191056274.jpg",
         "https://ebook.junggulib.or.kr/upload/20518/content/ebook/4801191056274/L4801191056274.jpg"
@@ -20,7 +20,7 @@
     },
     {
       "title": "퍼스트맨",
-      "file": "web/static/img/blog/book-covers/first-man.jpg",
+      "file": "public/static/img/blog/book-covers/first-man.jpg",
       "urls": [
         "https://e-lib.sen.go.kr/OPENS/ECO/cover/PRD000126012M.jpg",
         "https://bookimg.bookcube.com/150/1811/181103150.jpg"
@@ -28,7 +28,7 @@
     },
     {
       "title": "천문학자는 별을 보지 않는다",
-      "file": "web/static/img/blog/book-covers/astronomer-no-stars.jpg",
+      "file": "public/static/img/blog/book-covers/astronomer-no-stars.jpg",
       "urls": [
         "https://image.yes24.com/goods/101327793/L",
         "https://elib.dobong.kr/upload/23364/content/ebook/4808954677257/L4808954677257.jpg"

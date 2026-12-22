@@ -1,10 +1,10 @@
 {
   "post": "content/blog/winter-vacation-books-early-elementary.md",
-  "hero": "web/static/img/blog/recommendations/winter-vacation-books-early-elementary/hero-cover-set.png",
+  "hero": "public/static/img/blog/recommendations/winter-vacation-books-early-elementary/hero-cover-set.png",
   "covers": [
     {
       "title": "나쁜 어린이 표",
-      "file": "web/static/img/blog/book-covers/bad-kid-stickers-hwang.jpg",
+      "file": "public/static/img/blog/book-covers/bad-kid-stickers-hwang.jpg",
       "urls": [
         "https://image.yes24.com/goods/125076992/XL",
         "https://image.yes24.com/goods/125076992/L",
@@ -15,7 +15,7 @@
     },
     {
       "title": "가방 들어주는 아이",
-      "file": "web/static/img/blog/book-covers/boy-who-carries-the-bag.jpg",
+      "file": "public/static/img/blog/book-covers/boy-who-carries-the-bag.jpg",
       "urls": [
         "https://image.yes24.com/goods/13831792/XL",
         "https://image.yes24.com/goods/13831792/L",
@@ -25,7 +25,7 @@
     },
     {
       "title": "밤티 마을 큰돌이네 집",
-      "file": "web/static/img/blog/book-covers/bamti-village-keundori.jpg",
+      "file": "public/static/img/blog/book-covers/bamti-village-keundori.jpg",
       "urls": [
         "https://image.yes24.com/goods/125542182/XL",
         "https://image.yes24.com/goods/125542182/L",
@@ -34,7 +34,7 @@
     },
     {
       "title": "내 이름은 삐삐 롱스타킹",
-      "file": "web/static/img/blog/book-covers/pippi-longstocking-sigong.jpg",
+      "file": "public/static/img/blog/book-covers/pippi-longstocking-sigong.jpg",
       "urls": [
         "https://image.yes24.com/goods/40752580/XL",
         "https://image.yes24.com/goods/40752580/L",
@@ -43,7 +43,7 @@
     },
     {
       "title": "샬롯의 거미줄",
-      "file": "web/static/img/blog/book-covers/charlottes-web-white.jpg",
+      "file": "public/static/img/blog/book-covers/charlottes-web-white.jpg",
       "urls": [
         "https://image.yes24.com/goods/176008/XL",
         "https://image.yes24.com/goods/176008/L",

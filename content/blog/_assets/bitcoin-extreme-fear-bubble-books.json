@@ -1,10 +1,10 @@
 {
   "post": "content/blog/bitcoin-extreme-fear-bubble-books.md",
-  "hero": "web/static/img/blog/recommendations/bitcoin-bubble-books/hero-cover-set.png",
+  "hero": "public/static/img/blog/recommendations/bitcoin-bubble-books/hero-cover-set.png",
   "covers": [
     {
       "title": "대중의 미망과 광기",
-      "file": "web/static/img/blog/book-covers/mackay-popular-delusions.jpg",
+      "file": "public/static/img/blog/book-covers/mackay-popular-delusions.jpg",
       "urls": [
         "https://image.yes24.com/goods/61829969/XL",
         "https://image.yes24.com/goods/61829969/L",
@@ -15,7 +15,7 @@
     },
     {
       "title": "금융투기의 역사",
-      "file": "web/static/img/blog/book-covers/devil-take-the-hindmost.jpg",
+      "file": "public/static/img/blog/book-covers/devil-take-the-hindmost.jpg",
       "urls": [
         "https://image.yes24.com/goods/104432431/XL",
         "https://image.yes24.com/goods/104432431/L",
@@ -26,7 +26,7 @@
     },
     {
       "title": "버블: 부의 대전환",
-      "file": "web/static/img/blog/book-covers/boom-and-bust-bubble.jpg",
+      "file": "public/static/img/blog/book-covers/boom-and-bust-bubble.jpg",
       "urls": [
         "https://image.yes24.com/goods/97143037/XL",
         "https://image.yes24.com/goods/97143037/L",
@@ -37,7 +37,7 @@
     },
     {
       "title": "달러는 왜 비트코인을 싫어하는가",
-      "file": "web/static/img/blog/book-covers/bitcoin-standard-ko.jpg",
+      "file": "public/static/img/blog/book-covers/bitcoin-standard-ko.jpg",
       "urls": [
         "https://image.yes24.com/goods/66815979/XL",
         "https://image.yes24.com/goods/66815979/L",

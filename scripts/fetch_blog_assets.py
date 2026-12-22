@@ -5,17 +5,17 @@ Reads one or more manifests at content/blog/_assets/<slug>.json:
 
     {
       "post": "content/blog/<slug>.md",
-      "hero": "web/static/img/blog/recommendations/<topic>/hero-cover-set.png",
-      "covers": [{"title": "...", "file": "web/static/img/blog/book-covers/x.jpg", "urls": ["https://..."]}],
-      "photos": [{"file": "web/static/img/blog/photos/x.jpg", "url": "https://...", "credit": "NASA", "license": "Public domain", "page": "https://..."}]
+      "hero": "public/static/img/blog/recommendations/<topic>/hero-cover-set.png",
+      "covers": [{"title": "...", "file": "public/static/img/blog/book-covers/x.jpg", "urls": ["https://..."]}],
+      "photos": [{"file": "public/static/img/blog/photos/x.jpg", "url": "https://...", "credit": "NASA", "license": "Public domain", "page": "https://..."}]
     }
 
 "photos" (optional) are free-licence pictures for the post body, only from PHOTO_HOSTS
 (public-domain NASA, Wikimedia Commons, 대한민국 정책브리핑 공공누리, Unsplash, Pexels).
-No identifiable people, posters or film stills. Each is recorded in web/static/img/blog/photos/SOURCES.md.
+No identifiable people, posters or film stills. Each is recorded in public/static/img/blog/photos/SOURCES.md.
 
 Existing cover files are kept. Each newly downloaded cover is recorded in
-web/static/img/blog/book-covers/SOURCES.md. The hero image is rebuilt only
+public/static/img/blog/book-covers/SOURCES.md. The hero image is rebuilt only
 when it is missing (or when --force-hero is given). Runs in GitHub Actions,
 where image CDNs are reachable.
 """
@@ -34,7 +34,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
-PHOTO_SOURCES_MD = ROOT / "web/static/img/blog/photos/SOURCES.md"
+PHOTO_SOURCES_MD = ROOT / "public/static/img/blog/photos/SOURCES.md"
 PHOTO_HOSTS = (
     "images-assets.nasa.gov", "images.nasa.gov", "www.nasa.gov",  # public domain
     "upload.wikimedia.org",  # Wikimedia Commons (CC licences; credit required)
@@ -42,7 +42,7 @@ PHOTO_HOSTS = (
     "images.unsplash.com", "images.pexels.com",  # Unsplash/Pexels licence: free incl. commercial
 )
 PHOTO_MAX_WIDTH = 1200
-SOURCES_MD = ROOT / "web/static/img/blog/book-covers/SOURCES.md"
+SOURCES_MD = ROOT / "public/static/img/blog/book-covers/SOURCES.md"
 COVER_HEIGHT = 400
 HERO_SIZE = (1200, 760)
 USER_AGENT = (
