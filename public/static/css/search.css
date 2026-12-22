@@ -6867,9 +6867,10 @@ figure.blog-chart ol li::before { content: none; }
     box-shadow: -16px 0 #ffffff, 16px 0 #ffffff;
 }
 @media (max-width: 300px), (max-height: 500px) { .page-blog .blog-home .blog-topics { position: static; } }
+/* More topics to the right: the row fades out at its right end (as before 2026-12-17). */
 .page-blog .blog-topics.has-more {
-    -webkit-mask-image: none;
-    mask-image: none;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
 }
 .page-blog .blog-topics a {
     flex: 0 0 auto; display: flex; align-items: center; min-height: 44px; margin-bottom: -1px; padding: 0 4px;
@@ -6961,8 +6962,9 @@ figure.blog-chart ol li::before { content: none; }
 .page-blog .blog-feature-media.is-shot img { width: 100%; height: 100%; object-fit: contain; }
 .page-blog .blog-feature-media.is-photo { width: 104px; border-radius: 8px; background: var(--fill); overflow: hidden; }
 .page-blog .blog-feature-media.is-photo img { width: 100%; height: 100%; object-fit: cover; }
-/* At 200% on a phone the date fills the row: no room for a photo inside the card. */
-@media (max-width: 240px) { .page-blog .blog-feature-media.is-photo { display: none; } }
+/* 200% zoom: a card is too narrow for a picture next to the text, so no card shows one
+   (covers 152px wide used to run into the next card). */
+@media (max-width: 240px) { .page-blog .blog-feature-media { display: none; } }
 .page-blog .blog-feature-controls:not([hidden]) {
     display: flex; align-items: center; justify-content: flex-end; gap: 2px; padding: 2px 10px 0;
 }
@@ -8031,7 +8033,11 @@ p, dd, .notice-box, .result-message { text-wrap: pretty; }
 .page-blog .blog-post-hero .blog-post-photo figcaption a { color: var(--sub); }
 .page-blog .blog-post-photo figcaption :is(a, summary):focus-visible { outline-color: var(--ink); }
 .page-blog .blog-cover-fan { margin-top: var(--gap-group); }
-.page-blog .blog-cover-fan img { height: auto; border-radius: var(--r-cover); box-shadow: 0 0 0 1px var(--line); }
+/* Covers in the head keep their book-like corners and the shadow that sets each one apart (as before 2026-12-17). */
+.page-blog .blog-cover-fan img {
+    height: auto; border-radius: 3px 5px 5px 3px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25), 0 16px 30px rgba(0, 0, 0, 0.35);
+}
 .page-blog .blog-verified-note { margin: var(--gap-in) 0 0; color: var(--sub); font-size: 13px; text-align: center; }
 .page-blog .blog-post-hero .blog-post-cover { border-radius: 14px; background: var(--fill); }
 /* Cover: the full text width (16 each side), 14 corners like the notice box. A wide picture shows whole;
