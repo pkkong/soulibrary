@@ -6,6 +6,7 @@
         {% if book_story.updated %}<p class="book-story-meta">{{ book_story.updated }} 정리</p>{% endif %}
     </div>
 </section>
+<script src="{{ url_for('static', filename='js/justify_split.js', v='20261223b') }}" defer></script>
 {% endif %}
 
 {% if book_posts %}
