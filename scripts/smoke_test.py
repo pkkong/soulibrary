@@ -1319,6 +1319,12 @@ def assert_usage_limits_contract(client):
     assert client.get("/static/img/app-icon-600.png").headers["Cache-Control"] == "public, max-age=86400"
     assert client.get("/static/robots.txt").headers["Cache-Control"] == "public, max-age=300"
     assert "no-store" in client.get("/").headers["Cache-Control"]
+    # Firebase Hosting in front of Cloud Run: it serves public/ (only /static) itself and sends
+    # every other address to the Seoul service; it must never cache or rewrite pages on its own.
+    hosting = json.loads((ROOT_DIR / "firebase.json").read_text(encoding="utf-8"))["hosting"]
+    assert hosting["public"] == "public" and sorted(p.name for p in (ROOT_DIR / "public").iterdir()) == ["static"]
+    assert hosting["rewrites"] == [{"source": "**", "run": {"serviceId": "soulib", "region": "asia-northeast3"}}]
+    assert all(rule["source"].startswith("/static/") for rule in hosting["headers"])
 
 
 

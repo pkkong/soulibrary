@@ -1,0 +1,158 @@
+name: Deploy to Cloud Run
+
+# Draft replacement for vercel-deploy.yml. Until the switch-over it only runs by hand.
+# At the switch-over:
+#   1. add the push / repository_dispatch triggers below (copy them from vercel-deploy.yml), and
+#      remove them from vercel-deploy.yml, so each main push deploys exactly once;
+#   2. in guide-availability.yml and seo-book-catalog.yml change
+#      `gh workflow run vercel-deploy.yml` to `gh workflow run cloudrun-deploy.yml`.
+# Scheduled publishing needs nothing else: the morning job pushes to main and that push starts this.
+#
+# Repository variables (not secrets; none of them is a password):
+#   GCP_PROJECT_ID, GCP_WORKLOAD_IDENTITY_PROVIDER, GCP_DEPLOY_SERVICE_ACCOUNT,
+#   GCP_RUNTIME_SERVICE_ACCOUNT, SOULIB_BASE_URL (live smoke target; https://www.soulib.kr after the switch)
+
+on:
+  workflow_dispatch:
+    inputs:
+      indexnow_before:
+        description: "Previous commit sha; pages changed since it are sent to IndexNow"
+        required: false
+        default: ""
+      indexnow_all:
+        description: "Send every sitemap URL to IndexNow"
+        required: false
+        default: "false"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudrun-deploy-main
+  cancel-in-progress: true
+
+env:
+  REGION: asia-northeast3
+  SERVICE: soulib
+  REPOSITORY: soulib
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Check secret hygiene
+        run: python scripts/check_secret_hygiene.py
+
+      - name: Run blog quality check
+        run: python scripts/blog_quality_check.py
+
+      - name: Check book page write-ups
+        run: python scripts/book_story_check.py
+
+      - name: Run smoke test
+        run: python scripts/smoke_test.py
+
+      - name: Run offline library relay regressions
+        run: python scripts/library_relay_regression_test.py
+
+      - name: Check book status and author identity
+        run: python scripts/search_integrity_regression_test.py
+
+      - name: Check report resolution and pagination
+        run: python scripts/report_integrity_regression_test.py
+
+      - name: Set up Node for frontend regression
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check analytics collection contract
+        run: node scripts/frontend_regression_test.cjs
+
+      - name: Check preferred libraries and shelf backup
+        run: node scripts/convenience_regression_test.cjs
+
+  deploy:
+    needs: smoke-test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write  # keyless sign-in to Google Cloud (Workload Identity Federation)
+    env:
+      IMAGE: ${{ vars.GCP_PROJECT_ID && format('asia-northeast3-docker.pkg.dev/{0}/soulib/web:{1}', vars.GCP_PROJECT_ID, github.sha) || '' }}
+      PRODUCTION_BASE_URL: ${{ vars.SOULIB_BASE_URL || 'https://www.soulib.kr' }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Sign in to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+
+      - name: Set up gcloud
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Build and push the image
+        run: |
+          test -n "$IMAGE"
+          gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
+          docker build -t "$IMAGE" .
+          docker push "$IMAGE"
+
+      - name: Deploy to Cloud Run
+        # Settings are repeated on every deploy so the service never drifts from this file.
+        # Environment variables and public access are set once by the owner and kept by deploys.
+        run: |
+          gcloud run deploy "$SERVICE" \
+            --project "${{ vars.GCP_PROJECT_ID }}" \
+            --region "$REGION" \
+            --image "$IMAGE" \
+            --service-account "${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT }}" \
+            --cpu 1 --memory 512Mi --concurrency 32 \
+            --min-instances 0 --max-instances 2 \
+            --timeout 60 --cpu-throttling --cpu-boost \
+            --quiet
+
+      - name: Deploy static files to Firebase Hosting
+        run: |
+          npm install --global firebase-tools
+          firebase deploy --only hosting --project "${{ vars.GCP_PROJECT_ID }}" --non-interactive
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run live smoke test
+        run: python scripts/live_smoke.py "$PRODUCTION_BASE_URL"
+
+      - name: Notify Naver and Bing (IndexNow)
+        continue-on-error: true
+        env:
+          BEFORE_SHA: ${{ github.event.before || inputs.indexnow_before }}
+          SEND_ALL: ${{ inputs.indexnow_all }}
+        run: |
+          git fetch --quiet --depth=200 origin main || true
+          if [ "$SEND_ALL" = "true" ]; then
+            python scripts/indexnow_submit.py --all
+          elif [ -n "$BEFORE_SHA" ] && git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null; then
+            python scripts/indexnow_submit.py --before "$BEFORE_SHA"
+          else
+            echo "No previous commit to diff against; skipping IndexNow."
+          fi
