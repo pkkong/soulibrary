@@ -1,12 +1,7 @@
 name: Deploy to Vercel
 
+# Manual only since the move to Cloud Run (cloudrun-deploy.yml). Kept for rolling back.
 on:
-  push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
   workflow_dispatch:
     inputs:
       indexnow_before:
@@ -17,9 +12,6 @@ on:
         description: "Send every sitemap URL to IndexNow"
         required: false
         default: "false"
-  repository_dispatch:
-    types:
-      - deploy
 
 permissions:
   contents: read

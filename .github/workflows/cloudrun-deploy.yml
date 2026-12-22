@@ -1,18 +1,25 @@
 name: Deploy to Cloud Run
 
-# Draft replacement for vercel-deploy.yml. Until the switch-over it only runs by hand.
-# At the switch-over:
-#   1. add the push / repository_dispatch triggers below (copy them from vercel-deploy.yml), and
-#      remove them from vercel-deploy.yml, so each main push deploys exactly once;
-#   2. in guide-availability.yml and seo-book-catalog.yml change
-#      `gh workflow run vercel-deploy.yml` to `gh workflow run cloudrun-deploy.yml`.
-# Scheduled publishing needs nothing else: the morning job pushes to main and that push starts this.
+# Replaces vercel-deploy.yml (now manual-only, kept for rollback). Every push to main is checked,
+# built, deployed to Cloud Run and Firebase Hosting, then smoke-tested and sent to IndexNow.
+# Morning scheduled publishing needs nothing else: that job pushes to main and the push starts this.
+# guide-availability.yml and seo-book-catalog.yml start this file after their own pushes.
 #
-# Repository variables (not secrets; none of them is a password):
+# Set these repository variables before the first run (none of them is a password):
 #   GCP_PROJECT_ID, GCP_WORKLOAD_IDENTITY_PROVIDER, GCP_DEPLOY_SERVICE_ACCOUNT,
-#   GCP_RUNTIME_SERVICE_ACCOUNT, SOULIB_BASE_URL (live smoke target; https://www.soulib.kr after the switch)
+#   SOULIB_BASE_URL (live smoke target: https://soulib-kr.web.app until the domain moves),
+#   optional GCP_RUNTIME_SERVICE_ACCOUNT, GCP_ARTIFACT_REPOSITORY (default soulib).
 
 on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  repository_dispatch:
+    types:
+      - deploy
   workflow_dispatch:
     inputs:
       indexnow_before:
@@ -28,13 +35,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: cloudrun-deploy-main
+  group: cloudrun-deploy-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'main' }}
   cancel-in-progress: true
 
 env:
   REGION: asia-northeast3
   SERVICE: soulib
-  REPOSITORY: soulib
 
 jobs:
   smoke-test:
@@ -87,13 +93,14 @@ jobs:
         run: node scripts/convenience_regression_test.cjs
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: smoke-test
     runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write  # keyless sign-in to Google Cloud (Workload Identity Federation)
     env:
-      IMAGE: ${{ vars.GCP_PROJECT_ID && format('asia-northeast3-docker.pkg.dev/{0}/soulib/web:{1}', vars.GCP_PROJECT_ID, github.sha) || '' }}
+      IMAGE: ${{ vars.GCP_PROJECT_ID && format('asia-northeast3-docker.pkg.dev/{0}/{1}/web:{2}', vars.GCP_PROJECT_ID, vars.GCP_ARTIFACT_REPOSITORY || 'soulib', github.sha) || '' }}
       PRODUCTION_BASE_URL: ${{ vars.SOULIB_BASE_URL || 'https://www.soulib.kr' }}
     steps:
       - name: Check out repository
@@ -118,12 +125,16 @@ jobs:
       - name: Deploy to Cloud Run
         # Settings are repeated on every deploy so the service never drifts from this file.
         # Environment variables and public access are set once by the owner and kept by deploys.
+        env:
+          RUNTIME_ACCOUNT: ${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT }}
         run: |
+          account_flag=()
+          if [ -n "$RUNTIME_ACCOUNT" ]; then account_flag=(--service-account "$RUNTIME_ACCOUNT"); fi
           gcloud run deploy "$SERVICE" \
             --project "${{ vars.GCP_PROJECT_ID }}" \
             --region "$REGION" \
             --image "$IMAGE" \
-            --service-account "${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT }}" \
+            "${account_flag[@]}" \
             --cpu 1 --memory 512Mi --concurrency 32 \
             --min-instances 0 --max-instances 2 \
             --timeout 60 --cpu-throttling --cpu-boost \
