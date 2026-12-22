@@ -476,6 +476,12 @@ async function copyShareUrl() {
     }
 }
 
+function showShareLink(url) {
+    shelfShareUrl.value = url;
+    shelfShareUrl.hidden = !url;
+    shelfCopyShare.hidden = !url;
+}
+
 // The server keeps the first 200 books of a shared shelf.
 function shareOverflowPrompt(count) {
     const over = count - 200;
@@ -491,6 +497,8 @@ async function shareActiveList() {
     const books = allBooks.slice(0, 200);
     shelfShare.disabled = true;
     shelfShareStatus.textContent = "공유 링크 생성 중...";
+    // The link box and its copy button appear only once there is a link to show.
+    showShareLink("");
     shelfSharePanel.hidden = false;
     try {
         const response = await fetch("/api/shelves/share", {
@@ -508,7 +516,8 @@ async function shareActiveList() {
         });
         const data = await response.json();
         if (!response.ok || data.error) throw new Error(data.error || "share_failed");
-        shelfShareUrl.value = data.url || "";
+        if (!data.url) throw new Error("share_url_missing");
+        showShareLink(data.url);
         shelfShareStatus.textContent = "공유 링크를 만들었어요.";
         await copyShareUrl();
         const sharedCount = Array.isArray(data.shelf && data.shelf.books) ? data.shelf.books.length : books.length;

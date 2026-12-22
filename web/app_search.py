@@ -1326,6 +1326,7 @@ def _blog_post_response(post, comment_error="", saved_comment=None, status_code=
         topbar_desc="",
         active_tab="blog",
         canonical_url=_public_url(f"/blog/{post['slug']}"),
+        og_url=_public_url(f"/blog/{post['slug']}"),
         meta_title=f"{post['title']} - Soulib 블로그",
         meta_description=post.get("description") or "",
         og_title=f"{post['title']} - Soulib 블로그",

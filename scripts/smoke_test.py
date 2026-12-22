@@ -464,6 +464,14 @@ def assert_deleted_blog_posts(client):
             raise AssertionError(f"deleted post {post['slug']} is still loaded")
 
 
+def assert_blog_post_og_url(client, posts):
+    slug = posts[0]["slug"]
+    body = client.get(f"/blog/{slug}").get_data(as_text=True)
+    canonical = re.search(r'<link rel="canonical" href="([^"]+)">', body).group(1)
+    assert canonical.endswith(f"/blog/{slug}"), canonical
+    assert f'<meta property="og:url" content="{canonical}">' in body, "blog post og:url must be the post address"
+
+
 def assert_blog_images_load(client):
     posts = get_blog_posts()
     paths = ["/blog", "/blog?category=recommendations"] + [f"/blog/category/{topic}" for topic in ("trending", "awards", "celebrity", "themes", "guide")]
@@ -1596,6 +1604,7 @@ def main():
             "blog page first card should use the newest post date: "
             f"expected {newest_date}, got {rendered_blog_cards[0].get('date')}"
         )
+    assert_blog_post_og_url(client, posts)
     assert_blog_images_load(client)
     assert_blog_featured_photos(client, posts)
     assert_blog_topic_formats(client, posts)

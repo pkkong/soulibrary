@@ -310,7 +310,7 @@ async function main() {
     const share = environment();
     const shareList = share.shelf.listAll()[0].id;
     for (let i = 0; i < 203; i++) share.shelf.add({title: `공유 책 ${i}`, author: '저자'}, shareList);
-    const shareEls = {shelfShare: fakeElement(), shelfShareStatus: fakeElement(), shelfSharePanel: fakeElement(), shelfShareUrl: fakeElement()};
+    const shareEls = {shelfShare: fakeElement(), shelfShareStatus: fakeElement(), shelfSharePanel: fakeElement(), shelfShareUrl: fakeElement(), shelfCopyShare: fakeElement()};
     const sent = [], prompts = [];
     Object.assign(share.context, shareEls, {shelf: share.shelf, activeListId: shareList,
         copyShareUrl: async () => { shareEls.shelfShareStatus.textContent = '링크를 복사했어요.'; },
@@ -319,7 +319,7 @@ async function main() {
             return {ok: true, json: async () => ({url: 'https://www.soulib.kr/shelf/x', shelf: {books: body.books.slice(0, 200)}})};
         }});
     share.window.confirm = prompt => { prompts.push(prompt); return false; };
-    vm.runInContext(copyFunction(shelfUiSource, 'shareOverflowPrompt') + '\n' + copyFunction(shelfUiSource, 'shareActiveList'), share.context);
+    vm.runInContext(copyFunction(shelfUiSource, 'showShareLink') + '\n' + copyFunction(shelfUiSource, 'shareOverflowPrompt') + '\n' + copyFunction(shelfUiSource, 'shareActiveList'), share.context);
     await vm.runInContext('shareActiveList()', share.context);
     assert.deepEqual(prompts, ['공유는 200권까지 돼요. 목록 아래쪽 3권은 빠져요. 공유할까요?']);
     assert.equal(sent.length, 0, 'cancel sends nothing');
@@ -328,7 +328,20 @@ async function main() {
     assert.deepEqual(sent, [200]);
     assert.equal(shareEls.shelfShareStatus.textContent, '링크를 복사했어요. 203권 중 200권이 담겼어요.');
     assert.equal(vm.runInContext('shareOverflowPrompt(200)', share.context), '', 'exactly 200 shares without asking');
+    assert.equal(shareEls.shelfShareUrl.hidden, false, 'a made link shows its box');
+    assert.equal(shareEls.shelfCopyShare.hidden, false, 'a made link shows its copy button');
     console.log('shared shelf 200 limit: ok');
+
+    // A failed share shows only the message: no empty link box, no copy button.
+    for (const reply of [{ok: false, json: async () => ({error: 'share_failed'})}, {ok: true, json: async () => ({shelf: {books: []}})}]) {
+        share.context.fetch = async () => reply;
+        await vm.runInContext('shareActiveList()', share.context);
+        assert.equal(shareEls.shelfShareStatus.textContent, '공유 링크를 만들지 못했어요. 다시 시도해 주세요.');
+        assert.equal(shareEls.shelfShareUrl.hidden, true, 'failed share hides the link box');
+        assert.equal(shareEls.shelfCopyShare.hidden, true, 'failed share hides the copy button');
+        assert.equal(shareEls.shelfShareUrl.value, '');
+    }
+    console.log('shared shelf failure hides link: ok');
 
     // 3-1 follow-up: copying a shared shelf never claims success after a storage failure.
     const sharedSource = source('static/js/shared_shelf.js');
