@@ -5124,7 +5124,7 @@ body.has-topbar .search-top {
     grid-template-columns: minmax(0, 1fr) 38px;
     gap: 8px;
     align-items: center;
-    margin: 0 0 12px;
+    margin: 8px 0 12px;  /* off the availability button above */
     width: 100%;
     max-width: 100%;
 }

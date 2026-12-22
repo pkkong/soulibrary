@@ -830,6 +830,17 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     await context.requestSearch('query=x', null, () => {});
     assert.deepEqual(calls, ['https://soulib-test.asia-northeast3.run.app/api/live_search?query=x&stream=1', '/api/live_search?query=x'],
         'stream goes to the search server, the retry stays on this site');
+    // A blocked (not-allowed origin) or unreachable search server fails the fetch itself:
+    // the search still finishes through this site.
+    calls.length = 0;
+    context.fetch = async url => {
+        calls.push(url);
+        if (url.includes('run.app')) throw new TypeError('Failed to fetch');
+        return {ok: true, json: async () => ({total: 3, items: []})};
+    };
+    const viaSite = await context.requestSearch('query=x', null, () => {});
+    assert.deepEqual(calls, ['https://soulib-test.asia-northeast3.run.app/api/live_search?query=x&stream=1', '/api/live_search?query=x']);
+    assert.equal(viaSite.total, 3, 'a blocked direct request falls back to this site');
     context.SEARCH_STREAM_ORIGIN = '';
     calls.length = 0;
     context.fetch = async url => { calls.push(url); const error = new Error('aborted'); error.name = 'AbortError'; throw error; };
