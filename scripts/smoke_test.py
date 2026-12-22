@@ -1443,6 +1443,122 @@ def assert_live_smoke_shared_mode_contract():
     assert re.search(r"SHELF_SHARE_SMOKE_MODE: (warn|block)\n", workflow[indexnow_at:shared_at])
 
 
+class _FakeFirestore:
+    """In-memory stand-in for the parts of google-cloud-firestore the shelf store uses."""
+
+    class AlreadyExists(Exception):
+        pass
+
+    class _Snapshot:
+        def __init__(self, data):
+            self.exists = data is not None
+            self._data = data
+
+        def to_dict(self):
+            return copy.deepcopy(self._data)
+
+    class _Doc:
+        def __init__(self, db, key):
+            self.db, self.key = db, key
+
+        def create(self, data):
+            if self.key in self.db.docs:
+                raise _FakeFirestore.AlreadyExists(self.key)
+            self.db.writes += 1
+            self.db.docs[self.key] = copy.deepcopy(data)
+
+        def get(self):
+            self.db.reads += 1
+            if self.db.fail:
+                raise RuntimeError("firestore down")
+            return _FakeFirestore._Snapshot(self.db.docs.get(self.key))
+
+        def update(self, fields):
+            self.db.writes += 1
+            for name, value in fields.items():
+                if isinstance(value, tuple) and value[0] == "increment":
+                    self.db.docs[self.key][name] = self.db.docs[self.key].get(name, 0) + value[1]
+                else:
+                    self.db.docs[self.key][name] = value
+
+    class _Collection:
+        def __init__(self, db, name):
+            self.db, self.name = db, name
+
+        def document(self, key):
+            return _FakeFirestore._Doc(self.db, (self.name, key))
+
+    def __init__(self):
+        self.docs, self.reads, self.writes, self.fail = {}, 0, 0, False
+
+    def collection(self, name):
+        return _FakeFirestore._Collection(self, name)
+
+
+def assert_shared_shelf_firestore_contract(client):
+    import contextlib
+    import io
+    import shared_shelf_firestore as fs_store
+    sys.path.insert(0, str(ROOT_DIR / "scripts"))
+    import migrate_shared_shelves_to_firestore as migrate_tool
+
+    # The default choice never picks Firestore, and nothing loads its library unless chosen.
+    for value in ("auto", "json", "postgres"):
+        with patch.object(app_search, "SHARED_SHELVES_STORAGE", value):
+            assert not app_search._shared_shelves_use_firestore()
+    assert "google.cloud.firestore" not in sys.modules, "Firestore library must load only when chosen"
+
+    fake = _FakeFirestore()
+    with patch.object(app_search, "SHARED_SHELVES_STORAGE", "firestore"), \
+            patch.object(fs_store, "_CLIENT", fake), \
+            patch.object(fs_store, "increment", lambda amount: ("increment", amount)):
+        made = client.post("/api/shelves/share", json={"list": {"name": "파이어스토어 서재"},
+                                                        "books": [{"title": "프로젝트 헤일메리", "author": "앤디 위어"}]})
+        assert made.status_code == 201, made.get_data(as_text=True)
+        slug = made.get_json()["slug"]
+        stored = fake.docs[("shared_shelves", slug)]
+        assert stored["slug"] == slug and json.loads(stored["books_json"])[0]["title"] == "프로젝트 헤일메리"
+        page = client.get(f"/shelf/{slug}")
+        assert page.status_code == 200 and "파이어스토어 서재" in page.get_data(as_text=True)
+        assert fake.docs[("shared_shelves", slug)]["view_count"] == 1, "the view is counted"
+        assert client.get("/shelf/nosuchshelf1").status_code == 404
+
+        # A taken slug is never overwritten: the next slug is tried.
+        slugs = iter([slug, "freshslug01"])
+        again = fs_store.create_shelf("둘째", "", [{"title": "책"}], lambda: next(slugs), client=fake)
+        assert again["slug"] == "freshslug01" and fake.docs[("shared_shelves", slug)]["title"] == "파이어스토어 서재"
+
+        # A shelf copied from the old store opens at its old address; hidden ones stay hidden.
+        source = {
+            "OldSlug123": {"slug": "OldSlug123", "title": "옛 서재", "description": "", "books": [{"title": "토지"}],
+                           "view_count": 7, "created_at": "2026-11-02 10:00:00+00", "updated_at": "2026-11-02T10:00:00Z"},
+            "GoneSlug12": {"slug": "GoneSlug12", "title": "지운 서재", "books": "[]", "view_count": 0,
+                           "created_at": "2026-11-03T00:00:00Z", "deleted_at": "2026-11-04T00:00:00Z"},
+        }
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "shelves.json"
+            path.write_text(json.dumps(source, ensure_ascii=False), encoding="utf-8")
+            writes_before, out = fake.writes, io.StringIO()
+            with contextlib.redirect_stdout(out):
+                assert migrate_tool.main(["--from-json", str(path)]) == 0
+            assert fake.writes == writes_before, "a dry run writes nothing"
+            with contextlib.redirect_stdout(out):
+                assert migrate_tool.main(["--from-json", str(path), "--apply"]) == 0
+                assert migrate_tool.main(["--from-json", str(path), "--apply"]) == 0  # second run: all skipped
+            log = out.getvalue()
+            assert "copied: 2" in log and "copied: 0" in log and "mismatched: 0" in log
+            assert "옛 서재" not in log and "토지" not in log, "the tool never prints shelf contents"
+        old = client.get("/shelf/OldSlug123")
+        assert old.status_code == 200 and "옛 서재" in old.get_data(as_text=True)
+        assert fake.docs[("shared_shelves", "OldSlug123")]["view_count"] == 8
+        assert client.get("/shelf/GoneSlug12").status_code == 404
+
+        # Store trouble is the same 503 as before.
+        fake.fail = True
+        with contextlib.redirect_stdout(io.StringIO()):
+            assert client.get(f"/shelf/{slug}").status_code == 503
+
+
 def main():
     shared_shelves_tmp = Path(os.environ["SHARED_SHELVES_FILE"])
     shared_shelves_tmp.unlink(missing_ok=True)
@@ -1462,6 +1578,7 @@ def main():
     assert_usage_limits_contract(client)
     assert_seoul_connect_retry_contract()
     assert_search_stream_origin_contract(client)
+    assert_shared_shelf_firestore_contract(client)
     assert_live_smoke_shared_mode_contract()
 
     cover_choice = merge_live_results(

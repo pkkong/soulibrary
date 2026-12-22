@@ -9,6 +9,7 @@ from datetime import date, datetime, timedelta, timezone
 from urllib.parse import quote, unquote_to_bytes, urlencode
 
 from db import get_db, using_postgres
+import shared_shelf_firestore
 from flask import Flask, render_template, request, jsonify, send_from_directory, Response, abort, url_for, redirect
 from werkzeug.middleware.proxy_fix import ProxyFix
 from blog_comments import create_blog_comment, get_blog_comments
@@ -294,6 +295,11 @@ def _clean_shared_text(value, limit=200):
     return re.sub(r"\s+", " ", str(value or "")).strip()[:limit]
 
 
+def _shared_shelves_use_firestore():
+    # Chosen only by SHARED_SHELVES_STORAGE=firestore; "auto" never picks it.
+    return SHARED_SHELVES_STORAGE == "firestore"
+
+
 def _shared_shelves_use_postgres():
     if SHARED_SHELVES_STORAGE == "postgres":
         return True
@@ -486,12 +492,16 @@ def _get_shared_shelf_postgres(slug, increment_view=False):
 
 
 def _create_shared_shelf(title, description, books):
+    if _shared_shelves_use_firestore():
+        return shared_shelf_firestore.create_shelf(title, description, books, _generate_shared_shelf_slug)
     if _shared_shelves_use_postgres():
         return _create_shared_shelf_postgres(title, description, books)
     return _create_shared_shelf_json(title, description, books)
 
 
 def _get_shared_shelf(slug, increment_view=False):
+    if _shared_shelves_use_firestore():
+        return shared_shelf_firestore.get_shelf(slug, increment_view=increment_view)
     if _shared_shelves_use_postgres():
         return _get_shared_shelf_postgres(slug, increment_view=increment_view)
     return _get_shared_shelf_json(slug, increment_view=increment_view)
