@@ -1,0 +1,38 @@
+{
+  "post": "content/blog/jang-wonyoung-recommended-books.md",
+  "hero": "public/static/img/blog/recommendations/jang-wonyoung-recommended-books/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "마흔에 읽는 쇼펜하우어",
+      "file": "public/static/img/blog/book-covers/schopenhauer-at-forty-kang-yongsoo.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/122120495/XL",
+        "https://image.yes24.com/goods/122120495/L"
+      ]
+    },
+    {
+      "title": "논어",
+      "file": "public/static/img/blog/book-covers/analects-hyundae-jisung.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/64610378/XL",
+        "https://image.yes24.com/goods/64610378/L"
+      ]
+    },
+    {
+      "title": "석가모니 인생수업",
+      "file": "public/static/img/blog/book-covers/buddha-life-lessons-highest.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/126729766/XL",
+        "https://image.yes24.com/goods/126729766/L"
+      ]
+    },
+    {
+      "title": "위대한 개츠비",
+      "file": "public/static/img/blog/book-covers/great-gatsby-munhakdongne-kim-youngha.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/8431354/XL",
+        "https://image.yes24.com/goods/8431354/L"
+      ]
+    }
+  ]
+}

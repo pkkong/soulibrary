@@ -356,6 +356,10 @@ BLOG_SEARCH_CARD_COVERS = {
     "안녕 주정뱅이": "/static/img/blog/book-covers/hello-drunkard-kwon-yeo-sun.jpg",
     "채식주의자(개정판)": "/static/img/blog/book-covers/vegetarian-han-kang.jpg",
     "디디의 우산": "/static/img/blog/book-covers/didis-umbrella-hwang-jungeun.jpg",
+    "마흔에 읽는 쇼펜하우어": "/static/img/blog/book-covers/schopenhauer-at-forty-kang-yongsoo.jpg",
+    "논어": "/static/img/blog/book-covers/analects-hyundae-jisung.jpg",
+    "석가모니 인생수업": "/static/img/blog/book-covers/buddha-life-lessons-highest.jpg",
+    "위대한 개츠비": "/static/img/blog/book-covers/great-gatsby-munhakdongne-kim-youngha.jpg",
 }
 CATEGORY_ALIASES = {
     "이용 안내": "guide",
