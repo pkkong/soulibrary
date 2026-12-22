@@ -1,0 +1,105 @@
+{
+ "checked": "2026-12-23",
+ "note": "Library host addresses for a momentary DNS failure; see web/utils/dns_fallback.py.",
+ "hosts": {
+  "e-book.l4d.or.kr": [
+   "61.252.23.46"
+  ],
+  "e-lib.gwanak.go.kr": [
+   "210.104.141.4"
+  ],
+  "e-lib.sen.go.kr": [
+   "202.171.250.111"
+  ],
+  "eb.nowonlib.kr": [
+   "112.216.251.54"
+  ],
+  "ebook.dongjak.go.kr": [
+   "210.99.187.106"
+  ],
+  "ebook.gangnam.go.kr": [
+   "211.35.57.91"
+  ],
+  "ebook.gangseo.seoul.kr": [
+   "220.76.177.89"
+  ],
+  "ebook.gblib.or.kr": [
+   "220.73.209.136"
+  ],
+  "ebook.gdlibrary.or.kr": [
+   "121.134.180.13"
+  ],
+  "ebook.guro.go.kr": [
+   "1.225.91.37"
+  ],
+  "ebook.gwangjinlib.seoul.kr": [
+   "125.140.75.104"
+  ],
+  "ebook.junggulib.or.kr": [
+   "220.72.198.34"
+  ],
+  "ebook.jungnanglib.seoul.kr": [
+   "183.110.148.228"
+  ],
+  "ebook.mapo.go.kr": [
+   "125.129.233.6"
+  ],
+  "ebook.sdlib.or.kr": [
+   "220.72.218.155"
+  ],
+  "ebook.sdm.or.kr": [
+   "59.6.149.13"
+  ],
+  "ebook.seocholib.or.kr": [
+   "175.209.19.5"
+  ],
+  "ebook.splib.or.kr": [
+   "218.153.155.12"
+  ],
+  "ebook.yangcheon.or.kr": [
+   "220.76.223.201"
+  ],
+  "ebook.ydplib.or.kr": [
+   "222.112.184.211"
+  ],
+  "ebook.yslibrary.or.kr": [
+   "221.146.227.2"
+  ],
+  "elib.dobong.kr": [
+   "61.102.210.248"
+  ],
+  "elib.geumcheonlib.seoul.kr": [
+   "210.91.52.171"
+  ],
+  "elib.jongno.go.kr": [
+   "210.99.170.227"
+  ],
+  "elib.seoul.go.kr": [
+   "115.84.165.112"
+  ],
+  "elibrary.sblib.seoul.kr": [
+   "118.128.96.83"
+  ],
+  "epbook.eplib.or.kr": [
+   "210.96.13.241"
+  ],
+  "gdlib.dkyobobook.co.kr": [
+   "103.182.126.192"
+  ],
+  "sdmlib.dkyobobook.co.kr": [
+   "103.182.126.192"
+  ],
+  "seocholib.dkyobobook.co.kr": [
+   "103.182.126.192"
+  ],
+  "splib.dkyobobook.co.kr": [
+   "103.182.126.192"
+  ],
+  "www.bookers.life": [
+   "133.186.228.147"
+  ],
+  "yclib.dkyobobook.co.kr": [
+   "103.182.126.192"
+  ]
+ }
+}

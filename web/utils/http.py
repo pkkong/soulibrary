@@ -74,3 +74,11 @@ DOBONG_HEADERS = {
 }
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+
+
+# Library hosts survive a momentary name-lookup failure (see utils/dns_fallback.py).
+if os.environ.get("DNS_FALLBACK", "1") != "0":
+    from config import LIBRARIES as _LIBRARIES
+    from utils import dns_fallback as _dns_fallback
+
+    _dns_fallback.install(_LIBRARIES)

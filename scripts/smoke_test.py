@@ -1563,6 +1563,178 @@ def assert_indexnow_base_contract():
     assert "if: steps.indexnow.outcome == 'success'" in keep and "name: indexnow-sent" in keep
 
 
+def assert_dns_fallback_contract():
+    """A momentary name-lookup failure for a library falls back only to an address proven by its certificate."""
+    import contextlib
+    import io
+    import socket as _socket
+    import ssl as _ssl
+    from datetime import date as _date
+    from utils import dns_fallback
+    import urllib3.util.connection as u3conn
+
+    assert u3conn.create_connection is dns_fallback.create_connection, "requests must go through the fallback"
+    assert "ebook.dongjak.go.kr" in dns_fallback._hosts and "elib.seoul.go.kr" in dns_fallback._hosts
+
+    class Sock:
+        def __init__(self, peer):
+            self.peer = peer
+
+        def getpeername(self):
+            return (self.peer, 443)
+
+    calls = []
+    plan = []  # what each lookup by name does: "ok:<ip>", "again", "again-slow", "noname"
+
+    def original(address, timeout=None, source_address=None, socket_options=None):
+        host, port = address
+        calls.append(host)
+        if host[0].isdigit():
+            return Sock(host)
+        step = plan.pop(0)
+        if step.startswith("ok:"):
+            return Sock(step[3:])
+        if step == "again-slow":
+            time.sleep(0.05)
+        if step in ("again", "again-slow"):
+            raise _socket.gaierror(_socket.EAI_AGAIN, "Temporary failure in name resolution")
+        raise _socket.gaierror(_socket.EAI_NONAME, "Name or service not known")
+
+    host = "ebook.dongjak.go.kr"
+    verified = {}
+
+    def connect(steps, port=443, seed=None, quick=0.5):
+        calls.clear()
+        plan[:] = steps
+        with patch.object(dns_fallback, "_original_create_connection", original), \
+                patch.object(dns_fallback, "_seed", seed or {}), \
+                patch.object(dns_fallback, "QUICK_FAILURE_SEC", quick), \
+                patch.object(dns_fallback, "_verified", lambda h, a, p, t: verified.get(a, False)), \
+                contextlib.redirect_stdout(io.StringIO()):
+            return dns_fallback.create_connection((host, port), 2)
+
+    dns_fallback._reset_for_tests()
+    # Other hosts are not touched at all.
+    with patch.object(dns_fallback, "_original_create_connection", original):
+        plan[:] = ["again"]
+        try:
+            dns_fallback.create_connection(("example.com", 443), 2)
+            raise AssertionError("non-library hosts must fail as before")
+        except _socket.gaierror:
+            pass
+
+    # A normal lookup is remembered.
+    assert connect(["ok:210.99.187.106"]).peer == "210.99.187.106" and calls == [host]
+    # A quick temporary failure is asked once more.
+    assert connect(["again", "ok:210.99.187.106"]).peer == "210.99.187.106" and calls == [host, host]
+    # Two failures: the remembered address, after its certificate check.
+    verified["210.99.187.106"] = True
+    assert connect(["again", "again"]).peer == "210.99.187.106" and calls == [host, host, "210.99.187.106"]
+    # A slow failure is not repeated: straight to the remembered address (search time not doubled).
+    assert connect(["again-slow"], quick=0.01).peer == "210.99.187.106" and calls == [host, "210.99.187.106"]
+    # A server that just started uses the file.
+    dns_fallback._reset_for_tests()
+    assert connect(["again", "again"], seed={host: ["210.99.187.106"]}).peer == "210.99.187.106"
+    # A remembered address that fails the certificate check is never used: the lookup error stands.
+    dns_fallback._reset_for_tests()
+    verified.clear()
+    for steps, kwargs in ((["again", "again"], {"seed": {host: ["203.0.113.9"]}}),
+                          (["noname"], {"seed": {host: ["210.99.187.106"]}}),
+                          (["again", "again"], {"seed": {host: ["210.99.187.106"]}, "port": 80})):
+        verified["210.99.187.106"] = True
+        try:
+            connect(steps, **kwargs)
+            raise AssertionError(f"must not connect: {steps} {kwargs}")
+        except _socket.gaierror:
+            assert not any(c[0].isdigit() for c in calls), calls
+        verified.clear()
+
+    # The certificate check itself: a TLS server that is not the library (untrusted or other name) is refused.
+    with TemporaryDirectory() as tmp:
+        key, cert = Path(tmp) / "k.pem", Path(tmp) / "c.pem"
+        made = subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", str(key),
+                               "-out", str(cert), "-days", "1", "-subj", "/CN=library.test",
+                               "-addext", "subjectAltName=DNS:library.test"], capture_output=True)
+        if made.returncode == 0:
+            server_ctx = _ssl.SSLContext(_ssl.PROTOCOL_TLS_SERVER)
+            server_ctx.load_cert_chain(str(cert), str(key))
+            listener = _socket.socket()
+            listener.bind(("127.0.0.1", 0))
+            listener.listen(8)
+            port = listener.getsockname()[1]
+            stop = threading.Event()
+
+            def serve():
+                listener.settimeout(0.2)
+                while not stop.is_set():
+                    try:
+                        conn, _ = listener.accept()
+                    except OSError:
+                        continue
+                    try:
+                        server_ctx.wrap_socket(conn, server_side=True).close()
+                    except (OSError, _ssl.SSLError):
+                        conn.close()
+
+            thread = threading.Thread(target=serve, daemon=True)
+            thread.start()
+            real_default = _ssl.create_default_context
+
+            def trusting(*args, **kwargs):
+                ctx = real_default(*args, **kwargs)
+                ctx.load_verify_locations(str(cert))
+                return ctx
+            try:
+                dns_fallback._reset_for_tests()
+                assert dns_fallback._verified("library.test", "127.0.0.1", port, 2) is False, "untrusted certificate"
+                with patch.object(dns_fallback.ssl, "create_default_context", trusting):
+                    dns_fallback._reset_for_tests()
+                    assert dns_fallback._verified("library.test", "127.0.0.1", port, 2) is True
+                    assert dns_fallback._verified("ebook.dongjak.go.kr", "127.0.0.1", port, 2) is False, "other host"
+            finally:
+                stop.set()
+                thread.join(2)
+                listener.close()
+                dns_fallback._reset_for_tests()
+
+    # The address file: readable, dated, and ignored once too old or broken.
+    seed = dns_fallback.load_seed()
+    data = json.loads(dns_fallback.ADDRESS_FILE.read_text(encoding="utf-8"))
+    assert data["hosts"].get(host) and datetime.strptime(data["checked"], "%Y-%m-%d")
+    if not seed:
+        print("warning: web/data/library_addresses.json is older than the fallback accepts; "
+              "run scripts/refresh_library_addresses.py")
+    with TemporaryDirectory() as tmp:
+        old = Path(tmp) / "a.json"
+        old.write_text(json.dumps({"checked": "2026-01-01", "hosts": {host: ["1.2.3.4"]}}), encoding="utf-8")
+        assert dns_fallback.load_seed(old, today=_date(2026, 3, 1)) == {host: ["1.2.3.4"]}
+        assert dns_fallback.load_seed(old, today=_date(2027, 1, 1)) == {}
+        old.write_text("{", encoding="utf-8")
+        assert dns_fallback.load_seed(old) == {}
+
+    # The public answer names the error kind only; the address and message go to the server log.
+    import requests as _requests
+    from urllib3.exceptions import MaxRetryError, NameResolutionError
+    from live_search.connectors.kyobo import KyoboNewConnector
+    failure = _requests.ConnectionError(MaxRetryError(None, "/elibrary-front/search/searchList.ink?schTxt=SECRETQ",
+        NameResolutionError(host, None, _socket.gaierror(-3, "Temporary failure in name resolution"))))
+    logged = []
+    with patch.object(KyoboNewConnector, "search_library", side_effect=failure), \
+            patch.object(live_service, "log_line", logged.append), \
+            patch.object(live_service, "_breaker_record", lambda *a, **k: None):
+        _results, diagnostics = live_service._search_libraries("논어", "title", ["dongjak"], [])
+    errors = diagnostics[0]["errors"]
+    assert errors == [{"library_code": "dongjak", "platform": "Kyobo_New", "error": "name_resolution"}], errors
+    public = json.dumps(diagnostics, ensure_ascii=False)
+    assert "dongjak.go.kr" not in public and "Errno" not in public and "SECRETQ" not in public
+    detail = [line for line in logged if line.startswith("[live_search error]")]
+    assert detail and "Temporary failure in name resolution" in detail[0], detail
+    assert "SECRETQ" not in detail[0] and "dongjak.go.kr" not in detail[0]
+    for kind, exc in (("connect_timeout", _requests.ConnectTimeout("x")), ("timeout", _requests.ReadTimeout("x")),
+                      ("connection_failed", _requests.ConnectionError("x")), ("search_failed", ValueError("x"))):
+        assert live_service._public_error(exc) == kind, kind
+
+
 def main():
     shared_shelves_tmp = Path(os.environ["SHARED_SHELVES_FILE"])
     shared_shelves_tmp.unlink(missing_ok=True)
@@ -1584,6 +1756,7 @@ def main():
     assert_search_stream_origin_contract(client)
     assert_live_smoke_shared_mode_contract()
     assert_indexnow_base_contract()
+    assert_dns_fallback_contract()
 
     cover_choice = merge_live_results(
         [

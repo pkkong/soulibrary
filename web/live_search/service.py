@@ -1,5 +1,7 @@
 import os
 import copy
+import re
+import socket
 import hashlib
 import json
 import threading
@@ -170,6 +172,52 @@ def _failure_kind(exc: BaseException) -> str:
     inner = cause.args[-1] if cause is not None and cause.args else None
     cause = inner if isinstance(inner, BaseException) else cause  # e.g. ProtocolError -> RemoteDisconnected
     return f"{type(exc).__name__}/{type(cause).__name__}" if cause is not None else type(exc).__name__
+
+
+def _exception_chain(exc: BaseException):
+    seen = set()
+    stack = [exc]
+    while stack:
+        item = stack.pop()
+        if item is None or id(item) in seen:
+            continue
+        seen.add(id(item))
+        yield item
+        stack.extend([getattr(item, "reason", None), getattr(item, "_reason", None), item.__cause__, item.__context__,
+                      *(arg for arg in getattr(item, "args", ()) if isinstance(arg, BaseException))])
+
+
+def _public_error(exc: BaseException) -> str:
+    """Short error kind for the public answer. The message itself (addresses, internals) is logged only."""
+    if isinstance(exc, RelayError):
+        return f"relay_{exc.code}"
+    chain = list(_exception_chain(exc))
+    if any(type(item).__name__ == "NameResolutionError" or isinstance(item, socket.gaierror) for item in chain):
+        return "name_resolution"
+    if isinstance(exc, requests.ConnectTimeout):
+        return "connect_timeout"
+    if isinstance(exc, requests.Timeout):
+        return "timeout"
+    if isinstance(exc, requests.HTTPError):
+        status = getattr(getattr(exc, "response", None), "status_code", None)
+        return f"http_{status}" if status else "http_error"
+    if isinstance(exc, requests.ConnectionError):
+        return "connection_failed"
+    if isinstance(exc, BookcubeSearchDocumentError):
+        return "invalid_page"
+    if isinstance(exc, (TimeoutError, LiveSearchDeadlineExceeded)):
+        return "timeout"
+    return "search_failed"
+
+
+def _log_detail(exc: BaseException) -> str:
+    """Error types and the system's own message (e.g. "[Errno -3] Temporary failure in name
+    resolution") for the server log. Never the address or the search words."""
+    detail = _failure_kind(exc)
+    for item in _exception_chain(exc):
+        if isinstance(item, OSError) and item.errno is not None and item.strerror:
+            return f"{detail} errno={item.errno} {item.strerror}"[:200]
+    return detail
 
 
 def _breaker_remaining(codes, now: float | None = None) -> float:
@@ -603,7 +651,9 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
                 else:
                     _breaker_record(code, False)
                     log_line(f"[live_search breaker] failure counted library={code} kind={_failure_kind(exc)} {timing}")
-            errors.append({"library_code": code, "platform": platform, "error": str(exc)})
+            kind = _public_error(exc)
+            log_line(f"[live_search error] library={code} kind={kind} detail={_log_detail(exc)}")
+            errors.append({"library_code": code, "platform": platform, "error": kind})
             return
         _breaker_record(code, True)
         for result in library_results:
