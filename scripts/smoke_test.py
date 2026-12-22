@@ -1563,6 +1563,22 @@ def assert_indexnow_base_contract():
     assert "if: steps.indexnow.outcome == 'success'" in keep and "name: indexnow-sent" in keep
 
 
+def assert_justify_cap_contract(client):
+    """Blog posts load the script that keeps justified lines from spreading letters apart."""
+    post = assert_response(client, "/blog/jang-wonyoung-recommended-books").get_data(as_text=True)
+    if not re.search(r'src="/static/js/justify_cap\.js\?v=\d{8}[a-z]" defer', post):
+        raise AssertionError("blog posts should load justify_cap.js with a version")
+    script = (ROOT_DIR / "public" / "static" / "js" / "justify_cap.js").read_text(encoding="utf-8")
+    for needed in (".blog-body p, .blog-body li, .book-story-body p", "MAX_EM = 0.12", "textAlign !== 'justify'",
+                   "addEventListener('resize'"):
+        if needed not in script:
+            raise AssertionError(f"justify_cap.js lost {needed!r}")
+    # The script only adds spacing and line ends: it never edits words.
+    for forbidden in ("textContent =", "innerHTML", "<wbr", "insertData", "replaceData"):
+        if forbidden in script:
+            raise AssertionError(f"justify_cap.js must not change text ({forbidden})")
+
+
 def main():
     shared_shelves_tmp = Path(os.environ["SHARED_SHELVES_FILE"])
     shared_shelves_tmp.unlink(missing_ok=True)
@@ -1584,6 +1600,7 @@ def main():
     assert_search_stream_origin_contract(client)
     assert_live_smoke_shared_mode_contract()
     assert_indexnow_base_contract()
+    assert_justify_cap_contract(client)
 
     cover_choice = merge_live_results(
         [
@@ -2227,9 +2244,11 @@ def main():
         finally:
             story_path.unlink(missing_ok=True)
         for marker in ('class="book-story-body"', 'href="https://example.com/a"', "<strong>굵게</strong>",
-                       '<meta name="description" content="첫 문단은 기사 문구에 링크를 건다.'):
+                       '<meta name="description" content="첫 문단은 기사 문구에 링크를 건다.', "js/justify_cap.js"):
             if marker not in catalog_only:
                 raise AssertionError(f"book story did not render: {marker}")
+        if ("js/justify_cap.js" in snap_page) != ('class="book-story-body"' in snap_page):
+            raise AssertionError("book pages load the justified-line script only with a book story")
         from urllib.parse import quote as _quote
         from werkzeug.test import EnvironBuilder as _EnvironBuilder
 
