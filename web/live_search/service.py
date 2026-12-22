@@ -284,6 +284,10 @@ def _failure_codes(values) -> list[str]:
     return list(dict.fromkeys(code for code in values or [] if isinstance(code, str) and code))
 
 
+def _incomplete_codes(diagnostics) -> list[str]:
+    return _failure_codes(code for diagnostic in diagnostics or [] for code in diagnostic.get("incomplete_libraries") or [])
+
+
 def counts_partial_provenance(query: str, item: dict, meta: dict | None = None) -> dict:
     meta = meta or {}
     diagnostics = meta.get("diagnostics") or []
@@ -299,9 +303,11 @@ def counts_partial_provenance(query: str, item: dict, meta: dict | None = None) 
         *(meta.get("unavailable_libraries") or []),
         *_unavailable_codes(diagnostics),
     ]))
-    if failed_libraries or meta.get("partial") or any(
-        diagnostic.get("error_count") or diagnostic.get("errors") for diagnostic in diagnostics
-    ):
+    incomplete = _failure_codes([*(meta.get("incomplete_libraries") or []), *_incomplete_codes(diagnostics)])
+    if incomplete:
+        reasons.add("deadline")
+    has_errors = any(diagnostic.get("error_count") or diagnostic.get("errors") for diagnostic in diagnostics)
+    if failed_libraries or has_errors or (meta.get("partial") and not incomplete):
         # Libraries skipped by the breaker are a known, separately labelled gap.
         if failed_libraries and set(failed_libraries) <= unavailable:
             reasons.add("library_unavailable")
@@ -630,6 +636,7 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
 
     timings = {}
     submitted = {}
+    incomplete = []  # answered with part of their list (later pages ran out of time)
 
     def collect(future):
         code, platform = futures[future]
@@ -656,6 +663,8 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
             errors.append({"library_code": code, "platform": platform, "error": kind})
             return
         _breaker_record(code, True)
+        if getattr(library_results, "incomplete", False):
+            incomplete.append(code)
         for result in library_results:
             if _provider_allows_result(provider_labels, result) and _result_matches_query(query, field, result):
                 results.append(result)
@@ -733,6 +742,7 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
                      "slowest_libraries": [
                          {"library_code": code, "elapsed_ms": ms}
                          for code, ms in sorted(timings.items(), key=lambda item: item[1], reverse=True)[:3]],
+                     "incomplete_libraries": _failure_codes(incomplete),
                      "error_count": len(errors), "failed_libraries": [error["library_code"] for error in errors],
                      "searched_libraries": len(tasks), "successful_libraries": len(tasks) - len(errors)}]
 
@@ -747,7 +757,9 @@ def _search_payload(query: str, field: str, providers: list[str], libraries: lis
     else:
         raw_results, diagnostics = _search_libraries(query, field, library_codes, providers, deadline=deadline)
     merged_items = merge_live_results(raw_results)
-    partial = any(diagnostic.get("error_count") or diagnostic.get("errors") for diagnostic in diagnostics)
+    incomplete = _incomplete_codes(diagnostics)
+    partial = bool(incomplete) or any(
+        diagnostic.get("error_count") or diagnostic.get("errors") for diagnostic in diagnostics)
     scope_limited = bool(providers or libraries)
     meta = {
         "mode": "live",
@@ -759,6 +771,8 @@ def _search_payload(query: str, field: str, providers: list[str], libraries: lis
         "successful_libraries": sum(diagnostic.get("successful_libraries", 0) for diagnostic in diagnostics),
         "failed_libraries": _failure_codes(code for diagnostic in diagnostics for code in diagnostic.get("failed_libraries", [])),
         "unavailable_libraries": _unavailable_codes(diagnostics),
+        # Answered, but with only part of their list: shown books are real, the count is not final.
+        "incomplete_libraries": incomplete,
         "diagnostics": diagnostics,
     }
     meta["unavailable_library_names"] = [

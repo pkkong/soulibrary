@@ -1,14 +1,15 @@
 import math
 import re
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait
 from urllib.parse import urlencode
 
 from lxml import html as lxml_html
 
 from live_search.connectors.common import absolute_url, make_session, origin_from_url, request_headers, text
 from live_search.loan import owned, yes24_node_loan
-from live_search.models import LiveSearchResult
+from live_search.host_gate import slot
+from live_search.models import IncompleteResults, LiveSearchResult
 from live_search.normalizer import clean_author_display
 from live_search.relay import fetch_page, operation_deadline, relay_enabled, validate_search_document
 
@@ -79,11 +80,13 @@ class Yes24Connector:
             return []
 
         started = time.monotonic()
+        finish_by = started + timeout
         use_relay = relay_enabled(lib_code)
         deadline = operation_deadline(timeout) if use_relay else None
         session = None if use_relay else make_session()
         results = []
         seen = set()
+        incomplete = False
         for srch_order in FIELD_TO_ORDER.get(field, FIELD_TO_ORDER["title_author"]):
             params = {
                 "srch_order": srch_order,
@@ -93,12 +96,14 @@ class Yes24Connector:
             if use_relay:
                 response = fetch_page(lib_code, "yes24_search", {"query": query, "field": srch_order}, deadline)
             else:
-                response = session.get(
-                    url,
-                    headers=request_headers(base_url),
-                    timeout=timeout,
-                    verify=False,
-                )
+                # Time spent waiting for a free request slot comes out of this library's time.
+                with slot(lib_code, config, finish_by) as left:
+                    response = session.get(
+                        url,
+                        headers=request_headers(base_url),
+                        timeout=timeout if left is None else left,
+                        verify=False,
+                    )
             response.raise_for_status()
             parsed = self._parse_results(response.text, base_url, lib_code, config)
             # A maintenance/login/block page parses as zero books. Direct
@@ -111,13 +116,16 @@ class Yes24Connector:
             pages = extra_pages(search_total(response.text), len(parsed))
             # Later pages share this library's time: a slow site keeps page 1
             # rather than losing everything to the search-wide deadline.
-            left = timeout - (time.monotonic() - started)
+            left = finish_by - time.monotonic()
             if pages and left >= MIN_PAGE_SECONDS:
-                page_timeout = left
-                parsed = parsed + self._more_pages(lib_code, config, base_url, query, srch_order, pages,
-                                                   use_relay, deadline, page_timeout)
+                more, all_pages = self._more_pages(lib_code, config, base_url, query, srch_order, pages,
+                                                   use_relay, deadline, finish_by)
+                parsed = parsed + more
+                incomplete = incomplete or not all_pages
                 # Books from the later pages are kept, not cut back to the request size.
                 limit = max(limit, len(parsed))
+            elif pages:
+                incomplete = True
             for result in parsed:
                 goods_id = (result.identifiers or {}).get("goods_id") or ""
                 key = goods_id or f"{result.title}|{result.author}|{result.publisher}"
@@ -126,31 +134,48 @@ class Yes24Connector:
                 seen.add(key)
                 results.append(result)
                 if len(results) >= limit:
-                    return results
-        return results
+                    return IncompleteResults(results) if incomplete else results
+        # Pages the site has but we did not read: the books shown are honest, the list is not complete.
+        return IncompleteResults(results) if incomplete else results
 
-    def _more_pages(self, lib_code, config, base_url, query, srch_order, pages, use_relay, deadline, timeout):
-        """Later pages only add books; a failed page keeps what page 1 found."""
+    def _more_pages(self, lib_code, config, base_url, query, srch_order, pages, use_relay, deadline, finish_by):
+        """Later pages only add books; a failed or late page keeps what page 1 found.
+
+        Returns (books, every page arrived). Never waits past finish_by."""
         def fetch(page):
-            try:
-                if use_relay:
-                    response = fetch_page(lib_code, "yes24_search",
-                                          {"query": query, "field": srch_order, "page": page}, deadline)
-                else:
-                    params = {"srch_order": srch_order, "src_key": query, "sort": "title",
-                              "cate_id": "", "page_num": str(page)}
+            if use_relay:
+                response = fetch_page(lib_code, "yes24_search",
+                                      {"query": query, "field": srch_order, "page": page}, deadline)
+            else:
+                params = {"srch_order": srch_order, "src_key": query, "sort": "title",
+                          "cate_id": "", "page_num": str(page)}
+                with slot(lib_code, config, finish_by) as left:
+                    page_timeout = max(0.1, finish_by - time.monotonic()) if left is None else left
                     response = make_session().get(f"{base_url}/search/?{urlencode(params)}",
-                                                  headers=request_headers(base_url), timeout=timeout, verify=False)
-                response.raise_for_status()
-                return self._parse_results(response.text, base_url, lib_code, config)
+                                                  headers=request_headers(base_url), timeout=page_timeout,
+                                                  verify=False)
+            response.raise_for_status()
+            return self._parse_results(response.text, base_url, lib_code, config)
+
+        def safe(page):
+            try:
+                return fetch(page)
             except Exception:
-                return []
+                return None
+
         if use_relay:  # The relay shares one budget, so it stays sequential.
-            pages_found = [fetch(page) for page in pages]
+            pages_found = [safe(page) for page in pages]
         else:
-            with ThreadPoolExecutor(max_workers=len(pages)) as pool:
-                pages_found = list(pool.map(fetch, pages))
-        return [result for found in pages_found for result in found]
+            pool = ThreadPoolExecutor(max_workers=len(pages))
+            try:
+                futures = [pool.submit(safe, page) for page in pages]
+                wait(futures, timeout=max(0.0, finish_by - time.monotonic()))
+                pages_found = [future.result() if future.done() else None for future in futures]
+            finally:
+                # A page still loading is left to its own timeout; nobody waits for it.
+                pool.shutdown(wait=False, cancel_futures=True)
+        books = [result for found in pages_found if found for result in found]
+        return books, all(found is not None for found in pages_found)
 
     def _parse_results(self, html: str, base_url: str, lib_code: str, config: dict):
         doc = lxml_html.fromstring(html)

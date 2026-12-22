@@ -11,7 +11,9 @@ from pathlib import Path
 from urllib.parse import quote
 import subprocess
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 import unittest
 from unittest.mock import MagicMock, patch
 
@@ -451,6 +453,145 @@ class RelayTests(unittest.TestCase):
         self.assertEqual(live_config("seongdong")["platform"], "Kyobo_New")
         self.assertEqual(status_api_routes.build_kyobo_detail_url("seongdong", {"brcd": "1"}),
                          "https://ebook.sdlib.or.kr:444/elibrary-front/content/contentView.ink?brcd=1")
+
+
+class Yes24TimeAndSlotTests(unittest.TestCase):
+    """종로: page 1 is kept when later pages run out of time, and at most 2 requests go at once."""
+
+    @staticmethod
+    def page_html(page, count, total):
+        books = "".join(f'<div class="bx"><p class="tit"><a href="/ebook/detail/?goods_id={page}{i:02d}">책{page}-{i}</a></p></div>'
+                        for i in range(count))
+        return f'<html><body><div class="total"><em>{total}</em></div><div class="ebook-list">{books}</div></body></html>'
+
+    def fake_session(self, delays, fail=(), log=None):
+        test = self
+
+        class FakeSession:
+            def get(self, url, timeout=None, **_):
+                page = (re.search(r"page_num=([0-9]+)", url) or [None, "1"])[1]
+                if log is not None:
+                    log.append((page, timeout))
+                time.sleep(min(delays.get(page, 0), 3))
+                if page in fail:
+                    raise requests.ConnectionError("page failed")
+                result = MagicMock(text=test.page_html(page, 10 if page != "3" else 5, 25), status_code=200)
+                result.raise_for_status = lambda: None
+                return result
+        return FakeSession
+
+    def search(self, session, timeout=1.5):
+        from live_search.connectors import yes24
+        from config import live_config
+        with patch.object(yes24, "make_session", session), patch.dict(os.environ, {"LIBRARY_RELAY_ENABLED": "0"}):
+            started = time.monotonic()
+            found = yes24.Yes24Connector().search_library("jongno", live_config("jongno"), "역사", "title_author", 10,
+                                                          timeout)
+            return found, time.monotonic() - started
+
+    def test_late_pages_keep_page_one_and_say_the_list_is_incomplete(self):
+        found, took = self.search(self.fake_session({"2": 3, "3": 3}))
+        self.assertLess(took, 1.7, "never waits for a page past the library's time")
+        self.assertEqual(len(found), 10)
+        self.assertTrue(getattr(found, "incomplete", False))
+
+    def test_failed_page_and_no_time_left_are_incomplete_too(self):
+        found, _ = self.search(self.fake_session({}, fail={"3"}))
+        self.assertEqual(len(found), 20)
+        self.assertTrue(getattr(found, "incomplete", False))
+        found, _ = self.search(self.fake_session({"1": 0.7}), timeout=1.5)  # 0.8s left < 1s for more pages
+        self.assertEqual(len(found), 10)
+        self.assertTrue(getattr(found, "incomplete", False))
+
+    def test_all_pages_in_time_is_a_complete_list(self):
+        found, _ = self.search(self.fake_session({}))
+        self.assertEqual(len(found), 25)
+        self.assertFalse(getattr(found, "incomplete", False))
+
+    def test_search_answer_marks_incomplete_library_without_calling_it_failed(self):
+        from live_search import service
+        from live_search.models import IncompleteResults, LiveSearchResult
+        book = LiveSearchResult(title="역사", library_code="jongno", library_name="종로", platform="YES24")
+        with patch.object(service.Yes24Connector, "search_library", return_value=IncompleteResults([book])), \
+                patch.object(service, "_CACHE", service.TTLMemoryCache(600)):
+            payload = service.live_search("역사", "title_author", libraries_raw="jongno")
+        meta = payload["meta"]
+        self.assertTrue(meta["partial"])
+        self.assertEqual(meta["incomplete_libraries"], ["jongno"])
+        self.assertEqual(meta["failed_libraries"], [])
+        self.assertEqual(meta["successful_libraries"], 1)
+        item = payload["items"][0]
+        self.assertTrue(item["counts_partial"])
+        self.assertIn("deadline", item["counts_partial_reasons"])
+        self.assertNotIn("upstream_failure", item["counts_partial_reasons"])
+        # Never kept as a complete answer: at most the short partial-answer time.
+        for expiry, _ in service._CACHE._items.values():
+            self.assertLessEqual(expiry - time.time(), service.LIVE_SEARCH_PARTIAL_TTL_SEC + 1)
+
+    def test_at_most_two_requests_at_once_and_waiting_stays_inside_the_time(self):
+        from live_search import host_gate, service
+        from config import live_config
+        cfg = live_config("jongno")
+        self.assertEqual(cfg["live_max_concurrent"], 2)
+        running, peak, lock = [0], [0], threading.Lock()
+
+        def work(deadline_in, hold):
+            try:
+                with host_gate.slot("jongno", cfg, time.monotonic() + deadline_in) as left:
+                    with lock:
+                        running[0] += 1
+                        peak[0] = max(peak[0], running[0])
+                    time.sleep(hold)
+                    with lock:
+                        running[0] -= 1
+                    return round(left, 2)
+            except host_gate.SlotWaitTimeout:
+                return "gave up"
+
+        with ThreadPoolExecutor(6) as pool:
+            done = list(pool.map(lambda _: work(2.0, 0.3), range(6)))
+        self.assertEqual(peak[0], 2)
+        self.assertNotIn("gave up", done)
+        self.assertLess(min(done), 1.5, "time spent waiting is taken from the request's own time")
+
+        with ThreadPoolExecutor(3) as pool:
+            holders = [pool.submit(work, 2.0, 0.8) for _ in range(2)]
+            time.sleep(0.05)
+            started = time.monotonic()
+            late = pool.submit(work, 0.3, 0.1).result()
+            self.assertEqual(late, "gave up")
+            self.assertLess(time.monotonic() - started, 0.5, "a full queue never holds the search past its time")
+            [holder.result() for holder in holders]
+        exc = host_gate.SlotWaitTimeout("x")
+        self.assertEqual(service._public_error(exc), "timeout")
+        self.assertFalse(service._library_wide_failure(exc), "our own queue must not mark the library as down")
+        # Libraries without a limit are untouched and keep their own timeout.
+        with host_gate.slot("gangseo", live_config("gangseo"), time.monotonic() + 1) as left:
+            self.assertIsNone(left)
+
+    def test_one_search_with_three_pages_stays_within_two_requests(self):
+        log = []
+        from live_search import host_gate
+        real_slot, active, peak, lock = host_gate.slot, [0], [0], threading.Lock()
+        from contextlib import contextmanager
+
+        @contextmanager
+        def counting(code, cfg, deadline):
+            with real_slot(code, cfg, deadline) as left:
+                with lock:
+                    active[0] += 1
+                    peak[0] = max(peak[0], active[0])
+                try:
+                    yield left
+                finally:
+                    with lock:
+                        active[0] -= 1
+        from live_search.connectors import yes24
+        with patch.object(yes24, "slot", counting):
+            found, _ = self.search(self.fake_session({"1": 0.1, "2": 0.2, "3": 0.2}, log=log), timeout=4.5)
+        self.assertEqual(len(found), 25)
+        self.assertLessEqual(peak[0], 2)
+        self.assertTrue(all(timeout <= 4.5 for _page, timeout in log))
 
 
 if __name__ == "__main__":

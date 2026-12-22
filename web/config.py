@@ -419,6 +419,8 @@ LIBRARIES = {
         "homepage_url": "https://elib.jongno.go.kr/",
         "platform": "YES24",
         "service_type": "Owned",
+        # The site serves about two requests at once; a third waits (artifacts 2026-12-22 jongno).
+        "live_max_concurrent": 2,
     },
     "geumcheon": {
         "name": "금천구(북큐브)",

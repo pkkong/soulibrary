@@ -38,3 +38,9 @@ class LiveSearchResult:
             "identifiers": dict(self.identifiers or {}),
             "loan": dict(self.loan) if self.loan else None,
         }
+
+
+class IncompleteResults(list):
+    """Books a library returned before its time ran out, with more it did not send (later pages)."""
+
+    incomplete = True
