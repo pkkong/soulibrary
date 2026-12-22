@@ -1,3 +1,5 @@
+import os
+
 import requests
 import ssl
 import urllib3
@@ -30,6 +32,22 @@ def _build_ssl_context():
 
 
 _STATUS_SESSION = None
+
+
+# Seoul Library sometimes drops the first connection attempt (2 of 4 probes from Seoul timed out at
+# the 3.5s connect window, 2026-12-22) while a new attempt connects in well under a second. Give
+# each attempt a short connect window and try once more: two tries end within 3.0s, sooner than
+# the single 3.5s wait they replace, so nothing waits longer than before.
+SEOUL_CONNECT_TIMEOUT = max(0.1, float(os.environ.get("SEOUL_CONNECT_TIMEOUT", "1.5")))
+
+
+def get_with_connect_retry(session, url, *, read_timeout, connect_timeout=None, **kwargs):
+    """GET that retries once, only when the connection itself was not accepted in time."""
+    timeout = (connect_timeout or SEOUL_CONNECT_TIMEOUT, float(read_timeout))
+    try:
+        return session.get(url, timeout=timeout, **kwargs)
+    except requests.exceptions.ConnectTimeout:
+        return session.get(url, timeout=timeout, **kwargs)
 
 
 def get_status_session():

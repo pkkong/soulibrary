@@ -1,10 +1,10 @@
 {
   "post": "content/blog/collins-word-of-year-mogging-books.md",
-  "hero": "web/static/img/blog/recommendations/mogging-status-books/hero-cover-set.png",
+  "hero": "public/static/img/blog/recommendations/mogging-status-books/hero-cover-set.png",
   "covers": [
     {
       "title": "지위 게임",
-      "file": "web/static/img/blog/book-covers/status-game-will-storr.jpg",
+      "file": "public/static/img/blog/book-covers/status-game-will-storr.jpg",
       "urls": [
         "https://image.yes24.com/goods/117588425/XL",
         "https://image.yes24.com/goods/117588425/L",
@@ -15,7 +15,7 @@
     },
     {
       "title": "불안 세대",
-      "file": "web/static/img/blog/book-covers/anxious-generation.jpg",
+      "file": "public/static/img/blog/book-covers/anxious-generation.jpg",
       "urls": [
         "https://image.yes24.com/goods/130031154/XL",
         "https://image.yes24.com/goods/130031154/M",
@@ -24,7 +24,7 @@
     },
     {
       "title": "인스타 브레인",
-      "file": "web/static/img/blog/book-covers/insta-brain.jpg",
+      "file": "public/static/img/blog/book-covers/insta-brain.jpg",
       "urls": [
         "https://image.yes24.com/goods/90176617/XL",
         "https://image.yes24.com/goods/90176617/L",
@@ -35,7 +35,7 @@
     },
     {
       "title": "피로사회",
-      "file": "web/static/img/blog/book-covers/burnout-society-han.jpg",
+      "file": "public/static/img/blog/book-covers/burnout-society-han.jpg",
       "urls": [
         "https://image.yes24.com/goods/6425989/XL",
         "https://image.yes24.com/goods/6425989/L",
@@ -46,7 +46,7 @@
     },
     {
       "title": "도둑맞은 집중력",
-      "file": "web/static/img/blog/book-covers/stolen-focus.jpg",
+      "file": "public/static/img/blog/book-covers/stolen-focus.jpg",
       "urls": [
         "https://image.yes24.com/goods/118579613/XL",
         "https://image.yes24.com/goods/118579613/L",

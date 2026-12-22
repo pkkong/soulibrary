@@ -44,7 +44,7 @@ DB_PASSWORD = os.environ.get("DB_PASSWORD", "")
 DROP_EXISTING = os.environ.get("MIGRATE_DROP", "").lower() in {"1", "true", "yes"}
 HOLDINGS_BATCH = int(os.environ.get("HOLDINGS_BATCH", "5000"))
 GUIDE_STATS_SCRIPT = ROOT / "scripts" / "update_guide_stats.py"
-GUIDE_STATS_OUTPUT = ROOT / "web" / "static" / "data" / "guide_stats.json"
+GUIDE_STATS_OUTPUT = ROOT / "public" / "static" / "data" / "guide_stats.json"
 LOAD_STATE_FILE = ROOT / "data" / "db_apply_state.json"
 LOCAL_DB_HOSTS = {"localhost", "127.0.0.1", "::1"}
 

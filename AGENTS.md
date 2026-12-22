@@ -149,9 +149,9 @@
 주요 담당 범위:
 
 - `web/templates/`
-- `web/static/css/`
-- `web/static/js/`
-- `web/static/img/`
+- `public/static/css/`
+- `public/static/js/`
+- `public/static/img/`
 
 대표 작업:
 
@@ -170,8 +170,8 @@
 - `docs/UX_UI_Guide.md`
 - `docs/mockups/`
 - `web/templates/`
-- `web/static/css/`
-- `web/static/js/`
+- `public/static/css/`
+- `public/static/js/`
 
 대표 작업:
 
@@ -218,7 +218,7 @@
 - `content/blog/*.md`
 - `scripts/blog_quality_check.py`
 - `scripts/blog_live_search_audit.py`
-- `web/static/img/blog/`
+- `public/static/img/blog/`
 
 대표 작업:
 

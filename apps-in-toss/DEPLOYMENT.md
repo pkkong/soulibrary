@@ -15,7 +15,7 @@ Official references:
 
 - AIT bundle: `apps-in-toss/soulib.ait`
 - Console submission checklist: `apps-in-toss/CONSOLE_SUBMISSION.md`
-- App logo: `web/static/img/app-icon-600.png`
+- App logo: `public/static/img/app-icon-600.png`
 - Thumbnail: `apps-in-toss/assets/thumbnail-1932x828.png`
 - Customer support email: `kongncompany@naver.com`
 

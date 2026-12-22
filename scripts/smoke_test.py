@@ -19,6 +19,7 @@ from unittest.mock import patch
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 WEB_DIR = ROOT_DIR / "web"
+STATIC_DIR = ROOT_DIR / "public" / "static"
 sys.path.insert(0, str(WEB_DIR))
 
 # Keep smoke tests DB-free and fast unless the caller explicitly sets values.
@@ -304,7 +305,7 @@ def assert_blog_topic_formats(client, posts):
             if 'class="blog-person-portrait"' not in card_html or f'object-position: {photo["focus"]}' not in card_html:
                 raise AssertionError(f"celebrity card for {post['slug']} should use the portrait's registered focus")
             assert_response(client, photo["file_thumb"])
-    css = (WEB_DIR / "static" / "css" / "search.css").read_text(encoding="utf-8")
+    css = (STATIC_DIR / "css" / "search.css").read_text(encoding="utf-8")
     # The shade behind the title fades in; a flat band cuts the picture (2026-12-17 to 12-21).
     shade = re.search(r"\.blog-person-card:is\(\.has-portrait, \.has-covers\) \.blog-person-title::before \{([^}]*)\}", css)
     if not shade or "linear-gradient(to bottom, transparent" not in shade.group(1):
@@ -736,7 +737,7 @@ def assert_representative_edition_contract():
 def assert_css_braces_balanced():
     """Every '{' in the style sheets has its '}' (QA 12-18: one lost in a merge put the next rules inside
     the rule above, and the browser dropped them without a word)."""
-    for path in sorted((WEB_DIR / "static" / "css").glob("*.css")):
+    for path in sorted((STATIC_DIR / "css").glob("*.css")):
         text = re.sub(r"/\*.*?\*/", "", path.read_text(encoding="utf-8"), flags=re.S)
         text = re.sub(r"\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'", "", text)
         depth = 0
@@ -776,7 +777,7 @@ def assert_not_held_notice_contract():
     # One sentence that is always true, whatever the results are (CEO 12-18, after QA).
     for query, title, author in (("상실의 시대", "집중력 상실의 시대", "홋타 슈고"), ("원미동 사람들", "만화 원미동 사람들 1", "양귀자")):
         assert notice_for(query, "title", [{"title": title, "author": author}])["below"] == "아래 결과에는 원본이 없어요."
-    analytics = (WEB_DIR / "static" / "js" / "analytics.js").read_text(encoding="utf-8")
+    analytics = (STATIC_DIR / "js" / "analytics.js").read_text(encoding="utf-8")
     assert '"not_held_notice_view", "not_held_author_click"' in analytics
 
 
@@ -981,6 +982,14 @@ def assert_status_budget_cache_contract():
             cache.clear()
             assert cache.get(key) is None
             assert client.get(route).status_code == 200 and len(calls) == 8
+            # A good answer is kept by the CDN for a minute; a failure never is.
+            assert client.get(route).headers.get("Cache-Control") == status_api_routes.STATUS_CDN_CACHE
+        with patch.object(status_api_routes, "parse_dobong_status", return_value=None):
+            cache.clear()
+            clock["mono"] = 200
+            failed = client.get(route)
+            assert failed.status_code == 502 and "s-maxage" not in (failed.headers.get("Cache-Control") or "")
+
 
         cache.clear()
         value = {"status": {"owned": 2}}
@@ -1295,6 +1304,94 @@ def assert_book_holdings_contract(client):
         else:
             os.environ["SEO_BOOKS_CATALOG_PATH"] = previous_catalog
 
+def assert_usage_limits_contract(client):
+    """Static files come from public/ (served by the CDN on Vercel) at the same /static address;
+    crawlers stay off the API and the search detail page."""
+    response = client.get("/static/css/search.css")
+    assert response.status_code == 200 and response.data == (STATIC_DIR / "css" / "search.css").read_bytes()
+    assert not (WEB_DIR / "static").exists(), "static files belong in public/static"
+    robots = client.get("/robots.txt").get_data(as_text=True)
+    assert "Disallow: /api/" in robots and "Disallow: /live_book" in robots and "Sitemap:" in robots
+    assert client.get("/favicon.ico").status_code == 200
+    # Served by the app itself (Cloud Run has no CDN in front): versioned files are kept a year,
+    # images a day, other files five minutes; pages are never kept.
+    assert client.get("/static/css/search.css?v=1").headers["Cache-Control"] == "public, max-age=31536000, immutable"
+    assert client.get("/static/img/app-icon-600.png").headers["Cache-Control"] == "public, max-age=86400"
+    assert client.get("/static/robots.txt").headers["Cache-Control"] == "public, max-age=300"
+    assert "no-store" in client.get("/").headers["Cache-Control"]
+    # Firebase Hosting in front of Cloud Run: it serves public/ (only /static) itself and sends
+    # every other address to the Seoul service; it must never cache or rewrite pages on its own.
+    hosting = json.loads((ROOT_DIR / "firebase.json").read_text(encoding="utf-8"))["hosting"]
+    assert hosting["public"] == "public" and sorted(p.name for p in (ROOT_DIR / "public").iterdir()) == ["static"]
+    assert hosting["rewrites"] == [{"source": "**", "run": {"serviceId": "soulib", "region": "asia-northeast3"}}]
+    assert all(rule["source"].startswith("/static/") for rule in hosting["headers"])
+
+
+
+def assert_seoul_connect_retry_contract():
+    """Seoul Library: a connection not accepted in time is tried once more, quickly; nothing else is."""
+    import requests
+    from utils import http as http_utils
+
+    class FakeSession:
+        def __init__(self, failures, error=requests.exceptions.ConnectTimeout):
+            self.failures, self.error, self.timeouts = failures, error, []
+
+        def get(self, url, timeout=None, **kwargs):
+            self.timeouts.append(timeout)
+            if len(self.timeouts) <= self.failures:
+                raise self.error("simulated")
+            return "ok"
+
+    session = FakeSession(failures=1)
+    assert http_utils.get_with_connect_retry(session, "https://example.invalid", read_timeout=4.5) == "ok"
+    assert session.timeouts == [(1.5, 4.5), (1.5, 4.5)]
+    # Two short tries still end before the old single 3.5s connect window.
+    assert 2 * http_utils.SEOUL_CONNECT_TIMEOUT <= 3.5
+    session = FakeSession(failures=2)
+    try:
+        http_utils.get_with_connect_retry(session, "https://example.invalid", read_timeout=4.5)
+    except requests.exceptions.ConnectTimeout:
+        pass
+    else:
+        raise AssertionError("a second connect timeout must fail, not retry again")
+    assert len(session.timeouts) == 2
+    for error in (requests.exceptions.ReadTimeout, requests.exceptions.HTTPError):
+        session = FakeSession(failures=1, error=error)
+        try:
+            http_utils.get_with_connect_retry(session, "https://example.invalid", read_timeout=4.5)
+        except error:
+            pass
+        assert len(session.timeouts) == 1, f"{error.__name__} must not be retried"
+
+
+def assert_search_stream_origin_contract(client):
+    """Only the streamed search may go to the search server's own address, and only when configured."""
+    assert 'soulib-search-stream' not in client.get("/search").get_data(as_text=True)
+    js = (STATIC_DIR / "js" / "search.js").read_text(encoding="utf-8")
+    assert "fetch(`${SEARCH_STREAM_ORIGIN}${SEARCH_API_ENDPOINT}?${params}&stream=1`" in js
+    assert js.count("${SEARCH_STREAM_ORIGIN}") == 1, "the fallback request must stay on this site"
+    origin = "https://soulib-test.asia-northeast3.run.app"
+    saved = {name: os.environ.get(name) for name in ("SEARCH_STREAM_ORIGIN", "API_CORS_ALLOWED_ORIGINS")}
+    try:
+        os.environ["SEARCH_STREAM_ORIGIN"] = origin + "/"
+        os.environ["API_CORS_ALLOWED_ORIGINS"] = "https://www.soulib.kr"
+        page = client.get("/search").get_data(as_text=True)
+        assert f'<meta name="soulib-search-stream" content="{origin}">' in page
+        assert f'<link rel="preconnect" href="{origin}" crossorigin>' in page
+        response = client.get("/api/live_search", headers={"Origin": "https://www.soulib.kr"})
+        assert response.headers.get("Access-Control-Allow-Origin") == "https://www.soulib.kr"
+        response = client.get("/api/live_search", headers={"Origin": "https://evil.example"})
+        assert response.headers.get("Access-Control-Allow-Origin") is None
+        os.environ["SEARCH_STREAM_ORIGIN"] = "javascript:alert(1)"
+        assert 'soulib-search-stream' not in client.get("/search").get_data(as_text=True)
+    finally:
+        for name, value in saved.items():
+            if value is None:
+                os.environ.pop(name, None)
+            else:
+                os.environ[name] = value
+
 
 def main():
     shared_shelves_tmp = Path(os.environ["SHARED_SHELVES_FILE"])
@@ -1312,6 +1409,9 @@ def main():
     assert_seo_public_projection_contract()
     assert_partial_provenance_contract()
     assert_book_holdings_contract(client)
+    assert_usage_limits_contract(client)
+    assert_seoul_connect_retry_contract()
+    assert_search_stream_origin_contract(client)
 
     cover_choice = merge_live_results(
         [
@@ -1442,7 +1542,7 @@ def main():
     home_body = client.get("/").get_data(as_text=True)
     if '서울 전자도서관 27곳의 전자책을 한 번에 검색하고, 무료로 빌릴 수 있는 도서관을 보여 줍니다. 서울도서관에서 대출 중인 책도 구 전자도서관에서 빌릴 수 있는지 바로 확인하세요.' not in home_body:
         raise AssertionError("home page should carry the agreed search description")
-    if "search.js?v=live20261221a1" not in search_body:
+    if "search.js?v=live20261222a1" not in search_body:
         raise AssertionError("search page should use the current search asset")
     if search_body.find("my_availability.js?v=20261218b2") < 0 or search_body.find("my_availability.js") > search_body.find("search.js?v="):
         raise AssertionError("search page should load the saved-library availability line before search.js")
@@ -1794,7 +1894,7 @@ def main():
         raise AssertionError("shared shelf page did not render expected markup")
 
     original_shared_storage = app_search.SHARED_SHELVES_STORAGE
-    original_shared_env = {name: os.environ.get(name) for name in ("VERCEL", "DATABASE_URL", "DB_HOST")}
+    original_shared_env = {name: os.environ.get(name) for name in ("VERCEL", "K_SERVICE", "DATABASE_URL", "DB_HOST")}
     try:
         app_search.SHARED_SHELVES_STORAGE = "auto"
         os.environ["VERCEL"] = "1"
@@ -1807,6 +1907,17 @@ def main():
                 raise
         else:
             raise AssertionError("Vercel shared shelves used JSON fallback without PostgreSQL env")
+        os.environ.pop("VERCEL", None)
+        os.environ["K_SERVICE"] = "soulib"
+        try:
+            app_search._shared_shelves_use_postgres()
+        except RuntimeError as exc:
+            if "shared shelves require" not in str(exc):
+                raise
+        else:
+            raise AssertionError("Cloud Run shared shelves used JSON fallback without PostgreSQL env")
+        os.environ.pop("K_SERVICE", None)
+        os.environ["VERCEL"] = "1"
 
         os.environ["DATABASE_URL"] = "postgres://user:pass@example.supabase.co:5432/postgres"
         if not app_search._shared_shelves_use_postgres():

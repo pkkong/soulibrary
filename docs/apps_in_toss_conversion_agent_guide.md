@@ -109,7 +109,7 @@ PATH="$tmpbin:/Users/pkkong/.cache/codex-runtimes/codex-primary-runtime/dependen
 - `apps-in-toss/CONSOLE_SUBMISSION.md`
 - `apps-in-toss/DEPLOYMENT.md`
 - `apps-in-toss/assets/thumbnail-1932x828.png`
-- `web/static/img/app-icon-600.png`
+- `public/static/img/app-icon-600.png`
 - `apps-in-toss/soulib.ait`
 
 API key가 있을 때:

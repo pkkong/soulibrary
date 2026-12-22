@@ -1,10 +1,10 @@
 {
   "post": "content/blog/gstar-2026-game-maker-books.md",
-  "hero": "web/static/img/blog/recommendations/gstar-game-maker-books/hero-cover-set.png",
+  "hero": "public/static/img/blog/recommendations/gstar-game-maker-books/hero-cover-set.png",
   "covers": [
     {
       "title": "내일 또 내일 또 내일",
-      "file": "web/static/img/blog/book-covers/tomorrow-and-tomorrow-zevin.jpg",
+      "file": "public/static/img/blog/book-covers/tomorrow-and-tomorrow-zevin.jpg",
       "urls": [
         "https://image.yes24.com/goods/121912352/XL",
         "https://image.yes24.com/goods/121912352/L",
@@ -15,7 +15,7 @@
     },
     {
       "title": "이와타씨에게 묻다",
-      "file": "web/static/img/blog/book-covers/ask-iwata.jpg",
+      "file": "public/static/img/blog/book-covers/ask-iwata.jpg",
       "urls": [
         "https://image.yes24.com/goods/101891742/XL",
         "https://image.yes24.com/goods/101891742/L",
@@ -25,7 +25,7 @@
     },
     {
       "title": "게임 기획자의 일",
-      "file": "web/static/img/blog/book-covers/game-planner-work.jpg",
+      "file": "public/static/img/blog/book-covers/game-planner-work.jpg",
       "urls": [
         "https://image.yes24.com/goods/111162826/XL",
         "https://image.yes24.com/goods/111162826/L",
@@ -35,7 +35,7 @@
     },
     {
       "title": "닌텐도 이야기",
-      "file": "web/static/img/blog/book-covers/nintendo-story-kim.jpg",
+      "file": "public/static/img/blog/book-covers/nintendo-story-kim.jpg",
       "urls": [
         "https://image.yes24.com/goods/5118675/XL",
         "https://image.yes24.com/goods/5118675/L",

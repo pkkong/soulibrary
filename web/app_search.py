@@ -30,7 +30,10 @@ from status_api_routes import (
     yes24_base_url,
 )
 
-app = Flask(__name__)
+# Static files live in public/static: on Vercel the CDN serves public/ itself, so /static/... never
+# starts the function. Locally Flask serves the same folder at the same address.
+STATIC_ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public", "static")
+app = Flask(__name__, static_folder=STATIC_ROOT, static_url_path="/static")
 
 
 @app.template_filter("kdate")
@@ -76,6 +79,23 @@ app.wsgi_app = _NormalizePathInfo(app.wsgi_app)
 app.register_blueprint(status_api_bp)
 app.register_blueprint(live_search_bp)
 app.register_blueprint(report_bp)
+
+
+# Firebase Hosting holds a streamed answer back until it is complete, so the search page's first
+# results would wait for the last library. When this is set (the Cloud Run service's own https
+# origin), only the streamed search request goes straight there; everything else, the fallback
+# request included, stays on the page's own address. Empty means same origin, as before.
+# The page origins must also be listed in API_CORS_ALLOWED_ORIGINS.
+def _search_stream_origin():
+    value = (os.environ.get("SEARCH_STREAM_ORIGIN") or "").strip().rstrip("/")
+    if re.fullmatch(r"https://[a-z0-9.-]+", value) or re.fullmatch(r"http://(localhost|127\.0\.0\.1):\d+", value):
+        return value  # local addresses only for trying this out on one machine
+    return ""
+
+
+@app.context_processor
+def search_stream_context():
+    return {"search_stream_origin": _search_stream_origin()}
 
 
 @app.context_processor
@@ -175,7 +195,20 @@ def add_html_no_cache_headers(response):
         response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
         response.headers["Pragma"] = "no-cache"
         response.headers["Expires"] = "0"
+    elif response.status_code == 200 and request.path.startswith("/static/"):
+        response.headers["Cache-Control"] = static_cache_control(request.path, request.args)
     return response
+
+
+def static_cache_control(path, args):
+    """Browser cache for files the app serves itself (on Vercel the CDN serves public/ and this never runs).
+    A file asked for with ?v= changes its address whenever it changes, so it is kept a year; an image
+    without one is kept a day; anything else (data files) only five minutes."""
+    if args.get("v"):
+        return "public, max-age=31536000, immutable"
+    if path.startswith("/static/img/"):
+        return "public, max-age=86400"
+    return "public, max-age=300"
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHARED_SHELVES_FILE = os.environ.get("SHARED_SHELVES_FILE", os.path.join(ROOT_DIR, "data", "shared_shelves.json"))
@@ -268,7 +301,8 @@ def _shared_shelves_use_postgres():
         return False
     if SHARED_SHELVES_STORAGE != "auto":
         raise RuntimeError(f"Unsupported SHARED_SHELVES_STORAGE value: {SHARED_SHELVES_STORAGE}")
-    if os.environ.get("VERCEL") and not using_postgres():
+    # On Vercel and Cloud Run (K_SERVICE) the disk is thrown away, so a JSON file would lose shelves.
+    if (os.environ.get("VERCEL") or os.environ.get("K_SERVICE")) and not using_postgres():
         raise RuntimeError("Vercel shared shelves require DATABASE_URL or DB_HOST.")
     return using_postgres()
 
@@ -2160,12 +2194,12 @@ def shared_shelf_page(slug):
 
 @app.route('/robots.txt')
 def robots_txt():
-    return send_from_directory(os.path.join(app.root_path, "static"), "robots.txt")
+    return send_from_directory(STATIC_ROOT, "robots.txt")
 
 
 @app.route("/favicon.ico")
 def favicon_ico():
-    return send_from_directory(os.path.join(app.root_path, "static", "img"), "favicon.ico")
+    return send_from_directory(os.path.join(STATIC_ROOT, "img"), "favicon.ico")
 
 
 @app.route("/sitemap.xml")
@@ -2288,12 +2322,12 @@ def sitemap_books(page: int):
 
 @app.route('/naver502d24e941f50b3d3341745ef4de5f43.html')
 def naver_verify():
-    return send_from_directory(os.path.join(app.root_path, "static"), "naver502d24e941f50b3d3341745ef4de5f43.html")
+    return send_from_directory(STATIC_ROOT, "naver502d24e941f50b3d3341745ef4de5f43.html")
 
 
 @app.route('/naver520d24e941f50b3d3341745ef4de5f43.html')
 def naver_verify_alt():
-    return send_from_directory(os.path.join(app.root_path, "static"), "naver520d24e941f50b3d3341745ef4de5f43.html")
+    return send_from_directory(STATIC_ROOT, "naver520d24e941f50b3d3341745ef4de5f43.html")
 
 
 @app.route('/book/<int:book_id>')

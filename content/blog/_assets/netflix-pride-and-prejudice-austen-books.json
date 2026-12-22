@@ -1,10 +1,10 @@
 {
   "post": "content/blog/netflix-pride-and-prejudice-austen-books.md",
-  "hero": "web/static/img/blog/recommendations/austen-books/hero-cover-set.png",
+  "hero": "public/static/img/blog/recommendations/austen-books/hero-cover-set.png",
   "covers": [
     {
       "title": "오만과 편견",
-      "file": "web/static/img/blog/book-covers/pride-and-prejudice.jpg",
+      "file": "public/static/img/blog/book-covers/pride-and-prejudice.jpg",
       "urls": [
         "https://image.yes24.com/goods/402246/XL",
         "https://image.yes24.com/goods/402246/L",
@@ -16,7 +16,7 @@
     },
     {
       "title": "이성과 감성",
-      "file": "web/static/img/blog/book-covers/sense-and-sensibility.jpg",
+      "file": "public/static/img/blog/book-covers/sense-and-sensibility.jpg",
       "urls": [
         "https://image.yes24.com/goods/1978012/XL",
         "https://image.yes24.com/goods/1978012/L",
@@ -27,7 +27,7 @@
     },
     {
       "title": "엠마",
-      "file": "web/static/img/blog/book-covers/emma-austen.jpg",
+      "file": "public/static/img/blog/book-covers/emma-austen.jpg",
       "urls": [
         "https://image.yes24.com/goods/5417446/XL",
         "https://image.yes24.com/goods/5417446/L",
@@ -39,7 +39,7 @@
     },
     {
       "title": "설득",
-      "file": "web/static/img/blog/book-covers/persuasion-austen.jpg",
+      "file": "public/static/img/blog/book-covers/persuasion-austen.jpg",
       "urls": [
         "https://image.yes24.com/goods/39347388/XL",
         "https://image.yes24.com/goods/39347388/L",
@@ -50,7 +50,7 @@
     },
     {
       "title": "제인 오스틴의 책장",
-      "file": "web/static/img/blog/book-covers/jane-austens-bookshelf.jpg",
+      "file": "public/static/img/blog/book-covers/jane-austens-bookshelf.jpg",
       "urls": [
         "https://image.yes24.com/goods/167877404/XL",
         "https://image.yes24.com/goods/167877404/L",

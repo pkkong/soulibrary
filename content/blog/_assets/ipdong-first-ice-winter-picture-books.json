@@ -1,10 +1,10 @@
 {
   "post": "content/blog/ipdong-first-ice-winter-picture-books.md",
-  "hero": "web/static/img/blog/recommendations/ipdong-winter-picture-books/hero-cover-set.png",
+  "hero": "public/static/img/blog/recommendations/ipdong-winter-picture-books/hero-cover-set.png",
   "covers": [
     {
       "title": "장갑",
-      "file": "web/static/img/blog/book-covers/mitten-romanyshyn.jpg",
+      "file": "public/static/img/blog/book-covers/mitten-romanyshyn.jpg",
       "urls": [
         "https://image.yes24.com/goods/67275751/XL",
         "https://image.yes24.com/goods/67275751/L",
@@ -14,7 +14,7 @@
     },
     {
       "title": "긴긴 겨울잠에 폭 빠진 동물들",
-      "file": "web/static/img/blog/book-covers/hibernating-animals.jpg",
+      "file": "public/static/img/blog/book-covers/hibernating-animals.jpg",
       "urls": [
         "https://image.yes24.com/goods/20179010/XL",
         "https://image.yes24.com/goods/20179010/L",
@@ -25,7 +25,7 @@
     },
     {
       "title": "팥죽 할멈과 호랑이",
-      "file": "web/static/img/blog/book-covers/patjuk-halmeom-tiger.jpg",
+      "file": "public/static/img/blog/book-covers/patjuk-halmeom-tiger.jpg",
       "urls": [
         "https://image.yes24.com/goods/2117111/XL",
         "https://image.yes24.com/goods/2117111/L",
@@ -34,7 +34,7 @@
     },
     {
       "title": "맛있는 자연 공부",
-      "file": "web/static/img/blog/book-covers/delicious-nature-study.jpg",
+      "file": "public/static/img/blog/book-covers/delicious-nature-study.jpg",
       "urls": [
         "https://image.yes24.com/goods/93518112/XL",
         "https://image.yes24.com/goods/93518112/L",

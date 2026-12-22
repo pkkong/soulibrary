@@ -1,10 +1,10 @@
 {
   "post": "content/blog/possible-love-lee-chang-dong-books.md",
-  "hero": "web/static/img/blog/recommendations/possible-love-books/hero-cover-set.png",
+  "hero": "public/static/img/blog/recommendations/possible-love-books/hero-cover-set.png",
   "covers": [
     {
       "title": "의자놀이",
-      "file": "web/static/img/blog/book-covers/chair-game-gong-jiyoung.jpg",
+      "file": "public/static/img/blog/book-covers/chair-game-gong-jiyoung.jpg",
       "urls": [
         "https://image.yes24.com/goods/7434153/XL",
         "https://image.yes24.com/goods/7434153/L",
@@ -15,7 +15,7 @@
     },
     {
       "title": "전태일 평전",
-      "file": "web/static/img/blog/book-covers/jeon-taeil-biography.jpg",
+      "file": "public/static/img/blog/book-covers/jeon-taeil-biography.jpg",
       "urls": [
         "https://image.yes24.com/goods/92527188/XL",
         "https://image.yes24.com/goods/92527188/L",
@@ -24,7 +24,7 @@
     },
     {
       "title": "쇳밥일지",
-      "file": "web/static/img/blog/book-covers/soetbap-diary.jpg",
+      "file": "public/static/img/blog/book-covers/soetbap-diary.jpg",
       "urls": [
         "https://image.yes24.com/goods/112185160/XL",
         "https://image.yes24.com/goods/112185160/L",
@@ -35,7 +35,7 @@
     },
     {
       "title": "벌레 이야기",
-      "file": "web/static/img/blog/book-covers/bug-story-yi-cheongjun.jpg",
+      "file": "public/static/img/blog/book-covers/bug-story-yi-cheongjun.jpg",
       "urls": [
         "https://image.yes24.com/goods/11682949/XL",
         "https://image.yes24.com/goods/11682949/L",

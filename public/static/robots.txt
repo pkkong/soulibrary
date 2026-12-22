@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /live_book
 
 Sitemap: https://www.soulib.kr/sitemap.xml

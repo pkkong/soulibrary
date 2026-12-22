@@ -4,7 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const {webcrypto} = require('node:crypto');
-const source = name => fs.readFileSync(path.join(__dirname, '../web/', name), 'utf8');
+// Static files live in public/static; templates stay in web/.
+const source = name => fs.readFileSync(path.join(__dirname, name.startsWith('static/') ? '../public/' : '../web/', name), 'utf8');
 const shelfSource = source('static/js/shelf_storage.js');
 const preferenceSource = source('static/js/library_preferences.js');
 const searchSource = source('static/js/search.js');

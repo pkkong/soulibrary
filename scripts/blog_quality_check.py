@@ -39,7 +39,7 @@ try:
 except Exception:
     BLOG_SEARCH_CARD_COVERS = {}
 # Opt-in featured photo (`photo:` frontmatter). Rules: content/blog/_README.md.
-FEATURED_PHOTO_DIR = WEB_DIR / "static" / "img" / "blog" / "photos" / "featured"
+FEATURED_PHOTO_DIR = ROOT_DIR / "public" / "static" / "img" / "blog" / "photos" / "featured"
 FEATURED_PHOTO_PREFIX = "/static/img/blog/photos/featured/"
 FEATURED_PHOTO_REQUIRED_FIELDS = (
     "file", "file_small", "alt", "credit", "source_name", "source_url", "license", "license_url", "changes", "focus",
@@ -229,7 +229,7 @@ def max_consecutive_search_cards(body: str) -> int:
 def static_path_exists(url: str) -> bool:
     if not url.startswith("/static/"):
         return False
-    path = WEB_DIR / url.lstrip("/").replace("/", "/")
+    path = ROOT_DIR / "public" / url.lstrip("/")
     return path.is_file()
 
 
@@ -242,7 +242,7 @@ def frontmatter_image_allowed(url: str) -> bool:
 # (row in photos/SOURCES.md from an allowed source, with a free licence) and the caption names
 # the source as "사진: …". Everything else (posters, stills, book covers, screenshots) stays blocked.
 BODY_PHOTO_PREFIX = "/static/img/blog/photos/"
-BODY_PHOTO_SOURCES_MD = WEB_DIR / "static" / "img" / "blog" / "photos" / "SOURCES.md"
+BODY_PHOTO_SOURCES_MD = ROOT_DIR / "public" / "static" / "img" / "blog" / "photos" / "SOURCES.md"
 BODY_PHOTO_MAX_PER_POST = 2
 BODY_PHOTO_SOURCE_HOSTS = (
     "commons.wikimedia.org", "upload.wikimedia.org",
@@ -264,7 +264,7 @@ BODY_PHOTO_CREDIT_RE = re.compile(r"사진\s*[:：]\s*\S")
 # official route (KOBIS or the distributor/producer's own site or press release), and the caption
 # must read `「작품명」 공식 포스터 — 제공: 배급사명`. Stills, actor photos and pictorials stay banned.
 POSTER_PREFIX = "/static/img/blog/posters/"
-POSTER_SOURCES_MD = WEB_DIR / "static" / "img" / "blog" / "posters" / "SOURCES.md"
+POSTER_SOURCES_MD = ROOT_DIR / "public" / "static" / "img" / "blog" / "posters" / "SOURCES.md"
 POSTER_KIND = "공식 포스터"
 POSTER_CAPTION_RE = re.compile(r"「(?P<work>[^」]+)」 공식 포스터 — 제공: (?P<by>\S.*)")
 # Official routes. Add a distributor's own domain here when a poster comes from its site.

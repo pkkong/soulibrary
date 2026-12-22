@@ -1,10 +1,10 @@
 {
   "post": "content/blog/eun-heekyung-booksellers-author-of-year.md",
-  "hero": "web/static/img/blog/recommendations/eun-heekyung-books/hero-cover-set.png",
+  "hero": "public/static/img/blog/recommendations/eun-heekyung-books/hero-cover-set.png",
   "covers": [
     {
       "title": "새의 선물",
-      "file": "web/static/img/blog/book-covers/birds-gift-eun.jpg",
+      "file": "public/static/img/blog/book-covers/birds-gift-eun.jpg",
       "urls": [
         "https://image.yes24.com/goods/109785026/XL",
         "https://image.yes24.com/goods/109785026/L",
@@ -15,7 +15,7 @@
     },
     {
       "title": "빛의 과거",
-      "file": "web/static/img/blog/book-covers/light-of-the-past.jpg",
+      "file": "public/static/img/blog/book-covers/light-of-the-past.jpg",
       "urls": [
         "https://image.yes24.com/goods/78227189/XL",
         "https://image.yes24.com/goods/78227189/L",
@@ -26,7 +26,7 @@
     },
     {
       "title": "소년을 위로해줘",
-      "file": "web/static/img/blog/book-covers/comfort-the-boy.jpg",
+      "file": "public/static/img/blog/book-covers/comfort-the-boy.jpg",
       "urls": [
         "https://image.yes24.com/goods/4381572/XL",
         "https://image.yes24.com/goods/4381572/L",
@@ -37,7 +37,7 @@
     },
     {
       "title": "장미의 이름은 장미",
-      "file": "web/static/img/blog/book-covers/rose-is-rose-eun.jpg",
+      "file": "public/static/img/blog/book-covers/rose-is-rose-eun.jpg",
       "urls": [
         "https://image.yes24.com/goods/106336325/XL",
         "https://image.yes24.com/goods/106336325/L",
@@ -48,7 +48,7 @@
     },
     {
       "title": "또 못 버린 물건들",
-      "file": "web/static/img/blog/book-covers/things-not-thrown-away.jpg",
+      "file": "public/static/img/blog/book-covers/things-not-thrown-away.jpg",
       "urls": [
         "https://image.yes24.com/goods/121993916/XL",
         "https://image.yes24.com/goods/121993916/L",

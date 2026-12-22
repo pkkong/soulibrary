@@ -608,7 +608,7 @@ def api_live_book_detail():
         if cache_key:
             set_cached_live_detail(cache_key, book)
         decorated = _decorate_live_book(book)
-        return jsonify(
+        response = jsonify(
             {
                 "book": {
                     "title": decorated.get("title") or "",
@@ -634,6 +634,10 @@ def api_live_book_detail():
                 "live_detail_key": decorated.get("live_detail_key") or cache_key,
             }
         )
+        # A complete list is kept by the CDN for a minute; one with libraries missing is asked again.
+        if not decorated.get("counts_partial"):
+            response.headers["Cache-Control"] = "public, max-age=0, s-maxage=60"
+        return response
     except LiveVolumesOnly:
         return jsonify({"error": "이 책은 권별로 나뉘어 있어요.", "volumes_only": True}), 404
     except Exception as exc:

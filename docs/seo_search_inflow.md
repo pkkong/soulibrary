@@ -29,7 +29,7 @@
 
 - 실행: 후보 TSV나 빌더 스크립트가 main에 바뀔 때, 매주 일요일 03:13 KST, 수동 실행.
 - `scripts/build_seo_book_catalog.py`가 live search로 후보를 확인한다(동시 4개, 최대 5시간, 100권마다 중간 저장). 3주 지난 책은 재확인, 탈락 책은 45일 뒤 재시도.
-- smoke 통과 후 카탈로그를 main에 커밋하고, `GITHUB_TOKEN` push는 다른 워크플로를 깨우지 않으므로 `gh workflow run vercel-deploy.yml -f indexnow_before=<이전 sha>`로 배포를 직접 시작한다.
+- smoke 통과 후 카탈로그를 main에 커밋하고, `GITHUB_TOKEN` push는 다른 워크플로를 깨우지 않으므로 `gh workflow run cloudrun-deploy.yml -f indexnow_before=<이전 sha>`로 배포를 직접 시작한다.
 - 로컬 샌드박스는 외부 네트워크가 막혀 있어 빌더를 돌릴 수 없다. 후보만 고쳐 push하면 Actions가 처리한다.
 
 ### 후보 추가 방법
@@ -67,7 +67,7 @@
 ## 4. IndexNow (네이버·빙 즉시 알림)
 
 - 키: `web/app_search.py`의 `INDEXNOW_KEY`, 키 파일은 앱이 `/<key>.txt`로 서빙. 키는 공개값이다(프로토콜상 비밀 아님).
-- `vercel-deploy.yml` 배포 후 `scripts/indexnow_submit.py`가 바뀐 공개 URL만 `searchadvisor.naver.com/indexnow`와 `api.indexnow.org/indexnow`에 POST한다.
+- `cloudrun-deploy.yml` 배포 후 `scripts/indexnow_submit.py`가 바뀐 공개 URL만 `searchadvisor.naver.com/indexnow`와 `api.indexnow.org/indexnow`에 POST한다.
   - 블로그 글 추가·수정 → `/blog/<slug>`, `/blog`
   - 책 소개 글 추가·수정(`content/books/<slug>.md`) → `/books/<slug>`
   - 카탈로그 변경 → 새 책 또는 소장 지역 수가 바뀐 책 `/books/<slug>`, `/books`

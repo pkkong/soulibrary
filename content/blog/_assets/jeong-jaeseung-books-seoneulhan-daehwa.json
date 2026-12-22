@@ -1,10 +1,10 @@
 {
   "post": "content/blog/jeong-jaeseung-books-seoneulhan-daehwa.md",
-  "hero": "web/static/img/blog/recommendations/jeong-jaeseung-books-seoneulhan-daehwa/hero-cover-set.png",
+  "hero": "public/static/img/blog/recommendations/jeong-jaeseung-books-seoneulhan-daehwa/hero-cover-set.png",
   "covers": [
     {
       "title": "서늘한 대화",
-      "file": "web/static/img/blog/book-covers/seoneulhan-daehwa-jeong-jaeseung.jpg",
+      "file": "public/static/img/blog/book-covers/seoneulhan-daehwa-jeong-jaeseung.jpg",
       "urls": [
         "https://image.yes24.com/goods/197648352/XL",
         "https://image.yes24.com/goods/197648352/L"
@@ -12,7 +12,7 @@
     },
     {
       "title": "열두 발자국",
-      "file": "web/static/img/blog/book-covers/twelve-footsteps.jpg",
+      "file": "public/static/img/blog/book-covers/twelve-footsteps.jpg",
       "urls": [
         "https://image.yes24.com/goods/61557678/XL",
         "https://image.yes24.com/goods/61557678/L"
@@ -20,7 +20,7 @@
     },
     {
       "title": "정재승의 과학콘서트",
-      "file": "web/static/img/blog/book-covers/science-concert-jeong-jaeseung.jpg",
+      "file": "public/static/img/blog/book-covers/science-concert-jeong-jaeseung.jpg",
       "urls": [
         "https://image.yes24.com/goods/90959711/XL",
         "https://image.yes24.com/goods/90959711/L"
@@ -28,7 +28,7 @@
     },
     {
       "title": "물리학자는 영화에서 과학을 본다",
-      "file": "web/static/img/blog/book-covers/physicist-movies-science-jeong-jaeseung.jpg",
+      "file": "public/static/img/blog/book-covers/physicist-movies-science-jeong-jaeseung.jpg",
       "urls": [
         "https://image.yes24.com/goods/7319544/XL",
         "https://image.yes24.com/goods/7319544/L"
@@ -36,7 +36,7 @@
     },
     {
       "title": "쿨하게 사과하라",
-      "file": "web/static/img/blog/book-covers/cool-apology-jeong-kim.jpg",
+      "file": "public/static/img/blog/book-covers/cool-apology-jeong-kim.jpg",
       "urls": [
         "https://image.yes24.com/goods/4729694/XL",
         "https://image.yes24.com/goods/4729694/L"

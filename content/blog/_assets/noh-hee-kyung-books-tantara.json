@@ -1,10 +1,10 @@
 {
   "post": "content/blog/noh-hee-kyung-books-tantara.md",
-  "hero": "web/static/img/blog/recommendations/noh-hee-kyung-books-tantara/hero-cover-set.png",
+  "hero": "public/static/img/blog/recommendations/noh-hee-kyung-books-tantara/hero-cover-set.png",
   "covers": [
     {
       "title": "그들이 사는 세상 1",
-      "file": "web/static/img/blog/book-covers/worlds-within-1-noh-heekyung.jpg",
+      "file": "public/static/img/blog/book-covers/worlds-within-1-noh-heekyung.jpg",
       "urls": [
         "https://image.yes24.com/goods/3577294/XL",
         "https://image.yes24.com/goods/3577294/L",
@@ -13,7 +13,7 @@
     },
     {
       "title": "세상에서 가장 아름다운 이별",
-      "file": "web/static/img/blog/book-covers/most-beautiful-goodbye-noh-heekyung.jpg",
+      "file": "public/static/img/blog/book-covers/most-beautiful-goodbye-noh-heekyung.jpg",
       "urls": [
         "https://image.yes24.com/goods/4254878/XL",
         "https://image.yes24.com/goods/4254878/L",
@@ -22,7 +22,7 @@
     },
     {
       "title": "우리들의 블루스 1",
-      "file": "web/static/img/blog/book-covers/our-blues-1-noh-heekyung.jpg",
+      "file": "public/static/img/blog/book-covers/our-blues-1-noh-heekyung.jpg",
       "urls": [
         "https://image.yes24.com/goods/109858983/XL",
         "https://image.yes24.com/goods/109858983/L",
@@ -31,7 +31,7 @@
     },
     {
       "title": "지금 사랑하지 않는 자, 모두 유죄",
-      "file": "web/static/img/blog/book-covers/noh-heekyung-guilty-not-loving-now.jpg",
+      "file": "public/static/img/blog/book-covers/noh-heekyung-guilty-not-loving-now.jpg",
       "urls": [
         "https://image.yes24.com/goods/16022781/XL",
         "https://image.yes24.com/goods/16022781/L",
@@ -41,7 +41,7 @@
     },
     {
       "title": "겨울 가면 봄이 오듯, 사랑은 또 온다",
-      "file": "web/static/img/blog/book-covers/noh-heekyung-love-comes-again-like-spring.jpg",
+      "file": "public/static/img/blog/book-covers/noh-heekyung-love-comes-again-like-spring.jpg",
       "urls": [
         "https://image.yes24.com/goods/23625538/XL",
         "https://image.yes24.com/goods/23625538/L",

@@ -1,10 +1,10 @@
 {
   "post": "content/blog/worlds-2026-final-esports-books.md",
-  "hero": "web/static/img/blog/recommendations/worlds-2026-esports-books/hero-cover-set.png",
+  "hero": "public/static/img/blog/recommendations/worlds-2026-esports-books/hero-cover-set.png",
   "covers": [
     {
       "title": "호모 루덴스",
-      "file": "web/static/img/blog/book-covers/homo-ludens.jpg",
+      "file": "public/static/img/blog/book-covers/homo-ludens.jpg",
       "urls": [
         "https://image.yes24.com/goods/62002444/XL",
         "https://image.yes24.com/goods/62002444/L",
@@ -14,7 +14,7 @@
     },
     {
       "title": "누구나 게임을 한다",
-      "file": "web/static/img/blog/book-covers/reality-is-broken.jpg",
+      "file": "public/static/img/blog/book-covers/reality-is-broken.jpg",
       "urls": [
         "https://image.yes24.com/goods/6332162/XL",
         "https://image.yes24.com/goods/6332162/L",
@@ -24,7 +24,7 @@
     },
     {
       "title": "1만 시간의 재발견",
-      "file": "web/static/img/blog/book-covers/peak-ericsson.jpg",
+      "file": "public/static/img/blog/book-covers/peak-ericsson.jpg",
       "urls": [
         "https://image.yes24.com/goods/29135134/XL",
         "https://image.yes24.com/goods/29135134/L",
@@ -35,7 +35,7 @@
     },
     {
       "title": "최고의 팀은 무엇이 다른가",
-      "file": "web/static/img/blog/book-covers/culture-code-coyle.jpg",
+      "file": "public/static/img/blog/book-covers/culture-code-coyle.jpg",
       "urls": [
         "https://image.yes24.com/goods/59416142/XL",
         "https://elib.seoul.go.kr/Resources/images/ECO/Lsize/PRD000150172.JPG",
@@ -44,7 +44,7 @@
     },
     {
       "title": "그릿",
-      "file": "web/static/img/blog/book-covers/grit-duckworth.jpg",
+      "file": "public/static/img/blog/book-covers/grit-duckworth.jpg",
       "urls": [
         "https://image.yes24.com/goods/69622442/XL",
         "https://image.yes24.com/goods/69622442/L",

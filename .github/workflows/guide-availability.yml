@@ -105,4 +105,4 @@ jobs:
           fi
           before="$(git rev-parse HEAD~1)"
           # Pushes made with GITHUB_TOKEN don't start other workflows, so start the deploy explicitly.
-          gh workflow run vercel-deploy.yml --ref main -f indexnow_before="$before"
+          gh workflow run cloudrun-deploy.yml --ref main -f indexnow_before="$before"

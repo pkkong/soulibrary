@@ -2,7 +2,7 @@
 
 서울 공공 전자도서관을 한 번에 검색하는 모바일 우선 웹 서비스입니다.
 
-[![Deploy to Vercel](https://github.com/pkkong/soulibrary/actions/workflows/vercel-deploy.yml/badge.svg)](https://github.com/pkkong/soulibrary/actions/workflows/vercel-deploy.yml)
+[![Deploy to Cloud Run](https://github.com/pkkong/soulibrary/actions/workflows/cloudrun-deploy.yml/badge.svg)](https://github.com/pkkong/soulibrary/actions/workflows/cloudrun-deploy.yml)
 [![Production](https://img.shields.io/badge/production-www.soulib.kr-111827)](https://www.soulib.kr)
 [![Python](https://img.shields.io/badge/python-3.11%2B-3776AB)](https://www.python.org/)
 [![Vercel](https://img.shields.io/badge/runtime-Vercel-black)](https://vercel.com/)

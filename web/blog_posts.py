@@ -18,7 +18,7 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG_DIR = os.path.join(ROOT_DIR, "content", "blog")
 # Featured photos (people, premiere, place or object photos for a post's card and top) are opt-in: a post names one in
 # frontmatter `photo:` and it is shown only when this registry has a complete, checked entry for it.
-FEATURED_PHOTOS_JSON = os.path.join(ROOT_DIR, "web", "static", "img", "blog", "photos", "featured", "photos.json")
+FEATURED_PHOTOS_JSON = os.path.join(ROOT_DIR, "public", "static", "img", "blog", "photos", "featured", "photos.json")
 FEATURED_PHOTO_FIELDS = (
     "file", "file_small", "alt", "credit", "source_name", "source_url", "license", "license_url", "changes", "focus",
 )
@@ -398,7 +398,7 @@ def _safe_image(value):
 def _static_file_exists(url):
     if not url.startswith("/static/"):
         return False
-    path = os.path.join(ROOT_DIR, "web", url.lstrip("/").replace("/", os.sep))
+    path = os.path.join(ROOT_DIR, "public", url.lstrip("/").replace("/", os.sep))
     return os.path.isfile(path)
 
 
@@ -578,7 +578,7 @@ def _jpeg_size(path):
 def _image_size(url):
     if not url.startswith("/static/"):
         return None, None
-    path = os.path.join(ROOT_DIR, "web", url.lstrip("/").replace("/", os.sep))
+    path = os.path.join(ROOT_DIR, "public", url.lstrip("/").replace("/", os.sep))
     if not os.path.isfile(path):
         return None, None
     if Path(path).suffix.lower() == ".svg":

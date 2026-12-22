@@ -17,7 +17,7 @@ Dockerfile은 로컬/컨테이너 실행 참고용으로 남아 있지만, 현�
 
 ## 배포 흐름
 
-`main`에 push 또는 merge되면 `.github/workflows/vercel-deploy.yml`이 실행됩니다.
+`main`에 push 또는 merge되면 `.github/workflows/cloudrun-deploy.yml`이 실행됩니다(Cloud Run `soulib`, asia-northeast3 + Firebase Hosting `soulib-kr`). `vercel-deploy.yml`은 되돌리기용 수동 실행만 남깁니다.
 
 ```text
 push/merge to main
@@ -70,7 +70,7 @@ secret은 서버 runtime env로만 주입하고 소스·파일·로그·브라�
 | 비활성 설정 준비 | `gh workflow run library-connectivity-probe.yml --repo pkkong/soulibrary --ref codex/library-connectivity-recovery -f mode=prepare` |
 | 검증한 preview 보존 | `gh workflow run library-connectivity-probe.yml --repo pkkong/soulibrary --ref main -f mode=retain -f relay_url='<prepare에서 검증한 고정 HTTPS preview URL>'` |
 | 다음 배포에서 활성화 | `gh workflow run library-connectivity-probe.yml --repo pkkong/soulibrary --ref main -f mode=activate` |
-| production 배포 | `gh workflow run vercel-deploy.yml --repo pkkong/soulibrary --ref main` |
+| production 배포 | `gh workflow run cloudrun-deploy.yml --repo pkkong/soulibrary --ref main` |
 | 다음 배포에서 비활성화 | `gh workflow run library-connectivity-probe.yml --repo pkkong/soulibrary --ref main -f mode=disable` |
 
 각 실행이 성공한 뒤 다음 단계로 진행한다. 출시 순서는 `prepare`로 OFF 준비 → 코드 merge와 자동배포 → OFF 상태의 live 검증 → `retain`의 실제 alias 대상·health·production 보존 확인 → `activate` → production 수동 배포 → 기관별 검색·상태 및 기존 성공 기관의 live 검증이다. `activate`와 `disable`은 `main`의 수동 실행에서 ENABLED 값만 저장하며, 실제 적용에는 별도 production 배포가 필요하다. 되돌릴 때도 `disable` → production 수동 배포 → 직접 조회 복귀 검증 순서로 진행한다.

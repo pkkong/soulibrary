@@ -48,8 +48,8 @@ vercel.json -> index.py -> web/app_search.py
 - `web/live_search/`: 실시간 검색 커넥터와 결과 정규화
 - `web/report_routes.py`: 오류 신고 접수 및 GitHub Issues 연동
 - `web/templates/`: 화면 템플릿
-- `web/static/`: CSS, JS, 이미지
-- `.github/workflows/vercel-deploy.yml`: smoke test 후 Vercel production 배포와 live smoke test
+- `public/static/`: CSS, JS, 이미지
+- `.github/workflows/cloudrun-deploy.yml`: smoke test 후 Cloud Run(서울)·Firebase Hosting 배포와 live smoke test (`vercel-deploy.yml`은 되돌리기용 수동 실행만)
 - `vercel.json`, `index.py`: Vercel Flask entrypoint
 - `.devcontainer/devcontainer.json`: Codespaces 개발환경
 

@@ -46,7 +46,7 @@ Last updated: 2026-06-14
 
 ## Assets
 
-- App logo upload file: `web/static/img/app-icon-600.png`
+- App logo upload file: `public/static/img/app-icon-600.png`
 - App logo local copy for thumbnail/source work: `apps-in-toss/assets/app-logo-600.png`
 - App logo public URL for `granite.config.ts`: `https://www.soulib.kr/static/img/app-icon-600.png`
 - Thumbnail upload file: `apps-in-toss/assets/thumbnail-1932x828.png`

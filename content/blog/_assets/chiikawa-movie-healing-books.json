@@ -1,10 +1,10 @@
 {
   "post": "content/blog/chiikawa-movie-healing-books.md",
-  "hero": "web/static/img/blog/recommendations/chiikawa-books/hero-cover-set.png",
+  "hero": "public/static/img/blog/recommendations/chiikawa-books/hero-cover-set.png",
   "covers": [
     {
       "title": "소년과 두더지와 여우와 말",
-      "file": "web/static/img/blog/book-covers/boy-mole-fox-horse.jpg",
+      "file": "public/static/img/blog/book-covers/boy-mole-fox-horse.jpg",
       "urls": [
         "https://image.yes24.com/goods/89898969/XL",
         "https://image.yes24.com/goods/89898969/L",
@@ -15,7 +15,7 @@
     },
     {
       "title": "곰돌이 푸, 행복한 일은 매일 있어",
-      "file": "web/static/img/blog/book-covers/pooh-happy-every-day.jpg",
+      "file": "public/static/img/blog/book-covers/pooh-happy-every-day.jpg",
       "urls": [
         "https://image.yes24.com/goods/59070026/XL",
         "https://image.yes24.com/goods/59070026/L",
@@ -26,7 +26,7 @@
     },
     {
       "title": "무민 가족과 보이지 않는 손님",
-      "file": "web/static/img/blog/book-covers/moomin-invisible-guest.jpg",
+      "file": "public/static/img/blog/book-covers/moomin-invisible-guest.jpg",
       "urls": [
         "https://image.yes24.com/goods/104431494/XL",
         "https://image.yes24.com/goods/104431494/L",
@@ -37,7 +37,7 @@
     },
     {
       "title": "빨강머리 앤이 하는 말",
-      "file": "web/static/img/blog/book-covers/anne-says-baek-youngok.jpg",
+      "file": "public/static/img/blog/book-covers/anne-says-baek-youngok.jpg",
       "urls": [
         "https://image.yes24.com/goods/29379720/XL",
         "https://image.yes24.com/goods/29379720/L",
@@ -49,7 +49,7 @@
     },
     {
       "title": "어린 왕자",
-      "file": "web/static/img/blog/book-covers/little-prince.jpg",
+      "file": "public/static/img/blog/book-covers/little-prince.jpg",
       "urls": [
         "https://image.yes24.com/goods/22431294/XL",
         "https://image.yes24.com/goods/22431294/L",

@@ -1,10 +1,10 @@
 {
   "post": "content/blog/avengers-doomsday-heroes-other-worlds-books.md",
-  "hero": "web/static/img/blog/recommendations/avengers-doomsday-heroes-other-worlds-books/hero-cover-set.png",
+  "hero": "public/static/img/blog/recommendations/avengers-doomsday-heroes-other-worlds-books/hero-cover-set.png",
   "covers": [
     {
       "title": "지구영웅전설",
-      "file": "web/static/img/blog/book-covers/earth-hero-legend-park-minkyu.jpg",
+      "file": "public/static/img/blog/book-covers/earth-hero-legend-park-minkyu.jpg",
       "urls": [
         "https://image.yes24.com/goods/371866/XL",
         "https://image.yes24.com/goods/371866/L",
@@ -13,7 +13,7 @@
     },
     {
       "title": "지킬 박사와 하이드",
-      "file": "web/static/img/blog/book-covers/jekyll-and-hyde-stevenson.jpg",
+      "file": "public/static/img/blog/book-covers/jekyll-and-hyde-stevenson.jpg",
       "urls": [
         "https://image.yes24.com/goods/2961769/XL",
         "https://image.yes24.com/goods/2961769/L",
@@ -22,7 +22,7 @@
     },
     {
       "title": "은하수를 여행하는 히치하이커를 위한 안내서 1",
-      "file": "web/static/img/blog/book-covers/hitchhikers-guide-adams.jpg",
+      "file": "public/static/img/blog/book-covers/hitchhikers-guide-adams.jpg",
       "urls": [
         "https://image.yes24.com/goods/30120421/XL",
         "https://image.yes24.com/goods/30120421/L",
@@ -31,7 +31,7 @@
     },
     {
       "title": "반지의 제왕 1",
-      "file": "web/static/img/blog/book-covers/lord-of-the-rings-1-tolkien.jpg",
+      "file": "public/static/img/blog/book-covers/lord-of-the-rings-1-tolkien.jpg",
       "urls": [
         "https://image.yes24.com/goods/2598825/XL",
         "https://image.yes24.com/goods/2598825/L",
@@ -40,7 +40,7 @@
     },
     {
       "title": "나니아 연대기",
-      "file": "web/static/img/blog/book-covers/chronicles-of-narnia-lewis.jpg",
+      "file": "public/static/img/blog/book-covers/chronicles-of-narnia-lewis.jpg",
       "urls": [
         "https://image.yes24.com/goods/1942709/XL",
         "https://image.yes24.com/goods/1942709/L"
