@@ -1443,6 +1443,126 @@ def assert_live_smoke_shared_mode_contract():
     assert re.search(r"SHELF_SHARE_SMOKE_MODE: (warn|block)\n", workflow[indexnow_at:shared_at])
 
 
+def assert_indexnow_base_contract():
+    """IndexNow compares from the last release it went out for, so cancelled or failed runs lose nothing."""
+    import contextlib
+    import io
+    import urllib.error
+    sys.path.insert(0, str(ROOT_DIR / "scripts"))
+    import indexnow_base
+    import indexnow_submit
+
+    with TemporaryDirectory() as tmp:
+        repo = Path(tmp)
+
+        def git(*args):
+            return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.test", *args],
+                                  cwd=repo, capture_output=True, text=True, check=True).stdout.strip()
+
+        def push(slug):
+            (repo / "content" / "blog").mkdir(parents=True, exist_ok=True)
+            (repo / "content" / "blog" / f"{slug}.md").write_text(slug, encoding="utf-8")
+            git("add", "-A")
+            git("commit", "-q", "-m", slug)
+            return git("rev-parse", "HEAD")
+
+        git("init", "-q", "-b", "main")
+        markers = []
+
+        def marker(sha, branch="main", expired=False):
+            return {"name": "indexnow-sent", "expired": expired,
+                    "workflow_run": {"head_branch": branch, "head_sha": sha}}
+
+        def release(before, accepted=True):
+            """One release run as the workflow does it: pick the base, send, keep a marker on success."""
+            head = git("rev-parse", "HEAD")
+            base = indexnow_base.choose_base(markers, lambda sha: indexnow_base.commits_since(sha, cwd=repo))
+            base = base or before
+            with patch.object(indexnow_submit, "ROOT_DIR", repo):
+                urls = indexnow_submit._changed_urls(base)
+            if accepted:
+                markers.append(marker(head))
+            return base, sorted(url.rsplit("/", 1)[-1] for url in urls if "/blog/" in url)
+
+        sent = push("s0")
+        markers.append(marker(sent))
+
+        # Three pushes in a row; the first two runs are cancelled, so they keep no marker.
+        a, b = push("a1"), push("b1")
+        c = push("c1")
+        base, slugs = release(before=b)
+        assert base == sent and slugs == ["a1", "b1", "c1"], (base, slugs)
+
+        # The next run fails at IndexNow: no marker, so the run after it sends both pushes.
+        push("d1")
+        base, slugs = release(before=c, accepted=False)
+        assert base == c and slugs == ["d1"]
+        e = push("e1")
+        base, slugs = release(before=git("rev-parse", "HEAD~1"))
+        assert base == c and slugs == ["d1", "e1"], (base, slugs)
+
+        # A normal single push compares from the release just before it.
+        push("f1")
+        base, slugs = release(before=e)
+        assert base == e and slugs == ["f1"], (base, slugs)
+
+        # A re-run of an old commit keeps a newer marker for it; the closest marked commit still wins.
+        markers.append(marker(a))
+        assert indexnow_base.choose_base(markers, lambda sha: indexnow_base.commits_since(sha, cwd=repo)) == git("rev-parse", "HEAD")
+
+        # Expired markers and other branches are ignored; none left means the push's own "before".
+        assert indexnow_base.choose_base([marker(a, expired=True), marker(a, branch="x")], lambda sha: 0) == ""
+        assert indexnow_base.choose_base([], lambda sha: 0) == ""
+        # Markers exist but none is in this history (rewritten history): send everything.
+        assert indexnow_base.choose_base([marker("f" * 40)], lambda sha: indexnow_base.commits_since(sha, cwd=repo)) == "all"
+
+    # A failed lookup never stops the release: it prints nothing and the caller falls back.
+    with patch.object(indexnow_base, "_list_markers", side_effect=OSError("down")):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            indexnow_base.main()
+        assert out.getvalue().strip() == ""
+
+    # Submission counts as sent only when a batch is accepted by at least one endpoint.
+    class Accepted:
+        status = 202
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+    def refuse(request, timeout=None):
+        raise urllib.error.HTTPError(request.full_url, 403, "no", {}, None)
+
+    def naver_only(request, timeout=None):
+        if "naver" in request.full_url:
+            return Accepted()
+        raise OSError("down")
+
+    quiet = contextlib.redirect_stdout(io.StringIO())
+    with quiet, patch.object(indexnow_submit.urllib.request, "urlopen", refuse):
+        assert indexnow_submit._submit(["https://www.soulib.kr/blog"], "k") is False
+    with contextlib.redirect_stdout(io.StringIO()), patch.object(indexnow_submit.urllib.request, "urlopen", naver_only):
+        assert indexnow_submit._submit(["https://www.soulib.kr/blog"], "k") is True
+    with contextlib.redirect_stdout(io.StringIO()), patch.object(indexnow_submit.urllib.request, "urlopen", refuse), \
+            patch.object(indexnow_submit, "_fetch", return_value=indexnow_submit._key()), \
+            patch.object(sys, "argv", ["indexnow_submit.py", "--all"]), \
+            patch.object(indexnow_submit, "_sitemap_urls", return_value=["https://www.soulib.kr/blog"]):
+        try:
+            indexnow_submit.main()
+            raise AssertionError("a refused submission must fail the step")
+        except SystemExit as exc:
+            assert exc.code and "did not accept" in str(exc.code)
+
+    # The workflow keeps the marker only after IndexNow succeeded, and may list it.
+    workflow = (ROOT_DIR / ".github" / "workflows" / "cloudrun-deploy.yml").read_text(encoding="utf-8")
+    assert "actions: read" in workflow and "python scripts/indexnow_base.py" in workflow
+    keep = workflow[workflow.index("name: Keep the IndexNow marker"):workflow.index("name: Check shared shelf save")]
+    assert "if: steps.indexnow.outcome == 'success'" in keep and "name: indexnow-sent" in keep
+
+
 def main():
     shared_shelves_tmp = Path(os.environ["SHARED_SHELVES_FILE"])
     shared_shelves_tmp.unlink(missing_ok=True)
@@ -1463,6 +1583,7 @@ def main():
     assert_seoul_connect_retry_contract()
     assert_search_stream_origin_contract(client)
     assert_live_smoke_shared_mode_contract()
+    assert_indexnow_base_contract()
 
     cover_choice = merge_live_results(
         [

@@ -98,6 +98,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      actions: read  # find the last release IndexNow went out for (scripts/indexnow_base.py)
       id-token: write  # keyless sign-in to Google Cloud (Workload Identity Federation)
     env:
       IMAGE: ${{ vars.GCP_PROJECT_ID && format('asia-northeast3-docker.pkg.dev/{0}/{1}/web:{2}', vars.GCP_PROJECT_ID, vars.GCP_ARTIFACT_REPOSITORY || 'soulib', github.sha) || '' }}
@@ -156,19 +157,47 @@ jobs:
         run: python scripts/live_smoke.py "$PRODUCTION_BASE_URL" --skip-shared
 
       - name: Notify Naver and Bing (IndexNow)
+        id: indexnow
         continue-on-error: true
         env:
           BEFORE_SHA: ${{ github.event.before || inputs.indexnow_before }}
           SEND_ALL: ${{ inputs.indexnow_all }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          git fetch --quiet --depth=200 origin main || true
+          git fetch --quiet --depth=500 origin main || true
           if [ "$SEND_ALL" = "true" ]; then
             python scripts/indexnow_submit.py --all
+            exit $?
+          fi
+          # Compare from the last release whose IndexNow went out (its "indexnow-sent" marker), so
+          # pages from runs that were cancelled or failed since then are sent too.
+          base="$(python scripts/indexnow_base.py)"
+          if [ "$base" = "all" ]; then
+            echo "The last sent release is not in this history; sending every sitemap URL."
+            python scripts/indexnow_submit.py --all
+          elif [ -n "$base" ]; then
+            echo "Comparing from the last release IndexNow went out for: $base"
+            python scripts/indexnow_submit.py --before "$base"
           elif [ -n "$BEFORE_SHA" ] && git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null; then
+            echo "No sent marker yet; comparing from this push's previous commit."
             python scripts/indexnow_submit.py --before "$BEFORE_SHA"
           else
-            echo "No previous commit to diff against; skipping IndexNow."
+            echo "No previous commit to diff against; IndexNow not sent, no marker kept."
+            exit 1
           fi
+
+      - name: Write the IndexNow marker
+        if: steps.indexnow.outcome == 'success'
+        run: echo "$GITHUB_SHA" > indexnow-sent.txt
+
+      - name: Keep the IndexNow marker
+        # The next release compares from this commit. Holds only the commit id.
+        if: steps.indexnow.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-sent
+          path: indexnow-sent.txt
+          retention-days: 90
 
       - name: Check shared shelf save
         env:

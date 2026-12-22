@@ -1,6 +1,8 @@
 """Notify Naver and Bing (IndexNow) about new or changed public pages.
 
-Runs after a production deploy in GitHub Actions.
+Runs after a production deploy in GitHub Actions. Exits non-zero unless every batch was
+accepted by at least one endpoint; only then does the release keep its "sent" marker
+(see scripts/indexnow_base.py).
 
   python scripts/indexnow_submit.py --before <sha>   # pages changed since <sha>
   python scripts/indexnow_submit.py --all            # every page in the live sitemaps
@@ -109,11 +111,14 @@ def _changed_urls(before):
 
 
 def _submit(urls, key, dry_run=False):
+    """True when every chunk was accepted (HTTP 200/202) by at least one endpoint."""
+    all_accepted = True
     for start in range(0, len(urls), 10000):
         chunk = urls[start:start + 10000]
         body = json.dumps(
             {"host": HOST, "key": key, "keyLocation": f"{BASE}/{key}.txt", "urlList": chunk}
         ).encode("utf-8")
+        accepted = dry_run
         for endpoint in ENDPOINTS:
             if dry_run:
                 print(f"dry-run {endpoint}: {len(chunk)} urls")
@@ -125,11 +130,14 @@ def _submit(urls, key, dry_run=False):
             try:
                 with urllib.request.urlopen(request, timeout=30) as response:
                     print(f"{endpoint}: HTTP {response.status} ({len(chunk)} urls)")
+                    accepted = accepted or response.status in (200, 202)
             except urllib.error.HTTPError as exc:
                 # 202 = accepted, 422/400 = bad urls, 403 = key not verified yet, 429 = too many
                 print(f"{endpoint}: HTTP {exc.code} ({len(chunk)} urls)")
             except Exception as exc:
                 print(f"{endpoint}: failed ({exc.__class__.__name__})")
+        all_accepted = all_accepted and accepted
+    return all_accepted
 
 
 def main():
@@ -155,7 +163,9 @@ def main():
     print(f"Submitting {len(urls)} urls")
     for url in urls[:10]:
         print(f"  {url}")
-    _submit(urls, key, dry_run=args.dry_run)
+    if not _submit(urls, key, dry_run=args.dry_run):
+        # The release keeps no "sent" marker, so the next release resends these pages.
+        raise SystemExit("IndexNow did not accept the submission.")
 
 
 if __name__ == "__main__":
