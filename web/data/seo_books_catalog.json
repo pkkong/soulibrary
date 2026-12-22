@@ -59161,6 +59161,113 @@
    "checked_at": "2026-12-03"
   },
   {
+   "title": "석가모니 인생수업",
+   "author": "석가모니",
+   "publisher": "하이스트",
+   "matched_title": "석가모니 인생수업: 석가모니가 세상에 남긴 삶의 지혜",
+   "image_url": "https://e-book.l4d.or.kr/upload/20244/content/ebook/4801193282114/L4801193282114.jpg",
+   "library_count": 14,
+   "counts": {
+    "kyobo": 14,
+    "yes24": 0,
+    "other": 1
+   },
+   "libraries": [
+    {
+     "code": "geumcheon",
+     "short": "금천",
+     "service_type": "Owned",
+     "provider": "교보문고전자책"
+    },
+    {
+     "code": "nowon",
+     "short": "노원",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "dobong",
+     "short": "도봉",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "dongdaemun",
+     "short": "동대문",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "dongjak",
+     "short": "동작",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "mapo",
+     "short": "마포",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seongdong",
+     "short": "성동",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "yongsan",
+     "short": "용산",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "junggu",
+     "short": "중구",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "gangdong_subs",
+     "short": "강동",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seodaemun_subs",
+     "short": "서대문",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seocho_subs",
+     "short": "서초",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "songpa_subs",
+     "short": "송파",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "yangcheon_subs",
+     "short": "양천",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 81,
+   "checked_at": "2026-12-23"
+  },
+  {
    "title": "설민석의 무도 한국사 특강",
    "author": "설민석",
    "publisher": "휴먼큐브",
@@ -83202,6 +83309,83 @@
    "checked_at": "2026-12-03"
   },
   {
+   "title": "토지",
+   "author": "박경리",
+   "publisher": "마로니에북스",
+   "matched_title": "토지. 15(4부 3권)",
+   "image_url": "https://ebook.dongjak.go.kr/upload/24295/content/ebook/4808960532557/L4808960532557.jpg",
+   "library_count": 10,
+   "counts": {
+    "kyobo": 10,
+    "yes24": 0,
+    "other": 0
+   },
+   "libraries": [
+    {
+     "code": "gwangjin",
+     "short": "광진",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "dobong",
+     "short": "도봉",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "dongjak",
+     "short": "동작",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "mapo",
+     "short": "마포",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seongdong",
+     "short": "성동",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seongbuk",
+     "short": "성북",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "yangcheon_owned",
+     "short": "양천",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "junggu",
+     "short": "중구",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "jungnang",
+     "short": "중랑",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 81,
+   "checked_at": "2026-12-22"
+  },
+  {
    "title": "피터 린치의 이기는 투자",
    "author": "피터 린치",
    "publisher": "흐름출판",
@@ -92719,83 +92903,6 @@
    ],
    "score": 92,
    "checked_at": "2026-12-03"
-  },
-  {
-   "title": "토지",
-   "author": "박경리",
-   "publisher": "마로니에북스",
-   "matched_title": "토지. 15(4부 3권)",
-   "image_url": "https://ebook.dongjak.go.kr/upload/24295/content/ebook/4808960532557/L4808960532557.jpg",
-   "library_count": 10,
-   "counts": {
-    "kyobo": 10,
-    "yes24": 0,
-    "other": 0
-   },
-   "libraries": [
-    {
-     "code": "gwangjin",
-     "short": "광진",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "dobong",
-     "short": "도봉",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "dongjak",
-     "short": "동작",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "mapo",
-     "short": "마포",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seocho",
-     "short": "서초",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seongdong",
-     "short": "성동",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seongbuk",
-     "short": "성북",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yangcheon_owned",
-     "short": "양천",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "junggu",
-     "short": "중구",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "jungnang",
-     "short": "중랑",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    }
-   ],
-   "score": 81,
-   "checked_at": "2026-12-22"
   },
   {
    "title": "팡세",
@@ -122122,5 +122229,5 @@
    "reason": "no_result"
   }
  ],
- "generated_at": "2026-12-21"
+ "generated_at": "2026-12-23"
 }
