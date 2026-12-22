@@ -2,6 +2,8 @@ const PAGE_SIZE = 20;
 const MY_LIBRARY_INVITE = "내 도서관을 정하면 대출 상태가 먼저 표시돼요";
 const SEARCH_PARAMS = new URLSearchParams(window.location.search);
 const SEARCH_API_ENDPOINT = "/api/live_search";
+// The streamed request may go straight to the search server (see search.html); "" = this site.
+const SEARCH_STREAM_ORIGIN = (document.querySelector('meta[name="soulib-search-stream"]') || {}).content || "";
 const libraryPreferences = window.SoulibLibraryPreferences;
 const PROVIDER_LABELS = {
     "교보": "교보",
@@ -557,7 +559,7 @@ async function readSearchLines(response, onEarly) {
 // the final line, asks once more for the regular single answer.
 async function requestSearch(params, signal, onEarly) {
     try {
-        const response = await fetch(`${SEARCH_API_ENDPOINT}?${params}&stream=1`, {signal});
+        const response = await fetch(`${SEARCH_STREAM_ORIGIN}${SEARCH_API_ENDPOINT}?${params}&stream=1`, {signal});
         if (!response.ok) throw new Error("http");
         const finalLine = await readSearchLines(response, onEarly);
         if (finalLine) return finalLine;

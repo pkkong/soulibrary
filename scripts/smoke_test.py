@@ -1365,6 +1365,34 @@ def assert_seoul_connect_retry_contract():
         assert len(session.timeouts) == 1, f"{error.__name__} must not be retried"
 
 
+def assert_search_stream_origin_contract(client):
+    """Only the streamed search may go to the search server's own address, and only when configured."""
+    assert 'soulib-search-stream' not in client.get("/search").get_data(as_text=True)
+    js = (STATIC_DIR / "js" / "search.js").read_text(encoding="utf-8")
+    assert "fetch(`${SEARCH_STREAM_ORIGIN}${SEARCH_API_ENDPOINT}?${params}&stream=1`" in js
+    assert js.count("${SEARCH_STREAM_ORIGIN}") == 1, "the fallback request must stay on this site"
+    origin = "https://soulib-test.asia-northeast3.run.app"
+    saved = {name: os.environ.get(name) for name in ("SEARCH_STREAM_ORIGIN", "API_CORS_ALLOWED_ORIGINS")}
+    try:
+        os.environ["SEARCH_STREAM_ORIGIN"] = origin + "/"
+        os.environ["API_CORS_ALLOWED_ORIGINS"] = "https://www.soulib.kr"
+        page = client.get("/search").get_data(as_text=True)
+        assert f'<meta name="soulib-search-stream" content="{origin}">' in page
+        assert f'<link rel="preconnect" href="{origin}" crossorigin>' in page
+        response = client.get("/api/live_search", headers={"Origin": "https://www.soulib.kr"})
+        assert response.headers.get("Access-Control-Allow-Origin") == "https://www.soulib.kr"
+        response = client.get("/api/live_search", headers={"Origin": "https://evil.example"})
+        assert response.headers.get("Access-Control-Allow-Origin") is None
+        os.environ["SEARCH_STREAM_ORIGIN"] = "javascript:alert(1)"
+        assert 'soulib-search-stream' not in client.get("/search").get_data(as_text=True)
+    finally:
+        for name, value in saved.items():
+            if value is None:
+                os.environ.pop(name, None)
+            else:
+                os.environ[name] = value
+
+
 def main():
     shared_shelves_tmp = Path(os.environ["SHARED_SHELVES_FILE"])
     shared_shelves_tmp.unlink(missing_ok=True)
@@ -1383,6 +1411,7 @@ def main():
     assert_book_holdings_contract(client)
     assert_usage_limits_contract(client)
     assert_seoul_connect_retry_contract()
+    assert_search_stream_origin_contract(client)
 
     cover_choice = merge_live_results(
         [
@@ -1513,7 +1542,7 @@ def main():
     home_body = client.get("/").get_data(as_text=True)
     if '서울 전자도서관 27곳의 전자책을 한 번에 검색하고, 무료로 빌릴 수 있는 도서관을 보여 줍니다. 서울도서관에서 대출 중인 책도 구 전자도서관에서 빌릴 수 있는지 바로 확인하세요.' not in home_body:
         raise AssertionError("home page should carry the agreed search description")
-    if "search.js?v=live20261221a1" not in search_body:
+    if "search.js?v=live20261222a1" not in search_body:
         raise AssertionError("search page should use the current search asset")
     if search_body.find("my_availability.js?v=20261218b2") < 0 or search_body.find("my_availability.js") > search_body.find("search.js?v="):
         raise AssertionError("search page should load the saved-library availability line before search.js")

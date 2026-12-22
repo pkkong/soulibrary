@@ -81,6 +81,23 @@ app.register_blueprint(live_search_bp)
 app.register_blueprint(report_bp)
 
 
+# Firebase Hosting holds a streamed answer back until it is complete, so the search page's first
+# results would wait for the last library. When this is set (the Cloud Run service's own https
+# origin), only the streamed search request goes straight there; everything else, the fallback
+# request included, stays on the page's own address. Empty means same origin, as before.
+# The page origins must also be listed in API_CORS_ALLOWED_ORIGINS.
+def _search_stream_origin():
+    value = (os.environ.get("SEARCH_STREAM_ORIGIN") or "").strip().rstrip("/")
+    if re.fullmatch(r"https://[a-z0-9.-]+", value) or re.fullmatch(r"http://(localhost|127\.0\.0\.1):\d+", value):
+        return value  # local addresses only for trying this out on one machine
+    return ""
+
+
+@app.context_processor
+def search_stream_context():
+    return {"search_stream_origin": _search_stream_origin()}
+
+
 @app.context_processor
 def library_registry_context():
     return {"library_registry": [

@@ -804,7 +804,7 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
         const queue = chunks.map(text => encoder.encode(text));
         return {read: async () => queue.length ? {done: false, value: queue.shift()} : {done: true}};
     }}});
-    const context = vm.createContext({SEARCH_API_ENDPOINT: '/api/live_search', TextDecoder, JSON, Error});
+    const context = vm.createContext({SEARCH_API_ENDPOINT: '/api/live_search', SEARCH_STREAM_ORIGIN: '', TextDecoder, JSON, Error});
     vm.runInContext(helpers, context);
     const early = [];
     const final = await context.readSearchLines(streamed(['{"stage":"early","items":[{"group_key":"a"}]}\n{"sta', 'ge":"final","total":2,"items":[]}\n']), line => early.push(line));
@@ -824,6 +824,13 @@ console.log('frontend holdings/status/shelf-availability regression: ok');
     const recovered = await context.requestSearch('query=x', null, () => {});
     assert.deepEqual(calls, ['/api/live_search?query=x&stream=1', '/api/live_search?query=x'], 'one plain retry after a cut stream');
     assert.equal(recovered.total, 1);
+    // With the search server's own address set, only the streamed request goes there.
+    calls.length = 0;
+    context.SEARCH_STREAM_ORIGIN = 'https://soulib-test.asia-northeast3.run.app';
+    await context.requestSearch('query=x', null, () => {});
+    assert.deepEqual(calls, ['https://soulib-test.asia-northeast3.run.app/api/live_search?query=x&stream=1', '/api/live_search?query=x'],
+        'stream goes to the search server, the retry stays on this site');
+    context.SEARCH_STREAM_ORIGIN = '';
     calls.length = 0;
     context.fetch = async url => { calls.push(url); const error = new Error('aborted'); error.name = 'AbortError'; throw error; };
     await assert.rejects(context.requestSearch('query=x', null, () => {}), {name: 'AbortError'});

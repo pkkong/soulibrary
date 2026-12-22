@@ -4,6 +4,13 @@
 
 {% block body_class %}page-search{% endblock %}
 
+{% block head %}
+{% if search_stream_origin %}
+<meta name="soulib-search-stream" content="{{ search_stream_origin }}">
+<link rel="preconnect" href="{{ search_stream_origin }}" crossorigin>
+{% endif %}
+{% endblock %}
+
 {% block content %}
 <div class="container-compact">
     <div class="search-page">
@@ -131,7 +138,7 @@
 <script src="{{ url_for('static', filename='js/shelf_storage.js', v='20261221a') }}"></script>
 <script src="{{ url_for('static', filename='js/shelf_picker.js', v='20261218r1') }}"></script>
 <script src="{{ url_for('static', filename='js/my_availability.js', v='20261218b2') }}"></script>
-<script src="{{ url_for('static', filename='js/search.js', v='live20261221a1') }}"></script>
+<script src="{{ url_for('static', filename='js/search.js', v='live20261222a1') }}"></script>
 {% endblock %}
 
 {% block scripts %}
