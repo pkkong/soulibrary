@@ -1401,6 +1401,48 @@ def assert_search_stream_origin_contract(client):
                 os.environ[name] = value
 
 
+def assert_live_smoke_shared_mode_contract():
+    """A failed shared shelf save never blocks IndexNow; it warns or fails by one switch."""
+    import contextlib
+    import io
+    sys.path.insert(0, str(ROOT_DIR / "scripts"))
+    import live_smoke
+
+    with patch.dict(os.environ, {}, clear=False):
+        os.environ.pop(live_smoke.SHARED_MODE_ENV, None)
+        assert live_smoke.shared_mode() == "block", "the shared shelf check blocks unless told to warn"
+    assert live_smoke.shared_mode("warn") == "warn" and live_smoke.shared_mode(" BLOCK ") == "block"
+    try:
+        live_smoke.shared_mode("skip")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("an unknown shared shelf mode must stop the run")
+
+    def unavailable(base, path, method="GET", payload=None, timeout=None):
+        if path == "/api/shelves/share":
+            return 503, b"", {"error": "shared_shelves_unavailable"}
+        raise AssertionError(f"unexpected request {method} {path}")
+
+    with TemporaryDirectory() as tmp, patch.object(live_smoke, "request", unavailable), \
+            patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": str(Path(tmp) / "summary.md")}):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            assert live_smoke.run_shared_only("https://example.test", "warn") == 0
+            assert live_smoke.run_shared_only("https://example.test", "block") == 1
+        assert "::warning title=책장 공유 저장 안 됨::" in out.getvalue() and "503" in out.getvalue()
+        assert "책장 공유 저장 안 됨" in (Path(tmp) / "summary.md").read_text(encoding="utf-8")
+        assert "failed: 책장 공유 저장 안 됨" in err.getvalue()
+
+    # Pages and search gate IndexNow; the shared shelf check comes after it, on its own.
+    workflow = (ROOT_DIR / ".github" / "workflows" / "cloudrun-deploy.yml").read_text(encoding="utf-8")
+    smoke_at = workflow.index('live_smoke.py "$PRODUCTION_BASE_URL" --skip-shared')
+    indexnow_at = workflow.index("indexnow_submit.py")
+    shared_at = workflow.index('live_smoke.py "$PRODUCTION_BASE_URL" --only-shared')
+    assert smoke_at < indexnow_at < shared_at, "smoke -> IndexNow -> shared shelf check"
+    assert re.search(r"SHELF_SHARE_SMOKE_MODE: (warn|block)\n", workflow[indexnow_at:shared_at])
+
+
 def main():
     shared_shelves_tmp = Path(os.environ["SHARED_SHELVES_FILE"])
     shared_shelves_tmp.unlink(missing_ok=True)
@@ -1420,6 +1462,7 @@ def main():
     assert_usage_limits_contract(client)
     assert_seoul_connect_retry_contract()
     assert_search_stream_origin_contract(client)
+    assert_live_smoke_shared_mode_contract()
 
     cover_choice = merge_live_results(
         [

@@ -151,7 +151,9 @@ jobs:
           python-version: "3.11"
 
       - name: Run live smoke test
-        run: python scripts/live_smoke.py "$PRODUCTION_BASE_URL"
+        # Pages, data and search. IndexNow below runs only if this passes.
+        # The shared shelf save is checked on its own after IndexNow.
+        run: python scripts/live_smoke.py "$PRODUCTION_BASE_URL" --skip-shared
 
       - name: Notify Naver and Bing (IndexNow)
         continue-on-error: true
@@ -167,3 +169,10 @@ jobs:
           else
             echo "No previous commit to diff against; skipping IndexNow."
           fi
+
+      - name: Check shared shelf save
+        env:
+          # block: a failed save fails the run. warn: a "책장 공유 저장 안 됨" warning, the run passes.
+          # warn only until the shared shelf storage is connected on Cloud Run; then set block.
+          SHELF_SHARE_SMOKE_MODE: warn
+        run: python scripts/live_smoke.py "$PRODUCTION_BASE_URL" --only-shared

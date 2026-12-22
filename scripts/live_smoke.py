@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import os
 import sys
 import urllib.error
 import urllib.parse
@@ -101,24 +102,60 @@ def smoke(base, check_shared=True, check_supporting=False):
         print("ok reports/sitemap read checks")
 
     if check_shared:
-        payload = {
-            "list": {"name": "Migration smoke"},
-            "books": [
-                {
-                    "title": "프로젝트 헤일메리",
-                    "author": "앤디 위어",
-                    "publisher": "알에이치코리아",
-                    "counts": {"kyobo": 1, "yes24": 0, "other": 1, "total": 2},
-                }
-            ],
-        }
-        status, _, share_json = request(base, "/api/shelves/share", method="POST", payload=payload)
-        if status != 201:
-            raise AssertionError(f"POST /api/shelves/share returned {status}, expected 201")
-        if not share_json or not share_json.get("slug"):
-            raise AssertionError("shared shelf response did not include a slug")
-        assert_status(base, f"/shelf/{share_json['slug']}")
-        print("ok shared shelf create/read")
+        check_shared_shelf(base)
+
+
+SHARED_MODE_ENV = "SHELF_SHARE_SMOKE_MODE"
+SHARED_WARNING = "책장 공유 저장 안 됨"
+
+
+def shared_mode(value=None):
+    """block (default): a failed share check fails the run. warn: it is reported, the run goes on."""
+    mode = (value if value is not None else os.environ.get(SHARED_MODE_ENV, "")).strip().lower() or "block"
+    if mode not in {"block", "warn"}:
+        raise ValueError(f"{SHARED_MODE_ENV} must be block or warn, not {mode!r}")
+    return mode
+
+
+def check_shared_shelf(base):
+    payload = {
+        "list": {"name": "Migration smoke"},
+        "books": [
+            {
+                "title": "프로젝트 헤일메리",
+                "author": "앤디 위어",
+                "publisher": "알에이치코리아",
+                "counts": {"kyobo": 1, "yes24": 0, "other": 1, "total": 2},
+            }
+        ],
+    }
+    status, _, share_json = request(base, "/api/shelves/share", method="POST", payload=payload)
+    if status != 201:
+        raise AssertionError(f"POST /api/shelves/share returned {status}, expected 201")
+    if not share_json or not share_json.get("slug"):
+        raise AssertionError("shared shelf response did not include a slug")
+    assert_status(base, f"/shelf/{share_json['slug']}")
+    print("ok shared shelf create/read")
+
+
+def run_shared_only(base, mode):
+    """The shared shelf check on its own. Returns the exit code."""
+    try:
+        check_shared_shelf(base)
+    except Exception as exc:
+        if mode == "warn":
+            # Shown as a yellow warning on the run, without failing it.
+            print(f"::warning title={SHARED_WARNING}::{exc}")
+            summary = os.environ.get("GITHUB_STEP_SUMMARY")
+            if summary:
+                with open(summary, "a", encoding="utf-8") as handle:
+                    handle.write(f"### {SHARED_WARNING}\n\n{exc}\n")
+            print(f"live_smoke: warning: {SHARED_WARNING}: {exc}", file=sys.stderr)
+            return 0
+        print(f"live_smoke: failed: {SHARED_WARNING}: {exc}", file=sys.stderr)
+        return 1
+    print("live_smoke: shared shelf ok")
+    return 0
 
 
 def main():
@@ -126,15 +163,20 @@ def main():
     parser.add_argument("base_url", help="Deployment base URL, for example https://www.soulib.kr")
     parser.add_argument("--skip-shared", action="store_true", help="Skip shared shelf create/read checks.")
     parser.add_argument("--check-supporting", action="store_true", help="Read reports and validate sitemap XML.")
+    parser.add_argument("--only-shared", action="store_true",
+                        help=f"Run only the shared shelf check; {SHARED_MODE_ENV}=warn reports a failure without failing.")
     args = parser.parse_args()
+    if args.only_shared:
+        return run_shared_only(args.base_url, shared_mode())
 
     smoke(args.base_url, check_shared=not args.skip_shared, check_supporting=args.check_supporting)
     print("live_smoke: ok")
+    return 0
 
 
 if __name__ == "__main__":
     try:
-        main()
+        sys.exit(main())
     except Exception as exc:
         print(f"live_smoke: failed: {exc}", file=sys.stderr)
         sys.exit(1)
