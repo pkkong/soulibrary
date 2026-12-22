@@ -23,7 +23,7 @@ from adapters.status_parsers import (
 from config import LIBRARIES, live_config
 from live_search.cache import TTLMemoryCache
 from live_search.relay import fetch_page, operation_deadline, relay_enabled, yes24_status_html
-from utils.http import DEFAULT_HEADERS, DOBONG_HEADERS, get_status_session
+from utils.http import DEFAULT_HEADERS, DOBONG_HEADERS, get_status_session, get_with_connect_retry
 
 status_api_bp = Blueprint("status_api", __name__)
 
@@ -422,7 +422,7 @@ def api_seoul_status():
     try:
         session = get_status_session()
         url = f"https://elib.seoul.go.kr/api/contents/{content_id}"
-        res = session.get(url, timeout=8, headers=DEFAULT_HEADERS, verify=False)
+        res = get_with_connect_retry(session, url, read_timeout=8, headers=DEFAULT_HEADERS, verify=False)
         res.raise_for_status()
         data = res.json(object_pairs_hook=_unique_status_object)
         status = parse_seoul_status(data, content_id)

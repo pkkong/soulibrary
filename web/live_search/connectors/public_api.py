@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from live_search.connectors.common import make_session, request_headers, title_fallback_query
 from live_search.loan import owned, sen_item_loan, seoul_item_loan
 from live_search.models import LiveSearchResult
+from utils.http import get_with_connect_retry
 
 
 def _json_headers(referer: str) -> dict:
@@ -26,11 +27,12 @@ class SeoulLibraryConnector:
         with cls._categories_lock:
             if cls._categories is not None:
                 return cls._categories
-            response = session.get(
+            response = get_with_connect_retry(
+                session,
                 "https://elib.seoul.go.kr/api/category/main",
                 params={"contentType": "EB"},
                 headers=_json_headers("https://elib.seoul.go.kr/"),
-                timeout=timeout,
+                read_timeout=timeout,
                 verify=False,
             )
             response.raise_for_status()
@@ -54,7 +56,8 @@ class SeoulLibraryConnector:
         per_category_limit = max(1, min(int(limit or 20), 10))
 
         def fetch_category(category_no: str):
-            response = session.get(
+            response = get_with_connect_retry(
+                session,
                 "https://elib.seoul.go.kr/api/contents/catesearch",
                 params={
                     "libCode": "",
@@ -68,7 +71,7 @@ class SeoulLibraryConnector:
                     "_": int(time.time() * 1000),
                 },
                 headers=_json_headers("https://elib.seoul.go.kr/"),
-                timeout=timeout,
+                read_timeout=timeout,
                 verify=False,
             )
             response.raise_for_status()

@@ -1322,6 +1322,43 @@ def assert_usage_limits_contract(client):
 
 
 
+def assert_seoul_connect_retry_contract():
+    """Seoul Library: a connection not accepted in time is tried once more, quickly; nothing else is."""
+    import requests
+    from utils import http as http_utils
+
+    class FakeSession:
+        def __init__(self, failures, error=requests.exceptions.ConnectTimeout):
+            self.failures, self.error, self.timeouts = failures, error, []
+
+        def get(self, url, timeout=None, **kwargs):
+            self.timeouts.append(timeout)
+            if len(self.timeouts) <= self.failures:
+                raise self.error("simulated")
+            return "ok"
+
+    session = FakeSession(failures=1)
+    assert http_utils.get_with_connect_retry(session, "https://example.invalid", read_timeout=4.5) == "ok"
+    assert session.timeouts == [(1.5, 4.5), (1.5, 4.5)]
+    # Two short tries still end before the old single 3.5s connect window.
+    assert 2 * http_utils.SEOUL_CONNECT_TIMEOUT <= 3.5
+    session = FakeSession(failures=2)
+    try:
+        http_utils.get_with_connect_retry(session, "https://example.invalid", read_timeout=4.5)
+    except requests.exceptions.ConnectTimeout:
+        pass
+    else:
+        raise AssertionError("a second connect timeout must fail, not retry again")
+    assert len(session.timeouts) == 2
+    for error in (requests.exceptions.ReadTimeout, requests.exceptions.HTTPError):
+        session = FakeSession(failures=1, error=error)
+        try:
+            http_utils.get_with_connect_retry(session, "https://example.invalid", read_timeout=4.5)
+        except error:
+            pass
+        assert len(session.timeouts) == 1, f"{error.__name__} must not be retried"
+
+
 def main():
     shared_shelves_tmp = Path(os.environ["SHARED_SHELVES_FILE"])
     shared_shelves_tmp.unlink(missing_ok=True)
@@ -1339,6 +1376,7 @@ def main():
     assert_partial_provenance_contract()
     assert_book_holdings_contract(client)
     assert_usage_limits_contract(client)
+    assert_seoul_connect_retry_contract()
 
     cover_choice = merge_live_results(
         [
