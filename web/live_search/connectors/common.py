@@ -128,10 +128,19 @@ def ordered_field_results(fields, fetch, parallel=True, failures=None):
             yield outcome(fetch, field)
         return
     pool = ThreadPoolExecutor(max_workers=len(fields))
+    noted = set()
     try:
         futures = [pool.submit(fetch, field) for field in fields]
-        for future in futures:
-            yield outcome(lambda _field: future.result(), None)
+        for index, future in enumerate(futures):
+            result = outcome(lambda _field: future.result(), None) if index not in noted else []
+            if failures is not None:
+                # A later field that has already failed is noted now, without waiting for it:
+                # a caller that stops at these books still says the list is not complete.
+                for later in range(index + 1, len(futures)):
+                    if later not in noted and futures[later].done() and futures[later].exception() is not None:
+                        noted.add(later)
+                        failures.append(futures[later].exception())
+            yield result
     finally:
         pool.shutdown(wait=False, cancel_futures=True)
 
