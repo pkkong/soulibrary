@@ -565,21 +565,26 @@ def _pending_libraries(codes) -> list[dict]:
 
 
 def _closest_first(items: list, query: str, field: str) -> list:
-    """Title and author searched together: books with exactly the searched title (up to a
-    subtitle) or exactly the searched author go first, books that hold the search only inside a
-    longer author name last; within each part the order stays by how many libraries hold the
-    book. Each library now keeps every book it received, so a book's count is right (12-23);
-    the count alone would put books that only hold the word above the author's own books."""
+    """Title and author searched together (12-23). Within each part below, the order stays by
+    how many libraries hold the book:
+      first  books by exactly the searched author, and books with exactly the searched title when
+             at least half as many libraries hold them as the most held book whose title matches
+             the search (a little-held book of that name does not go ahead of the well-held one)
+      then   every other book
+      last   books that hold the search only inside a longer author name ('토지': 한국토지주택공사)"""
     if field != "title_author" or not query:
         return items
-    from live_search.ranking import match_rank, only_in_an_author_name
+    from live_search.ranking import exact_author, exact_title, match_rank, only_in_an_author_name
+
+    def held(item):
+        return int((item.get("counts") or {}).get("total") or len(item.get("libraries") or []))
+    most = max([held(item) for item in items
+                if match_rank(query, "title", item.get("title") or "", item.get("author") or "")[0] <= 3] or [0])
 
     def part(item):
         title, author = item.get("title") or "", item.get("author") or ""
-        if match_rank(query, field, title, author)[0] == 0:
+        if exact_author(query, author) or (exact_title(query, title) and held(item) * 2 >= most):
             return 0
-        # A book that holds the search only inside a longer author name goes last ('토지':
-        # 한국토지주택공사's books), even when many libraries hold it.
         return 2 if only_in_an_author_name(query, title, author) else 1
     return sorted(items, key=part)
 
