@@ -774,6 +774,24 @@ class SeoulPartialTests(unittest.TestCase):
         with self.assertRaises(requests.Timeout):
             self.search()
 
+    def test_after_a_rest_the_first_search_starts_with_four_again(self):
+        from live_search.connectors import common
+        connector = self.public_api.SeoulLibraryConnector
+        self.search()
+        self.assertEqual(connector._start_with, 8)
+        for seconds, first in ((59, 8), (61, 4)):
+            self.search()  # the time of this search is the one the rest is counted from
+            seen = []
+            real = self.public_api._send_categories
+            def spy(*args, **kwargs):
+                seen.append(kwargs.get("first"))
+                return real(*args, **kwargs)
+            shifted = [lambda c=clock: c() + seconds for clock in common._REST_CLOCKS]
+            with patch.object(common, "_REST_CLOCKS", shifted), patch.object(self.public_api, "_send_categories", spy):
+                self.public_api.SeoulLibraryConnector._categories = None
+                self.search()
+            self.assertEqual(seen[0] or self.public_api.SEOUL_FIRST_CONNECTIONS, first, seconds)
+
     def test_the_next_search_starts_with_the_connections_that_worked(self):
         self.delay = 0.05
         self.search()
@@ -1073,6 +1091,9 @@ class SharedConnectionTests(unittest.TestCase):
                     if action == "drop":
                         conn.close()
                         return
+                    if action == "hang":  # dropped without a word: never answers, never closes
+                        time.sleep(30)
+                        return
                     log["requests"] += 1
                     log["cookies"].append([line for line in head.decode().split("\r\n") if line.lower().startswith("cookie:")])
                     if action == "slow":
@@ -1097,6 +1118,81 @@ class SharedConnectionTests(unittest.TestCase):
     def get(self, url, **kwargs):
         from live_search.connectors.common import make_session
         return make_session().get(url, timeout=kwargs.pop("timeout", 3), **kwargs)
+
+    def rest(self, seconds, wall_back=0.0, monotonic_stopped=False):
+        """Pretend the connections rested: shift the clocks the rest is measured with."""
+        from live_search.connectors import common
+        real = list(common._REST_CLOCKS)
+        shifted = []
+        for number, clock in enumerate(real):
+            if number == 0:
+                shifted.append(lambda c=clock: c() + seconds - wall_back)
+            elif monotonic_stopped:
+                shifted.append(clock)  # stood still while the process was stopped
+            else:
+                shifted.append(lambda c=clock: c() + seconds)
+        return patch.object(common, "_REST_CLOCKS", shifted)
+
+    def test_a_connection_dropped_without_a_word_is_not_used_after_61_seconds(self):
+        url, log, listener = self.site(lambda conn, req: "ok" if req == 1 else "hang")
+        try:
+            self.assertEqual(self.get(url).text, "ok")
+            with self.rest(61):
+                started = time.monotonic()
+                self.assertEqual(self.get(url, timeout=(1, 2)).text, "ok")
+                self.assertLess(time.monotonic() - started, 0.5)
+            self.assertEqual(log["connections"], 2)
+        finally:
+            listener.close()
+
+    def test_a_connection_that_rested_59_seconds_is_used_again(self):
+        url, log, listener = self.site(lambda conn, req: "ok")
+        try:
+            self.get(url)
+            with self.rest(59):
+                self.get(url)
+            self.assertEqual(log["connections"], 1)
+        finally:
+            listener.close()
+
+    def test_rest_counts_while_the_process_was_stopped_and_when_the_wall_clock_goes_back(self):
+        from live_search.connectors import common
+        url, log, listener = self.site(lambda conn, req: "ok" if req == 1 else "hang")
+        try:
+            self.get(url)
+            # Stopped process: a clock that does not run while stopped stands still; the wall clock ran.
+            with self.rest(120, monotonic_stopped=True):
+                self.assertEqual(self.get(url, timeout=(1, 2)).text, "ok")
+            self.assertEqual(log["connections"], 2)
+            # Wall clock set back an hour during a 61s rest: the steady clock still sees 61s.
+            with self.rest(61, wall_back=3600):
+                self.assertEqual(self.get(url, timeout=(1, 2)).text, "ok")
+            self.assertEqual(log["connections"], 3)
+            # Wall clock set back with no rest: kept connections are not closed for it, and nothing breaks.
+            stamp = common.rest_stamp()
+            with self.rest(0, wall_back=3600):
+                self.assertLess(common.rested_seconds(stamp), 1)
+        finally:
+            listener.close()
+
+    def test_closing_a_rested_connection_does_not_wait(self):
+        from live_search.connectors import common
+        url, log, listener = self.site(lambda conn, req: "ok")
+        try:
+            for _ in range(4):
+                self.get(url)
+            closes = []
+            real_close = common._HTTPConnection.close
+            def timed_close(conn):
+                started = time.monotonic()
+                real_close(conn)
+                closes.append(time.monotonic() - started)
+            with self.rest(61), patch.object(common._HTTPConnection, "close", timed_close):
+                self.get(url, timeout=(1, 2))
+            self.assertTrue(closes)
+            self.assertLess(max(closes), 0.05)
+        finally:
+            listener.close()
 
     def test_new_connections_still_go_through_the_address_check(self):
         """9188cdb: every new library connection passes the name-lookup fallback; kept ones do not reconnect."""

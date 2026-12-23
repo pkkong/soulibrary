@@ -7,7 +7,8 @@ from concurrent.futures import ThreadPoolExecutor
 import requests
 
 from live_search.connectors.common import (
-    failed_while_opening, make_session, request_headers, start_tracking_open, title_fallback_query,
+    IDLE_CLOSE_SEC, failed_while_opening, make_session, request_headers, rest_stamp, rested_seconds,
+    start_tracking_open, title_fallback_query,
 )
 from live_search.loan import owned, sen_item_loan, seoul_item_loan
 from live_search.host_gate import slot
@@ -159,6 +160,7 @@ class SeoulLibraryConnector:
     platform = "SeoulLibrary"
     _categories = None
     _start_with = None
+    _last_search = None
     _categories_lock = threading.Lock()
 
     def _fetch_categories(self, session, timeout: float):
@@ -241,10 +243,15 @@ class SeoulLibraryConnector:
                 response.raise_for_status()
                 return response.json().get("ContentDataList") or []
 
-        # Start with as many connections as worked last time: they are usually still open.
+        # Start with as many connections as worked last time: they are usually still open. After
+        # a rest they are closed and opened again (IDLE_CLOSE_SEC), so start from the first count.
         cls = type(self)
-        outcome = _send_categories(categories, fetch_category, finish_by, first=cls._start_with)
+        first = cls._start_with
+        if cls._last_search is None or rested_seconds(cls._last_search) > IDLE_CLOSE_SEC:
+            first = None
+        outcome = _send_categories(categories, fetch_category, finish_by, first=first)
         cls._start_with = max(SEOUL_FIRST_CONNECTIONS, min(SEOUL_PARALLEL_CATEGORIES, outcome.working))
+        cls._last_search = rest_stamp()
         answered = [outcome.answers[c] for c in categories if c in outcome.answers]
         if not answered:
             # Counted as the library failing only when every category failed outright;
