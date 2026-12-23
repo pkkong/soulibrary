@@ -58,9 +58,22 @@ def make_session() -> requests.Session:
 SHARED_CONNECTIONS = os.environ.get("LIVE_SEARCH_SHARED_CONNECTIONS", "1") != "0"
 # Connections kept open per library site; a busy moment may open more, which are closed after use.
 KEPT_CONNECTIONS_PER_SITE = max(1, int(os.environ.get("LIVE_SEARCH_KEPT_CONNECTIONS", "4")))
+# Sites that send many requests in one search keep as many connections as they use at once,
+# so a search reuses them instead of opening new ones (서울도서관: 22 category requests).
+KEPT_CONNECTIONS_BY_HOST = {"elib.seoul.go.kr": 8}
 
 
 _sending = threading.local()
+
+
+def start_tracking_open():
+    _sending.opening = False
+
+
+def failed_while_opening() -> bool:
+    """True when the last request on this thread failed while its new connection was being
+    set up, so the site never got it (a TLS set-up that hangs ends as a read time-out)."""
+    return bool(getattr(_sending, "opening", False))
 
 
 class _MarkReuse:
@@ -69,6 +82,12 @@ class _MarkReuse:
     def close(self):
         self._sent = 0  # the object may be opened again for a new connection
         return super().close()
+
+    def connect(self):
+        # Left True when opening the connection (TCP or TLS set-up) fails: nothing was sent.
+        _sending.opening = True
+        super().connect()
+        _sending.opening = False
 
     def request(self, *args, **kwargs):
         _sending.reused = self.sock is not None and getattr(self, "_sent", 0) > 0
@@ -140,6 +159,9 @@ class SharedConnections(TLSAdapter):
                 if context is None:
                     context = self._contexts[key] = _build_ssl_context()
             pool_kwargs["ssl_context"] = context
+        kept = KEPT_CONNECTIONS_BY_HOST.get(host_params.get("host"))
+        if kept:
+            pool_kwargs["maxsize"] = kept
         return host_params, pool_kwargs
 
     def close(self):

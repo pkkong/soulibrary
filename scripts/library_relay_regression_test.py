@@ -656,19 +656,33 @@ class SeoulPartialTests(unittest.TestCase):
         from live_search.connectors import public_api
         self.service, self.public_api, self.host_gate = service, public_api, host_gate
         public_api.SeoulLibraryConnector._categories = None
+        public_api.SeoulLibraryConnector._start_with = None
         service._BREAKER.clear()
-        self.failing, self.delay, self.slow = set(), 0.0, {}
+        self.failing, self.delay, self.slow, self.no_connection = set(), 0.0, {}, {}
+        self.list_not_opened = 0
         self.running, self.peak, self.sent, self.lock = 0, 0, [], threading.Lock()
-        self.patch = patch.object(public_api, "get_with_connect_retry", self.fake)
-        self.patch.start()
+        # Every Seoul request goes to the fake; a request that slipped past it would reach a
+        # closed local port, never the real site.
+        self.patches = [patch.object(public_api, "get_with_connect_retry", self.fake),
+                        patch.object(public_api, "get_once", self.fake),
+                        patch.object(public_api, "SEOUL_ORIGIN", "https://127.0.0.1:9")]
+        for item in self.patches:
+            item.start()
 
     def tearDown(self):
-        self.patch.stop()
+        for item in self.patches:
+            item.stop()
         self.public_api.SeoulLibraryConnector._categories = None
+        self.public_api.SeoulLibraryConnector._start_with = None
         self.service._BREAKER.clear()
 
     def fake(self, session, url, params=None, read_timeout=None, **kwargs):
         if "category/main" in url:
+            if self.list_not_opened > 0:
+                from live_search.connectors import common
+                self.list_not_opened -= 1
+                common._sending.opening = True  # the TLS set-up hung: nothing was sent
+                raise requests.ReadTimeout("set-up hung")
             body = {"ContentDataList": [{"categoryNo": c} for c in SEOUL_FIXTURE["categories"]]}
             return MagicMock(json=lambda: body, raise_for_status=lambda: None, status_code=200)
         category = params["majorCategory"]
@@ -677,6 +691,9 @@ class SeoulPartialTests(unittest.TestCase):
             self.peak = max(self.peak, self.running)
             self.sent.append(category)
         try:
+            if self.no_connection.get(category, 0) > 0:
+                self.no_connection[category] -= 1
+                raise requests.ConnectTimeout("new connection not answered")
             delay = self.slow.get(category, self.delay)
             if delay > read_timeout:
                 time.sleep(read_timeout)
@@ -719,6 +736,57 @@ class SeoulPartialTests(unittest.TestCase):
             self.assertFalse(self.service._breaker_skip("seoul"))
             self.assertEqual(self.service._BREAKER.get("seoul", {}).get("failures", 0), 0)
 
+    def test_a_connection_that_cannot_open_hands_its_category_to_the_others(self):
+        self.no_connection = {"016": 1, "013": 2}  # 016 fails once, 013 twice, then both get through
+        found = self.search()
+        self.assertFalse(getattr(found, "incomplete", False))
+        self.assertEqual(self.sent.count("016"), 2)
+        self.assertEqual(self.sent.count("013"), 3)
+        self.assertTrue(any(result.title == "어린 왕자" for result in found))
+
+    def test_no_more_new_connections_after_one_fails(self):
+        self.delay = 0.05
+        self.no_connection = {SEOUL_FIXTURE["categories"][0]: 1}
+        self.search()
+        self.assertLessEqual(self.peak, self.public_api.SEOUL_FIRST_CONNECTIONS)
+
+    def test_a_category_that_never_gets_through_is_left_out_with_its_reason(self):
+        from live_search import service
+        self.no_connection = {"016": 99}
+        found = self.search()
+        self.assertTrue(getattr(found, "incomplete", False))
+        self.assertEqual(found.missing, {"connect_timeout": 1})
+        self.assertEqual(self.sent.count("016"), self.public_api.SEOUL_TRIES_PER_CATEGORY)
+        logged = io.StringIO()
+        with patch.object(service, "_CACHE", service.TTLMemoryCache(600)), contextlib.redirect_stdout(logged):
+            service.live_search("어린 왕자", "title_author", libraries_raw="seoul")
+        lines = [line for line in logged.getvalue().splitlines() if "[live_search partial]" in line]
+        self.assertEqual(lines, ["[live_search partial] library=seoul missing=1 reasons=connect_timeout:1"])
+        self.assertNotIn("어린", logged.getvalue())
+        self.assertNotIn("seoul.go.kr", logged.getvalue())
+
+    def test_category_list_is_asked_again_when_its_connection_was_never_set_up(self):
+        self.list_not_opened = 2
+        found = self.search()
+        self.assertFalse(getattr(found, "incomplete", False))
+        self.list_not_opened = 3
+        self.public_api.SeoulLibraryConnector._categories = None
+        with self.assertRaises(requests.Timeout):
+            self.search()
+
+    def test_the_next_search_starts_with_the_connections_that_worked(self):
+        self.delay = 0.05
+        self.search()
+        self.assertEqual(self.public_api.SeoulLibraryConnector._start_with, 8)
+        self.peak, self.sent = 0, []
+        self.search()
+        self.assertEqual(self.peak, 8)
+        # A connection that could not be opened: the next search starts with fewer.
+        self.public_api.SeoulLibraryConnector._start_with = None
+        self.no_connection = {SEOUL_FIXTURE["categories"][0]: 1}
+        self.search()
+        self.assertEqual(self.public_api.SeoulLibraryConnector._start_with, self.public_api.SEOUL_FIRST_CONNECTIONS)
+
     def test_all_late_is_slow_not_failed(self):
         self.slow = {c: 30 for c in SEOUL_FIXTURE["categories"]}
         with self.assertRaises(requests.Timeout):
@@ -742,13 +810,25 @@ class SeoulPartialTests(unittest.TestCase):
 
     def test_slow_answers_in_three_rounds_still_complete(self):
         # 2s each: 22 categories at 8 at a time finish in about 6s, inside Seoul's 6.5s.
+        # Eight from the start once a search has seen eight work (they are kept open).
+        self.public_api.SeoulLibraryConnector._start_with = 8
         self.delay = 0.6
         found = self.search(timeout=2.0)
         self.assertFalse(getattr(found, "incomplete", False))
         self.assertEqual(len(set(self.sent)), 22)
         self.assertLessEqual(self.peak, 8)
 
+    def test_first_search_starts_with_four_and_still_completes_when_slow(self):
+        # 2s each from a cold start: 4, then 8, 8, 2 at once is four rounds (about 8s) in Seoul's
+        # 6.5s, so a cold, slow search can come back partial; at 0.6s each it is about 2.4s.
+        self.assertEqual(self.public_api.SEOUL_FIRST_CONNECTIONS, 4)
+        self.delay = 0.6
+        found = self.search(timeout=6.5)
+        self.assertFalse(getattr(found, "incomplete", False))
+        self.assertLessEqual(self.peak, 8)
+
     def test_nothing_is_sent_after_the_time_is_up(self):
+        self.public_api.SeoulLibraryConnector._start_with = 8
         self.delay = 0.4
         self.search(timeout=0.6)  # two rounds of eight start; the third would have no time left
         sent = len(self.sent)
@@ -1018,6 +1098,29 @@ class SharedConnectionTests(unittest.TestCase):
         from live_search.connectors.common import make_session
         return make_session().get(url, timeout=kwargs.pop("timeout", 3), **kwargs)
 
+    def test_new_connections_still_go_through_the_address_check(self):
+        """9188cdb: every new library connection passes the name-lookup fallback; kept ones do not reconnect."""
+        import urllib3.util.connection as u3conn
+        from utils import dns_fallback
+        self.assertIs(u3conn.create_connection, dns_fallback.create_connection)
+        url, log, listener = self.site(lambda conn, req: "ok")
+        opened = []
+        real = dns_fallback._original_create_connection
+        try:
+            with patch.object(dns_fallback, "_original_create_connection",
+                              lambda *a, **k: (opened.append(1), real(*a, **k))[1]):
+                for _ in range(3):
+                    self.assertEqual(self.get(url).text, "ok")
+            self.assertEqual(len(opened), 1)
+            self.assertEqual(log["connections"], 1)
+        finally:
+            listener.close()
+
+    def test_seoul_keeps_eight(self):
+        from live_search.connectors import common
+        self.assertEqual(common.KEPT_CONNECTIONS_BY_HOST["elib.seoul.go.kr"], 8)
+        self.assertEqual(common.KEPT_CONNECTIONS_PER_SITE, 4)
+
     def test_kept_between_searches_without_their_cookies(self):
         url, log, listener = self.site(lambda c, r: "ok")
         try:
@@ -1055,6 +1158,39 @@ class SharedConnectionTests(unittest.TestCase):
             self.assertEqual(log["requests"], 1, "a slow answer is not asked again")
         finally:
             listener.close()
+
+    def test_a_set_up_that_hangs_is_told_apart_from_a_slow_answer(self):
+        """A new connection whose TLS set-up never finishes ends as a read time-out in requests;
+        서울도서관 must know the request never went out, so the category is sent again elsewhere."""
+        import socket as _socket
+        from tempfile import TemporaryDirectory
+        from live_search.connectors import common
+        held = []
+        silent = _socket.socket()
+        silent.bind(("127.0.0.1", 0))
+        silent.listen(8)
+        threading.Thread(target=lambda: held.append(silent.accept()), daemon=True).start()
+        try:
+            common.start_tracking_open()
+            with self.assertRaises(requests.Timeout):
+                self.get(f"https://127.0.0.1:{silent.getsockname()[1]}/", timeout=(0.3, 0.3), verify=False)
+            self.assertTrue(common.failed_while_opening())
+        finally:
+            silent.close()
+        with TemporaryDirectory() as tmp:
+            key, cert = f"{tmp}/k.pem", f"{tmp}/c.pem"
+            made = subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", key,
+                                   "-out", cert, "-days", "1", "-subj", "/CN=127.0.0.1"], capture_output=True)
+            if made.returncode:
+                self.skipTest("openssl not available")
+            url, log, listener = self.site(lambda c, r: "slow", tls_cert=(cert, key))
+            try:
+                common.start_tracking_open()
+                with self.assertRaises(requests.ReadTimeout):
+                    self.get(url, timeout=(0.5, 0.3), verify=False)
+                self.assertFalse(common.failed_while_opening(), "the request went out; the answer was slow")
+            finally:
+                listener.close()
 
     def test_certificate_setting_stays_per_request_under_concurrency(self):
         from tempfile import TemporaryDirectory

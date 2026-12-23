@@ -669,6 +669,11 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
         _breaker_record(code, True)
         if getattr(library_results, "incomplete", False):
             incomplete.append(code)
+            # How many parts were left out and why, for the server log only: no query, no address.
+            missing = getattr(library_results, "missing", None)
+            if missing:
+                reasons = ",".join(f"{kind}:{count}" for kind, count in sorted(missing.items()))
+                log_line(f"[live_search partial] library={code} missing={sum(missing.values())} reasons={reasons}")
         for result in library_results:
             if _provider_allows_result(provider_labels, result) and _result_matches_query(query, field, result):
                 results.append(result)
