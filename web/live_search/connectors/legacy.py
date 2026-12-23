@@ -1,11 +1,12 @@
 import re
+import time
 from urllib.parse import parse_qs, urlencode, urlparse
 
 from lxml import html as lxml_html
 
 from live_search.connectors.common import (
     absolute_url, field_failures, make_session, ordered_field_results, origin_from_url, request_headers, text,
-    with_field_failures,
+    title_and_author, with_field_failures,
 )
 from live_search.loan import eunpyeong_item_loan, gangnam_node_loan, owned
 from live_search.models import LiveSearchResult
@@ -86,6 +87,7 @@ class GangnamConnector:
     }
 
     def search_library(self, lib_code: str, config: dict, query: str, field: str, limit: int, timeout: float):
+        finish_by = time.monotonic() + timeout
         base_url = origin_from_url(config.get("homepage_url") or config.get("total_count_url") or "")
         if not base_url:
             return []
@@ -102,6 +104,8 @@ class GangnamConnector:
             response.raise_for_status()
             return self._parse_results(response.content.decode("euc-kr", "replace"), base_url, lib_code, config)
 
+        if field == "title_author":
+            return title_and_author(search_fields, fetch, limit=limit, query=query, finish_by=finish_by, key=lambda book: (book.identifiers or {}).get("content_id") or f"{book.title}|{book.author}|{book.publisher}")
         failures = field_failures(field)
         for parsed in ordered_field_results(search_fields, fetch, failures=failures):
             for result in parsed:

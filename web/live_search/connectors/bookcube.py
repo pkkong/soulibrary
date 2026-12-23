@@ -1,10 +1,11 @@
 import re
+import time
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 
 from lxml import html as lxml_html
 
 from live_search.connectors.common import (
-    absolute_url, field_failures, make_session, ordered_field_results, origin_from_url, quiet_fallback, request_headers, text, with_field_failures,
+    absolute_url, field_failures, make_session, ordered_field_results, origin_from_url, quiet_fallback, request_headers, text, title_and_author, with_field_failures,
     title_fallback_query,
 )
 from live_search.loan import bookcube_node_loan, owned
@@ -69,6 +70,7 @@ class BookcubeConnector:
     platform = "Bookcube"
 
     def search_library(self, lib_code: str, config: dict, query: str, field: str, limit: int, timeout: float):
+        finish_by = time.monotonic() + timeout
         list_url = _base_list_url(config)
         base_url = origin_from_url(list_url or config.get("homepage_url") or "")
         if not list_url or not base_url:
@@ -95,6 +97,9 @@ class BookcubeConnector:
             # Sent with the others; read only when title and author both found nothing.
             requests.append(("1", fallback))
             fetches[requests[-1]] = quiet_fallback(fetch)
+        if field == "title_author":
+            return title_and_author(requests, lambda request: fetches[request](request), limit=limit, query=query,
+                                    finish_by=finish_by, key=lambda book: (book.identifiers or {}).get("content_id") or f"{book.title}|{book.author}|{book.publisher}")
         failures = field_failures(field)
         for parsed in ordered_field_results(requests, lambda request: fetches[request](request), failures=failures):
             for result in parsed:
