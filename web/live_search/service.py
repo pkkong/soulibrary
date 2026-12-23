@@ -567,11 +567,14 @@ def _pending_libraries(codes) -> list[dict]:
 def _closest_first(items: list, query: str, field: str) -> list:
     """Title and author searched together (12-23). Within each part below, the order stays by
     how many libraries hold the book:
-      first  books by exactly the searched author, and books with exactly the searched title when
-             at least half as many libraries hold them as the most held book whose title matches
-             the search (a little-held book of that name does not go ahead of the well-held one)
+      first  books with exactly the searched title, and books by exactly the searched author, when
+             they are held by at least half as many libraries as the most held book whose title
+             matches the search (for the author: their most held book); with no such title,
+             the author's books go first
       then   every other book
-      last   books that hold the search only inside a longer author name ('토지': 한국토지주택공사)"""
+      last   books that hold the search only inside a longer author name ('토지': 한국토지주택공사)
+    Books held by as many libraries in the same part: a title without a bracketed lead
+    ('(만화)', '(청소년 필독)') first."""
     if field != "title_author" or not query:
         return items
     from live_search.ranking import exact_author, exact_title, match_rank, only_in_an_author_name
@@ -580,12 +583,16 @@ def _closest_first(items: list, query: str, field: str) -> list:
         return int((item.get("counts") or {}).get("total") or len(item.get("libraries") or []))
     most = max([held(item) for item in items
                 if match_rank(query, "title", item.get("title") or "", item.get("author") or "")[0] <= 3] or [0])
+    by_author = [held(item) for item in items if exact_author(query, item.get("author") or "")]
+    author_first = bool(by_author) and max(by_author) * 2 >= most
 
     def part(item):
         title, author = item.get("title") or "", item.get("author") or ""
-        if exact_author(query, author) or (exact_title(query, title) and held(item) * 2 >= most):
-            return 0
-        return 2 if only_in_an_author_name(query, title, author) else 1
+        if (author_first and exact_author(query, author)) or (exact_title(query, title) and held(item) * 2 >= most):
+            first = 0
+        else:
+            first = 2 if only_in_an_author_name(query, title, author) else 1
+        return first, -held(item), title.lstrip().startswith(("(", "["))
     return sorted(items, key=part)
 
 

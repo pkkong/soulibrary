@@ -1010,8 +1010,23 @@ class TitleAndAuthorTogetherTests(unittest.TestCase):
         books = [("역사 저널리즘", "김민", 27), ("역사", "김역사", 24), ("역사란 무엇인가", "카", 25)]
         self.assertEqual(order("역사", books)[0], "역사")  # 24 >= 27 / 2
         self.assertEqual(order("50", [("500", "b", 32), ("50", "a", 16)])[0], "50")  # exactly half goes first
-        # The exact author keeps going first, whatever the count.
-        self.assertEqual(order("한강", [("한강 2", "조정래", 30), ("흰", "한강", 3)])[0], "흰")
+        # The exact author goes first when their most held book is held by at least half as many.
+        self.assertEqual(order("한강", [("한강 2", "조정래", 30), ("소년이 온다", "한강", 31), ("흰", "한강", 3)])[:2],
+                         ["소년이 온다", "흰"])
+        # A pen name that is the word ('사랑', 3 libraries) gets no head start over 32.
+        books = [("사랑의 기술", "에리히 프롬", 32), ("사랑의 생애", "이승우", 28), ("봄날의 시", "사랑", 3)]
+        self.assertEqual(order("사랑", books), ["사랑의 기술", "사랑의 생애", "봄날의 시"])
+        # With no book whose title matches, the author's books go first.
+        self.assertEqual(order("베르베르", [("개미 1", "베르나르 베르베르", 2), ("기타", "x", 9)])[0], "개미 1")
+
+    def test_with_the_same_count_a_title_without_a_bracketed_lead_goes_first(self):
+        from live_search import service
+        items = [{"title": "(만화) 역사", "author": "만화가", "counts": {"total": 24}},
+                 {"title": "역사", "author": "헤로도토스", "counts": {"total": 24}},
+                 {"title": "역사 저널리즘", "author": "김민", "counts": {"total": 27}}]
+        items.sort(key=lambda i: (-i["counts"]["total"], i["title"]))  # as merge_live_results gives them
+        self.assertEqual([i["title"] for i in service._closest_first(items, "역사", "title_author")],
+                         ["역사", "(만화) 역사", "역사 저널리즘"])
 
     def test_the_first_screen_has_the_title_books_of_a_library_still_waiting_for_its_author_answer(self):
         from live_search import service
