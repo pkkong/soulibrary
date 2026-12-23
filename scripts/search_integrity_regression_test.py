@@ -1308,7 +1308,8 @@ class SearchSpeedTests(unittest.TestCase):
                   "total_count_url": "https://ebook.example.test/FxLibrary/product/list/?itemdv=1&page=1"}
         with patch("live_search.connectors.bookcube.make_session", return_value=Session()):
             titles = [r.title for r in BookcubeConnector().search_library("seongdong", config, "검증", "title_author", 20, 4.5)]
-            self.assertEqual(titles, ["검증 도서"])
+            # Title books and author books together (12-23), the title match first.
+            self.assertEqual(titles, ["검증 도서", "저자 일치"])
             self.assertIn("1", seen)
             seen.clear()
             pages["1"] = bookcube_page(notice="[검증]에 대한 검색결과가 없습니다.")
@@ -1336,7 +1337,8 @@ class SearchSpeedTests(unittest.TestCase):
         config = {"homepage_url": "https://ebook.example.test/", "name": "강남"}
         with patch("live_search.connectors.legacy.make_session", return_value=Session()):
             titles = [r.title for r in GangnamConnector().search_library("gangnam", config, "검증", "title_author", 10, 4.5)]
-            self.assertEqual(titles, ["제목 일치"])
+            # Title books and author books together (12-23).
+            self.assertEqual(titles, ["제목 일치", "저자 일치"])
             self.assertIn("title", seen)
             seen.clear()
             pages["title"] = b"<html><body></body></html>"

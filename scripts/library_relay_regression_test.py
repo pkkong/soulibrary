@@ -936,6 +936,56 @@ class SeoulPartialTests(unittest.TestCase):
             title=title, author=author, library_code="seoul", library_name="x", platform="x"))]
 
 
+class TitleAndAuthorTogetherTests(unittest.TestCase):
+    """12-23: the title and author answers are both kept; the closest matches come first."""
+
+    def run_both(self, query, title_books, author_books, wait=None):
+        from live_search.connectors import common
+        from live_search.models import LiveSearchResult
+
+        def book(pair):
+            return LiveSearchResult(title=pair[0], author=pair[1], library_code="mapo", library_name="마포", platform="x")
+        answers = {"title": [book(b) for b in title_books], "author": [book(b) for b in author_books]}
+
+        def fetch(ask):
+            if ask == "author" and wait:
+                time.sleep(wait)
+            return answers[ask]
+        found = common.title_and_author(["title", "author"], fetch, key=lambda b: f"{b.title}|{b.author}", limit=10,
+                                        query=query, finish_by=time.monotonic() + 4.5)
+        return [f"{b.title}/{b.author}" for b in found], getattr(found, "incomplete", False)
+
+    def test_the_author_comes_before_titles_holding_the_name(self):
+        found, partial = self.run_both("한강", [("한강의 기적", "다른 저자"), ("소년이 온다", "한강")],
+                                       [("채식주의자", "한강"), ("소년이 온다", "한강")])
+        self.assertEqual(found, ["소년이 온다/한강", "채식주의자/한강", "한강의 기적/다른 저자"])
+        self.assertFalse(partial)
+
+    def test_an_exact_title_stays_first_and_an_author_sharing_the_word_comes_after(self):
+        found, _ = self.run_both("데미안", [("데미안 읽기 가이드", "이해설"), ("데미안", "헤르만 헤세")],
+                                 [("현대 미술 이야기", "데미안 허스트")])
+        self.assertEqual(found[0], "데미안/헤르만 헤세")
+        self.assertEqual(found[-1], "현대 미술 이야기/데미안 허스트")
+
+    def test_the_same_order_every_time(self):
+        runs = {tuple(self.run_both("역사", [("역사 탐험 2권", "시리즈"), ("역사의 쓸모", "최태성"), ("역사 탐험 1권", "시리즈")],
+                                    [("세계사 개론", "역사학회")])[0]) for _ in range(5)}
+        self.assertEqual(len(runs), 1)
+
+    def test_the_author_answer_is_waited_for_only_a_little(self):
+        from live_search.connectors import common
+        with patch.object(common, "AUTHOR_WAIT_SEC", 0.1):
+            started = time.monotonic()
+            found, partial = self.run_both("한강", [("한강의 기적", "다른 저자")], [("흰", "한강")], wait=0.6)
+        self.assertLess(time.monotonic() - started, 0.4)
+        self.assertEqual(found, ["한강의 기적/다른 저자"])
+        self.assertTrue(partial)
+        with patch.object(common, "AUTHOR_WAIT_SEC", 1.0):
+            found, partial = self.run_both("한강", [("한강의 기적", "다른 저자")], [("흰", "한강")], wait=0.3)
+        self.assertEqual(found, ["흰/한강", "한강의 기적/다른 저자"])
+        self.assertFalse(partial)
+
+
 class TitleAuthorPartialTests(unittest.TestCase):
     """Title and author are searched together. One failing keeps the other's books as a
     partial list; only both failing fails the library (12-23, 강남·교보·북큐브·서울교육청)."""
@@ -999,12 +1049,22 @@ class TitleAuthorPartialTests(unittest.TestCase):
             self.assertTrue(getattr(found, "incomplete", False), code)
             self.assertEqual([book.title for book in found], ["author 0"], code)
 
-    def test_author_still_running_when_title_found_books_is_not_waited_for(self):
-        # Title books are returned at once; an author answer still on its way is not waited for.
-        self.failing, self.delay = {"author"}, {"author": 0.3}
+    def test_author_answer_later_than_the_short_wait_is_partial(self):
+        # After title books, the author answer gets AUTHOR_WAIT_SEC more, then the list is partial.
+        from live_search.connectors import common
+        self.delay = {"author": 1.0}
+        with patch.object(common, "AUTHOR_WAIT_SEC", 0.2):
+            for code, _module, connector, cfg in self.cases:
+                started = time.monotonic()
+                found = connector().search_library(code, cfg, "검증", "title_author", 10, 3.0)
+                self.assertLess(time.monotonic() - started, 0.5, code)
+                self.assertTrue(getattr(found, "incomplete", False), code)
+                self.assertEqual([book.title for book in found], ["title 0"], code)
+
+    def test_both_answers_are_kept(self):
         for code, found in self.run_all().items():
             self.assertFalse(getattr(found, "incomplete", False), code)
-            self.assertEqual([book.title for book in found], ["title 0"], code)
+            self.assertEqual(sorted(book.title for book in found), ["author 0", "title 0"], code)
 
     def test_author_already_failed_when_title_found_books_is_partial(self):
         # QA 12-23: searching '한강', the author request had failed but the list looked complete.

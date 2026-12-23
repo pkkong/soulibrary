@@ -1,11 +1,13 @@
 import re
+import time
 from urllib.parse import urlencode, urlparse
 
 import requests
 from lxml import html as lxml_html
 
 from live_search.connectors.common import (
-    field_failures, make_session, ordered_field_results, quiet_fallback, title_fallback_query, with_field_failures,
+    field_failures, make_session, ordered_field_results, quiet_fallback, title_and_author, title_fallback_query,
+    with_field_failures,
 )
 from live_search.loan import kyobo_node_loan, owned
 from live_search.models import LiveSearchResult
@@ -76,6 +78,7 @@ class KyoboNewConnector:
         return make_session()
 
     def search_library(self, lib_code: str, config: dict, query: str, field: str, limit: int, timeout: float):
+        finish_by = time.monotonic() + timeout
         base_url, base_path = _base_from_config(config)
         if not base_url:
             return []
@@ -127,7 +130,11 @@ class KyoboNewConnector:
             # Sent with the others; read only when title and author both found nothing.
             requests.append(("ctts", fallback))
             fetches[requests[-1]] = quiet_fallback(fetch)
-        # The relay shares one budget across fields, so it stays sequential.
+        if field == "title_author" and not use_relay:
+            return title_and_author(
+                requests, lambda request: fetches[request](request), limit=limit, query=query, finish_by=finish_by,
+                key=lambda book: (book.identifiers or {}).get("brcd") or f"{book.title}|{book.author}|{book.publisher}")
+        # The relay shares one budget across fields, so it stays sequential (title books first, as before).
         failures = field_failures(field)
         for parsed in ordered_field_results(requests, lambda request: fetches[request](request),
                                             parallel=not use_relay, failures=failures):
