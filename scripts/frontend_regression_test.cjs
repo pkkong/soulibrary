@@ -300,7 +300,13 @@ records = searchCopy({...failures, incomplete_libraries: ['jongno'], incomplete_
 assert.equal(records['search-feedback-text'].textContent, '도서관 2곳은 확인하지 못했어요. 종로는 일부 결과만 가져왔어요.',
     'failures first, then the partial library, in one note');
 records = searchCopy({...partOnly, incomplete_libraries: ['jongno', 'gangseo'], incomplete_library_names: ['종로', '강서']}, 3);
-assert.equal(records['search-feedback-text'].textContent, '종로·강서는 일부 결과만 가져왔어요.');
+assert.equal(records['search-feedback-text'].textContent, '도서관 2곳(종로·강서)은 일부 결과만 가져왔어요.');
+records = searchCopy({...partOnly, incomplete_library_names: ['종로', '강서', '강남']}, 3);
+assert.equal(records['search-feedback-text'].textContent, '도서관 3곳(종로·강서·강남)은 일부 결과만 가져왔어요.');
+records = searchCopy({...partOnly, incomplete_library_names: ['종로', '강서', '강남', '마포']}, 3);
+assert.equal(records['search-feedback-text'].textContent, '도서관 4곳은 일부 결과만 가져왔어요.', 'four or more are counted');
+records = searchCopy({...failures, incomplete_library_names: ['종로', '강서', '강남', '마포', '성동']}, 1);
+assert.equal(records['search-feedback-text'].textContent, '도서관 2곳은 확인하지 못했어요. 도서관 5곳은 일부 결과만 가져왔어요.');
 records = searchCopy({...partOnly, incomplete_library_names: ['서울도서관']}, 3);
 assert.equal(records['search-feedback-text'].textContent, '서울도서관은 일부 결과만 가져왔어요.', 'particle follows the final sound');
 records = searchCopy({...partOnly, partial: false, incomplete_libraries: [], incomplete_library_names: []}, 8);

@@ -182,15 +182,19 @@ function realFailedLibraryCount() {
     return failed.filter((code) => !known.has(code)).length;
 }
 
-// Libraries that answered with only part of their list (later pages ran out of time):
-// "종로는 일부 결과만 가져왔어요." The particle follows the last name's final sound.
+// Libraries that answered with only part of their list (later pages ran out of time, or
+// one of title/author failed). Counted like the unchecked note: "종로는 일부 결과만 가져왔어요.",
+// "도서관 2곳(종로·강남)은 …", and from four on "도서관 4곳은 …".
+// The particle after one name follows its final sound.
 function incompleteLibraryNote() {
     const names = (Array.isArray(currentMeta.incomplete_library_names) ? currentMeta.incomplete_library_names : []).filter(Boolean);
     if (!names.length) return "";
-    const last = names[names.length - 1];
+    if (names.length >= 4) return `도서관 ${names.length}곳은 일부 결과만 가져왔어요.`;
+    if (names.length > 1) return `도서관 ${names.length}곳(${names.join("·")})은 일부 결과만 가져왔어요.`;
+    const last = names[0];
     const code = last.charCodeAt(last.length - 1) - 0xac00;
     const topic = code >= 0 && code <= 11171 && code % 28 ? "은" : "는";
-    return `${names.join("·")}${topic} 일부 결과만 가져왔어요.`;
+    return `${last}${topic} 일부 결과만 가져왔어요.`;
 }
 
 // Outcome copy (zero-fail design 2026-12-16, cases 1-7):
