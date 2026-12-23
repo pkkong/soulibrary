@@ -879,8 +879,7 @@ class SeoulPartialTests(unittest.TestCase):
         titles = orders[0]
         self.assertEqual(len(titles), len(received))
         # The same title first (a series label in brackets aside), in category order.
-        # A title that is the search up to its subtitle ('어린왕자 : 한영대조') counts as the same title.
-        self.assertEqual(titles[:4], ["어린 왕자", "어린왕자 : 한영대조", "(명작 도서관 32) 어린 왕자", "어린 왕자"])
+        self.assertEqual(titles[:4], ["어린 왕자", "(명작 도서관 32) 어린 왕자", "어린 왕자", "어린왕자"])
         # Cut by category order, the ten held two of these and lost the literature ones (QA 12-23).
         literature = {item["title"] for item in SEOUL_FIXTURE["items"]["016"]}
         self.assertGreaterEqual(sum(title in literature for title in titles[:10]), 5)
@@ -994,10 +993,25 @@ class TitleAndAuthorTogetherTests(unittest.TestCase):
                   "counts": {"total": 23}}]
         self.assertEqual([i["title"] for i in service._closest_first(items[:2], "토지", "title_author")],
                          ["토지 이용 계획", "2024 주택시장 동향"])
-        # Up to its subtitle the title is the search: the same part, then more libraries first.
+        # The little-held book named exactly '총 균 쇠' (3 of 23) does not go ahead of the well-held one.
         by_holdings = sorted(items[2:], key=lambda i: -i["counts"]["total"])  # as merge_live_results gives them
         self.assertEqual([i["title"] for i in service._closest_first(by_holdings, "총 균 쇠", "title_author")][0],
                          "총 균 쇠: 무기·병균·금속은 인류의 운명을 어떻게 바꿨는가")
+
+    def test_an_exact_title_goes_first_only_when_held_by_at_least_half_as_many(self):
+        from live_search import service
+
+        def order(query, books):
+            items = [{"title": t, "author": a, "counts": {"total": n}} for t, a, n in books]
+            items.sort(key=lambda i: -i["counts"]["total"])  # as merge_live_results gives them
+            return [i["title"] for i in service._closest_first(items, query, "title_author")]
+        books = [("삼국지 2", "나관중", 32), ("삼국지 1", "나관중", 31), ("삼국지", "만화가", 13), ("삼국지", "요약", 6)]
+        self.assertEqual(order("삼국지", books)[:2], ["삼국지 2", "삼국지 1"])  # 13 < 32 / 2: no head start
+        books = [("역사 저널리즘", "김민", 27), ("역사", "김역사", 24), ("역사란 무엇인가", "카", 25)]
+        self.assertEqual(order("역사", books)[0], "역사")  # 24 >= 27 / 2
+        self.assertEqual(order("50", [("500", "b", 32), ("50", "a", 16)])[0], "50")  # exactly half goes first
+        # The exact author keeps going first, whatever the count.
+        self.assertEqual(order("한강", [("한강 2", "조정래", 30), ("흰", "한강", 3)])[0], "흰")
 
     def test_the_first_screen_has_the_title_books_of_a_library_still_waiting_for_its_author_answer(self):
         from live_search import service
