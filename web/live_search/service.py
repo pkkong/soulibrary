@@ -882,8 +882,9 @@ def live_search(
         else:
             payload = _search_payload(query, field, providers, libraries, deadline=deadline)
         meta = payload["meta"]
+        # A library that sent only part of its list may send all of it next time: never a known gap.
         only_known_gaps = bool(meta["failed_libraries"]) and set(meta["failed_libraries"]) <= set(
-            meta.get("unavailable_libraries") or [])
+            meta.get("unavailable_libraries") or []) and not meta.get("incomplete_libraries")
         if not meta["partial"] or (only_known_gaps and deadline is None):
             # Skipped libraries stay skipped for the breaker cooldown, so the
             # rest of the answer is as complete as a fresh search would be.

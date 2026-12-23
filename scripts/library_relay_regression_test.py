@@ -528,6 +528,56 @@ class Yes24TimeAndSlotTests(unittest.TestCase):
         for expiry, _ in service._CACHE._items.values():
             self.assertLessEqual(expiry - time.time(), service.LIVE_SEARCH_PARTIAL_TTL_SEC + 1)
 
+    def test_partial_list_with_a_known_gap_is_kept_15_seconds_and_retry_gets_the_full_list(self):
+        """QA 12-23: 종로 late pages + 송파 known gap was stored up to the breaker cooldown (about 5 min)."""
+        from live_search import service
+        from live_search.models import IncompleteResults, LiveSearchResult
+
+        def book(code, title):
+            return LiveSearchResult(title=title, library_code=code, library_name=code, platform="YES24")
+        jongno_slow = [True]
+
+        def search_library(self_, code, cfg, query, field, limit, timeout):
+            if code == "songpa_owned":
+                raise AssertionError("a skipped library is never asked")
+            if code == "jongno" and jongno_slow[0]:
+                return IncompleteResults([book("jongno", "역사 1")])
+            return [book(code, "역사 1"), book(code, "역사 2")]
+
+        clock = [1000.0]
+        now = time.time
+        for stream in (False, True):
+            jongno_slow[0] = True
+            service._BREAKER.clear()
+            for _ in range(service.LIVE_SEARCH_BREAKER_THRESHOLD):
+                service._breaker_record("songpa_owned", False, time.monotonic())
+            cache = service.TTLMemoryCache(600)
+            stored = []
+            real_set = cache.set
+            cache.set = lambda k, v, ttl_seconds=None: (stored.append(ttl_seconds), real_set(k, v, ttl_seconds=ttl_seconds))
+            early = []
+            kwargs = {"on_early": early.append} if stream else {}
+            with patch.object(service.Yes24Connector, "search_library", search_library), \
+                    patch.object(service, "_CACHE", cache), \
+                    patch.object(service, "_result_matches_query", return_value=True), \
+                    patch.object(service, "_breaker_warming_up", return_value=False), \
+                    patch.object(service.time, "time", lambda: now() + clock[0] - 1000.0):
+                first = service.live_search("역사", "title_author", libraries_raw="jongno,songpa_owned", **kwargs)
+                meta = first["meta"]
+                self.assertEqual(meta["incomplete_libraries"], ["jongno"])
+                self.assertEqual(meta["unavailable_libraries"], ["songpa_owned"])
+                self.assertEqual(stored, [service.LIVE_SEARCH_PARTIAL_TTL_SEC], f"stream={stream}: 15 seconds only")
+                # 20 seconds later 종로 answers in full: the next search (or 다시 검색) asks again.
+                jongno_slow[0] = False
+                clock[0] += 20
+                again = service.live_search("역사", "title_author", libraries_raw="jongno,songpa_owned", **kwargs)
+                self.assertFalse(again["meta"]["cache_hit"], f"stream={stream}")
+                self.assertEqual(again["meta"]["incomplete_libraries"], [])
+                self.assertEqual(again["total"], 2)
+                # The complete answer with only the known gap keeps its longer time, as before.
+                self.assertGreater(stored[-1], service.LIVE_SEARCH_PARTIAL_TTL_SEC)
+        service._BREAKER.clear()
+
     def test_at_most_two_requests_at_once_and_waiting_stays_inside_the_time(self):
         from live_search import host_gate, service
         from config import live_config
