@@ -1,0 +1,232 @@
+{
+ "note": "Made-up category answers in the shape of 서울도서관's (QA 12-23 cases), for ranking tests only.",
+ "cases": {
+  "한강": {
+   "001": [
+    {
+     "contentsKey": "한강-001-0",
+     "title": "한강 이야기",
+     "author": "다른 저자"
+    },
+    {
+     "contentsKey": "한강-001-1",
+     "title": "한강 의 기적",
+     "author": "다른 저자"
+    },
+    {
+     "contentsKey": "한강-001-2",
+     "title": "한강 을 걷다",
+     "author": "다른 저자"
+    },
+    {
+     "contentsKey": "한강-001-3",
+     "title": "한강 생태 도감",
+     "author": "다른 저자"
+    },
+    {
+     "contentsKey": "한강-001-4",
+     "title": "한강 사진집",
+     "author": "다른 저자"
+    },
+    {
+     "contentsKey": "한강-001-5",
+     "title": "한강 역사 산책",
+     "author": "다른 저자"
+    },
+    {
+     "contentsKey": "한강-001-6",
+     "title": "한강 다리 이야기",
+     "author": "다른 저자"
+    },
+    {
+     "contentsKey": "한강-001-7",
+     "title": "한강 변 풍경",
+     "author": "다른 저자"
+    },
+    {
+     "contentsKey": "한강-001-8",
+     "title": "한강 공원 안내",
+     "author": "다른 저자"
+    },
+    {
+     "contentsKey": "한강-001-9",
+     "title": "한강 유람선",
+     "author": "다른 저자"
+    }
+   ],
+   "003": [
+    {
+     "contentsKey": "한강-003-0",
+     "title": "한강의 기적 다시 보기",
+     "author": "김경제"
+    }
+   ],
+   "016": [
+    {
+     "contentsKey": "한강-016-0",
+     "title": "소년이 온다",
+     "author": "한강"
+    },
+    {
+     "contentsKey": "한강-016-1",
+     "title": "채식주의자",
+     "author": "한강"
+    },
+    {
+     "contentsKey": "한강-016-2",
+     "title": "작별하지 않는다",
+     "author": "한강"
+    }
+   ]
+  },
+  "역사": {
+   "001": [
+    {
+     "contentsKey": "역사-001-0",
+     "title": "한국사 이야기",
+     "author": "이"
+    }
+   ],
+   "009": [
+    {
+     "contentsKey": "역사-009-0",
+     "title": "세계의 역사와 문화 대백과사전",
+     "author": "박"
+    },
+    {
+     "contentsKey": "역사-009-1",
+     "title": "역사",
+     "author": "E.H.카"
+    }
+   ],
+   "013": [
+    {
+     "contentsKey": "역사-013-0",
+     "title": "역사의 쓸모",
+     "author": "최태성"
+    },
+    {
+     "contentsKey": "역사-013-1",
+     "title": "역사란 무엇인가",
+     "author": "카"
+    },
+    {
+     "contentsKey": "역사-013-2",
+     "title": "역사 탐험 1권",
+     "author": "시리즈"
+    },
+    {
+     "contentsKey": "역사-013-3",
+     "title": "역사 탐험 2권",
+     "author": "시리즈"
+    },
+    {
+     "contentsKey": "역사-013-4",
+     "title": "역사 탐험 3권",
+     "author": "시리즈"
+    },
+    {
+     "contentsKey": "역사-013-5",
+     "title": "역사 탐험 4권",
+     "author": "시리즈"
+    },
+    {
+     "contentsKey": "역사-013-6",
+     "title": "역사 탐험 5권",
+     "author": "시리즈"
+    },
+    {
+     "contentsKey": "역사-013-7",
+     "title": "역사 탐험 6권",
+     "author": "시리즈"
+    },
+    {
+     "contentsKey": "역사-013-8",
+     "title": "역사 탐험 7권",
+     "author": "시리즈"
+    },
+    {
+     "contentsKey": "역사-013-9",
+     "title": "역사 탐험 8권",
+     "author": "시리즈"
+    }
+   ],
+   "016": [
+    {
+     "contentsKey": "역사-016-0",
+     "title": "(만화) 역사",
+     "author": "만화가"
+    }
+   ]
+  },
+  "해리 포터": {
+   "016": [
+    {
+     "contentsKey": "해리 포터-016-0",
+     "title": "해리 포터와 마법사의 돌 1",
+     "author": "J.K. 롤링"
+    },
+    {
+     "contentsKey": "해리 포터-016-1",
+     "title": "해리 포터와 마법사의 돌 2",
+     "author": "J.K. 롤링"
+    },
+    {
+     "contentsKey": "해리 포터-016-2",
+     "title": "해리 포터와 비밀의 방 1",
+     "author": "J.K. 롤링"
+    },
+    {
+     "contentsKey": "해리 포터-016-3",
+     "title": "해리 포터와 비밀의 방 2",
+     "author": "J.K. 롤링"
+    },
+    {
+     "contentsKey": "해리 포터-016-4",
+     "title": "해리 포터와 아즈카반의 죄수 1",
+     "author": "J.K. 롤링"
+    },
+    {
+     "contentsKey": "해리 포터-016-5",
+     "title": "해리 포터와 불의 잔 1",
+     "author": "J.K. 롤링"
+    },
+    {
+     "contentsKey": "해리 포터-016-6",
+     "title": "해리 포터와 불사조 기사단 1",
+     "author": "J.K. 롤링"
+    },
+    {
+     "contentsKey": "해리 포터-016-7",
+     "title": "해리 포터와 혼혈 왕자 1",
+     "author": "J.K. 롤링"
+    },
+    {
+     "contentsKey": "해리 포터-016-8",
+     "title": "해리 포터와 죽음의 성물 1",
+     "author": "J.K. 롤링"
+    },
+    {
+     "contentsKey": "해리 포터-016-9",
+     "title": "해리 포터와 저주받은 아이",
+     "author": "J.K. 롤링"
+    },
+    {
+     "contentsKey": "해리 포터-016-10",
+     "title": "[세트] 해리 포터 1-7",
+     "author": "J.K. 롤링"
+    },
+    {
+     "contentsKey": "해리 포터-016-11",
+     "title": "해리 포터 (전7권)",
+     "author": "J.K. 롤링"
+    },
+    {
+     "contentsKey": "해리 포터-016-12",
+     "title": "해리 포터 마법 백과",
+     "author": "J.K. 롤링"
+    }
+   ]
+  }
+ }
+}
