@@ -7,8 +7,8 @@ from concurrent.futures import ThreadPoolExecutor
 import requests
 
 from live_search.connectors.common import (
-    IDLE_CLOSE_SEC, failed_while_opening, make_session, request_headers, rest_stamp, rested_seconds,
-    start_tracking_open, title_fallback_query,
+    IDLE_CLOSE_SEC, failed_while_opening, kept_from_answers, make_session, request_headers, rest_stamp,
+    rested_seconds, start_tracking_open, title_fallback_query,
 )
 from live_search.loan import owned, sen_item_loan, seoul_item_loan
 from live_search.host_gate import slot
@@ -272,9 +272,10 @@ class SeoulLibraryConnector:
                 seen.add(content_id)
                 results.append(self._result(lib_code, config, item, content_id, title))
         if field in ("title_author", "title", "author"):
-            # Books that match the search best go first, so cutting to the limit keeps them.
+            # Books that match the search best go first, so a cut keeps them.
             results.sort(key=lambda result: match_rank(query, field, result.title, result.author))
-        results = results[:limit]
+        # Every book received is kept (up to twice the limit), so its card counts 서울도서관.
+        results = results[:kept_from_answers(limit)]
         if outcome.errors:
             partial = IncompleteResults(results)
             partial.missing = outcome.missing_reasons()
