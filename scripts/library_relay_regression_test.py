@@ -874,14 +874,16 @@ class SeoulPartialTests(unittest.TestCase):
             orders.append([result.title for result in found])
         self.assertEqual(orders[0], orders[1])
         self.assertEqual(orders[0], orders[2])
+        # Every book received is kept (18 here, at most twenty), so each card counts 서울도서관.
+        received = {item["contentsKey"] for items in SEOUL_FIXTURE["items"].values() for item in items}
         titles = orders[0]
-        self.assertEqual(len(titles), 10)
+        self.assertEqual(len(titles), len(received))
         # The same title first (a series label in brackets aside), in category order.
         self.assertEqual(titles[:4], ["어린 왕자", "(명작 도서관 32) 어린 왕자", "어린 왕자", "어린왕자"])
         # Cut by category order, the ten held two of these and lost the literature ones (QA 12-23).
         literature = {item["title"] for item in SEOUL_FIXTURE["items"]["016"]}
-        self.assertGreaterEqual(sum(title in literature for title in titles), 5)
-        self.assertNotIn("처음 양모인형 : 니들 펠트로 ‘빨강 머리 앤’, ‘어린 왕자’ 등 동화 속 주인공 만들기", titles)
+        self.assertGreaterEqual(sum(title in literature for title in titles[:10]), 5)
+        self.assertNotIn("처음 양모인형 : 니들 펠트로 ‘빨강 머리 앤’, ‘어린 왕자’ 등 동화 속 주인공 만들기", titles[:10])
         self.assertTrue(all("왕자" in title for title in titles))
 
 
@@ -905,7 +907,7 @@ class SeoulPartialTests(unittest.TestCase):
         self.assertEqual(self.shown("한강", "author"), own)
         # Title only: books by 한강 are not what was asked; titles holding the word stay.
         titles = self.shown("한강", "title")
-        self.assertEqual(len(titles), 10)
+        self.assertGreaterEqual(len(titles), 10)
         self.assertTrue(all("한강" in t for t in titles))
 
     def test_history_same_title_first(self):
@@ -917,9 +919,10 @@ class SeoulPartialTests(unittest.TestCase):
 
     def test_harry_potter_single_books_before_sets(self):
         titles = [t for t, _a in self.ranked("해리 포터")]
-        self.assertEqual(len(titles), 10)
+        self.assertEqual(len(titles), 13)  # all received: sets are kept, after the single books
         for left_out in ("[세트] 해리 포터 1-7", "해리 포터 (전7권)", "해리 포터 마법 백과"):
-            self.assertNotIn(left_out, titles)
+            self.assertNotIn(left_out, titles[:10])
+            self.assertIn(left_out, titles)
         for volume in ("해리 포터와 아즈카반의 죄수 1", "해리 포터와 불사조 기사단 1", "해리 포터와 저주받은 아이"):
             self.assertIn(volume, titles)
         self.assertEqual([t for t, _a in self.ranked("해리 포터", "title")], titles)
@@ -927,7 +930,7 @@ class SeoulPartialTests(unittest.TestCase):
     def test_author_field_for_a_title_word_finds_no_wrong_books(self):
         # '어린 왕자' as an author: nobody is called that, and no title-only match goes first.
         ranked = self.ranked("어린 왕자", "author", SEOUL_FIXTURE["items"])
-        self.assertEqual(len(ranked), 10)
+        self.assertEqual(len(ranked), 18)
         self.assertEqual(self.shown_from(ranked, "어린 왕자", "author"), [])
 
     def shown_from(self, ranked, query, field):
@@ -971,6 +974,49 @@ class TitleAndAuthorTogetherTests(unittest.TestCase):
         runs = {tuple(self.run_both("역사", [("역사 탐험 2권", "시리즈"), ("역사의 쓸모", "최태성"), ("역사 탐험 1권", "시리즈")],
                                     [("세계사 개론", "역사학회")])[0]) for _ in range(5)}
         self.assertEqual(len(runs), 1)
+
+    def test_every_book_received_is_kept_up_to_twenty(self):
+        # Cut to ten, books the library holds fell off and their cards counted fewer libraries.
+        found, _ = self.run_both("한강", [(f"한강 이야기 {i}", "다른 저자") for i in range(10)],
+                                 [(f"작품 {i}", "한강") for i in range(10)])
+        self.assertEqual(len(found), 20)
+        self.assertEqual(found[:10], [f"작품 {i}/한강" for i in range(10)])
+        found, _ = self.run_both("한강", [(f"한강 이야기 {i}", "다른 저자") for i in range(15)],
+                                 [(f"작품 {i}", "한강") for i in range(15)])
+        self.assertEqual(len(found), 20)
+
+    def test_a_late_author_answer_is_named_in_the_server_log(self):
+        from live_search.connectors import common
+        from live_search.models import LiveSearchResult
+        with patch.object(common, "AUTHOR_WAIT_SEC", 0.05):
+            def fetch(ask):
+                if ask == "author":
+                    time.sleep(0.3)
+                    return []
+                return [LiveSearchResult(title="한강의 기적", author="x", library_code="mapo", library_name="마포", platform="x")]
+            found = common.title_and_author(["title", "author"], fetch, key=lambda b: b.title, limit=10,
+                                            query="한강", finish_by=time.monotonic() + 4.5)
+        self.assertTrue(found.incomplete)
+        self.assertEqual(found.missing, {"author_late": 1})
+
+        def failing(ask):
+            if ask == "author":
+                raise requests.ConnectTimeout("x")
+            return fetch("title")
+        found = common.title_and_author(["title", "author"], failing, key=lambda b: b.title, limit=10,
+                                        query="한강", finish_by=time.monotonic() + 4.5)
+        self.assertEqual(found.missing, {"author_connect_timeout": 1})
+
+    def test_on_the_screen_the_exact_author_and_title_come_before_more_held_books(self):
+        from live_search import service
+        items = [{"title": "한강 다리 이야기", "author": "다른 저자", "counts": {"total": 18}},
+                 {"title": "소년이 온다", "author": "한강", "counts": {"total": 16}},
+                 {"title": "한강의 기적", "author": "다른 저자", "counts": {"total": 17}},
+                 {"title": "흰", "author": "한강", "counts": {"total": 12}}]
+        ordered = [item["title"] for item in service._closest_first(items, "한강", "title_author")]
+        self.assertEqual(ordered, ["소년이 온다", "흰", "한강 다리 이야기", "한강의 기적"])
+        # Title-only and author-only searches keep the order by holdings.
+        self.assertEqual(service._closest_first(items, "한강", "title"), items)
 
     def test_the_author_answer_is_waited_for_only_a_little(self):
         from live_search.connectors import common

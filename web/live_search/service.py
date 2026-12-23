@@ -563,11 +563,23 @@ def _pending_libraries(codes) -> list[dict]:
             for code in sorted(set(codes), key=list(LIBRARIES).index)]
 
 
+def _closest_first(items: list, query: str, field: str) -> list:
+    """Title and author searched together: books with exactly the searched title or exactly the
+    searched author go first; within each part the order stays by how many libraries hold the
+    book. Each library now keeps every book it received, so a book's count is right (12-23);
+    the count alone would put books that only hold the word above the author's own books."""
+    if field != "title_author" or not query:
+        return items
+    from live_search.ranking import match_rank
+    return sorted(items, key=lambda item: 0 if match_rank(
+        query, field, item.get("title") or "", item.get("author") or "")[0] == 0 else 1)
+
+
 def _early_page(raw_results: list, refine: str, limit: int, pending=(), stage: str = "early",
                 query: str = "", field: str = "title_author") -> dict:
     """First page of what has arrived so far. Never cached: counts are
     incomplete, and its detail links are replaced by the full answer's."""
-    merged = merge_live_results(raw_results)
+    merged = _closest_first(merge_live_results(raw_results), query, field)
     items = [item for item in merged if _item_matches_refine(item, refine)]
     page = items[:limit]
     for item in page:
@@ -765,7 +777,7 @@ def _search_payload(query: str, field: str, providers: list[str], libraries: lis
         raw_results, diagnostics = _search_libraries(query, field, library_codes, providers)
     else:
         raw_results, diagnostics = _search_libraries(query, field, library_codes, providers, deadline=deadline)
-    merged_items = merge_live_results(raw_results)
+    merged_items = _closest_first(merge_live_results(raw_results), query, field)
     incomplete = _incomplete_codes(diagnostics)
     partial = bool(incomplete) or any(
         diagnostic.get("error_count") or diagnostic.get("errors") for diagnostic in diagnostics)

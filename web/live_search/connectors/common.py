@@ -345,6 +345,29 @@ def ordered_field_results(fields, fetch, parallel=True, failures=None):
 AUTHOR_WAIT_SEC = max(0.0, float(os.environ.get("LIVE_SEARCH_AUTHOR_WAIT", "1.5")))
 
 
+def kept_from_answers(limit) -> int:
+    """How many received books one library keeps when it merges several answers (title and
+    author; 서울도서관's categories): every book received, up to twice the per-library limit.
+    Cutting to the limit dropped books the library holds, so their cards counted fewer
+    libraries than the book page (12-23: 『한강 다리 이야기』 18 → 4)."""
+    return 2 * max(1, int(limit or 10))
+
+
+def failure_reason(error) -> str:
+    """A short kind for the server log: never the query or an address."""
+    if error is None:
+        return "not_sent"
+    if isinstance(error, requests.ConnectTimeout):
+        return "connect_timeout"
+    if isinstance(error, requests.Timeout):
+        return "read_timeout"
+    if isinstance(error, requests.ConnectionError):
+        return "connection_error"
+    if isinstance(error, requests.HTTPError):
+        return "http_error"
+    return type(error).__name__
+
+
 def title_and_author(asks, fetch, *, key, limit, query, finish_by, field_count=2):
     """Title and author asked at once; the books of both are kept (12-23: searching '한강', the
     titles holding the word used to hide every book by 한강).
@@ -353,30 +376,36 @@ def title_and_author(asks, fetch, *, key, limit, query, finish_by, field_count=2
     The title answer is waited for as before. The author answer then gets up to AUTHOR_WAIT_SEC
     more when the title found books (the whole time when it did not); an author answer still
     missing then marks the list as partial. The fallback is read only when both found nothing.
-    The same book from both answers is kept once; the closest matches come first."""
+    The same book from both answers is kept once; the closest matches come first, and every
+    book received is kept (up to kept_from_answers). A partial list carries .missing for the
+    server log: author_late when the author answer was still on its way after the wait."""
     from concurrent.futures import TimeoutError as WaitTimeout
 
     from live_search.ranking import match_rank
 
     pool = ThreadPoolExecutor(max_workers=len(asks))
-    failures = []
+    failures, missing = [], {}
+    names = ("title", "author", "shorter")
 
-    def take(future, until):
+    def take(number, until):
         try:
-            return future.result(timeout=max(0.0, until - time.monotonic()))
+            return futures[number].result(timeout=max(0.0, until - time.monotonic()))
         except WaitTimeout:
             failures.append(requests.Timeout("answer still on its way"))
+            kind = f"{names[number]}_late"
         except Exception as exc:
             failures.append(exc)
+            kind = f"{names[number]}_{failure_reason(exc)}"
+        missing[kind] = missing.get(kind, 0) + 1
         return []
 
     try:
         futures = [pool.submit(fetch, ask) for ask in asks]
-        found = list(take(futures[0], finish_by))
+        found = list(take(0, finish_by))
         until = min(finish_by, time.monotonic() + AUTHOR_WAIT_SEC) if found else finish_by
-        found += take(futures[1], until)
+        found += take(1, until)
         if not found and len(futures) > 2:
-            found = list(take(futures[2], finish_by))
+            found = list(take(2, finish_by))
     finally:
         pool.shutdown(wait=False, cancel_futures=True)
     books, seen = [], set()
@@ -387,7 +416,10 @@ def title_and_author(asks, fetch, *, key, limit, query, finish_by, field_count=2
         seen.add(mark)
         books.append(book)
     books.sort(key=lambda book: match_rank(query, "title_author", book.title, book.author))
-    return with_field_failures(books[:limit], failures, field_count)
+    kept = with_field_failures(books[:kept_from_answers(limit)], failures, field_count)
+    if getattr(kept, "incomplete", False):
+        kept.missing = missing
+    return kept
 
 
 def field_failures(field):
