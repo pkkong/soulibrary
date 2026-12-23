@@ -644,5 +644,39 @@ class Yes24TimeAndSlotTests(unittest.TestCase):
         self.assertTrue(all(timeout <= 4.5 for _page, timeout in log))
 
 
+class SeoulCategoryTests(unittest.TestCase):
+    """서울도서관: every category is asked, at most 4 at a time, and books keep category order."""
+
+    def test_four_at_a_time_and_category_order(self):
+        from live_search.connectors import public_api
+        from config import live_config
+        running, peak, lock, asked = [0], [0], threading.Lock(), []
+
+        def fake_get(session, url, params=None, **_):
+            if "category/main" in url:
+                body = {"ContentDataList": [{"categoryNo": str(i)} for i in range(22)]}
+            else:
+                category = params["majorCategory"]
+                with lock:
+                    running[0] += 1
+                    peak[0] = max(peak[0], running[0])
+                    asked.append(category)
+                time.sleep(0.03 * (22 - int(category)) / 22)  # later categories answer first
+                with lock:
+                    running[0] -= 1
+                body = {"ContentDataList": [{"contentsKey": f"{category}-{i}", "title": f"책 {category}-{i}"}
+                                            for i in range(2)]}
+            return MagicMock(json=lambda: body, raise_for_status=lambda: None)
+
+        with patch.object(public_api, "get_with_connect_retry", fake_get), \
+                patch.object(public_api.SeoulLibraryConnector, "_categories", None):
+            found = public_api.SeoulLibraryConnector().search_library("seoul", live_config("seoul"), "역사",
+                                                                      "title_author", 10, 4.5)
+        self.assertEqual(sorted(asked, key=int), [str(i) for i in range(22)], "every category is still asked")
+        self.assertEqual(peak[0], 4)
+        self.assertEqual([book.identifiers["content_id"] for book in found],
+                         [f"{c}-{i}" for c in range(5) for i in range(2)], "first books follow category order")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

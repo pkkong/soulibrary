@@ -1,7 +1,8 @@
+import os
 import re
 import threading
 import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor
 
 from live_search.connectors.common import make_session, request_headers, title_fallback_query
 from live_search.loan import owned, sen_item_loan, seoul_item_loan
@@ -13,6 +14,9 @@ def _json_headers(referer: str) -> dict:
     headers = request_headers(referer)
     headers["Accept"] = "application/json, text/plain, */*"
     return headers
+
+
+SEOUL_PARALLEL_CATEGORIES = max(1, int(os.environ.get("SEOUL_PARALLEL_CATEGORIES", "4")))
 
 
 class SeoulLibraryConnector:
@@ -52,7 +56,11 @@ class SeoulLibraryConnector:
 
         results = []
         seen = set()
-        max_workers = min(8, len(categories))
+        # The site has no search across categories (an empty category answers with a non-JSON page,
+        # 2026-12-23), so each search asks every category. Four at a time instead of eight: the
+        # new server's connections to this site fail most (12-23), and the answer waits for the
+        # slowest category either way.
+        max_workers = min(SEOUL_PARALLEL_CATEGORIES, len(categories))
         per_category_limit = max(1, min(int(limit or 20), 10))
 
         def fetch_category(category_no: str):
@@ -79,7 +87,9 @@ class SeoulLibraryConnector:
 
         with ThreadPoolExecutor(max_workers=max_workers) as executor:
             futures = [executor.submit(fetch_category, category_no) for category_no in categories]
-            for future in as_completed(futures):
+            # Category order, not arrival order: the same search keeps the same first books
+            # however fast each category answers.
+            for future in futures:
                 for item in future.result():
                     content_id = item.get("contentsKey") or ""
                     title = item.get("title") or ""
