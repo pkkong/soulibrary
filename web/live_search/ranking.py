@@ -9,16 +9,50 @@ _BRACKETS = re.compile(r"\([^)]*\)|\[[^\]]*\]")
 # A set of several books sold as one ('[세트] … 1-7', '(전7권)') goes after the single books.
 _BUNDLE = re.compile(r"세트|전\s*\d+\s*권|\d+\s*[-~]\s*\d+\s*권?\s*$")
 _AUTHOR_ROLE = re.compile(r"(지음|저|글|옮김|역|그림|엮음|편)$")
+# Where a subtitle starts: a colon, a dash between spaces, or a bracket. Words that simply go on
+# ('모순 사회') are not a subtitle.
+_SUBTITLE = re.compile(r"\s*[:：;]|\s+[-–—~]\s*|\s*[-–—]\s+|\s*[(\[<〈《「『]")
+_ROLE_WORDS = frozenset({"지음", "저", "글", "옮김", "역", "그림", "엮음", "편", "지은이", "옮긴이", "외", "공저", "편저", "사진"})
 
 
 def author_names(author: str) -> list:
     return [_AUTHOR_ROLE.sub("", normalize_text(part)) for part in re.split(r"[,;/·]", author or "") if part.strip()]
 
 
+def title_head(title: str) -> str:
+    """The title up to its subtitle: 『총 균 쇠: 무기·병균·금속은…』 → 총 균 쇠."""
+    return _SUBTITLE.split(title or "", maxsplit=1)[0]
+
+
+def author_matches(query: str, author: str) -> bool:
+    """The searched words are one author's whole name, or one whole part of it (성 or 이름):
+    '무라카미 하루키', '하루키', '베르베르'. Not a piece of a word: '토지' is not 한국토지주택공사."""
+    wanted = normalize_text(query)
+    if not wanted:
+        return False
+    for name in re.split(r"[,;/·]", author or ""):
+        name = _BRACKETS.sub(" ", name)
+        words = [word for word in name.split() if word not in _ROLE_WORDS]
+        if wanted == _AUTHOR_ROLE.sub("", normalize_text(" ".join(words))):
+            return True
+        if any(wanted == _AUTHOR_ROLE.sub("", normalize_text(word)) for word in words):
+            return True
+    return False
+
+
+def only_in_an_author_name(query: str, title: str, author: str) -> bool:
+    """The book holds the search only inside a longer author name (전국역사교사모임 for '역사',
+    한국토지주택공사 for '토지'): it goes after every other book, never ahead of them."""
+    if match_rank(query, "title", title, author)[0] <= 3:
+        return False
+    return not author_matches(query, author)
+
+
 def match_rank(query: str, field: str, title: str, author: str) -> tuple:
     """Closest books first, so the cut to the limit keeps them. Ties keep the order the site
     sent (category order), so the same search always lists the same books.
-      0  the same title (series brackets aside) or, when authors count, the same author
+      0  the same title (series brackets aside, or up to its subtitle) or, when authors count,
+         the same author
       1  the title starts with the search
       2  the title (or author) holds the whole search
       3  every word is there
@@ -31,10 +65,11 @@ def match_rank(query: str, field: str, title: str, author: str) -> tuple:
     words = [w for w in (normalize_text(word) for word in (query or "").split()) if w]
     bare = normalize_text(_BRACKETS.sub("", title or ""))
     full = normalize_text(title)
+    head = normalize_text(title_head(title))
     names = author_names(author)
     by_title, by_author = field in ("title", "title_author"), field in ("author", "title_author")
     bundle = 1 if _BUNDLE.search(title or "") else 0
-    if (by_title and wanted in (bare, full) and not bundle) or (by_author and wanted in names):
+    if (by_title and wanted in (bare, full, head) and not bundle) or (by_author and wanted in names):
         return (0, bundle)
     if by_title and bare.startswith(wanted):
         return (1, bundle)
