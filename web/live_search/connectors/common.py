@@ -345,6 +345,24 @@ def ordered_field_results(fields, fetch, parallel=True, failures=None):
 AUTHOR_WAIT_SEC = max(0.0, float(os.environ.get("LIVE_SEARCH_AUTHOR_WAIT", "1.5")))
 
 
+_parts = threading.local()
+
+
+def send_parts_to(sink):
+    """While a library searches on this thread, books it already has (title books while the
+    author answer is on its way) go to sink(books), so the first screen can show them."""
+    _parts.sink = sink
+
+
+def _send_part(books):
+    sink = getattr(_parts, "sink", None)
+    if sink is not None:
+        try:
+            sink(books)
+        except Exception:  # a preview must never break the search
+            pass
+
+
 def kept_from_answers(limit) -> int:
     """How many received books one library keeps when it merges several answers (title and
     author; 서울도서관's categories): every book received, up to twice the per-library limit.
@@ -376,16 +394,29 @@ def title_and_author(asks, fetch, *, key, limit, query, finish_by, field_count=2
     The title answer is waited for as before. The author answer then gets up to AUTHOR_WAIT_SEC
     more when the title found books (the whole time when it did not); an author answer still
     missing then marks the list as partial. The fallback is read only when both found nothing.
-    The same book from both answers is kept once; the closest matches come first, and every
+    The same book from both answers is kept once; the closest matches come first (a book that
+    holds the search only inside a longer author name last), and every
     book received is kept (up to kept_from_answers). A partial list carries .missing for the
     server log: author_late when the author answer was still on its way after the wait."""
     from concurrent.futures import TimeoutError as WaitTimeout
 
-    from live_search.ranking import match_rank
+    from live_search.ranking import match_rank, only_in_an_author_name
 
     pool = ThreadPoolExecutor(max_workers=len(asks))
     failures, missing = [], {}
     names = ("title", "author", "shorter")
+
+    def merged(found):
+        books, seen = [], set()
+        for book in found:
+            mark = key(book)
+            if mark in seen:
+                continue
+            seen.add(mark)
+            books.append(book)
+        books.sort(key=lambda book: (only_in_an_author_name(query, book.title, book.author),
+                                     match_rank(query, "title_author", book.title, book.author)))
+        return books[:kept_from_answers(limit)]
 
     def take(number, until):
         try:
@@ -403,20 +434,16 @@ def title_and_author(asks, fetch, *, key, limit, query, finish_by, field_count=2
         futures = [pool.submit(fetch, ask) for ask in asks]
         found = list(take(0, finish_by))
         until = min(finish_by, time.monotonic() + AUTHOR_WAIT_SEC) if found else finish_by
+        if found and not futures[1].done():
+            _send_part(IncompleteResults(merged(found)))
+        # Books that hold the search only inside a longer author name ('토지' in
+        # 한국토지주택공사) are kept but go after all the others.
         found += take(1, until)
         if not found and len(futures) > 2:
             found = list(take(2, finish_by))
     finally:
         pool.shutdown(wait=False, cancel_futures=True)
-    books, seen = [], set()
-    for book in found:
-        mark = key(book)
-        if mark in seen:
-            continue
-        seen.add(mark)
-        books.append(book)
-    books.sort(key=lambda book: match_rank(query, "title_author", book.title, book.author))
-    kept = with_field_failures(books[:kept_from_answers(limit)], failures, field_count)
+    kept = with_field_failures(merged(found), failures, field_count)
     if getattr(kept, "incomplete", False):
         kept.missing = missing
     return kept

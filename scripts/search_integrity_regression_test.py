@@ -1295,7 +1295,7 @@ class SearchSpeedTests(unittest.TestCase):
     def test_bookcube_title_first_with_concurrent_author_request(self):
         from live_search.connectors.bookcube import BookcubeConnector
         title_item = BOOKCUBE_ITEM
-        author_item = BOOKCUBE_ITEM.replace("A123", "B456").replace("검증 도서", "저자 일치")
+        author_item = BOOKCUBE_ITEM.replace("A123", "B456").replace("검증 도서", "저자 일치").replace("홍길동", "검증")
         pages = {"1": bookcube_page(title_item), "2": bookcube_page(author_item)}
         seen = []
 
@@ -1309,7 +1309,7 @@ class SearchSpeedTests(unittest.TestCase):
         with patch("live_search.connectors.bookcube.make_session", return_value=Session()):
             titles = [r.title for r in BookcubeConnector().search_library("seongdong", config, "검증", "title_author", 20, 4.5)]
             # Title books and author books together (12-23), the title match first.
-            self.assertEqual(titles, ["검증 도서", "저자 일치"])
+            self.assertEqual(titles, ["저자 일치", "검증 도서"])  # the searched name is the author
             self.assertIn("1", seen)
             seen.clear()
             pages["1"] = bookcube_page(notice="[검증]에 대한 검색결과가 없습니다.")
@@ -1320,10 +1320,10 @@ class SearchSpeedTests(unittest.TestCase):
     def test_gangnam_title_first_with_concurrent_author_request(self):
         from live_search.connectors.legacy import GangnamConnector
 
-        def page(book_num, title):
+        def page(book_num, title, writer="저자"):
             return (f'<html><body><div class="book"><div class="book_title"><a href="book_detail.asp?book_num={book_num}">'
-                    f'{title}</a></div><div class="writer">저자</div></div></body></html>').encode("euc-kr")
-        pages = {"title": page("T1", "제목 일치"), "author": page("A1", "저자 일치")}
+                    f'{title}</a></div><div class="writer">{writer}</div></div></body></html>').encode("euc-kr")
+        pages = {"title": page("T1", "제목 일치"), "author": page("A1", "저자 일치", "검증")}
         seen = []
 
         class Session:
@@ -1338,7 +1338,7 @@ class SearchSpeedTests(unittest.TestCase):
         with patch("live_search.connectors.legacy.make_session", return_value=Session()):
             titles = [r.title for r in GangnamConnector().search_library("gangnam", config, "검증", "title_author", 10, 4.5)]
             # Title books and author books together (12-23).
-            self.assertEqual(titles, ["제목 일치", "저자 일치"])
+            self.assertEqual(titles, ["저자 일치", "제목 일치"])  # the searched name is the author
             self.assertIn("title", seen)
             seen.clear()
             pages["title"] = b"<html><body></body></html>"

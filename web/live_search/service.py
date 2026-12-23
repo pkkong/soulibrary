@@ -15,6 +15,7 @@ import requests
 from config import LIBRARIES, LIBRARY_SHORT, library_notice_name, live_config
 from live_search.cache import TTLMemoryCache
 from live_search.connectors.bookers import BookersConnector
+from live_search.connectors.common import send_parts_to
 from live_search.connectors.bookcube import BookcubeConnector, BookcubeSearchDocumentError
 from live_search.connectors.kyobo import KyoboNewConnector
 from live_search.connectors.legacy import DobongKyoboConnector, EunpyeongConnector, GangnamConnector
@@ -564,15 +565,23 @@ def _pending_libraries(codes) -> list[dict]:
 
 
 def _closest_first(items: list, query: str, field: str) -> list:
-    """Title and author searched together: books with exactly the searched title or exactly the
-    searched author go first; within each part the order stays by how many libraries hold the
+    """Title and author searched together: books with exactly the searched title (up to a
+    subtitle) or exactly the searched author go first, books that hold the search only inside a
+    longer author name last; within each part the order stays by how many libraries hold the
     book. Each library now keeps every book it received, so a book's count is right (12-23);
     the count alone would put books that only hold the word above the author's own books."""
     if field != "title_author" or not query:
         return items
-    from live_search.ranking import match_rank
-    return sorted(items, key=lambda item: 0 if match_rank(
-        query, field, item.get("title") or "", item.get("author") or "")[0] == 0 else 1)
+    from live_search.ranking import match_rank, only_in_an_author_name
+
+    def part(item):
+        title, author = item.get("title") or "", item.get("author") or ""
+        if match_rank(query, field, title, author)[0] == 0:
+            return 0
+        # A book that holds the search only inside a longer author name goes last ('토지':
+        # 한국토지주택공사's books), even when many libraries hold it.
+        return 2 if only_in_an_author_name(query, title, author) else 1
+    return sorted(items, key=part)
 
 
 def _early_page(raw_results: list, refine: str, limit: int, pending=(), stage: str = "early",
@@ -653,10 +662,41 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
     timings = {}
     submitted = {}
     incomplete = []  # answered with part of their list (later pages ran out of time)
+    # Books a library already has while it still waits (title books while its author answer is
+    # on its way), for the early pages only: replaced by the library's answer, never added to it.
+    parts, parts_lock = {}, threading.Lock()
+
+    def search_one(code, connector, *args):
+        if on_early is None:
+            return connector.search_library(code, *args)
+
+        def keep_part(books):
+            with parts_lock:
+                if code not in finished:
+                    parts[code] = list(books)
+        send_parts_to(keep_part)
+        try:
+            return connector.search_library(code, *args)
+        finally:
+            send_parts_to(None)
+
+    finished = set()
+
+    def matching(books):
+        return [book for book in books
+                if _provider_allows_result(provider_labels, book) and _result_matches_query(query, field, book)]
+
+    def snapshot():
+        with parts_lock:
+            waiting = [book for code, books in parts.items() if code not in finished for book in books]
+        return list(results) + matching(waiting)
 
     def collect(future):
         code, platform = futures[future]
         handled.add(future)
+        with parts_lock:
+            finished.add(code)
+            parts.pop(code, None)
         now = time.monotonic()
         timings[code] = int((now - started) * 1000)
         try:
@@ -703,8 +743,9 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
                 continue
             library_timeout = float(cfg.get("live_timeout") or LIVE_SEARCH_LIBRARY_TIMEOUT)
             future = executor.submit(
-                connector.search_library,
+                search_one,
                 code,
+                connector,
                 cfg,
                 query,
                 field,
@@ -735,10 +776,11 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
                     collect(future)
                 # The early page goes once the mark has passed; after it, one
                 # short update each time a library answers while others still run.
-                if pending and results and (done if early_sent else time.monotonic() >= early_at):
+                arrived = snapshot() if pending else []
+                if pending and arrived and (done if early_sent else time.monotonic() >= early_at):
                     early_sent = True
                     try:
-                        on_early(list(results), [futures[future][0] for future in pending])
+                        on_early(arrived, [futures[future][0] for future in pending])
                     except Exception as exc:  # an early preview must never break the search
                         log_line(f"[live_search early warning] {exc}")
     except TimeoutError:

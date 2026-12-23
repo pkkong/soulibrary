@@ -879,7 +879,8 @@ class SeoulPartialTests(unittest.TestCase):
         titles = orders[0]
         self.assertEqual(len(titles), len(received))
         # The same title first (a series label in brackets aside), in category order.
-        self.assertEqual(titles[:4], ["어린 왕자", "(명작 도서관 32) 어린 왕자", "어린 왕자", "어린왕자"])
+        # A title that is the search up to its subtitle ('어린왕자 : 한영대조') counts as the same title.
+        self.assertEqual(titles[:4], ["어린 왕자", "어린왕자 : 한영대조", "(명작 도서관 32) 어린 왕자", "어린 왕자"])
         # Cut by category order, the ten held two of these and lost the literature ones (QA 12-23).
         literature = {item["title"] for item in SEOUL_FIXTURE["items"]["016"]}
         self.assertGreaterEqual(sum(title in literature for title in titles[:10]), 5)
@@ -974,6 +975,75 @@ class TitleAndAuthorTogetherTests(unittest.TestCase):
         runs = {tuple(self.run_both("역사", [("역사 탐험 2권", "시리즈"), ("역사의 쓸모", "최태성"), ("역사 탐험 1권", "시리즈")],
                                     [("세계사 개론", "역사학회")])[0]) for _ in range(5)}
         self.assertEqual(len(runs), 1)
+
+    def test_a_book_holding_the_search_only_inside_an_author_name_goes_last(self):
+        found, _ = self.run_both("토지", [("토지 1", "박경리"), ("토지 이용 계획", "국토연구원")],
+                                 [("2024 주택시장 동향", "한국토지주택공사"), ("토지 2", "박경리")])
+        self.assertEqual(found[-1], "2024 주택시장 동향/한국토지주택공사")  # kept, but last
+        found, _ = self.run_both("하루키", [("하루키 잡문집 해설", "이평론")],
+                                 [("해변의 카프카", "무라카미 하루키 지음"), ("노르웨이의 숲", "무라카미 하루키 (지은이)")])
+        self.assertEqual(found[1:], ["해변의 카프카/무라카미 하루키 지음", "노르웨이의 숲/무라카미 하루키 (지은이)"])
+        # With no title books the author answer is kept whole, as before.
+        found, _ = self.run_both("토지", [], [("2024 주택시장 동향", "한국토지주택공사")])
+        self.assertEqual(found, ["2024 주택시장 동향/한국토지주택공사"])
+        from live_search import service
+        items = [{"title": "2024 주택시장 동향", "author": "한국토지주택공사", "counts": {"total": 18}},
+                 {"title": "토지 이용 계획", "author": "국토연구원", "counts": {"total": 12}},
+                 {"title": "총 균 쇠", "author": "렛베일북스 편집부", "counts": {"total": 3}},
+                 {"title": "총 균 쇠: 무기·병균·금속은 인류의 운명을 어떻게 바꿨는가", "author": "재레드 다이아몬드",
+                  "counts": {"total": 23}}]
+        self.assertEqual([i["title"] for i in service._closest_first(items[:2], "토지", "title_author")],
+                         ["토지 이용 계획", "2024 주택시장 동향"])
+        # Up to its subtitle the title is the search: the same part, then more libraries first.
+        by_holdings = sorted(items[2:], key=lambda i: -i["counts"]["total"])  # as merge_live_results gives them
+        self.assertEqual([i["title"] for i in service._closest_first(by_holdings, "총 균 쇠", "title_author")][0],
+                         "총 균 쇠: 무기·병균·금속은 인류의 운명을 어떻게 바꿨는가")
+
+    def test_the_first_screen_has_the_title_books_of_a_library_still_waiting_for_its_author_answer(self):
+        from live_search import service
+        from live_search.connectors import common
+        from live_search.models import LiveSearchResult
+
+        def book(title, author, code):
+            return LiveSearchResult(title=title, author=author, library_code=code, library_name=code, platform="x",
+                                    identifiers={"content_id": title})
+
+        class Waiting:  # title books at once, the author answer after 0.6s
+            platform = "x"
+
+            def search_library(self, code, cfg, query, field, limit, timeout):
+                def fetch(ask):
+                    if ask == "author":
+                        time.sleep(0.6)
+                        return [book("소년이 온다", "한강", code), book("흰", "한강", code)]
+                    return [book("소년이 온다", "한강", code), book("한강의 기적", "다른 저자", code)]
+                return common.title_and_author(["title", "author"], fetch, key=lambda b: b.title, limit=limit,
+                                               query=query, finish_by=time.monotonic() + timeout)
+
+        class Slow:  # another library that answers last, so the early page goes out
+            platform = "x"
+
+            def search_library(self, code, *args):
+                time.sleep(0.9)
+                return [book("소년이 온다", "한강", code)]
+        connectors = {"mapo": Waiting(), "gangnam": Waiting(), "yongsan": Slow()}
+        pages = []
+        with patch.object(service, "LIVE_SEARCH_EARLY_AFTER_SEC", 0.2), \
+                patch.object(service, "_connector_for_library", lambda code, cfg: connectors.get(code)), \
+                patch.object(service, "_breaker_skip", lambda code: False):
+            results, _ = service._search_libraries("한강", "title_author", list(connectors), [],
+                                                   on_early=lambda books, pending: pages.append(
+                                                       ([(b.library_code, b.title) for b in books], list(pending))))
+        first_books, first_pending = pages[0]
+        self.assertEqual(sorted(first_pending), ["gangnam", "mapo", "yongsan"])
+        # The waiting libraries' title books are on the first screen, each once.
+        self.assertEqual(sorted(first_books), sorted([("gangnam", "소년이 온다"), ("gangnam", "한강의 기적"),
+                                                      ("mapo", "소년이 온다"), ("mapo", "한강의 기적")]))
+        for books, _pending in pages:
+            self.assertEqual(len(books), len(set(books)), "a library's book counted twice")
+        final = sorted((b.library_code, b.title) for b in results)
+        self.assertEqual(final.count(("mapo", "소년이 온다")), 1)
+        self.assertIn(("mapo", "흰"), final)
 
     def test_every_book_received_is_kept_up_to_twenty(self):
         # Cut to ten, books the library holds fell off and their cards counted fewer libraries.
@@ -1081,7 +1151,9 @@ class TitleAuthorPartialTests(unittest.TestCase):
 
     def parse(self, html, *args, **kwargs):
         field = html if isinstance(html, str) else html.decode()
-        return [self.Book(title=f"{field} {n}", author="저자", library_code="x", library_name="x", platform="x",
+        # The author answer holds books by the searched name, as a library's author search does.
+        return [self.Book(title=f"{field} {n}", author="검증 지음" if field == "author" else "저자",
+                          library_code="x", library_name="x", platform="x",
                           identifiers={"content_id": f"{field}{n}", "brcd": f"{field}{n}"})
                 for n in range(self.books[field])]
 
