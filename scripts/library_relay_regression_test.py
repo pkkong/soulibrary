@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "web"))
 import requests
 from flask import Flask
 import library_relay_app
-from config import LIBRARIES
+from config import LIBRARIES, library_notice_name
 from live_search import relay
 from live_search.connectors.kyobo import KyoboNewConnector
 from live_search.connectors.yes24 import Yes24Connector
@@ -849,10 +849,21 @@ class TitleAuthorPartialTests(unittest.TestCase):
             self.assertTrue(getattr(found, "incomplete", False), code)
             self.assertEqual([book.title for book in found], ["author 0"], code)
 
-    def test_author_fails_after_title_found_books_is_complete(self):
-        self.failing = {"author"}
+    def test_author_still_running_when_title_found_books_is_not_waited_for(self):
+        # Title books are returned at once; an author answer still on its way is not waited for.
+        self.failing, self.delay = {"author"}, {"author": 0.3}
         for code, found in self.run_all().items():
             self.assertFalse(getattr(found, "incomplete", False), code)
+            self.assertEqual([book.title for book in found], ["title 0"], code)
+
+    def test_author_already_failed_when_title_found_books_is_partial(self):
+        # QA 12-23: searching '한강', the author request had failed but the list looked complete.
+        self.failing, self.delay = {"author"}, {"title": 0.1}
+        for code, _module, connector, cfg in self.cases:
+            started = time.monotonic()
+            found = connector().search_library(code, cfg, "검증", "title_author", 10, 3.0)
+            self.assertLess(time.monotonic() - started, 0.3, code)
+            self.assertTrue(getattr(found, "incomplete", False), code)
             self.assertEqual([book.title for book in found], ["title 0"], code)
 
     def test_title_finds_nothing_and_author_fails_is_partial_not_zero(self):
@@ -919,6 +930,31 @@ class TitleAuthorPartialTests(unittest.TestCase):
             raise requests.ConnectionError("dropped")
         with patch.object(public_api.SenConnector, "_search_owned", both_fail), self.assertRaises(requests.ConnectionError):
             public_api.SenConnector().search_library("sen_owned", {}, "채식주의자 한강", "title_author", 10, 3.0)
+
+        def zero_then_shorter_fails(self_, code, cfg, words, limit, timeout):
+            if words == "채식주의자 한강":
+                return []
+            raise requests.ConnectionError("dropped")
+        with patch.object(public_api.SenConnector, "_search_owned", zero_then_shorter_fails):
+            found = public_api.SenConnector().search_library("sen_owned", {}, "채식주의자 한강", "title_author", 10, 3.0)
+        self.assertTrue(getattr(found, "incomplete", False), "zero for the phrase is not sure when the shorter one failed")
+        self.assertEqual(list(found), [])
+
+    def test_notice_names_in_settings_order_every_time(self):
+        from live_search import service
+        from live_search.models import IncompleteResults
+        codes = ["gangnam", "mapo", "seongdong", "jongno"]
+        expected = [code for code in LIBRARIES if code in codes]
+        for slow in codes:  # a different library answers last each time
+            def search_library(self_, code, cfg, query, field, limit, timeout):
+                time.sleep(0.2 if code == slow else 0)
+                return IncompleteResults([])
+            with patch.object(service, "_CACHE", service.TTLMemoryCache(600)), \
+                    patch.object(service, "_connector_for_library", return_value=type("C", (), {"search_library": search_library})()), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                meta = service.live_search("검증", "title_author", libraries_raw=",".join(reversed(codes)))["meta"]
+            self.assertEqual(meta["incomplete_libraries"], expected, slow)
+            self.assertEqual(meta["incomplete_library_names"], [library_notice_name(c) for c in expected])
 
 
 if __name__ == "__main__":

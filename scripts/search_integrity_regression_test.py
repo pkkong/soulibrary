@@ -1511,7 +1511,8 @@ class SearchSpeedTests(unittest.TestCase):
                 "unavailable_libraries": ["songpa_owned", "seongdong"], "diagnostics": []}
         item = {"title": "데미안"}
         item.update(service.counts_partial_provenance("데미안", item, meta))
-        self.assertEqual(item["unavailable_libraries"], ["songpa_owned", "seongdong"])
+        # Named in the settings' library order, whatever order they came in.
+        self.assertEqual(item["unavailable_libraries"], ["seongdong", "songpa_owned"])
         # Detail routes recompute provenance from the item alone.
         again = service.counts_partial_provenance("", item)
         self.assertIn("library_unavailable", again["counts_partial_reasons"])

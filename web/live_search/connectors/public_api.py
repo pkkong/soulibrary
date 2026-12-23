@@ -205,7 +205,8 @@ class SenConnector:
             try:
                 return shorter.result()
             except Exception:
-                return results
+                # The whole phrase found nothing and the shorter search failed: not a sure zero.
+                return IncompleteResults(results)
         finally:
             pool.shutdown(wait=False, cancel_futures=True)
 

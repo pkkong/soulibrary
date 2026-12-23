@@ -281,7 +281,11 @@ COUNTS_PARTIAL_REASONS = ("upstream_failure", "scope_limited", "query_scope", "d
 
 
 def _failure_codes(values) -> list[str]:
-    return list(dict.fromkeys(code for code in values or [] if isinstance(code, str) and code))
+    """Library codes once each, in the settings' library order (not the order they answered),
+    so notices name the same libraries in the same order every time."""
+    codes = list(dict.fromkeys(code for code in values or [] if isinstance(code, str) and code))
+    order = {code: index for index, code in enumerate(LIBRARIES)}
+    return sorted(codes, key=lambda code: order.get(code, len(order)))
 
 
 def _incomplete_codes(diagnostics) -> list[str]:
