@@ -2,6 +2,7 @@ import functools
 import json
 import os
 import re
+import time
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -337,6 +338,56 @@ def ordered_field_results(fields, fetch, parallel=True, failures=None):
             yield result
     finally:
         pool.shutdown(wait=False, cancel_futures=True)
+
+
+# After the title answer, how long the author answer is still waited for. Both were sent at
+# the same moment; the wait never goes past the library's own time.
+AUTHOR_WAIT_SEC = max(0.0, float(os.environ.get("LIVE_SEARCH_AUTHOR_WAIT", "1.5")))
+
+
+def title_and_author(asks, fetch, *, key, limit, query, finish_by, field_count=2):
+    """Title and author asked at once; the books of both are kept (12-23: searching '한강', the
+    titles holding the word used to hide every book by 한강).
+
+    asks: [title, author, (optional quiet shorter-title fallback)], all sent at once.
+    The title answer is waited for as before. The author answer then gets up to AUTHOR_WAIT_SEC
+    more when the title found books (the whole time when it did not); an author answer still
+    missing then marks the list as partial. The fallback is read only when both found nothing.
+    The same book from both answers is kept once; the closest matches come first."""
+    from concurrent.futures import TimeoutError as WaitTimeout
+
+    from live_search.ranking import match_rank
+
+    pool = ThreadPoolExecutor(max_workers=len(asks))
+    failures = []
+
+    def take(future, until):
+        try:
+            return future.result(timeout=max(0.0, until - time.monotonic()))
+        except WaitTimeout:
+            failures.append(requests.Timeout("answer still on its way"))
+        except Exception as exc:
+            failures.append(exc)
+        return []
+
+    try:
+        futures = [pool.submit(fetch, ask) for ask in asks]
+        found = list(take(futures[0], finish_by))
+        until = min(finish_by, time.monotonic() + AUTHOR_WAIT_SEC) if found else finish_by
+        found += take(futures[1], until)
+        if not found and len(futures) > 2:
+            found = list(take(futures[2], finish_by))
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)
+    books, seen = [], set()
+    for book in found:
+        mark = key(book)
+        if mark in seen:
+            continue
+        seen.add(mark)
+        books.append(book)
+    books.sort(key=lambda book: match_rank(query, "title_author", book.title, book.author))
+    return with_field_failures(books[:limit], failures, field_count)
 
 
 def field_failures(field):
