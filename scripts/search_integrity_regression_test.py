@@ -1466,7 +1466,9 @@ class SearchSpeedTests(unittest.TestCase):
         self.assertEqual(service.LIVE_SEARCH_LIBRARY_TIMEOUT, 4.5)
         self.assertEqual(service.LIVE_SEARCH_TOTAL_TIMEOUT, 7.0)
         self.assertLess(seen["gangnam"], service.LIVE_SEARCH_TOTAL_TIMEOUT, "Gangnam must answer inside the total budget")
-        self.assertEqual([code for code, cfg in service.LIBRARIES.items() if cfg.get("live_timeout")], ["gangnam"])
+        # 서울도서관 too (12-23): its 22 category requests share the time; late ones are left out.
+        self.assertEqual([code for code, cfg in service.LIBRARIES.items() if cfg.get("live_timeout")], ["gangnam", "seoul"])
+        self.assertLess(service.LIBRARIES["seoul"]["live_timeout"], service.LIVE_SEARCH_TOTAL_TIMEOUT)
 
         seen.clear()
         with patch.object(service, "_connector_for_library", return_value=Fake()):

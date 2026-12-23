@@ -486,6 +486,12 @@ LIBRARIES = {
         "homepage_url": "https://elib.seoul.go.kr/",
         "platform": "Mixed",
         "service_type": "Owned",
+        # 22 category requests; slow answers (2s each) need three rounds of eight
+        # (artifacts 2026-12-23 seoul-partial). Late categories are left out, not the library.
+        "live_timeout": 6.5,
+        # Category requests from this whole server at once, across searches: three
+        # searches of eight. Fewer loses books when three slow searches overlap (12-23).
+        "live_max_concurrent": 24,
     },
     "sen_owned": {
         "name": "서울교육청 (소장)",

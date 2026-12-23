@@ -644,5 +644,147 @@ class Yes24TimeAndSlotTests(unittest.TestCase):
         self.assertTrue(all(timeout <= 4.5 for _page, timeout in log))
 
 
+SEOUL_FIXTURE = json.loads((ROOT / "scripts" / "fixtures" / "seoul_little_prince.json").read_text(encoding="utf-8"))
+
+
+class SeoulPartialTests(unittest.TestCase):
+    """서울도서관 asks 22 categories. One late or failed category is left out, not the library
+    (QA 12-23: one failed category of 22 used to drop every book Seoul had sent)."""
+
+    def setUp(self):
+        from live_search import host_gate, service
+        from live_search.connectors import public_api
+        self.service, self.public_api, self.host_gate = service, public_api, host_gate
+        public_api.SeoulLibraryConnector._categories = None
+        service._BREAKER.clear()
+        self.failing, self.delay, self.slow = set(), 0.0, {}
+        self.running, self.peak, self.sent, self.lock = 0, 0, [], threading.Lock()
+        self.patch = patch.object(public_api, "get_with_connect_retry", self.fake)
+        self.patch.start()
+
+    def tearDown(self):
+        self.patch.stop()
+        self.public_api.SeoulLibraryConnector._categories = None
+        self.service._BREAKER.clear()
+
+    def fake(self, session, url, params=None, read_timeout=None, **kwargs):
+        if "category/main" in url:
+            body = {"ContentDataList": [{"categoryNo": c} for c in SEOUL_FIXTURE["categories"]]}
+            return MagicMock(json=lambda: body, raise_for_status=lambda: None, status_code=200)
+        category = params["majorCategory"]
+        with self.lock:
+            self.running += 1
+            self.peak = max(self.peak, self.running)
+            self.sent.append(category)
+        try:
+            delay = self.slow.get(category, self.delay)
+            if delay > read_timeout:
+                time.sleep(read_timeout)
+                raise requests.ReadTimeout("late")
+            time.sleep(delay)
+            if category in self.failing:
+                raise requests.ConnectionError("dropped")
+            body = {"ContentDataList": SEOUL_FIXTURE["items"].get(category, [])}
+            return MagicMock(json=lambda: body, raise_for_status=lambda: None, status_code=200)
+        finally:
+            with self.lock:
+                self.running -= 1
+
+    def search(self, query="어린 왕자", timeout=6.5):
+        return self.public_api.SeoulLibraryConnector().search_library(
+            "seoul", LIBRARIES["seoul"], query, "title_author", 10, timeout)
+
+    def answer(self, query="어린 왕자"):
+        cache = self.service.TTLMemoryCache(600)
+        stored = []
+        real_set = cache.set
+        cache.set = lambda k, v, ttl_seconds=None: (stored.append(ttl_seconds), real_set(k, v, ttl_seconds=ttl_seconds))
+        with patch.object(self.service, "_CACHE", cache), contextlib.redirect_stdout(io.StringIO()):
+            payload = self.service.live_search(query, "title_author", libraries_raw="seoul")
+        return payload, stored
+
+    def test_one_or_five_or_twenty_one_failed_categories_keep_the_other_books(self):
+        categories = SEOUL_FIXTURE["categories"]
+        for failed in (["016"], categories[:4] + ["016"], [c for c in categories if c != "013"]):
+            self.failing = set(failed)
+            self.service._BREAKER.clear()
+            payload, stored = self.answer()
+            meta = payload["meta"]
+            self.assertEqual(meta["failed_libraries"], [], failed)
+            self.assertEqual(meta["incomplete_libraries"], ["seoul"])
+            self.assertEqual(meta["incomplete_library_names"], ["서울도서관"])
+            self.assertTrue(payload["items"], "books from the categories that answered are shown")
+            self.assertEqual(stored, [self.service.LIVE_SEARCH_PARTIAL_TTL_SEC], "kept 15 seconds only")
+            # A few failed categories never count toward the 5-minute block.
+            self.assertFalse(self.service._breaker_skip("seoul"))
+            self.assertEqual(self.service._BREAKER.get("seoul", {}).get("failures", 0), 0)
+
+    def test_all_late_is_slow_not_failed(self):
+        self.slow = {c: 30 for c in SEOUL_FIXTURE["categories"]}
+        with self.assertRaises(requests.Timeout):
+            self.search(timeout=0.5)
+
+    def test_all_twenty_two_failed_is_a_failure(self):
+        self.failing = set(SEOUL_FIXTURE["categories"])
+        with self.assertRaises(requests.ConnectionError):
+            self.search()
+        payload, _ = self.answer()
+        self.assertEqual(payload["meta"]["failed_libraries"], ["seoul"])
+
+    def test_a_late_category_does_not_hold_the_rest_past_the_time(self):
+        self.slow = {"001": 30}
+        started = time.monotonic()
+        found = self.search(timeout=1.5)
+        took = time.monotonic() - started
+        self.assertLess(took, 2.0)
+        self.assertTrue(getattr(found, "incomplete", False))
+        self.assertTrue(any(result.title == "어린 왕자" for result in found))
+
+    def test_slow_answers_in_three_rounds_still_complete(self):
+        # 2s each: 22 categories at 8 at a time finish in about 6s, inside Seoul's 6.5s.
+        self.delay = 0.6
+        found = self.search(timeout=2.0)
+        self.assertFalse(getattr(found, "incomplete", False))
+        self.assertEqual(len(set(self.sent)), 22)
+        self.assertLessEqual(self.peak, 8)
+
+    def test_nothing_is_sent_after_the_time_is_up(self):
+        self.delay = 0.4
+        self.search(timeout=0.6)  # two rounds of eight start; the third would have no time left
+        sent = len(self.sent)
+        time.sleep(0.8)
+        self.assertEqual(sent, 16)
+        self.assertEqual(len(self.sent), 16, "nothing goes out after the search gave up")
+
+    def test_whole_server_cap_across_searches(self):
+        self.delay = 0.2
+        cfg = dict(LIBRARIES["seoul"], live_max_concurrent=10)
+        with ThreadPoolExecutor(3) as pool:
+            found = list(pool.map(lambda q: self.public_api.SeoulLibraryConnector().search_library(
+                "seoul", cfg, q, "title_author", 10, 6.5), ["어린 왕자", "어린왕자", "왕자"]))
+        self.assertLessEqual(self.peak, 10)
+        self.assertEqual(len(self.sent), 66)
+        self.assertTrue(all(not getattr(f, "incomplete", False) for f in found))
+        self.assertEqual(LIBRARIES["seoul"]["live_max_concurrent"], 24)
+
+    def test_title_matches_first_and_the_same_order_every_time(self):
+        orders = []
+        for _ in range(3):
+            self.delay = 0.0
+            found = self.search()
+            orders.append([result.title for result in found])
+        self.assertEqual(orders[0], orders[1])
+        self.assertEqual(orders[0], orders[2])
+        titles = orders[0]
+        self.assertEqual(len(titles), 10)
+        # The same title first (a series label in brackets aside), in category order.
+        self.assertEqual(titles[:4], ["어린 왕자", "(명작 도서관 32) 어린 왕자", "어린 왕자", "어린왕자"])
+        # Cut by category order, the ten held two of these and lost the literature ones (QA 12-23).
+        literature = {item["title"] for item in SEOUL_FIXTURE["items"]["016"]}
+        self.assertGreaterEqual(sum(title in literature for title in titles), 5)
+        self.assertNotIn("처음 양모인형 : 니들 펠트로 ‘빨강 머리 앤’, ‘어린 왕자’ 등 동화 속 주인공 만들기", titles)
+        self.assertTrue(all("왕자" in title for title in titles))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
