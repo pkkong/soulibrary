@@ -2,10 +2,16 @@ import functools
 import json
 import os
 import re
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urljoin, urlparse
 
 import requests
+import urllib3
+import urllib3.connection
+from http.client import RemoteDisconnected
+from urllib3.exceptions import ProtocolError
+from urllib3.util.retry import Retry
 
 from live_search.models import IncompleteResults
 from utils.http import DEFAULT_HEADERS, TLSAdapter, _build_ssl_context
@@ -34,10 +40,128 @@ class BoundedConnectSession(requests.Session):
 
 
 def make_session() -> requests.Session:
+    """A new session for each search (its own cookies, nothing carried between searches or
+    libraries) on connections shared by the whole server (see SharedConnections)."""
     session = BoundedConnectSession()
     session.trust_env = False
-    session.mount("https://", TLSAdapter(ssl_context=_build_ssl_context()))
+    if SHARED_CONNECTIONS:
+        session.mount("https://", _SHARED_HTTPS)
+        session.mount("http://", _SHARED_HTTP)
+    else:
+        session.mount("https://", TLSAdapter(ssl_context=_build_ssl_context()))
     return session
+
+
+# Connections stay open between searches (2026-12-23): one search used to open about 63 new
+# connections and look up 63 addresses, and failed connections on the new server were the
+# main search failure. Off with LIVE_SEARCH_SHARED_CONNECTIONS=0.
+SHARED_CONNECTIONS = os.environ.get("LIVE_SEARCH_SHARED_CONNECTIONS", "1") != "0"
+# Connections kept open per library site; a busy moment may open more, which are closed after use.
+KEPT_CONNECTIONS_PER_SITE = max(1, int(os.environ.get("LIVE_SEARCH_KEPT_CONNECTIONS", "4")))
+
+
+_sending = threading.local()
+
+
+class _MarkReuse:
+    """Notes on this thread whether the request goes out on a connection that already carried one."""
+
+    def close(self):
+        self._sent = 0  # the object may be opened again for a new connection
+        return super().close()
+
+    def request(self, *args, **kwargs):
+        _sending.reused = self.sock is not None and getattr(self, "_sent", 0) > 0
+        self._sent = getattr(self, "_sent", 0) + 1
+        return super().request(*args, **kwargs)
+
+
+class _HTTPSConnection(_MarkReuse, urllib3.connection.HTTPSConnection):
+    pass
+
+
+class _HTTPConnection(_MarkReuse, urllib3.connection.HTTPConnection):
+    pass
+
+
+class _HTTPSPool(urllib3.HTTPSConnectionPool):
+    ConnectionCls = _HTTPSConnection
+
+
+class _HTTPPool(urllib3.HTTPConnectionPool):
+    ConnectionCls = _HTTPConnection
+
+
+def _stale_connection(error) -> bool:
+    """A kept connection the site had already closed: the request never reached it, so it is
+    sent once more on a new connection. A new connection that fails, timeouts, and errors in
+    the middle of an answer are never repeated."""
+    reason = getattr(error, "args", (None, None))
+    cause = reason[1] if isinstance(error, ProtocolError) and len(reason) > 1 else None
+    return bool(getattr(_sending, "reused", False)) and isinstance(
+        cause, (RemoteDisconnected, ConnectionResetError, BrokenPipeError, ConnectionAbortedError))
+
+
+class StaleConnectionRetry(Retry):
+    _NO_RETRY = Retry(0, read=False)  # what requests does without a retry setting
+
+    def increment(self, method=None, url=None, response=None, error=None, _pool=None, _stacktrace=None):
+        if response is None and error is not None and _stale_connection(error) and self.total:
+            return super().increment(method, url, response, error, _pool, _stacktrace)
+        return self._NO_RETRY.increment(method, url, response, error, _pool, _stacktrace)
+
+
+class SharedConnections(TLSAdapter):
+    """Connections kept per site and per certificate setting.
+
+    Each connection group gets its own TLS settings object built exactly like before, because
+    urllib3 writes the request's certificate setting into that object when it connects: one
+    object shared by sites with different settings could check a certificate that should not be
+    checked, or skip one that should. Closing a session never closes these shared connections."""
+
+    def __init__(self):
+        super().__init__(ssl_context=None, pool_connections=64, pool_maxsize=KEPT_CONNECTIONS_PER_SITE,
+                         max_retries=StaleConnectionRetry(total=1, connect=0, read=1, redirect=0, status=0,
+                                                          other=0, raise_on_status=False))
+        self._contexts = {}
+        self._contexts_lock = threading.Lock()
+
+    def init_poolmanager(self, connections, maxsize, block=False, **pool_kwargs):
+        super().init_poolmanager(connections, maxsize, block=block, **pool_kwargs)
+        self.poolmanager.pool_classes_by_scheme = {"http": _HTTPPool, "https": _HTTPSPool}
+
+    def build_connection_pool_key_attributes(self, request, verify, cert=None):
+        host_params, pool_kwargs = super().build_connection_pool_key_attributes(request, verify, cert)
+        if host_params.get("scheme") == "https":
+            key = (host_params.get("host"), host_params.get("port"), pool_kwargs.get("cert_reqs"),
+                   pool_kwargs.get("ca_certs"), pool_kwargs.get("ca_cert_dir"))
+            with self._contexts_lock:
+                context = self._contexts.get(key)
+                if context is None:
+                    context = self._contexts[key] = _build_ssl_context()
+            pool_kwargs["ssl_context"] = context
+        return host_params, pool_kwargs
+
+    def close(self):
+        pass
+
+
+class _SharedPlain(requests.adapters.HTTPAdapter):
+    def __init__(self):
+        super().__init__(pool_connections=64, pool_maxsize=KEPT_CONNECTIONS_PER_SITE,
+                         max_retries=StaleConnectionRetry(total=1, connect=0, read=1, redirect=0, status=0,
+                                                          other=0, raise_on_status=False))
+
+    def init_poolmanager(self, connections, maxsize, block=False, **pool_kwargs):
+        super().init_poolmanager(connections, maxsize, block=block, **pool_kwargs)
+        self.poolmanager.pool_classes_by_scheme = {"http": _HTTPPool, "https": _HTTPSPool}
+
+    def close(self):
+        pass
+
+
+_SHARED_HTTPS = SharedConnections()
+_SHARED_HTTP = _SharedPlain()
 
 
 _DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data")
