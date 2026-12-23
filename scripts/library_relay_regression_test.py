@@ -786,5 +786,140 @@ class SeoulPartialTests(unittest.TestCase):
         self.assertTrue(all("왕자" in title for title in titles))
 
 
+class TitleAuthorPartialTests(unittest.TestCase):
+    """Title and author are searched together. One failing keeps the other's books as a
+    partial list; only both failing fails the library (12-23, 강남·교보·북큐브·서울교육청)."""
+
+    def setUp(self):
+        from live_search.connectors import bookcube, kyobo, legacy
+        from live_search.models import LiveSearchResult
+        self.Book = LiveSearchResult
+        self.failing, self.books, self.delay, self.lock = set(), {"title": 1, "author": 1}, {}, threading.Lock()
+        self.cases = [
+            ("gangnam", legacy, legacy.GangnamConnector, {"homepage_url": "https://ebook.gangnam.go.kr/"}),
+            ("mapo", kyobo, kyobo.KyoboNewConnector, LIBRARIES["mapo"]),
+            ("seongdong", bookcube, bookcube.BookcubeConnector, LIBRARIES["seongdong"]),
+        ]
+        self.patches = [patch.object(module, "make_session", self.session) for _c, module, _k, _cfg in self.cases]
+        self.patches += [patch.object(kyobo, "validate_search_document", lambda *a, **k: None),
+                         patch.object(bookcube, "_validate_search_document", lambda *a, **k: None)]
+        for _code, _module, connector, _cfg in self.cases:
+            self.patches.append(patch.object(connector, "_parse_results", self.parse))
+        for item in self.patches:
+            item.start()
+
+    def tearDown(self):
+        for item in self.patches:
+            item.stop()
+
+    @staticmethod
+    def field_of(url, params):
+        sent = f"{url} {params}"
+        return "author" if ("autr" in sent or "keyoption2=2" in sent or "search=author" in sent) else "title"
+
+    def session(self):
+        test = self
+
+        class Session:
+            def get(self, url, params=None, **kwargs):
+                field = test.field_of(url, params)
+                time.sleep(test.delay.get(field, 0))
+                if field in test.failing:
+                    raise requests.ConnectionError(f"{field} dropped")
+                response = MagicMock(status_code=200, headers={"Content-Type": "text/html"})
+                response.text = field
+                response.content = field.encode()
+                response.raise_for_status = lambda: None
+                return response
+        return Session()
+
+    def parse(self, html, *args, **kwargs):
+        field = html if isinstance(html, str) else html.decode()
+        return [self.Book(title=f"{field} {n}", author="저자", library_code="x", library_name="x", platform="x",
+                          identifiers={"content_id": f"{field}{n}", "brcd": f"{field}{n}"})
+                for n in range(self.books[field])]
+
+    def run_all(self, field="title_author"):
+        return {code: connector().search_library(code, cfg, "검증", field, 10, 3.0)
+                for code, _module, connector, cfg in self.cases}
+
+    def test_title_fails_author_books_are_kept_as_partial(self):
+        self.failing = {"title"}
+        for code, found in self.run_all().items():
+            self.assertTrue(getattr(found, "incomplete", False), code)
+            self.assertEqual([book.title for book in found], ["author 0"], code)
+
+    def test_author_fails_after_title_found_books_is_complete(self):
+        self.failing = {"author"}
+        for code, found in self.run_all().items():
+            self.assertFalse(getattr(found, "incomplete", False), code)
+            self.assertEqual([book.title for book in found], ["title 0"], code)
+
+    def test_title_finds_nothing_and_author_fails_is_partial_not_zero(self):
+        self.failing, self.books = {"author"}, {"title": 0, "author": 1}
+        for code, found in self.run_all().items():
+            self.assertTrue(getattr(found, "incomplete", False), code)
+            self.assertEqual(list(found), [], code)
+
+    def test_both_fail_is_a_failure(self):
+        self.failing = {"title", "author"}
+        for code, _module, connector, cfg in self.cases:
+            with self.assertRaises(requests.ConnectionError, msg=code):
+                connector().search_library(code, cfg, "검증", "title_author", 10, 3.0)
+
+    def test_title_only_search_that_fails_stays_a_failure(self):
+        self.failing = {"title"}
+        for code, _module, connector, cfg in self.cases:
+            with self.assertRaises(requests.ConnectionError, msg=code):
+                connector().search_library(code, cfg, "검증", "title", 10, 3.0)
+        self.failing = {"author"}
+        for code, _module, connector, cfg in self.cases:
+            with self.assertRaises(requests.ConnectionError, msg=code):
+                connector().search_library(code, cfg, "검증", "author", 10, 3.0)
+
+    def test_no_extra_waiting(self):
+        # Both go out at once: a fast title failure waits only for the author answer.
+        self.failing, self.delay = {"title"}, {"title": 0.05, "author": 0.3}
+        for code, _module, connector, cfg in self.cases:
+            started = time.monotonic()
+            connector().search_library(code, cfg, "검증", "title_author", 10, 3.0)
+            self.assertLess(time.monotonic() - started, 0.45, code)
+
+    def test_search_answer_marks_partial_keeps_15_seconds_and_no_block(self):
+        from live_search import service
+        self.failing = {"title"}
+        service._BREAKER.clear()
+        cache = service.TTLMemoryCache(600)
+        stored = []
+        real_set = cache.set
+        cache.set = lambda k, v, ttl_seconds=None: (stored.append(ttl_seconds), real_set(k, v, ttl_seconds=ttl_seconds))
+        with patch.object(service, "_CACHE", cache), patch.object(service, "_result_matches_query", return_value=True), \
+                contextlib.redirect_stdout(io.StringIO()):
+            payload = service.live_search("검증", "title_author", libraries_raw="gangnam,mapo,seongdong")
+        meta = payload["meta"]
+        self.assertEqual(sorted(meta["incomplete_libraries"]), ["gangnam", "mapo", "seongdong"])
+        self.assertEqual(meta["failed_libraries"], [])
+        self.assertEqual(stored, [service.LIVE_SEARCH_PARTIAL_TTL_SEC])
+        self.assertEqual(service._BREAKER, {})
+
+    def test_seoul_education_keeps_the_shorter_search_when_the_phrase_fails(self):
+        from live_search.connectors import public_api
+        book = self.Book(title="채식주의자", library_code="sen_owned", library_name="x", platform="x")
+
+        def owned(self_, code, cfg, words, limit, timeout):
+            if words == "채식주의자 한강":
+                raise requests.ConnectionError("dropped")
+            return [book]
+        with patch.object(public_api.SenConnector, "_search_owned", owned):
+            found = public_api.SenConnector().search_library("sen_owned", {}, "채식주의자 한강", "title_author", 10, 3.0)
+        self.assertTrue(getattr(found, "incomplete", False))
+        self.assertEqual(list(found), [book])
+
+        def both_fail(self_, *args):
+            raise requests.ConnectionError("dropped")
+        with patch.object(public_api.SenConnector, "_search_owned", both_fail), self.assertRaises(requests.ConnectionError):
+            public_api.SenConnector().search_library("sen_owned", {}, "채식주의자 한강", "title_author", 10, 3.0)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

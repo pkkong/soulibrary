@@ -4,7 +4,8 @@ from urllib.parse import parse_qs, urlencode, urlparse
 from lxml import html as lxml_html
 
 from live_search.connectors.common import (
-    absolute_url, make_session, ordered_field_results, origin_from_url, request_headers, text,
+    absolute_url, field_failures, make_session, ordered_field_results, origin_from_url, request_headers, text,
+    with_field_failures,
 )
 from live_search.loan import eunpyeong_item_loan, gangnam_node_loan, owned
 from live_search.models import LiveSearchResult
@@ -101,7 +102,8 @@ class GangnamConnector:
             response.raise_for_status()
             return self._parse_results(response.content.decode("euc-kr", "replace"), base_url, lib_code, config)
 
-        for parsed in ordered_field_results(search_fields, fetch):
+        failures = field_failures(field)
+        for parsed in ordered_field_results(search_fields, fetch, failures=failures):
             for result in parsed:
                 content_id = (result.identifiers or {}).get("content_id") or ""
                 key = content_id or f"{result.title}|{result.author}|{result.publisher}"
@@ -110,10 +112,10 @@ class GangnamConnector:
                 seen.add(key)
                 results.append(result)
                 if len(results) >= limit:
-                    return results
+                    return with_field_failures(results, failures, len(search_fields))
             if field == "title_author" and results:
-                return results[:limit]
-        return results
+                return with_field_failures(results[:limit], failures, len(search_fields))
+        return with_field_failures(results, failures, len(search_fields))
 
     def _parse_results(self, html: str, base_url: str, lib_code: str, config: dict):
         doc = lxml_html.fromstring(html)

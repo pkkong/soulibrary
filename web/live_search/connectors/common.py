@@ -7,6 +7,7 @@ from urllib.parse import urljoin, urlparse
 
 import requests
 
+from live_search.models import IncompleteResults
 from utils.http import DEFAULT_HEADERS, TLSAdapter, _build_ssl_context
 
 
@@ -99,26 +100,56 @@ def quiet_fallback(fetch):
     return run
 
 
-def ordered_field_results(fields, fetch, parallel=True):
+def ordered_field_results(fields, fetch, parallel=True, failures=None):
     """Yield fetch(field) results in the given order.
 
     When parallel, every field request starts at once so a library that has no
     title match does not pay a second sequential round trip for the author
     field. Results are still consumed in order, so callers keep their existing
-    "first non-empty field wins" rule and error behaviour.
+    "first non-empty field wins" rule.
+
+    With a failures list, a field that fails yields no books and its error is
+    added to the list, so the other field's books are still read (title and
+    author searched together, 12-23). Without one, the first failure is raised.
     """
     fields = list(fields)
+
+    def outcome(get, field):
+        try:
+            return get(field)
+        except Exception as exc:
+            if failures is None:
+                raise
+            failures.append(exc)
+            return []
+
     if not parallel or len(fields) < 2:
         for field in fields:
-            yield fetch(field)
+            yield outcome(fetch, field)
         return
     pool = ThreadPoolExecutor(max_workers=len(fields))
     try:
         futures = [pool.submit(fetch, field) for field in fields]
         for future in futures:
-            yield future.result()
+            yield outcome(lambda _field: future.result(), None)
     finally:
         pool.shutdown(wait=False, cancel_futures=True)
+
+
+def field_failures(field):
+    """A list to collect failed field requests in when title and author are searched
+    together; None (fail at once, as before) when the reader chose one field."""
+    return [] if field == "title_author" else None
+
+
+def with_field_failures(results, failures, field_count):
+    """Books from the field that answered are kept and marked as a partial list.
+    Only when every field failed (and nothing was found) does the library fail."""
+    if not failures:
+        return results
+    if len(failures) >= field_count and not results:
+        raise failures[0]
+    return IncompleteResults(results)
 
 
 def text(value) -> str:

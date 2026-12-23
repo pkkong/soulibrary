@@ -4,7 +4,7 @@ from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 from lxml import html as lxml_html
 
 from live_search.connectors.common import (
-    absolute_url, make_session, ordered_field_results, origin_from_url, quiet_fallback, request_headers, text,
+    absolute_url, field_failures, make_session, ordered_field_results, origin_from_url, quiet_fallback, request_headers, text, with_field_failures,
     title_fallback_query,
 )
 from live_search.loan import bookcube_node_loan, owned
@@ -95,7 +95,8 @@ class BookcubeConnector:
             # Sent with the others; read only when title and author both found nothing.
             requests.append(("1", fallback))
             fetches[requests[-1]] = quiet_fallback(fetch)
-        for parsed in ordered_field_results(requests, lambda request: fetches[request](request)):
+        failures = field_failures(field)
+        for parsed in ordered_field_results(requests, lambda request: fetches[request](request), failures=failures):
             for result in parsed:
                 content_id = (result.identifiers or {}).get("content_id") or ""
                 key = content_id or f"{result.title}|{result.author}|{result.publisher}"
@@ -104,10 +105,10 @@ class BookcubeConnector:
                 seen.add(key)
                 results.append(result)
                 if len(results) >= limit:
-                    return results
+                    return with_field_failures(results, failures, len(search_fields))
             if field == "title_author" and results:
-                return results[:limit]
-        return results
+                return with_field_failures(results[:limit], failures, len(search_fields))
+        return with_field_failures(results, failures, len(search_fields))
 
     def _parse_results(self, html: str, base_url: str, lib_code: str, config: dict):
         doc = lxml_html.fromstring(html)

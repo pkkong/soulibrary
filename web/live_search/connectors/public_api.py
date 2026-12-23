@@ -191,7 +191,15 @@ class SenConnector:
         pool = ThreadPoolExecutor(max_workers=2)
         try:
             shorter = pool.submit(search, lib_code, config, shorter_query, limit, timeout)
-            results = search(lib_code, config, query, limit, timeout)
+            try:
+                results = search(lib_code, config, query, limit, timeout)
+            except Exception:
+                # The whole phrase failed; the shorter search's books are kept as a partial list.
+                try:
+                    return IncompleteResults(shorter.result())
+                except Exception:
+                    pass
+                raise
             if results:
                 return results
             try:
