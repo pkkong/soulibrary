@@ -645,6 +645,7 @@ class Yes24TimeAndSlotTests(unittest.TestCase):
 
 
 SEOUL_FIXTURE = json.loads((ROOT / "scripts" / "fixtures" / "seoul_little_prince.json").read_text(encoding="utf-8"))
+SEOUL_RANKING = json.loads((ROOT / "scripts" / "fixtures" / "seoul_ranking_cases.json").read_text(encoding="utf-8"))
 
 
 class SeoulPartialTests(unittest.TestCase):
@@ -882,6 +883,57 @@ class SeoulPartialTests(unittest.TestCase):
         self.assertGreaterEqual(sum(title in literature for title in titles), 5)
         self.assertNotIn("처음 양모인형 : 니들 펠트로 ‘빨강 머리 앤’, ‘어린 왕자’ 등 동화 속 주인공 만들기", titles)
         self.assertTrue(all("왕자" in title for title in titles))
+
+
+    def ranked(self, query, field="title_author", answers=None):
+        answers = answers or SEOUL_RANKING["cases"][query]
+        with patch.dict(SEOUL_FIXTURE["items"], answers, clear=True):
+            found = self.public_api.SeoulLibraryConnector().search_library(
+                "seoul", LIBRARIES["seoul"], query, field, 10, 6.5)
+        return [(book.title, book.author) for book in found]
+
+    def shown(self, query, field):
+        from live_search import service
+        return [title for title, author in self.ranked(query, field)
+                if service._result_matches_query(query, field, self.public_api.LiveSearchResult(
+                    title=title, author=author, library_code="seoul", library_name="x", platform="x"))]
+
+    def test_author_search_keeps_the_authors_books(self):
+        own = ["소년이 온다", "채식주의자", "작별하지 않는다"]
+        # Ten titles holding '한강' by other writers used to take every place.
+        self.assertEqual([t for t, _a in self.ranked("한강")][:3], own)
+        self.assertEqual(self.shown("한강", "author"), own)
+        # Title only: books by 한강 are not what was asked; titles holding the word stay.
+        titles = self.shown("한강", "title")
+        self.assertEqual(len(titles), 10)
+        self.assertTrue(all("한강" in t for t in titles))
+
+    def test_history_same_title_first(self):
+        titles = [t for t, _a in self.ranked("역사")]
+        self.assertEqual(titles[:2], ["역사", "(만화) 역사"])
+        self.assertIn("역사란 무엇인가", titles)
+        self.assertEqual(self.ranked("역사"), self.ranked("역사"))
+        self.assertEqual([t for t, _a in self.ranked("역사", "title")][:2], ["역사", "(만화) 역사"])
+
+    def test_harry_potter_single_books_before_sets(self):
+        titles = [t for t, _a in self.ranked("해리 포터")]
+        self.assertEqual(len(titles), 10)
+        for left_out in ("[세트] 해리 포터 1-7", "해리 포터 (전7권)", "해리 포터 마법 백과"):
+            self.assertNotIn(left_out, titles)
+        for volume in ("해리 포터와 아즈카반의 죄수 1", "해리 포터와 불사조 기사단 1", "해리 포터와 저주받은 아이"):
+            self.assertIn(volume, titles)
+        self.assertEqual([t for t, _a in self.ranked("해리 포터", "title")], titles)
+
+    def test_author_field_for_a_title_word_finds_no_wrong_books(self):
+        # '어린 왕자' as an author: nobody is called that, and no title-only match goes first.
+        ranked = self.ranked("어린 왕자", "author", SEOUL_FIXTURE["items"])
+        self.assertEqual(len(ranked), 10)
+        self.assertEqual(self.shown_from(ranked, "어린 왕자", "author"), [])
+
+    def shown_from(self, ranked, query, field):
+        from live_search import service
+        return [title for title, author in ranked if service._result_matches_query(query, field, self.public_api.LiveSearchResult(
+            title=title, author=author, library_code="seoul", library_name="x", platform="x"))]
 
 
 class TitleAuthorPartialTests(unittest.TestCase):
