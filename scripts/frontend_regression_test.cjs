@@ -238,7 +238,7 @@ function copyFunction(text, name) {
 }
 const searchSource = fs.readFileSync(path.join(__dirname, '../public/static/js/search.js'), 'utf8');
 const searchHelpers = ['setFeedbackText', 'showSearchFeedback', 'hasSearchFilters', 'failedSearchLibraryCount', 'unavailableLibraryNote',
-    'realFailedLibraryCount', 'showSearchOutcome']
+    'realFailedLibraryCount', 'incompleteLibraryNote', 'showSearchOutcome']
     .map(name => copyFunction(searchSource, name)).join('\n');
 function searchCopy(meta, resultCount, filters = []) {
     const records = Object.fromEntries(['status', 'search-feedback', 'search-feedback-text', 'search-retry',
@@ -288,6 +288,23 @@ assert.equal(records['search-zero-state'].hidden, false, 'an unsure zero gets th
 assert.equal(records['search-zero-title'].textContent, '아직 다 찾지 못했어요');
 assert.equal(records['search-zero-desc'].textContent, '잠시 후 다시 검색해보세요.');
 assert.equal(records['search-retry'].hidden, false);
+// A library that sent only part of its list (later pages ran out of time): said in the same note.
+const partOnly = {partial: true, failed_libraries: [], searched_libraries: 35, successful_libraries: 35,
+    incomplete_libraries: ['jongno'], incomplete_library_names: ['종로']};
+records = searchCopy(partOnly, 8);
+assert.equal(records['search-feedback-text'].textContent, '종로는 일부 결과만 가져왔어요.');
+assert.equal(records['search-feedback-box'].hidden, false);
+assert.equal(records['search-retry'].hidden, false, 'a retry can bring the rest of the list');
+assert.equal(records.status.textContent, '검색 결과 8권');
+records = searchCopy({...failures, incomplete_libraries: ['jongno'], incomplete_library_names: ['종로']}, 1);
+assert.equal(records['search-feedback-text'].textContent, '도서관 2곳은 확인하지 못했어요. 종로는 일부 결과만 가져왔어요.',
+    'failures first, then the partial library, in one note');
+records = searchCopy({...partOnly, incomplete_libraries: ['jongno', 'gangseo'], incomplete_library_names: ['종로', '강서']}, 3);
+assert.equal(records['search-feedback-text'].textContent, '종로·강서는 일부 결과만 가져왔어요.');
+records = searchCopy({...partOnly, incomplete_library_names: ['서울도서관']}, 3);
+assert.equal(records['search-feedback-text'].textContent, '서울도서관은 일부 결과만 가져왔어요.', 'particle follows the final sound');
+records = searchCopy({...partOnly, partial: false, incomplete_libraries: [], incomplete_library_names: []}, 8);
+assert.equal(records['search-feedback'].hidden, true, 'a complete answer shows no note');
 // Case 4: nobody answered.
 records = searchCopy({partial: true, searched_libraries: 3, successful_libraries: 0, failed_libraries: []}, 0);
 assert.equal(records.status.textContent, '');

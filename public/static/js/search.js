@@ -182,6 +182,17 @@ function realFailedLibraryCount() {
     return failed.filter((code) => !known.has(code)).length;
 }
 
+// Libraries that answered with only part of their list (later pages ran out of time):
+// "종로는 일부 결과만 가져왔어요." The particle follows the last name's final sound.
+function incompleteLibraryNote() {
+    const names = (Array.isArray(currentMeta.incomplete_library_names) ? currentMeta.incomplete_library_names : []).filter(Boolean);
+    if (!names.length) return "";
+    const last = names[names.length - 1];
+    const code = last.charCodeAt(last.length - 1) - 0xac00;
+    const topic = code >= 0 && code <= 11171 && code % 28 ? "은" : "는";
+    return `${names.join("·")}${topic} 일부 결과만 가져왔어요.`;
+}
+
 // Outcome copy (zero-fail design 2026-12-16, cases 1-7):
 // "불러오지 못했습니다" only when no library answered; otherwise say what was
 // checked and name what was not. Retry only when a real failure could change.
@@ -201,29 +212,33 @@ function showSearchOutcome() {
         return;
     }
     const zero = !currentResults.length;
+    // A library that sent only part of its list is said in the same note, after any other sentence.
+    const partNote = incompleteLibraryNote();
+    const say = (text, options) => showSearchFeedback([text, partNote].filter(Boolean).join(" "),
+        partNote ? {...options, retry: true} : options);
     // With filters on and nothing found, the notice box offers to clear them.
     const filterNote = zero && reset ? "필터를 적용한 결과예요." : "";
     if (!meta.partial || !missed) {
-        showSearchFeedback(filterNote, {reset: !!filterNote, zero});
+        say(filterNote, {reset: !!filterNote, zero});
         return;
     }
     if (!realFailedLibraryCount()) {
         const note = unavailableLibraryNote();
-        showSearchFeedback(note || filterNote, {reset: zero && reset, zero});
+        say(note || filterNote, {reset: zero && reset, zero});
         return;
     }
     const names = [...(meta.failed_library_names || []), ...(meta.unavailable_library_names || [])].filter(Boolean);
     const named = missed <= 4 && names.length === missed && answered > missed;
     const gap = named ? `도서관 ${missed}곳(${names.join("·")})은 확인하지 못했어요.` : `${missed}곳은 확인하지 못했어요.`;
     if (!zero) {
-        showSearchFeedback(named ? gap : `도서관 ${gap}`, {retry: true});
+        say(named ? gap : `도서관 ${gap}`, {retry: true});
     } else if (named) {
-        showSearchFeedback(gap, {retry: true, reset, zero});
+        say(gap, {retry: true, reset, zero});
     } else {
         // Too many libraries unchecked to say "결과가 없어요": the zero screen says "아직 다 찾지 못했어요".
         document.getElementById("status").textContent = "";
         // Short enough for two lines at 360: the title above already says the search is not complete.
-        showSearchFeedback(`도서관 ${answered}곳에는 없고, ${missed}곳은 확인하지 못했어요.`, {retry: true, reset, zero: "unsure"});
+        say(`도서관 ${answered}곳에는 없고, ${missed}곳은 확인하지 못했어요.`, {retry: true, reset, zero: "unsure"});
     }
 }
 
@@ -1466,6 +1481,13 @@ function keepLoanCardsInPlace() {
 function uncheckedLibrariesLine() {
     const meta = currentMeta || {};
     const missed = failedSearchLibraryCount();
+    const partNote = incompleteLibraryNote();
+    const line = uncheckedOnlyLine(meta, missed);
+    if (!partNote) return line;
+    return {text: [line && line.text, partNote].filter(Boolean).join(" "), retry: true};
+}
+
+function uncheckedOnlyLine(meta, missed) {
     if (!meta.partial || !missed) return null;
     if (!realFailedLibraryCount()) {
         const note = unavailableLibraryNote();
