@@ -2,16 +2,18 @@ import os
 import re
 import threading
 import time
-from concurrent.futures import ThreadPoolExecutor, wait
+from concurrent.futures import ThreadPoolExecutor
 
 import requests
 
-from live_search.connectors.common import make_session, request_headers, title_fallback_query
+from live_search.connectors.common import (
+    failed_while_opening, make_session, request_headers, start_tracking_open, title_fallback_query,
+)
 from live_search.loan import owned, sen_item_loan, seoul_item_loan
 from live_search.host_gate import slot
 from live_search.models import IncompleteResults, LiveSearchResult
 from live_search.normalizer import normalize_text
-from utils.http import get_with_connect_retry
+from utils.http import get_once, get_with_connect_retry
 
 
 def _json_headers(referer: str) -> dict:
@@ -25,11 +27,138 @@ SEOUL_PARALLEL_CATEGORIES = max(1, int(os.environ.get("SEOUL_PARALLEL_CATEGORIES
 # One category request waits at most this long, as before; the library's own time (config
 # "live_timeout") bounds the whole set, so slow answers come in three waves of eight in time.
 SEOUL_REQUEST_TIMEOUT = float(os.environ.get("SEOUL_REQUEST_TIMEOUT", "4.5"))
+SEOUL_ORIGIN = "https://elib.seoul.go.kr"
+# New connections to 서울도서관 from the new server often go unanswered (12-23). A search
+# starts with this many connections and opens one more each time a request comes back, up to
+# SEOUL_PARALLEL_CATEGORIES. A connection that cannot be opened hands its category back to the
+# connections that work, and the search opens no more new ones for the rest of its time.
+SEOUL_FIRST_CONNECTIONS = max(1, int(os.environ.get("SEOUL_FIRST_CONNECTIONS", "4")))
+SEOUL_TRIES_PER_CATEGORY = 3
+
+
+class _NotOpened(requests.ConnectTimeout):
+    """The new connection's set-up did not finish in time; the request never went out."""
+
+
+def _connection_not_made(error) -> bool:
+    """The request never reached the site: the connection could not be opened (or was cut
+    before the first answer on a new connection), so sending the category again is safe."""
+    return isinstance(error, (requests.ConnectTimeout, requests.ConnectionError)) and not isinstance(
+        error, requests.ReadTimeout)
+
+
+def _reason(error) -> str:
+    if error is None:
+        return "not_sent"
+    if isinstance(error, requests.ConnectTimeout):
+        return "connect_timeout"
+    if isinstance(error, requests.ReadTimeout) or isinstance(error, requests.Timeout):
+        return "read_timeout"
+    if isinstance(error, requests.ConnectionError):
+        return "connection_error"
+    if isinstance(error, requests.HTTPError):
+        return "http_error"
+    return type(error).__name__
+
+
+class _CategoryRun:
+    def __init__(self):
+        self.answers, self.errors = {}, {}
+        self.working = 0  # connections that carried requests without a failed open
+
+    def missing_reasons(self) -> dict:
+        counts = {}
+        for error in self.errors.values():
+            counts[_reason(error)] = counts.get(_reason(error), 0) + 1
+        return counts
+
+
+def _send_categories(categories, fetch, finish_by, first=None, most=None):
+    """Send every category over a few connections that each carry one request after another.
+
+    Starts with `first` connections (the number that worked in the last search, or
+    SEOUL_FIRST_CONNECTIONS) and adds one per answer up to `most`; after a connection
+    fails to open, no new ones are added. Its category goes back in the queue for the
+    connections that work (at most SEOUL_TRIES_PER_CATEGORY sends). Nothing is sent after
+    finish_by; categories still waiting then are reported as not sent."""
+    first = first or SEOUL_FIRST_CONNECTIONS
+    most = most or SEOUL_PARALLEL_CATEGORIES
+    run = _CategoryRun()
+    waiting = list(categories)
+    tries = {}
+    state = {"lanes": 0, "growing": True, "busy": 0, "most_lanes": 0, "failed_lanes": 0}
+    changed = threading.Condition()
+    pool = ThreadPoolExecutor(max_workers=most)
+
+    def finished():
+        return not waiting and state["busy"] == 0
+
+    def lane():
+        while True:
+            with changed:
+                if not waiting or time.monotonic() >= finish_by:
+                    state["lanes"] -= 1
+                    changed.notify_all()
+                    return
+                category = waiting.pop(0)
+                tries[category] = tries.get(category, 0) + 1
+                state["busy"] += 1
+            try:
+                answer = fetch(category)
+                error = None
+            except Exception as exc:
+                answer, error = None, exc
+            with changed:
+                state["busy"] -= 1
+                if error is None:
+                    run.answers[category] = answer
+                    run.errors.pop(category, None)
+                    if state["growing"] and state["lanes"] < most and len(waiting) > 0:
+                        state["lanes"] += 1
+                        state["most_lanes"] = max(state["most_lanes"], state["lanes"])
+                        pool.submit(lane)
+                else:
+                    run.errors[category] = error
+                    if _connection_not_made(error):
+                        state["growing"] = False
+                        if tries[category] < SEOUL_TRIES_PER_CATEGORY:
+                            waiting.append(category)
+                        # This connection could not be made; the others carry on. If it was
+                        # the last one, one new connection is tried while time remains.
+                        state["failed_lanes"] += 1
+                        if state["lanes"] > 1:
+                            state["lanes"] -= 1
+                            changed.notify_all()
+                            return
+                changed.notify_all()
+
+    with changed:
+        for _ in range(min(first, most, len(waiting))):
+            state["lanes"] += 1
+            pool.submit(lane)
+        state["most_lanes"] = state["lanes"]
+        while not finished() and state["lanes"] > 0:
+            left = finish_by - time.monotonic()
+            if left <= 0:
+                break
+            changed.wait(timeout=left)
+        for category in waiting:
+            run.errors.setdefault(category, None)
+        waiting.clear()  # nothing more goes out
+    pool.shutdown(wait=False, cancel_futures=True)
+    # Requests still in flight end at their own timeout; their categories count as missing.
+    with changed:
+        result = _CategoryRun()
+        result.working = max(1, state["most_lanes"] - state["failed_lanes"])
+        result.answers = dict(run.answers)
+        result.errors = {c: run.errors.get(c) for c in categories if c not in result.answers}
+    return result
 
 
 class SeoulLibraryConnector:
     platform = "SeoulLibrary"
     _categories = None
+    _start_with = None
     _categories_lock = threading.Lock()
 
     def _fetch_categories(self, session, timeout: float):
@@ -39,14 +168,26 @@ class SeoulLibraryConnector:
         with cls._categories_lock:
             if cls._categories is not None:
                 return cls._categories
-            response = get_with_connect_retry(
-                session,
-                "https://elib.seoul.go.kr/api/category/main",
-                params={"contentType": "EB"},
-                headers=_json_headers("https://elib.seoul.go.kr/"),
-                read_timeout=timeout,
-                verify=False,
-            )
+            # Asked once per server start. A new connection that is never set up is tried
+            # again (up to SEOUL_TRIES_PER_CATEGORY times); a slow or wrong answer is not.
+            first_try = time.monotonic()
+            for attempt in range(1, SEOUL_TRIES_PER_CATEGORY + 1):
+                start_tracking_open()
+                try:
+                    response = get_with_connect_retry(
+                        session,
+                        SEOUL_ORIGIN + "/api/category/main",
+                        params={"contentType": "EB"},
+                        headers=_json_headers(SEOUL_ORIGIN + "/"),
+                        read_timeout=timeout,
+                        verify=False,
+                    )
+                    break
+                except (requests.ConnectionError, requests.Timeout):
+                    # Leave time for the categories themselves.
+                    if (attempt == SEOUL_TRIES_PER_CATEGORY or not failed_while_opening()
+                            or time.monotonic() - first_try > timeout / 2):
+                        raise
             response.raise_for_status()
             data = response.json()
             cls._categories = [
@@ -73,46 +214,45 @@ class SeoulLibraryConnector:
             # Waiting for one of this server's request slots comes out of the same time.
             with slot(lib_code, config, finish_by) as left:
                 budget = SEOUL_REQUEST_TIMEOUT if left is None else min(SEOUL_REQUEST_TIMEOUT, left)
-                response = get_with_connect_retry(
-                    session,
-                    "https://elib.seoul.go.kr/api/contents/catesearch",
-                    params={
-                        "libCode": "",
-                        "majorCategory": category_no,
-                        "subCategory": "",
-                        "innerKeyword": query,
-                        "orderOption": "1",
-                        "loanable": "",
-                        "currentCount": "1",
-                        "pageCount": str(per_category_limit),
-                        "_": int(time.time() * 1000),
-                    },
-                    headers=_json_headers("https://elib.seoul.go.kr/"),
-                    read_timeout=max(0.1, min(budget, finish_by - time.monotonic())),
-                    verify=False,
-                )
+                start_tracking_open()
+                try:
+                    response = get_once(
+                        session,
+                        SEOUL_ORIGIN + "/api/contents/catesearch",
+                        params={
+                            "libCode": "",
+                            "majorCategory": category_no,
+                            "subCategory": "",
+                            "innerKeyword": query,
+                            "orderOption": "1",
+                            "loanable": "",
+                            "currentCount": "1",
+                            "pageCount": str(per_category_limit),
+                            "_": int(time.time() * 1000),
+                        },
+                        headers=_json_headers(SEOUL_ORIGIN + "/"),
+                        read_timeout=max(0.1, min(budget, finish_by - time.monotonic())),
+                        verify=False,
+                    )
+                except requests.Timeout as exc:
+                    if failed_while_opening():
+                        raise _NotOpened(str(exc)) from exc
+                    raise
                 response.raise_for_status()
                 return response.json().get("ContentDataList") or []
 
-        pool = ThreadPoolExecutor(max_workers=min(SEOUL_PARALLEL_CATEGORIES, len(categories)))
-        try:
-            futures = [pool.submit(fetch_category, category_no) for category_no in categories]
-            wait(futures, timeout=max(0.0, finish_by - time.monotonic()))
-        finally:
-            # Categories not started yet are never sent; ones in flight end at their own timeout.
-            pool.shutdown(wait=False, cancel_futures=True)
-        answered, failures = [], []
-        for future in futures:
-            if future.done() and not future.cancelled() and future.exception() is None:
-                answered.append(future.result())
-            else:
-                failures.append(future.exception() if future.done() and not future.cancelled() else None)
+        # Start with as many connections as worked last time: they are usually still open.
+        cls = type(self)
+        outcome = _send_categories(categories, fetch_category, finish_by, first=cls._start_with)
+        cls._start_with = max(SEOUL_FIRST_CONNECTIONS, min(SEOUL_PARALLEL_CATEGORIES, outcome.working))
+        answered = [outcome.answers[c] for c in categories if c in outcome.answers]
         if not answered:
             # Counted as the library failing only when every category failed outright;
             # a late category (or one that waited for a request slot) means it was only slow.
-            if any(error is None or isinstance(error, requests.Timeout) for error in failures):
+            errors = [outcome.errors.get(c) for c in categories]
+            if any(error is None or isinstance(error, requests.Timeout) for error in errors):
                 raise requests.Timeout("seoul: no category answered in time")
-            raise failures[0]
+            raise errors[0]
 
         results = []
         seen = set()
@@ -128,8 +268,10 @@ class SeoulLibraryConnector:
             # Books whose title matches go first, so cutting to the limit keeps them.
             results.sort(key=lambda result: _title_rank(query, result.title))
         results = results[:limit]
-        if failures:
-            return IncompleteResults(results)
+        if outcome.errors:
+            partial = IncompleteResults(results)
+            partial.missing = outcome.missing_reasons()
+            return partial
         return results
 
     def _result(self, lib_code, config, item, content_id, title):

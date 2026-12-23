@@ -50,6 +50,12 @@ def get_with_connect_retry(session, url, *, read_timeout, connect_timeout=None, 
         return session.get(url, timeout=timeout, **kwargs)
 
 
+def get_once(session, url, *, read_timeout, connect_timeout=None, **kwargs):
+    """GET without the connection retry: the caller sends the request again on a connection
+    that works (서울도서관 categories)."""
+    return session.get(url, timeout=(connect_timeout or SEOUL_CONNECT_TIMEOUT, float(read_timeout)), **kwargs)
+
+
 def get_status_session():
     global _STATUS_SESSION
     if _STATUS_SESSION:
