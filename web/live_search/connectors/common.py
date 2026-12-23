@@ -3,6 +3,7 @@ import json
 import os
 import re
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urljoin, urlparse
 
@@ -62,6 +63,34 @@ KEPT_CONNECTIONS_PER_SITE = max(1, int(os.environ.get("LIVE_SEARCH_KEPT_CONNECTI
 # so a search reuses them instead of opening new ones (서울도서관: 22 category requests).
 KEPT_CONNECTIONS_BY_HOST = {"elib.seoul.go.kr": 8}
 
+# A connection that rested longer than this is closed when it is taken out and a new one is
+# opened: a library or something in between may have dropped it without a word, and a request
+# on such a connection only ends at the time limit (12-23: 6.5s first search after a rest).
+IDLE_CLOSE_SEC = float(os.environ.get("LIVE_SEARCH_IDLE_CLOSE_SEC", "60"))
+
+
+_REST_CLOCKS = [time.time, time.monotonic]
+if hasattr(time, "CLOCK_BOOTTIME"):
+    _REST_CLOCKS.append(functools.partial(time.clock_gettime, time.CLOCK_BOOTTIME))
+
+
+def rest_stamp():
+    """Readings of the clocks a rest is measured with; see rested_seconds."""
+    return tuple(clock() for clock in _REST_CLOCKS)
+
+
+def rested_seconds(stamp) -> float:
+    """How long since stamp, by the clock that saw the most time pass.
+
+    time.time() is the wall clock: it keeps running while the process is frozen or its CPU
+    is stopped (Cloud Run with no requests), but it can be set back or forward. time.monotonic()
+    never goes back, but on some systems it stops while the process or machine is suspended.
+    CLOCK_BOOTTIME (Linux) never goes back and counts suspended time. Taking the largest means a
+    clock that stopped, or a wall clock set back, can never make a long rest look short; a
+    clock that jumps ahead only closes a connection early, which costs one new connection."""
+    spans = [a - b for a, b in zip(rest_stamp(), stamp)]
+    return max(spans) if spans else float("inf")
+
 
 _sending = threading.local()
 
@@ -103,11 +132,30 @@ class _HTTPConnection(_MarkReuse, urllib3.connection.HTTPConnection):
     pass
 
 
-class _HTTPSPool(urllib3.HTTPSConnectionPool):
+class _ClosesRested:
+    """Every kept library connection: one that rested longer than IDLE_CLOSE_SEC is closed when
+    taken out (closing a socket does not wait on the network), so the request opens a new one."""
+
+    def _get_conn(self, timeout=None):
+        conn = super()._get_conn(timeout)
+        stamp = getattr(conn, "_rest_stamp", None)
+        if stamp is not None:
+            conn._rest_stamp = None
+            if conn.sock is not None and rested_seconds(stamp) > IDLE_CLOSE_SEC:
+                conn.close()
+        return conn
+
+    def _put_conn(self, conn):
+        if conn is not None:
+            conn._rest_stamp = rest_stamp()
+        return super()._put_conn(conn)
+
+
+class _HTTPSPool(_ClosesRested, urllib3.HTTPSConnectionPool):
     ConnectionCls = _HTTPSConnection
 
 
-class _HTTPPool(urllib3.HTTPConnectionPool):
+class _HTTPPool(_ClosesRested, urllib3.HTTPConnectionPool):
     ConnectionCls = _HTTPConnection
 
 
