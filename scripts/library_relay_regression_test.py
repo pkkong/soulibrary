@@ -786,5 +786,147 @@ class SeoulPartialTests(unittest.TestCase):
         self.assertTrue(all("왕자" in title for title in titles))
 
 
+class SharedConnectionTests(unittest.TestCase):
+    """Connections are kept between searches; cookies, certificate settings and errors are not shared."""
+
+    @staticmethod
+    def site(behaviour, tls_cert=None):
+        """A local site. behaviour(conn_no, req_no_on_conn) -> 'ok' | 'drop' | 'slow'. Returns (url, log)."""
+        import socket as _socket
+        import ssl as _ssl
+        log = {"connections": 0, "requests": 0, "cookies": []}
+        listener = _socket.socket()
+        listener.bind(("127.0.0.1", 0))
+        listener.listen(64)
+        port = listener.getsockname()[1]
+        context = None
+        if tls_cert:
+            context = _ssl.SSLContext(_ssl.PROTOCOL_TLS_SERVER)
+            context.load_cert_chain(*tls_cert)
+
+        def handle(conn, number):
+            try:
+                if context:
+                    conn = context.wrap_socket(conn, server_side=True)
+                handled = 0
+                buffer = b""
+                while True:
+                    while b"\r\n\r\n" not in buffer:
+                        chunk = conn.recv(65536)
+                        if not chunk:
+                            return
+                        buffer += chunk
+                    head, buffer = buffer.split(b"\r\n\r\n", 1)
+                    handled += 1
+                    action = behaviour(number, handled)
+                    if action == "drop":
+                        conn.close()
+                        return
+                    log["requests"] += 1
+                    log["cookies"].append([line for line in head.decode().split("\r\n") if line.lower().startswith("cookie:")])
+                    if action == "slow":
+                        time.sleep(1.0)
+                    body = b"ok"
+                    conn.sendall(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\nSet-Cookie: searchstate=abc\r\n\r\n" + body)
+            except OSError:
+                pass
+
+        def serve():
+            while True:
+                try:
+                    conn, _ = listener.accept()
+                except OSError:
+                    return
+                log["connections"] += 1
+                threading.Thread(target=handle, args=(conn, log["connections"]), daemon=True).start()
+        threading.Thread(target=serve, daemon=True).start()
+        scheme = "https" if tls_cert else "http"
+        return f"{scheme}://127.0.0.1:{port}/", log, listener
+
+    def get(self, url, **kwargs):
+        from live_search.connectors.common import make_session
+        return make_session().get(url, timeout=kwargs.pop("timeout", 3), **kwargs)
+
+    def test_kept_between_searches_without_their_cookies(self):
+        url, log, listener = self.site(lambda c, r: "ok")
+        try:
+            for _ in range(3):
+                self.assertEqual(self.get(url).text, "ok")
+            self.assertEqual(log["connections"], 1, "three searches, one connection")
+            self.assertEqual(log["cookies"], [[], [], []], "a cookie from one search never goes with the next")
+        finally:
+            listener.close()
+
+    def test_a_stale_kept_connection_is_sent_again_once(self):
+        # The site closes the kept connection when the second request arrives on it.
+        url, log, listener = self.site(lambda c, r: "drop" if r == 2 else "ok")
+        try:
+            self.assertEqual(self.get(url).text, "ok")
+            self.assertEqual(self.get(url).text, "ok")
+            self.assertEqual(log["connections"], 2)
+            self.assertEqual(log["requests"], 2)
+        finally:
+            listener.close()
+
+    def test_new_connection_failures_and_slow_answers_are_not_repeated(self):
+        url, log, listener = self.site(lambda c, r: "drop")
+        try:
+            with self.assertRaises(requests.ConnectionError):
+                self.get(url)
+            self.assertEqual(log["connections"], 1, "a new connection that fails is not tried again")
+        finally:
+            listener.close()
+        url, log, listener = self.site(lambda c, r: "slow")
+        try:
+            with self.assertRaises(requests.ReadTimeout):
+                self.get(url, timeout=0.3)
+            time.sleep(1.1)
+            self.assertEqual(log["requests"], 1, "a slow answer is not asked again")
+        finally:
+            listener.close()
+
+    def test_certificate_setting_stays_per_request_under_concurrency(self):
+        from tempfile import TemporaryDirectory
+        from live_search.connectors import common
+        with TemporaryDirectory() as tmp:
+            key, cert = f"{tmp}/k.pem", f"{tmp}/c.pem"
+            made = subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", key,
+                                   "-out", cert, "-days", "1", "-subj", "/CN=elsewhere.test"], capture_output=True)
+            if made.returncode:
+                self.skipTest("openssl not available")
+            url, log, listener = self.site(lambda c, r: "ok", tls_cert=(cert, key))
+            outcomes = []
+
+            def call(verify):
+                try:
+                    self.get(url, verify=verify)
+                    outcomes.append((verify, "ok"))
+                except requests.exceptions.SSLError:
+                    outcomes.append((verify, "refused"))
+            try:
+                with ThreadPoolExecutor(8) as pool:
+                    list(pool.map(call, [False, True] * 10))
+            finally:
+                listener.close()
+        self.assertEqual(sorted(set(outcomes)), [(False, "ok"), (True, "refused")],
+                         "a checked request never rides on an unchecked one, nor the reverse")
+        contexts = list(common._SHARED_HTTPS._contexts.values())
+        self.assertEqual(len({id(context) for context in contexts}), len(contexts))
+
+    def test_kept_connections_per_site_are_capped(self):
+        from live_search.connectors import common
+        url, log, listener = self.site(lambda c, r: "slow" if r == 1 else "ok")
+        try:
+            with ThreadPoolExecutor(8) as pool:
+                list(pool.map(lambda _: self.get(url), range(8)))
+            self.assertEqual(log["connections"], 8, "a busy moment may open more")
+            pool_ = common._SHARED_HTTP.poolmanager.connection_from_url(url)
+            self.assertLessEqual(pool_.pool.qsize(), common.KEPT_CONNECTIONS_PER_SITE)
+            kept = sum(1 for conn in list(pool_.pool.queue) if conn and conn.sock)
+            self.assertLessEqual(kept, common.KEPT_CONNECTIONS_PER_SITE)
+        finally:
+            listener.close()
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
