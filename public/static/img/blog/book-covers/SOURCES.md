@@ -285,3 +285,7 @@ Local files in this directory are used to compose Soulib blog recommendation her
 | `analects-hyundae-jisung.jpg` | `https://image.yes24.com/goods/64610378/XL` |
 | `buddha-life-lessons-highest.jpg` | `https://image.yes24.com/goods/126729766/XL` |
 | `great-gatsby-munhakdongne-kim-youngha.jpg` | `https://image.yes24.com/goods/8431354/XL` |
+| `nevermoor-1-dione.jpg` | `https://image.yes24.com/goods/62749720/XL` |
+| `percy-jackson-olympians-01-hansol.jpg` | `https://image.yes24.com/goods/9282030/XL` |
+| `wizard-bakery-revised-changbi.jpg` | `https://image.yes24.com/goods/176969286/XL` |
+| `mary-poppins-hummingbird.jpg` | `https://image.yes24.com/goods/57605825/XL` |
