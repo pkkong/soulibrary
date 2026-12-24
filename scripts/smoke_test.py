@@ -186,6 +186,8 @@ def blog_primary_cards(html):
 
 
 def assert_blog_home_sections(body, posts):
+    from blog_posts import keep_particles
+
     feature_count = min(3, len(posts))
     remainder = posts[feature_count:]
     topic_posts = []
@@ -206,7 +208,7 @@ def assert_blog_home_sections(body, posts):
     if discovery:
         for post in topic_posts:
             card = discovery[1].split(f'<a class="blog-discovery" href="/blog/{post["slug"]}">', 1)[1].split("</a>", 1)[0]
-            if f'<span class="blog-discovery-topic">{escape(post["category"])}</span>' not in card or f'<strong class="blog-discovery-title">{escape(post["title"])}</strong>' not in card:
+            if f'<span class="blog-discovery-topic">{escape(post["category"])}</span>' not in card or f'<strong class="blog-discovery-title">{keep_particles(str(escape(post["title"])))}</strong>' not in card:
                 raise AssertionError(f"topic pick {post['slug']} should show its existing topic label and full article title")
             cover = next((book["cover"] for book in post["books"] if book.get("cover")), "")
             photo = post.get("photo")
@@ -238,6 +240,8 @@ def assert_blog_home_sections(body, posts):
 
 def assert_blog_topic_formats(client, posts):
     """Check the issue cards, portrait cards and awards cover strips."""
+    from blog_posts import keep_particles
+
     trending = [post for post in posts if post.get("topic") == "trending"]
     body = assert_response(client, "/blog/category/trending").get_data(as_text=True)
     if trending:
@@ -297,7 +301,7 @@ def assert_blog_topic_formats(client, posts):
         if len(card) != 2:
             raise AssertionError(f"celebrity card for {post['slug']} should be one link to its post")
         card_html = card[1].split("</a>", 1)[0]
-        if f'<strong class="blog-person-title">{escape(post["title"])}</strong>' not in card_html or "<time" in card_html:
+        if f'<strong class="blog-person-title">{keep_particles(str(escape(post["title"])))}</strong>' not in card_html or "<time" in card_html:
             raise AssertionError(f"celebrity card for {post['slug']} should show its exact article title without a date")
         if image_sources(card_html) != ([photo["file_thumb"]] if photo else [covers[0]] * 2):
             raise AssertionError(f"celebrity card for {post['slug']} should show only its portrait, or its first book cover when there is no portrait")
