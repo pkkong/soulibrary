@@ -360,6 +360,10 @@ BLOG_SEARCH_CARD_COVERS = {
     "논어": "/static/img/blog/book-covers/analects-hyundae-jisung.jpg",
     "석가모니 인생수업": "/static/img/blog/book-covers/buddha-life-lessons-highest.jpg",
     "위대한 개츠비": "/static/img/blog/book-covers/great-gatsby-munhakdongne-kim-youngha.jpg",
+    "네버무어 1": "/static/img/blog/book-covers/nevermoor-1-dione.jpg",
+    "퍼시 잭슨과 올림포스의 신 01": "/static/img/blog/book-covers/percy-jackson-olympians-01-hansol.jpg",
+    "위저드 베이커리(개정판)": "/static/img/blog/book-covers/wizard-bakery-revised-changbi.jpg",
+    "메리 포핀스": "/static/img/blog/book-covers/mary-poppins-hummingbird.jpg",
 }
 CATEGORY_ALIASES = {
     "이용 안내": "guide",

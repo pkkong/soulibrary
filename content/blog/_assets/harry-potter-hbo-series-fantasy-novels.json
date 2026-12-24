@@ -1,0 +1,49 @@
+{
+  "post": "content/blog/harry-potter-hbo-series-fantasy-novels.md",
+  "hero": "public/static/img/blog/recommendations/harry-potter-hbo-series-fantasy-novels/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "네버무어 1",
+      "file": "public/static/img/blog/book-covers/nevermoor-1-dione.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/62749720/XL",
+        "https://image.yes24.com/goods/62749720/L",
+        "https://image.yes24.com/goods/63142766/XL"
+      ]
+    },
+    {
+      "title": "퍼시 잭슨과 올림포스의 신 01",
+      "file": "public/static/img/blog/book-covers/percy-jackson-olympians-01-hansol.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/9282030/XL",
+        "https://image.yes24.com/goods/9282030/L",
+        "https://image.yes24.com/goods/13163956/XL"
+      ]
+    },
+    {
+      "title": "위저드 베이커리(개정판)",
+      "file": "public/static/img/blog/book-covers/wizard-bakery-revised-changbi.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/176969286/XL",
+        "https://image.yes24.com/goods/176969286/L"
+      ]
+    },
+    {
+      "title": "달러구트 꿈 백화점",
+      "file": "public/static/img/blog/book-covers/dollargut.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/91065309/XL",
+        "https://image.yes24.com/goods/91065309/L"
+      ]
+    },
+    {
+      "title": "메리 포핀스",
+      "file": "public/static/img/blog/book-covers/mary-poppins-hummingbird.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/57605825/XL",
+        "https://image.yes24.com/goods/57605825/L",
+        "https://image.yes24.com/goods/57657373/XL"
+      ]
+    }
+  ]
+}
