@@ -209,6 +209,15 @@ def _match_text(value):
     return re.sub(r"[^0-9a-z가-힣]", "", str(value or "").lower())
 
 
+def _same_author(left, right):
+    """The author compared as search compares it (12-24): '마셜 B. 로젠버그' is '마셜 로젠버그',
+    a lone middle initial dropped. Whole names only: '토머스 J. 스탠리' is not '토머스 R. 체크'."""
+    from live_search.normalizer import normalize_author
+
+    left, right = normalize_author(left or ""), normalize_author(right or "")
+    return len(left) >= 2 and left == right
+
+
 def _score_match(candidate, item):
     title = _match_text(candidate.get("title"))
     item_title = _match_text(item.get("title"))
@@ -234,7 +243,7 @@ def _score_match(candidate, item):
             reasons.append("제목 불일치")
 
     if author and item_author:
-        if author == item_author:
+        if author == item_author or _same_author(candidate.get("author"), item.get("author")):
             score += 25
             reasons.append("저자 일치")
         elif author in item_author or item_author in author:

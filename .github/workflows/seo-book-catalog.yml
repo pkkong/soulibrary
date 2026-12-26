@@ -57,6 +57,9 @@ jobs:
       - name: Smoke test with the new catalog
         run: python scripts/smoke_test.py
 
+      - name: Every book write-up still has its page
+        run: python scripts/book_story_check.py
+
       - name: Commit catalog and trigger deploy
         env:
           GH_TOKEN: ${{ github.token }}

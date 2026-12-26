@@ -1125,6 +1125,158 @@ class VolumeLinkTests(unittest.TestCase):
         self.assertEqual((kept["title"], kept["matched_title"]), ("토지", "토지. 15(4부 3권)"))
 
 
+class CatalogRefreshSafetyTests(unittest.TestCase):
+    """12-27: the weekly refresh took 중랑 755 -> 61 books when 중랑 timed out, and dropped books
+    whose author lost a middle initial in search ('마셜 B. 로젠버그' / '마셜 로젠버그')."""
+
+    def setUp(self):
+        import live_search.service  # noqa: F401  (search timeouts read before the builder sets its own)
+        with patch.dict(os.environ):
+            import build_seo_book_catalog as builder
+        self.b = builder
+
+    def lib(self, code, provider="교보문고"):
+        return {"code": code, "short": code, "service_type": "Owned", "provider": provider}
+
+    def known(self, codes, **extra):
+        libraries = [self.lib(code) for code in codes]
+        return {"title": "책", "author": "저자", "libraries": libraries, "library_count": len(codes),
+                "counts": {"kyobo": len(codes), "yes24": 0, "other": 0}, "checked_at": "2026-12-01", **extra}
+
+    def test_a_middle_initial_is_the_same_author_and_other_authors_stay_apart(self):
+        import seo_books
+        same = [("마셜 B. 로젠버그", "마셜 로젠버그"), ("토머스 J. 스탠리", "토머스 스탠리"),
+                ("데이비드 S. 키더", "데이비드 키더"), ("토머스 R. 체크", "토머스 체크"), ("한강", "한강")]
+        for left, right in same:
+            self.assertTrue(seo_books._same_author(left, right), (left, right))
+        apart = [("마셜 B. 로젠버그", "마셜 골드스미스"), ("토머스 J. 스탠리", "토머스 R. 체크"),
+                 ("데이비드 S. 키더", "데이비드 브룩스"), ("김영하", "김영수"), ("E. H. 카", "E. M. 포스터"), ("", "")]
+        for left, right in apart:
+            self.assertFalse(seo_books._same_author(left, right), (left, right))
+        libraries = [self.lib(code) for code in ("mapo", "gangnam", "nowon", "dobong")]
+        item = {"title": "비폭력대화", "author": "마셜 로젠버그", "publisher": "한국NVC출판사",
+                "image_url": "https://cover", "libraries": libraries, "counts": {"total": 18}}
+        record, _rejection = self.b._judge({"title": "비폭력대화", "author": "마셜 B. 로젠버그"}, "비폭력대화", [item])
+        self.assertEqual(record["author"], "마셜 B. 로젠버그")
+        other = {**item, "author": "마셜 골드스미스"}
+        self.assertIsNone(self.b._judge({"title": "비폭력대화", "author": "마셜 B. 로젠버그"}, "비폭력대화", [other])[0])
+
+    def test_a_library_that_did_not_answer_keeps_what_it_held(self):
+        known = self.known(["mapo", "jungnang", "gangbuk"])
+        found = {**self.known(["mapo"]), "checked_at": "2026-12-27"}
+        action, record = self.b._settle(known, found, None, {"jungnang", "gangbuk"}, False, "2026-12-27")
+        self.assertEqual(action, "book")
+        self.assertEqual([lib["code"] for lib in record["libraries"]], ["gangbuk", "jungnang", "mapo"])
+        self.assertEqual((record["library_count"], record["counts"]["kyobo"]), (3, 3))
+        self.assertEqual(record["carried_libraries"], ["gangbuk", "jungnang"])
+        # Too few libraries because two did not answer: the book keeps its record as it was.
+        rejection = {"score": 64, "reason": "few_libraries"}
+        self.assertEqual(self.b._settle(known, None, rejection, {"jungnang"}, False, "2026-12-27"), ("keep", known))
+        # Many libraries without an answer: nothing changes, not even for a held book.
+        many = {"a", "b", "c", "d", "e", "f"}
+        self.assertEqual(self.b._settle(known, found, None, many, False, "2026-12-27"), ("skip", None))
+        # A new title is not written off for what the silent libraries may hold.
+        self.assertEqual(self.b._settle(None, None, rejection, {"jungnang"}, False, "2026-12-27"), ("skip", None))
+        self.assertEqual(self.b._settle(None, None, rejection, set(), False, "2026-12-27"), ("reject", rejection))
+        payload = {"meta": {"failed_libraries": ["jungnang"], "incomplete_libraries": ["seoul"]}}
+        self.assertEqual(self.b._unanswered(payload), {"jungnang", "seoul"})
+
+    def test_one_miss_never_takes_a_book_out_and_a_write_up_keeps_it(self):
+        known = self.known(["mapo", "nowon"])
+        rejection = {"score": 46, "reason": "low_score"}
+        action, kept = self.b._settle(known, None, rejection, set(), False, "2026-12-27")
+        self.assertEqual((action, kept["missed"], kept["checked_at"]), ("keep", 1, "2026-12-01"))
+        self.assertEqual(self.b._settle(kept, None, rejection, set(), False, "2026-12-27")[1]["missed"], 1)
+        self.assertEqual(self.b._settle(kept, None, rejection, set(), False, "2027-01-03"), ("drop", rejection))
+        action, story = self.b._settle(kept, None, rejection, set(), True, "2027-01-03")
+        self.assertEqual((action, story["missed"]), ("keep", 2))
+        found = {**self.known(["mapo", "nowon"]), "checked_at": "2027-01-03"}
+        self.assertNotIn("missed", self.b._settle(kept, found, None, set(), False, "2027-01-03")[1])
+
+    def test_a_short_title_is_looked_for_in_the_whole_answer(self):
+        libraries = [self.lib(code) for code in ("mapo", "gangnam", "nowon")]
+
+        def book(title, author):
+            return {"title": title, "author": author, "publisher": "", "image_url": "https://cover",
+                    "libraries": libraries, "counts": {"total": 3}}
+        others = [book(f"연수 강사 {n}", "다른 저자") for n in range(30)]
+        candidate = {"title": "연수", "author": "장류진"}
+        answer = {"items": [*others[:25], book("연수", "장류진"), *others[25:]], "total": 31}
+        with patch.object(self.b, "live_search", return_value=answer) as asked:
+            self.assertEqual(self.b._check(candidate)[0]["title"], "연수")
+        self.assertEqual(asked.call_args.kwargs["limit"], 100)
+        with patch.object(self.b, "live_search", return_value={"items": others, "total": 30}):
+            self.assertNotIn("cut", self.b._check(candidate)[1])
+        with patch.object(self.b, "live_search", return_value={"items": others, "total": 140}):
+            rejection = self.b._check(candidate)[1]
+        self.assertTrue(rejection["cut"])
+        known = self.known(["mapo", "nowon"])
+        self.assertEqual(self.b._settle(known, None, rejection, set(), False, "2026-12-27"), ("keep", known))
+        self.assertEqual(self.b._settle(None, None, rejection, set(), False, "2026-12-27"), ("skip", None))
+
+    def test_write_ups_are_found_from_the_catalog_being_refreshed(self):
+        import json
+        import tempfile
+        import seo_books
+        story = self.b.STORY_DIR / "비폭력대화.md"
+        self.assertTrue(story.exists())
+        entry = {**self.known(["mapo", "nowon"]), "title": "비폭력대화", "author": "마셜 B. 로젠버그"}
+        key = seo_books._book_key(entry)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "catalog.json"
+            path.write_text(json.dumps({"books": [entry]}, ensure_ascii=False))
+            self.assertIn(key, self.b._story_keys(path, {key: entry}))
+            path.write_text(json.dumps({"books": []}))
+            os.utime(path, (1, 1))
+            self.assertNotIn(key, self.b._story_keys(path, {key: entry}))
+
+    def test_a_sharp_fall_stops_the_run_and_saves_nothing(self):
+        before = [{**self.known(["jungnang", "mapo"]), "title": f"책{n}"} for n in range(100)]
+        self.assertEqual(self.b._sharp_falls(before, before), [])
+        fallen = [{**book, "libraries": [self.lib("mapo")]} for book in before]
+        self.assertEqual(self.b._sharp_falls(before, fallen), ["library jungnang 100 -> 0"])
+        self.assertIn("books 100 -> 89", self.b._sharp_falls(before, before[:89]))
+        self.assertEqual(self.b._sharp_falls(before, before[:95]), [])
+        import seo_books
+        gone = seo_books._book_key(before[-1])
+        self.assertEqual(self.b._sharp_falls(before, before[:99], {gone}), [f"book with a write-up gone: {gone}"])
+
+    def test_the_refresh_keeps_a_timed_out_library_and_stops_on_a_fall(self):
+        import json
+        import tempfile
+        b = self.b
+        books = [{**self.known(["jungnang", "mapo", "nowon", "dobong"]), "title": f"검증책{n}", "author": "검증저자"}
+                 for n in range(60)]
+        with tempfile.TemporaryDirectory() as folder:
+            catalog = Path(folder) / "catalog.json"
+            candidates = Path(folder) / "candidates.tsv"
+            candidates.write_text("".join(f"검증책{n}\t검증저자\n" for n in range(60)), encoding="utf-8")
+
+            def run(answer):
+                catalog.write_text(json.dumps({"version": 1, "books": books, "rejected": []}, ensure_ascii=False))
+                argv = ["build", "--catalog", str(catalog), "--candidates", str(candidates), "--workers", "1"]
+                with patch.object(b, "live_search", side_effect=answer), patch.object(sys, "argv", argv), \
+                        patch.object(b.seo_books, "_SEO_BOOK_ROWS", []), \
+                        contextlib.redirect_stdout(io.StringIO()):
+                    b.main()
+                return json.loads(catalog.read_text())
+
+            def item(query, codes):
+                return {"title": query, "author": "검증저자", "publisher": "", "image_url": "https://cover",
+                        "libraries": [self.lib(code) for code in codes], "counts": {"total": len(codes)}}
+
+            # 중랑 times out: every book still lists 중랑.
+            saved = run(lambda query, **_k: {"items": [item(query, ["mapo", "nowon", "dobong"])],
+                                               "meta": {"failed_libraries": ["jungnang"]}})
+            self.assertEqual(len(saved["books"]), 60)
+            self.assertTrue(all(book["checked_at"] != "2026-12-01" and book["carried_libraries"] == ["jungnang"]
+                                for book in saved["books"]))
+            # 중랑 answers and holds none of them: the run stops and the file stays as it was.
+            with self.assertRaises(SystemExit):
+                run(lambda query, **_k: {"items": [item(query, ["mapo", "nowon", "dobong"])], "meta": {}})
+            self.assertEqual(json.loads(catalog.read_text())["books"], books)
+
+
 class LibraryRegistryContextTests(unittest.TestCase):
     def test_search_and_detail_have_only_public_library_codes_and_names(self):
         import app_search
