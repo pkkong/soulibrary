@@ -307,6 +307,15 @@ def _shared_shelves_use_postgres():
     return using_postgres()
 
 
+def _shared_shelves_available():
+    """A place to save shared shelves is set up. Without one (Cloud Run with no database yet)
+    the share button stays off the shelf screen; it comes back once storage is set."""
+    try:
+        return not _shared_shelves_use_postgres() or using_postgres()
+    except RuntimeError:
+        return False
+
+
 def _require_shared_shelves_postgres_config():
     if not using_postgres():
         raise RuntimeError("SHARED_SHELVES_STORAGE=postgres requires DATABASE_URL or DB_HOST.")
@@ -2125,6 +2134,7 @@ def my_shelf_page():
         show_topbar=False,
         topbar_desc="",
         active_tab="shelf",
+        shelf_share_enabled=_shared_shelves_available(),
     )
 
 
@@ -2169,7 +2179,9 @@ def shared_shelf_page(slug):
         return render_template(
             "shared_shelf.html",
             shelf=None,
-            error="공유 서재 저장소에 연결하지 못했어요.",
+            # No storage yet (the share button is off): an old link says so plainly.
+            error=("지금은 공유 서재를 열 수 없어요." if not _shared_shelves_available()
+                   else "공유 서재를 불러오지 못했어요. 잠시 후 다시 열어 주세요."),
             show_topbar=False,
             topbar_desc="",
             active_tab="shelf",
