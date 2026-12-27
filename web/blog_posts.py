@@ -364,6 +364,9 @@ BLOG_SEARCH_CARD_COVERS = {
     "퍼시 잭슨과 올림포스의 신 01": "/static/img/blog/book-covers/percy-jackson-olympians-01-hansol.jpg",
     "위저드 베이커리(개정판)": "/static/img/blog/book-covers/wizard-bakery-revised-changbi.jpg",
     "메리 포핀스": "/static/img/blog/book-covers/mary-poppins-hummingbird.jpg",
+    "싯다르타": "/static/img/blog/book-covers/siddhartha-hesse-munhakdongne.jpg",
+    "니체의 초월자": "/static/img/blog/book-covers/nietzsche-ubermensch-heeut.jpg",
+    "브람스를 좋아하세요": "/static/img/blog/book-covers/aimez-vous-brahms-sagan-bumwoo.jpg",
 }
 CATEGORY_ALIASES = {
     "이용 안내": "guide",
