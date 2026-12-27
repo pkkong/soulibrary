@@ -41,7 +41,7 @@
     "kyobo-annual-bestsellers-2026": {
       "name": "2026 연간 종합 베스트셀러",
       "source_name": "교보문고",
-      "basis": "1월 1일~11월 30일 온·오프라인 판매 동향과 함께 발표된 교보문고 연간 종합 순위(순위표 자체의 집계 기간은 보도되지 않음)",
+      "basis": "교보문고가 12월 7일 발표한 2026년 연간 종합 베스트셀러 순위",
       "announced": "2026-12-07",
       "source_url": "https://www.khan.co.kr/article/202612071122001/",
       "source_label": "경향신문 보도",
