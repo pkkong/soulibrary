@@ -1277,6 +1277,31 @@ class CatalogRefreshSafetyTests(unittest.TestCase):
             self.assertEqual(json.loads(catalog.read_text())["books"], books)
 
 
+class SharedShelfOffTests(unittest.TestCase):
+    """12-27: no shared shelf storage on Cloud Run yet; the share button stays off until it is set."""
+
+    def test_the_share_button_shows_only_with_storage(self):
+        import app_search
+        client = app_search.app.test_client()
+        button = 'id="shelf-share" type="button" aria-label="공유" title="공유"'
+        with patch.dict(os.environ, {"K_SERVICE": "soulib"}), patch.object(app_search, "SHARED_SHELVES_STORAGE", "auto"), \
+                patch.object(app_search, "using_postgres", return_value=False):
+            self.assertFalse(app_search._shared_shelves_available())
+            self.assertIn(button + " hidden>", client.get("/my-shelf").get_data(as_text=True))
+            with contextlib.redirect_stdout(io.StringIO()):
+                old_link = client.get("/shelf/abcdefgh12345678")
+            self.assertEqual(old_link.status_code, 503)
+            self.assertIn("지금은 공유 서재를 열 수 없어요.", old_link.get_data(as_text=True))
+            self.assertNotIn("저장소", old_link.get_data(as_text=True))
+        with patch.dict(os.environ, {"K_SERVICE": "soulib"}), patch.object(app_search, "SHARED_SHELVES_STORAGE", "auto"), \
+                patch.object(app_search, "using_postgres", return_value=True):
+            self.assertTrue(app_search._shared_shelves_available())
+            self.assertIn(button + ">", client.get("/my-shelf").get_data(as_text=True))
+        with patch.object(app_search, "SHARED_SHELVES_STORAGE", "postgres"), \
+                patch.object(app_search, "using_postgres", return_value=False):
+            self.assertFalse(app_search._shared_shelves_available())
+
+
 class LibraryRegistryContextTests(unittest.TestCase):
     def test_search_and_detail_have_only_public_library_codes_and_names(self):
         import app_search

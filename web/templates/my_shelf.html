@@ -31,7 +31,7 @@
             <span id="shelf-list-count" class="shelf-muted shelf-list-count">1개</span>
         </div>
         <div class="shelf-manage-actions" id="shelf-manage-actions" hidden>
-            <button class="shelf-action-button" id="shelf-share" type="button" aria-label="공유" title="공유">
+            <button class="shelf-action-button" id="shelf-share" type="button" aria-label="공유" title="공유"{% if not shelf_share_enabled %} hidden{% endif %}>
                 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="18" cy="5" r="3"></circle>
                     <circle cx="6" cy="12" r="3"></circle>
