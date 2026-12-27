@@ -727,7 +727,9 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
                     _breaker_record(code, False)
                     log_line(f"[live_search breaker] failure counted library={code} kind={_failure_kind(exc)} {timing}")
             kind = _public_error(exc)
-            log_line(f"[live_search error] library={code} kind={kind} detail={_log_detail(exc)}")
+            note = getattr(exc, "log_note", "")
+            log_line(f"[live_search error] library={code} kind={kind} detail={_log_detail(exc)}"
+                     + (f" {note}" if note else ""))
             errors.append({"library_code": code, "platform": platform, "error": kind})
             return
         _breaker_record(code, True)
@@ -737,7 +739,9 @@ def _search_libraries(query: str, field: str, library_codes: list[str], provider
             missing = getattr(library_results, "missing", None)
             if missing:
                 reasons = ",".join(f"{kind}:{count}" for kind, count in sorted(missing.items()))
-                log_line(f"[live_search partial] library={code} missing={sum(missing.values())} reasons={reasons}")
+                note = getattr(library_results, "log_note", "")
+                log_line(f"[live_search partial] library={code} missing={sum(missing.values())} reasons={reasons}"
+                         + (f" {note}" if note else ""))
         for result in library_results:
             if _provider_allows_result(provider_labels, result) and _result_matches_query(query, field, result):
                 results.append(result)
