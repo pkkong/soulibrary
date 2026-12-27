@@ -762,7 +762,10 @@ class SeoulPartialTests(unittest.TestCase):
         with patch.object(service, "_CACHE", service.TTLMemoryCache(600)), contextlib.redirect_stdout(logged):
             service.live_search("어린 왕자", "title_author", libraries_raw="seoul")
         lines = [line for line in logged.getvalue().splitlines() if "[live_search partial]" in line]
-        self.assertEqual(lines, ["[live_search partial] library=seoul missing=1 reasons=connect_timeout:1"])
+        # 12-27: the line also says whether the search began on new connections and how many failed to open.
+        self.assertEqual(len(lines), 1)
+        self.assertRegex(lines[0], r"^\[live_search partial\] library=seoul missing=1 reasons=connect_timeout:1 "
+                                   r"after_rest=[01] first=\d+ most=\d+ failed_opens=[1-9]\d*$")
         self.assertNotIn("어린", logged.getvalue())
         self.assertNotIn("seoul.go.kr", logged.getvalue())
 
@@ -957,6 +960,32 @@ class TitleAndAuthorTogetherTests(unittest.TestCase):
         found = common.title_and_author(["title", "author"], fetch, key=lambda b: f"{b.title}|{b.author}", limit=10,
                                         query=query, finish_by=time.monotonic() + 4.5)
         return [f"{b.title}/{b.author}" for b in found], getattr(found, "incomplete", False)
+
+    def test_a_late_request_is_named_by_where_it_stopped(self):
+        """12-27: 동작 answers late now and then on the server; the log says whether the late
+        request was still opening a new connection or waiting on an open one."""
+        from live_search.connectors import common
+        from live_search.models import LiveSearchResult
+        book = LiveSearchResult(title="소년이 온다", author="한강", library_code="mapo", library_name="마포", platform="x")
+
+        def run(stage, title_too=False):
+            def fetch(ask):
+                if ask == "author" or title_too:
+                    common._note_stage(**stage)
+                    time.sleep(0.4)
+                return [book]
+            with patch.object(common, "AUTHOR_WAIT_SEC", 0.05):
+                try:
+                    return common.title_and_author(["title", "author"], fetch, key=lambda b: b.title, limit=10,
+                                                   query="한강", finish_by=time.monotonic() + (0.1 if title_too else 2))
+                except requests.Timeout as exc:
+                    return exc
+        self.assertEqual(run({"at": "opening"}).log_note, "stalled=author:opening")
+        self.assertEqual(run({"at": "sent", "reused": True}).log_note, "stalled=author:sent_reused")
+        self.assertEqual(run({"at": "sent", "reused": False}).log_note, "stalled=author:sent_new")
+        failed = run({"at": "opening"}, title_too=True)
+        self.assertIsInstance(failed, requests.Timeout)
+        self.assertEqual(failed.log_note, "stalled=title:opening,author:opening")
 
     def test_the_author_comes_before_titles_holding_the_name(self):
         found, partial = self.run_both("한강", [("한강의 기적", "다른 저자"), ("소년이 온다", "한강")],

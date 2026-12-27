@@ -106,6 +106,32 @@ def failed_while_opening() -> bool:
     return bool(getattr(_sending, "opening", False))
 
 
+def watch_stage(holder):
+    """Requests on this thread note in holder where they are ("opening" a new connection, or
+    "sent" on a "new" or "reused" one), so a request still out when its time is up can be
+    named in the server log by where it stopped. None stops it."""
+    _sending.stage = holder
+
+
+def _note_stage(**values):
+    holder = getattr(_sending, "stage", None)
+    if holder is not None:
+        holder.update(values)
+
+
+def stage_text(holder):
+    """waiting (not started: a request slot or the pool), opening (a new connection's set-up
+    not finished), sent_new or sent_reused (out, its answer not back). A new connection is
+    opened after the request starts going out, so "opened" means sent on a new one."""
+    if not holder:
+        return "waiting"
+    if holder.get("at") == "opened" or (holder.get("at") == "sent" and not holder.get("reused")):
+        return "sent_new"
+    if holder.get("at") == "sent":
+        return "sent_reused"
+    return holder.get("at") or "waiting"
+
+
 class _MarkReuse:
     """Notes on this thread whether the request goes out on a connection that already carried one."""
 
@@ -116,12 +142,15 @@ class _MarkReuse:
     def connect(self):
         # Left True when opening the connection (TCP or TLS set-up) fails: nothing was sent.
         _sending.opening = True
+        _note_stage(at="opening")
         super().connect()
         _sending.opening = False
+        _note_stage(at="opened")
 
     def request(self, *args, **kwargs):
         _sending.reused = self.sock is not None and getattr(self, "_sent", 0) > 0
         self._sent = getattr(self, "_sent", 0) + 1
+        _note_stage(at="sent", reused=_sending.reused)
         return super().request(*args, **kwargs)
 
 
@@ -405,6 +434,15 @@ def title_and_author(asks, fetch, *, key, limit, query, finish_by, field_count=2
     pool = ThreadPoolExecutor(max_workers=len(asks))
     failures, missing = [], {}
     names = ("title", "author", "shorter")
+    stages = [{} for _ask in asks]
+    stalled = []  # for the server log: where each late or failed request stopped
+
+    def watched(number, ask):
+        watch_stage(stages[number])
+        try:
+            return fetch(ask)
+        finally:
+            watch_stage(None)
 
     def merged(found):
         books, seen = [], set()
@@ -428,10 +466,11 @@ def title_and_author(asks, fetch, *, key, limit, query, finish_by, field_count=2
             failures.append(exc)
             kind = f"{names[number]}_{failure_reason(exc)}"
         missing[kind] = missing.get(kind, 0) + 1
+        stalled.append(f"{names[number]}:{stage_text(dict(stages[number]))}")
         return []
 
     try:
-        futures = [pool.submit(fetch, ask) for ask in asks]
+        futures = [pool.submit(watched, number, ask) for number, ask in enumerate(asks)]
         found = list(take(0, finish_by))
         until = min(finish_by, time.monotonic() + AUTHOR_WAIT_SEC) if found else finish_by
         if found and not futures[1].done():
@@ -443,9 +482,16 @@ def title_and_author(asks, fetch, *, key, limit, query, finish_by, field_count=2
             found = list(take(2, finish_by))
     finally:
         pool.shutdown(wait=False, cancel_futures=True)
+    note = "stalled=" + ",".join(stalled) if stalled else ""
+    for failure in failures:
+        try:
+            failure.log_note = note
+        except Exception:
+            pass
     kept = with_field_failures(merged(found), failures, field_count)
     if getattr(kept, "incomplete", False):
         kept.missing = missing
+        kept.log_note = note
     return kept
 
 

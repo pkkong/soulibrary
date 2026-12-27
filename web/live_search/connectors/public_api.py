@@ -151,6 +151,7 @@ def _send_categories(categories, fetch, finish_by, first=None, most=None):
     with changed:
         result = _CategoryRun()
         result.working = max(1, state["most_lanes"] - state["failed_lanes"])
+        result.started_with, result.most_lanes, result.failed_opens = first, state["most_lanes"], state["failed_lanes"]
         result.answers = dict(run.answers)
         result.errors = {c: run.errors.get(c) for c in categories if c not in result.answers}
     return result
@@ -247,19 +248,30 @@ class SeoulLibraryConnector:
         # a rest they are closed and opened again (IDLE_CLOSE_SEC), so start from the first count.
         cls = type(self)
         first = cls._start_with
-        if cls._last_search is None or rested_seconds(cls._last_search) > IDLE_CLOSE_SEC:
+        rested = cls._last_search is None or rested_seconds(cls._last_search) > IDLE_CLOSE_SEC
+        if rested:
             first = None
         outcome = _send_categories(categories, fetch_category, finish_by, first=first)
         cls._start_with = max(SEOUL_FIRST_CONNECTIONS, min(SEOUL_PARALLEL_CATEGORIES, outcome.working))
         cls._last_search = rest_stamp()
         answered = [outcome.answers[c] for c in categories if c in outcome.answers]
+        # For the server log: whether this search began on connections opened anew (after a
+        # rest), how many it opened at once and at most, and how many could not be opened.
+        note = (f"after_rest={int(rested)} first={outcome.started_with} "
+                f"most={outcome.most_lanes} failed_opens={outcome.failed_opens}")
         if not answered:
             # Counted as the library failing only when every category failed outright;
             # a late category (or one that waited for a request slot) means it was only slow.
             errors = [outcome.errors.get(c) for c in categories]
             if any(error is None or isinstance(error, requests.Timeout) for error in errors):
-                raise requests.Timeout("seoul: no category answered in time")
-            raise errors[0]
+                failure = requests.Timeout("seoul: no category answered in time")
+            else:
+                failure = errors[0]
+            try:
+                failure.log_note = note
+            except Exception:
+                pass
+            raise failure
 
         results = []
         seen = set()
@@ -279,6 +291,7 @@ class SeoulLibraryConnector:
         if outcome.errors:
             partial = IncompleteResults(results)
             partial.missing = outcome.missing_reasons()
+            partial.log_note = note
             return partial
         return results
 
