@@ -15,7 +15,7 @@ from blog_comments import create_blog_comment, get_blog_comments
 from markupsafe import Markup, escape
 from blog_posts import get_blog_categories, get_blog_post, get_blog_posts, keep_particles
 from config import LIBRARIES, PLATFORM_LABELS, LIBRARY_SHORT
-from seo_books import catalog_generated_at, find_seo_book, get_related_seo_books, get_seo_book_by_slug, get_seo_books, library_guide_key
+from seo_books import _catalog_summary, catalog_generated_at, find_seo_book, foreign_edition, get_related_seo_books, get_seo_book_by_slug, get_seo_books, library_guide_key
 from library_guides import get_library_guide, get_library_guides, guides_by_app, loan_summary
 import guide_availability
 from home_links import daily_books, home_guides
@@ -1628,19 +1628,26 @@ def seo_book_page(slug):
     holdings = None
     if book_holdings_group(slug) == "A":
         holdings = _holdings_view(seo_book)
+    # The libraries' book is in another language ('삼총사 / The Three Musketeers (영문판)'): the
+    # title line, the tab title and the summary say so (12-29). Korean editions stay as they are.
+    edition = foreign_edition((seo_book.get("snapshot") or {}).get("matched_title"))
+    named_title = f"{page_title} {edition}" if edition else page_title
+    if edition:
+        seo_book = {**seo_book, "summary": _catalog_summary(named_title, seo_book.get("snapshot") or {})}
     meta_description = seo_book["summary"]
     if holdings:
-        meta_description = _holdings_summary(page_title, holdings)
+        meta_description = _holdings_summary(named_title, holdings)
     if book_story:
         first = re.sub(r"\s+", " ", book_story["text"]).strip()
         meta_description = (first[:150].rsplit(" ", 1)[0] + "…") if len(first) > 150 else first
     if snapshot_view["count"]:
-        meta_title = f"{page_title} 전자책 무료 대출 - 서울 전자도서관 {snapshot_view['count']}곳 소장"
+        meta_title = f"{named_title} 전자책 무료 대출 - 서울 전자도서관 {snapshot_view['count']}곳 소장"
     else:
-        meta_title = f"{page_title} 전자도서관 검색 - 서울 전자도서관 통합검색"
+        meta_title = f"{named_title} 전자도서관 검색 - 서울 전자도서관 통합검색"
     return render_template(
         "live_book.html",
         book=book,
+        book_edition=edition,
         seo_book=seo_book,
         snapshot_view=snapshot_view,
         holdings=holdings,

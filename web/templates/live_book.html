@@ -109,7 +109,7 @@
         </div>
 
         <div class="detail-desktop-summary" aria-hidden="true">
-            <h1 class="detail-title">{{ book.title }}</h1>
+            <h1 class="detail-title">{{ book.title }}{% if book_edition %} <span class="detail-title-edition">{{ book_edition }}</span>{% endif %}</h1>
             <div class="detail-meta">
                 {% if book.author %}
                 {# Plain text here; the author's link is the '…의 다른 책' line under the libraries. #}
@@ -125,7 +125,7 @@
     <div class="detail-sheet">
         <section class="detail-panel detail-info">
             <div class="detail-inner">
-                <h1 class="detail-title">{{ book.title }}</h1>
+                <h1 class="detail-title">{{ book.title }}{% if book_edition %} <span class="detail-title-edition">{{ book_edition }}</span>{% endif %}</h1>
                 <div class="detail-meta">
                     {% if book.author %}
                     {# Plain text: the author's link is '…의 다른 책' further down. No space before </div>: the '·' after it is drawn by the style sheet. #}

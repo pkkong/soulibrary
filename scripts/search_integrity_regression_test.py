@@ -1427,6 +1427,30 @@ class SharedShelfOffTests(unittest.TestCase):
             self.assertFalse(app_search._shared_shelves_available())
 
 
+class BookPageEditionTests(unittest.TestCase):
+    """12-29: a book page whose libraries hold only a foreign edition says so by the title."""
+
+    def page(self, slug):
+        import app_search
+        with patch.object(app_search, "book_holdings_group", return_value="B"):
+            return app_search.app.test_client().get(f"/books/{slug}").get_data(as_text=True)
+
+    def test_a_foreign_edition_is_named_and_a_korean_one_is_not(self):
+        page = self.page("삼총사")
+        self.assertEqual(page.count('<h1 class="detail-title">삼총사 <span class="detail-title-edition">영문판</span></h1>'), 2)
+        self.assertIn("<title>삼총사 영문판 전자책 무료 대출 - 서울 전자도서관", page)
+        data = " ".join(json.dumps(json.loads(block), ensure_ascii=False)
+                        for block in re.findall(r'application/ld\+json">(.*?)</script>', page, re.S))
+        self.assertIn("삼총사 영문판 전자책은 서울 공공 전자도서관", data)
+        page = self.page("베니스에서의-죽음")
+        self.assertIn('베니스에서의 죽음 <span class="detail-title-edition">독일어판</span></h1>', page)
+        self.assertIn('content="베니스에서의 죽음 독일어판 전자책은 서울 공공 전자도서관', page)
+        page = self.page("데미안")
+        self.assertNotIn("detail-title-edition", page)
+        self.assertIn('<h1 class="detail-title">데미안</h1>', page)
+        self.assertIn("<title>데미안 전자책 무료 대출", page)
+
+
 class LibraryRegistryContextTests(unittest.TestCase):
     def test_search_and_detail_have_only_public_library_codes_and_names(self):
         import app_search
