@@ -1,0 +1,14 @@
+# Book pages and library titles settled by hand (seo_books.other_book reads this first).
+# title<TAB>author<TAB>library title ('*' is any text)<TAB>same|other<TAB>why
+# same: the library's book is this page's book though the rule says otherwise.
+# other: never take it for this page, though the rule would.
+마켓 사이클의 법칙	하워드 막스	하워드 막스 투자와 마켓 사이클의 법칙	same	국내판 제목이 이렇다 (12-29)
+본깨적	박상배	인생의 차이를 만드는 독서법, 본깨적	same	국내판 제목이 이렇다 (12-29)
+삐삐 롱스타킹	아스트리드 린드그렌	내 이름은 삐삐 롱스타킹	same	국내판 제목이 이렇다 (12-29)
+전원교향곡	앙드레 지드	좁은 문 전원 교향곡	same	좁은 문과 함께 엮은 판 (12-29)
+삼총사	알렉상드르 뒤마	삼총사 브라젤론 자작	other	뒷이야기인 다른 작품 (12-29)
+지적 대화를 위한 넓고 얕은 지식	채사장	*무한*	other	같은 저자의 다른 책 (12-29)
+지적 대화를 위한 넓고 얕은 지식	채사장	*제로*	other	같은 저자의 다른 책 (12-29)
+나는 생각이 너무 많아	크리스텔 프티콜랭	나는 생각이 너무 많아 생존편	other	뒤에 나온 다른 책 (12-29)
+삼국지	나관중	삼국지 - *	other	굿에듀러닝 한 장면씩 나눈 어린이 책 (12-29)
+변신 이야기	오비디우스	*변신 이야기*권*	other	본투비 판은 한 권씩 나뉘어 있다 (12-29)

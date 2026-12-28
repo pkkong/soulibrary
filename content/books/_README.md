@@ -47,7 +47,7 @@ python scripts/book_story_check.py            # 전체
 python scripts/book_story_check.py content/books/달러구트-꿈-백화점.md
 ```
 
-길이, https 링크 2개 이상, 금지 표현, 출처 표기 문장, 파일 간 중복 문장, slug가 실제 책 페이지인지 확인한다. 작성자와 검수자는 분리한다(AGENTS.md 블로그 게이트와 같다).
+길이, https 링크 2개 이상, 금지 표현, 출처 표기 문장, 파일 간 중복 문장, slug가 실제 책 페이지인지 확인한다. 책 페이지가 도서관에서 찾은 책이 제목만 비슷한 다른 책(『시크릿』 페이지에 『위대한 시크릿』)이면 막는다. 막히면 글을 쓰지 말고 데이터팀에 알린다(판단 기준: `web/seo_books.py`의 `other_book`, 직접 정한 예외: `web/data/seo_book_identity.tsv`). 작성자와 검수자는 분리한다(AGENTS.md 블로그 게이트와 같다).
 
 ## 진행 순서와 기록
 

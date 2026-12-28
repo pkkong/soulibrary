@@ -19087,158 +19087,6 @@
    ]
   },
   {
-   "title": "풍수",
-   "author": "김진명",
-   "publisher": "이타북스",
-   "matched_title": "풍수전쟁",
-   "image_url": "https://image.yes24.com/goods/119735072/XL",
-   "library_count": 22,
-   "counts": {
-    "kyobo": 13,
-    "yes24": 4,
-    "other": 5
-   },
-   "libraries": [
-    {
-     "code": "gangnam",
-     "short": "강남",
-     "service_type": "Owned",
-     "provider": "교보전자책"
-    },
-    {
-     "code": "gangdong_owned",
-     "short": "강동",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "gangseo",
-     "short": "강서",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "gwanak",
-     "short": "관악",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "gwangjin",
-     "short": "광진",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "guro",
-     "short": "구로",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "geumcheon",
-     "short": "금천",
-     "service_type": "Owned",
-     "provider": "북큐브"
-    },
-    {
-     "code": "nowon",
-     "short": "노원",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "dobong",
-     "short": "도봉",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "dongdaemun",
-     "short": "동대문",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "mapo",
-     "short": "마포",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seodaemun_owned",
-     "short": "서대문",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "sen_owned",
-     "short": "서울교육청",
-     "service_type": "Owned",
-     "provider": "웅진OPMS"
-    },
-    {
-     "code": "seoul",
-     "short": "서울도서관",
-     "service_type": "Owned",
-     "provider": "BX"
-    },
-    {
-     "code": "seocho",
-     "short": "서초",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seongdong",
-     "short": "성동",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yangcheon_owned",
-     "short": "양천",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yongsan",
-     "short": "용산",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "eunpyeong",
-     "short": "은평",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "jongno",
-     "short": "종로",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "junggu",
-     "short": "중구",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "jungnang",
-     "short": "중랑",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    }
-   ],
-   "score": 81,
-   "checked_at": "2026-12-28",
-   "carried_libraries": [
-    "jongno"
-   ]
-  },
-  {
    "title": "프랑켄슈타인",
    "author": "메리 셸리",
    "publisher": "현대지성",
@@ -27897,13 +27745,13 @@
    "title": "지적 대화를 위한 넓고 얕은 지식",
    "author": "채사장",
    "publisher": "웨일북(whalebooks)",
-   "matched_title": "지적 대화를 위한 넓고 얕은 지식 무한",
-   "image_url": "https://image.yes24.com/goods/141219919/XL",
-   "library_count": 21,
+   "matched_title": "지적 대화를 위한 넓고 얕은 지식 1",
+   "image_url": "https://image.yes24.com/goods/89241464/XL",
+   "library_count": 25,
    "counts": {
-    "kyobo": 15,
-    "yes24": 3,
-    "other": 5
+    "kyobo": 16,
+    "yes24": 5,
+    "other": 7
    },
    "libraries": [
     {
@@ -27927,6 +27775,12 @@
     {
      "code": "gangseo",
      "short": "강서",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "gwanak",
+     "short": "관악",
      "service_type": "Owned",
      "provider": "YES24"
     },
@@ -27985,6 +27839,18 @@
      "provider": "교보문고"
     },
     {
+     "code": "sen_owned",
+     "short": "서울교육청",
+     "service_type": "Owned",
+     "provider": "인터파크"
+    },
+    {
+     "code": "seoul",
+     "short": "서울도서관",
+     "service_type": "Owned",
+     "provider": "YE"
+    },
+    {
      "code": "seocho",
      "short": "서초",
      "service_type": "Owned",
@@ -27997,10 +27863,22 @@
      "provider": "교보문고"
     },
     {
+     "code": "seongbuk",
+     "short": "성북",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
      "code": "yangcheon_owned",
      "short": "양천",
      "service_type": "Owned",
      "provider": "교보문고"
+    },
+    {
+     "code": "yeongdeungpo",
+     "short": "영등포",
+     "service_type": "Owned",
+     "provider": "YES24"
     },
     {
      "code": "yongsan",
@@ -28045,12 +27923,9 @@
      "provider": "서울시교육청"
     }
    ],
-   "score": 81,
-   "checked_at": "2026-12-28",
-   "carried_libraries": [
-    "gangbuk",
-    "jongno"
-   ]
+   "score": 96,
+   "checked_at": "2026-12-29",
+   "replaced_matched_title": "지적 대화를 위한 넓고 얕은 지식 무한"
   },
   {
    "title": "차라투스트라는 이렇게 말했다",
@@ -40512,79 +40387,19 @@
   {
    "title": "시크릿",
    "author": "론다 번",
-   "publisher": "알에이치코리아",
-   "matched_title": "위대한 시크릿",
-   "image_url": "https://e-lib.sen.go.kr:8095/upload/20785/content/ebook/480KB8925588995/L480KB8925588995.jpg",
-   "library_count": 19,
+   "publisher": "살림Biz",
+   "matched_title": "시크릿",
+   "image_url": "https://ebook.dongjak.go.kr/upload/24295/content/ebook/4808952206503/L4808952206503.jpg",
+   "library_count": 3,
    "counts": {
-    "kyobo": 14,
-    "yes24": 2,
-    "other": 3
+    "kyobo": 3,
+    "yes24": 0,
+    "other": 0
    },
    "libraries": [
     {
-     "code": "gangnam",
-     "short": "강남",
-     "service_type": "Owned",
-     "provider": "교보전자책"
-    },
-    {
-     "code": "gangdong_owned",
-     "short": "강동",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "gwanak",
-     "short": "관악",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "gwangjin",
-     "short": "광진",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "guro",
-     "short": "구로",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "geumcheon",
-     "short": "금천",
-     "service_type": "Owned",
-     "provider": "북큐브"
-    },
-    {
-     "code": "nowon",
-     "short": "노원",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "dobong",
-     "short": "도봉",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "dongdaemun",
-     "short": "동대문",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
      "code": "dongjak",
      "short": "동작",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "mapo",
-     "short": "마포",
      "service_type": "Owned",
      "provider": "교보문고"
     },
@@ -40595,50 +40410,15 @@
      "provider": "교보문고"
     },
     {
-     "code": "sen_owned",
-     "short": "서울교육청",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seocho",
-     "short": "서초",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seongdong",
-     "short": "성동",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yangcheon_owned",
-     "short": "양천",
-     "service_type": "Owned",
-     "provider": "북큐브"
-    },
-    {
      "code": "yongsan",
      "short": "용산",
      "service_type": "Owned",
      "provider": "교보문고"
-    },
-    {
-     "code": "junggu",
-     "short": "중구",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "jungnang",
-     "short": "중랑",
-     "service_type": "Owned",
-     "provider": "교보문고"
     }
    ],
-   "score": 81,
-   "checked_at": "2026-12-28"
+   "score": 92,
+   "checked_at": "2026-12-29",
+   "replaced_matched_title": "위대한 시크릿"
   },
   {
    "title": "쓸 만한 인간",
@@ -68235,122 +68015,6 @@
    "checked_at": "2026-12-28"
   },
   {
-   "title": "티핑 포인트",
-   "author": "말콤 글래드웰",
-   "publisher": "비즈니스북스",
-   "matched_title": "티핑 포인트의 설계자들",
-   "image_url": "https://image.yes24.com/goods/142807793/XL",
-   "library_count": 16,
-   "counts": {
-    "kyobo": 11,
-    "yes24": 3,
-    "other": 2
-   },
-   "libraries": [
-    {
-     "code": "gangnam",
-     "short": "강남",
-     "service_type": "Owned",
-     "provider": "교보전자책"
-    },
-    {
-     "code": "gangseo",
-     "short": "강서",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "gwanak",
-     "short": "관악",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "gwangjin",
-     "short": "광진",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "guro",
-     "short": "구로",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "geumcheon",
-     "short": "금천",
-     "service_type": "Owned",
-     "provider": "교보문고전자책"
-    },
-    {
-     "code": "nowon",
-     "short": "노원",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "dobong",
-     "short": "도봉",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "dongdaemun",
-     "short": "동대문",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "mapo",
-     "short": "마포",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seodaemun_owned",
-     "short": "서대문",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seocho",
-     "short": "서초",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yangcheon_owned",
-     "short": "양천",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yongsan",
-     "short": "용산",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "jongno",
-     "short": "종로",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "jungnang",
-     "short": "중랑",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    }
-   ],
-   "score": 81,
-   "checked_at": "2026-12-28",
-   "carried_libraries": [
-    "jongno"
-   ]
-  },
-  {
    "title": "평균의 종말",
    "author": "토드 로즈",
    "publisher": "21세기북스",
@@ -87427,74 +87091,20 @@
   {
    "title": "인생론",
    "author": "아르투어 쇼펜하우어",
-   "publisher": "을유문화사",
-   "matched_title": "쇼펜하우어의 행복론과 인생론",
-   "image_url": "https://image.yes24.com/goods/118827281/XL",
-   "library_count": 13,
+   "publisher": "씨제이에스북",
+   "matched_title": "쇼펜하우어 인생론",
+   "image_url": "https://files.bookers.life/cover/VUNQMDAwMDAwMDE5OQ==/20250324/m_9791199122901.jpg",
+   "library_count": 8,
    "counts": {
-    "kyobo": 6,
-    "yes24": 2,
-    "other": 5
+    "kyobo": 5,
+    "yes24": 0,
+    "other": 3
    },
    "libraries": [
     {
-     "code": "gangnam",
-     "short": "강남",
-     "service_type": "Owned",
-     "provider": "교보전자책"
-    },
-    {
-     "code": "gangseo",
-     "short": "강서",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "gwanak",
-     "short": "관악",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "geumcheon",
-     "short": "금천",
-     "service_type": "Owned",
-     "provider": "북큐브"
-    },
-    {
-     "code": "dobong",
-     "short": "도봉",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "dongjak",
-     "short": "동작",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seocho",
-     "short": "서초",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yongsan",
-     "short": "용산",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "junggu",
-     "short": "중구",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "jungnang",
-     "short": "중랑",
-     "service_type": "Owned",
+     "code": "gangdong_subs",
+     "short": "강동",
+     "service_type": "Subscription",
      "provider": "교보문고"
     },
     {
@@ -87510,14 +87120,39 @@
      "provider": "부커스"
     },
     {
+     "code": "seodaemun_subs",
+     "short": "서대문",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
      "code": "sen_subs",
      "short": "서울교육청",
      "service_type": "Subscription",
      "provider": "서울시교육청"
+    },
+    {
+     "code": "seocho_subs",
+     "short": "서초",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "songpa_subs",
+     "short": "송파",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "yangcheon_subs",
+     "short": "양천",
+     "service_type": "Subscription",
+     "provider": "교보문고"
     }
    ],
-   "score": 81,
-   "checked_at": "2026-12-28"
+   "score": 67,
+   "checked_at": "2026-12-29",
+   "replaced_matched_title": "쇼펜하우어의 행복론과 인생론"
   },
   {
    "title": "인생을 바꾸는 이메일 쓰기",
@@ -108161,73 +107796,32 @@
   {
    "title": "몰입의 즐거움",
    "author": "미하이 칙센트미하이",
-   "publisher": "샘터(샘터사)",
-   "matched_title": "달리기, 몰입의 즐거움",
-   "image_url": "https://elib.seoul.go.kr/Resources/images/ECO/Msize/PRD000129183M.jpg",
-   "library_count": 9,
+   "publisher": "해냄출판사",
+   "matched_title": "몰입의 즐거움",
+   "image_url": "https://image.yes24.com/goods/107025434/XL",
+   "library_count": 2,
    "counts": {
-    "kyobo": 4,
+    "kyobo": 0,
     "yes24": 1,
-    "other": 4
+    "other": 1
    },
    "libraries": [
     {
-     "code": "gangnam",
-     "short": "강남",
+     "code": "gwanak",
+     "short": "관악",
      "service_type": "Owned",
-     "provider": "교보전자책"
-    },
-    {
-     "code": "gwangjin",
-     "short": "광진",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "geumcheon",
-     "short": "금천",
-     "service_type": "Owned",
-     "provider": "북큐브"
-    },
-    {
-     "code": "dobong",
-     "short": "도봉",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seodaemun_owned",
-     "short": "서대문",
-     "service_type": "Owned",
-     "provider": "교보문고"
+     "provider": "YES24"
     },
     {
      "code": "seoul",
      "short": "서울도서관",
      "service_type": "Owned",
      "provider": "OD"
-    },
-    {
-     "code": "seocho",
-     "short": "서초",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "eunpyeong",
-     "short": "은평",
-     "service_type": "Owned",
-     "provider": "Eunpyeong"
-    },
-    {
-     "code": "jongno",
-     "short": "종로",
-     "service_type": "Owned",
-     "provider": "YES24"
     }
    ],
-   "score": 77,
-   "checked_at": "2026-12-27"
+   "score": 64,
+   "checked_at": "2026-12-29",
+   "replaced_matched_title": "달리기, 몰입의 즐거움"
   },
   {
    "title": "문명",
@@ -116159,71 +115753,6 @@
    "checked_at": "2026-12-27"
   },
   {
-   "title": "크로이체르 소나타",
-   "author": "레프 톨스토이",
-   "publisher": "AudioClassic",
-   "matched_title": "듣는 크로이체르 소나타",
-   "image_url": "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/620/480D260624620/L480D260624620.jpg",
-   "library_count": 8,
-   "counts": {
-    "kyobo": 5,
-    "yes24": 0,
-    "other": 3
-   },
-   "libraries": [
-    {
-     "code": "gangdong_subs",
-     "short": "강동",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "gangbuk_subs",
-     "short": "강북",
-     "service_type": "Subscription",
-     "provider": "부커스"
-    },
-    {
-     "code": "gwangjin_subs",
-     "short": "광진",
-     "service_type": "Subscription",
-     "provider": "부커스"
-    },
-    {
-     "code": "seodaemun_subs",
-     "short": "서대문",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "sen_subs",
-     "short": "서울교육청",
-     "service_type": "Subscription",
-     "provider": "서울시교육청"
-    },
-    {
-     "code": "seocho_subs",
-     "short": "서초",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "songpa_subs",
-     "short": "송파",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yangcheon_subs",
-     "short": "양천",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    }
-   ],
-   "score": 77,
-   "checked_at": "2026-12-27"
-  },
-  {
    "title": "태백산맥",
    "author": "조정래",
    "publisher": "해냄출판사",
@@ -118845,16 +118374,22 @@
   {
    "title": "소리와 분노",
    "author": "윌리엄 포크너",
-   "publisher": "유페이퍼",
-   "matched_title": "영어로 읽는, 소리와 분노: The Sound and the Fury",
-   "image_url": "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/480/480D260550480/L480D260550480.jpg",
-   "library_count": 7,
+   "publisher": "문학동네",
+   "matched_title": "소리와 분노(세계문학전집 103)",
+   "image_url": "https://ebook.gblib.or.kr/upload/20331/content/ebook/4808954620253/L4808954620253.jpg",
+   "library_count": 5,
    "counts": {
-    "kyobo": 7,
+    "kyobo": 4,
     "yes24": 0,
-    "other": 0
+    "other": 1
    },
    "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "웅진북센"
+    },
     {
      "code": "gangbuk",
      "short": "강북",
@@ -118862,47 +118397,27 @@
      "provider": "교보문고"
     },
     {
-     "code": "dongjak",
-     "short": "동작",
+     "code": "guro",
+     "short": "구로",
      "service_type": "Owned",
      "provider": "교보문고"
     },
     {
-     "code": "gangdong_subs",
-     "short": "강동",
-     "service_type": "Subscription",
+     "code": "mapo",
+     "short": "마포",
+     "service_type": "Owned",
      "provider": "교보문고"
     },
     {
-     "code": "seodaemun_subs",
-     "short": "서대문",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seocho_subs",
+     "code": "seocho",
      "short": "서초",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "songpa_subs",
-     "short": "송파",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yangcheon_subs",
-     "short": "양천",
-     "service_type": "Subscription",
+     "service_type": "Owned",
      "provider": "교보문고"
     }
    ],
    "score": 77,
-   "checked_at": "2026-12-27",
-   "carried_libraries": [
-    "gangbuk"
-   ]
+   "checked_at": "2026-12-29",
+   "replaced_matched_title": "영어로 읽는, 소리와 분노: The Sound and the Fury"
   },
   {
    "title": "손자병법",
@@ -121666,59 +121181,6 @@
    "checked_at": "2026-12-28"
   },
   {
-   "title": "나는 생각이 너무 많아",
-   "author": "크리스텔 프티콜랭",
-   "publisher": "부키",
-   "matched_title": "나는 생각이 너무 많아 생존편",
-   "image_url": "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/413/4808960515413/L4808960515413.jpg",
-   "library_count": 6,
-   "counts": {
-    "kyobo": 6,
-    "yes24": 0,
-    "other": 0
-   },
-   "libraries": [
-    {
-     "code": "seongdong",
-     "short": "성동",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "gangdong_subs",
-     "short": "강동",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seodaemun_subs",
-     "short": "서대문",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seocho_subs",
-     "short": "서초",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "songpa_subs",
-     "short": "송파",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yangcheon_subs",
-     "short": "양천",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    }
-   ],
-   "score": 77,
-   "checked_at": "2026-12-27"
-  },
-  {
    "title": "남한산성",
    "author": "김훈",
    "publisher": "학고재",
@@ -121882,59 +121344,6 @@
    "carried_libraries": [
     "gangbuk"
    ]
-  },
-  {
-   "title": "누구를 위하여 종은 울리나",
-   "author": "어니스트 헤밍웨이",
-   "publisher": "범조사",
-   "matched_title": "20분 고전읽기28- 누구를 위하여 종은 울리나",
-   "image_url": "https://image.yes24.com/goods/24758914/XL",
-   "library_count": 6,
-   "counts": {
-    "kyobo": 5,
-    "yes24": 1,
-    "other": 0
-   },
-   "libraries": [
-    {
-     "code": "jongno",
-     "short": "종로",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "gangdong_subs",
-     "short": "강동",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seodaemun_subs",
-     "short": "서대문",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seocho_subs",
-     "short": "서초",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "songpa_subs",
-     "short": "송파",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yangcheon_subs",
-     "short": "양천",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    }
-   ],
-   "score": 77,
-   "checked_at": "2026-12-27"
   },
   {
    "title": "눈물은 왜 짠가",
@@ -122151,61 +121560,44 @@
   {
    "title": "더 골",
    "author": "엘리 골드렛",
-   "publisher": "동양북스",
-   "matched_title": "The Goal(더 골)(만화판)",
-   "image_url": "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/550/4801157031550/L4801157031550.jpg",
-   "library_count": 6,
+   "publisher": "동양북스(동양books)",
+   "matched_title": "더 골 The Goal",
+   "image_url": "https://image.yes24.com/goods/19969408/XL",
+   "library_count": 4,
    "counts": {
-    "kyobo": 7,
-    "yes24": 0,
-    "other": 0
+    "kyobo": 0,
+    "yes24": 2,
+    "other": 2
    },
    "libraries": [
     {
-     "code": "mapo",
-     "short": "마포",
+     "code": "gangnam",
+     "short": "강남",
      "service_type": "Owned",
-     "provider": "교보문고"
+     "provider": "YES24"
     },
     {
-     "code": "seocho",
-     "short": "서초",
+     "code": "gangseo",
+     "short": "강서",
      "service_type": "Owned",
-     "provider": "교보문고"
+     "provider": "YES24"
     },
     {
-     "code": "gangdong_subs",
-     "short": "강동",
-     "service_type": "Subscription",
-     "provider": "교보문고"
+     "code": "seoul",
+     "short": "서울도서관",
+     "service_type": "Owned",
+     "provider": "YE"
     },
     {
-     "code": "seodaemun_subs",
-     "short": "서대문",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seocho_subs",
-     "short": "서초",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "songpa_subs",
-     "short": "송파",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yangcheon_subs",
-     "short": "양천",
-     "service_type": "Subscription",
-     "provider": "교보문고"
+     "code": "yeongdeungpo",
+     "short": "영등포",
+     "service_type": "Owned",
+     "provider": "YES24"
     }
    ],
    "score": 77,
-   "checked_at": "2026-12-27"
+   "checked_at": "2026-12-29",
+   "replaced_matched_title": "The Goal(더 골)(만화판)"
   },
   {
    "title": "더 브레인",
@@ -123014,75 +122406,58 @@
   {
    "title": "삼국지",
    "author": "나관중",
-   "publisher": "굿에듀러닝",
-   "matched_title": "삼국지 - 수춘성 싸움과 그림의 떡",
-   "image_url": "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/500/480D261290500/L480D261290500.jpg",
-   "library_count": 6,
+   "publisher": "은행나무",
+   "matched_title": "삼국지 1",
+   "image_url": "https://elib.seoul.go.kr/Resources/images/ECO/Msize/PRD000167049M.JPG",
+   "library_count": 4,
    "counts": {
-    "kyobo": 6,
-    "yes24": 0,
-    "other": 0
+    "kyobo": 0,
+    "yes24": 3,
+    "other": 1
    },
    "libraries": [
     {
-     "code": "guro",
-     "short": "구로",
+     "code": "gangseo",
+     "short": "강서",
      "service_type": "Owned",
-     "provider": "교보문고"
+     "provider": "YES24"
     },
     {
-     "code": "gangdong_subs",
-     "short": "강동",
-     "service_type": "Subscription",
-     "provider": "교보문고"
+     "code": "seoul",
+     "short": "서울도서관",
+     "service_type": "Owned",
+     "provider": "OD"
     },
     {
-     "code": "seodaemun_subs",
-     "short": "서대문",
-     "service_type": "Subscription",
-     "provider": "교보문고"
+     "code": "yeongdeungpo",
+     "short": "영등포",
+     "service_type": "Owned",
+     "provider": "교보"
     },
     {
-     "code": "seocho_subs",
-     "short": "서초",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "songpa_subs",
-     "short": "송파",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yangcheon_subs",
-     "short": "양천",
-     "service_type": "Subscription",
-     "provider": "교보문고"
+     "code": "jongno",
+     "short": "종로",
+     "service_type": "Owned",
+     "provider": "YES24"
     }
    ],
-   "score": 77,
-   "checked_at": "2026-12-27"
+   "score": 92,
+   "checked_at": "2026-12-29",
+   "replaced_matched_title": "삼국지 - 수춘성 싸움과 그림의 떡"
   },
   {
    "title": "삼총사",
    "author": "알렉상드르 뒤마",
-   "publisher": "황금알북스",
-   "matched_title": "삼총사 브라젤론 자작",
-   "image_url": "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/010/480D260311010/L480D260311010.jpg",
-   "library_count": 6,
+   "publisher": "아이보리잉크",
+   "matched_title": "삼총사 / The Three Musketeers (영문판)",
+   "image_url": "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/600/480D260311600/L480D260311600.jpg",
+   "library_count": 4,
    "counts": {
-    "kyobo": 6,
+    "kyobo": 4,
     "yes24": 0,
     "other": 0
    },
    "libraries": [
-    {
-     "code": "gangbuk",
-     "short": "강북",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
     {
      "code": "gangdong_subs",
      "short": "강동",
@@ -123106,19 +122481,11 @@
      "short": "송파",
      "service_type": "Subscription",
      "provider": "교보문고"
-    },
-    {
-     "code": "yangcheon_subs",
-     "short": "양천",
-     "service_type": "Subscription",
-     "provider": "교보문고"
     }
    ],
    "score": 77,
-   "checked_at": "2026-12-27",
-   "carried_libraries": [
-    "gangbuk"
-   ]
+   "checked_at": "2026-12-29",
+   "replaced_matched_title": "삼총사 브라젤론 자작"
   },
   {
    "title": "삼포 가는 길",
@@ -126606,49 +125973,38 @@
   {
    "title": "변신 이야기",
    "author": "오비디우스",
-   "publisher": "본투비",
-   "matched_title": "오비디우스 변신 이야기 11권, 신들의 소리와 죽음의 침묵",
-   "image_url": "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/690/480N260123690/L480N260123690.jpg",
-   "library_count": 5,
+   "publisher": "열린책들",
+   "matched_title": "변신 이야기",
+   "image_url": "https://elib.seoul.go.kr/Resources/images/ECO/Msize/PRD000153994M.jpg",
+   "library_count": 3,
    "counts": {
-    "kyobo": 5,
+    "kyobo": 2,
     "yes24": 0,
-    "other": 0
+    "other": 1
    },
    "libraries": [
     {
-     "code": "gangdong_subs",
-     "short": "강동",
-     "service_type": "Subscription",
+     "code": "dobong",
+     "short": "도봉",
+     "service_type": "Owned",
      "provider": "교보문고"
     },
     {
-     "code": "seodaemun_subs",
-     "short": "서대문",
-     "service_type": "Subscription",
-     "provider": "교보문고"
+     "code": "seoul",
+     "short": "서울도서관",
+     "service_type": "Owned",
+     "provider": "OD"
     },
     {
-     "code": "seocho_subs",
-     "short": "서초",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "songpa_subs",
-     "short": "송파",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yangcheon_subs",
-     "short": "양천",
-     "service_type": "Subscription",
+     "code": "seongbuk",
+     "short": "성북",
+     "service_type": "Owned",
      "provider": "교보문고"
     }
    ],
-   "score": 77,
-   "checked_at": "2026-12-27"
+   "score": 92,
+   "checked_at": "2026-12-29",
+   "replaced_matched_title": "오비디우스 변신 이야기 11권, 신들의 소리와 죽음의 침묵"
   },
   {
    "title": "부덴브로크가의 사람들",
@@ -128047,53 +127403,6 @@
    "checked_at": "2026-12-27"
   },
   {
-   "title": "일기",
-   "author": "황정은",
-   "publisher": "창비",
-   "matched_title": "작은 일기",
-   "image_url": "https://e-book.l4d.or.kr/upload/20244/content/ebook/480D250799670/L480D250799670.jpg",
-   "library_count": 5,
-   "counts": {
-    "kyobo": 4,
-    "yes24": 0,
-    "other": 1
-   },
-   "libraries": [
-    {
-     "code": "nowon",
-     "short": "노원",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "dobong",
-     "short": "도봉",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "dongdaemun",
-     "short": "동대문",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "sen_owned",
-     "short": "서울교육청",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yongsan",
-     "short": "용산",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    }
-   ],
-   "score": 77,
-   "checked_at": "2026-12-27"
-  },
-  {
    "title": "일의 기쁨과 슬픔",
    "author": "장류진",
    "publisher": "창비",
@@ -128193,49 +127502,38 @@
   {
    "title": "임꺽정",
    "author": "홍명희",
-   "publisher": "해성전자북",
-   "matched_title": "임꺽정전-상",
-   "image_url": "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/390/480D171126390/L480D171126390.jpg",
-   "library_count": 5,
+   "publisher": "사계절",
+   "matched_title": "임꺽정 1 : 봉단편",
+   "image_url": "https://files.bookers.life/cover/VUNQMDAwMDAwMDY2Ng==/20260715/m_9791160941753.jpg",
+   "library_count": 3,
    "counts": {
-    "kyobo": 5,
+    "kyobo": 0,
     "yes24": 0,
-    "other": 0
+    "other": 3
    },
    "libraries": [
     {
-     "code": "gangdong_subs",
-     "short": "강동",
+     "code": "gangbuk_subs",
+     "short": "강북",
      "service_type": "Subscription",
-     "provider": "교보문고"
+     "provider": "부커스"
     },
     {
-     "code": "seodaemun_subs",
-     "short": "서대문",
+     "code": "gwangjin_subs",
+     "short": "광진",
      "service_type": "Subscription",
-     "provider": "교보문고"
+     "provider": "부커스"
     },
     {
-     "code": "seocho_subs",
-     "short": "서초",
+     "code": "sen_subs",
+     "short": "서울교육청",
      "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "songpa_subs",
-     "short": "송파",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yangcheon_subs",
-     "short": "양천",
-     "service_type": "Subscription",
-     "provider": "교보문고"
+     "provider": "서울시교육청"
     }
    ],
    "score": 77,
-   "checked_at": "2026-12-27"
+   "checked_at": "2026-12-29",
+   "replaced_matched_title": "임꺽정전-상"
   },
   {
    "title": "자기관리론",
@@ -128287,96 +127585,44 @@
   {
    "title": "자본론",
    "author": "카를 마르크스",
-   "publisher": "스타북스",
-   "matched_title": "피케티가 되살린 마르크스 자본론",
-   "image_url": "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/432/4801157953432/L4801157953432.jpg",
-   "library_count": 5,
+   "publisher": "풀빛",
+   "matched_title": "자본론",
+   "image_url": "https://files.bookers.life/cover/VUNQMDAwMDAwMDYyMQ==/20260916/m_9788974745783.jpg",
+   "library_count": 4,
    "counts": {
-    "kyobo": 5,
-    "yes24": 0,
-    "other": 0
+    "kyobo": 0,
+    "yes24": 1,
+    "other": 3
    },
    "libraries": [
     {
-     "code": "dongdaemun",
-     "short": "동대문",
+     "code": "yeongdeungpo",
+     "short": "영등포",
      "service_type": "Owned",
-     "provider": "교보문고"
+     "provider": "북큐브"
     },
     {
-     "code": "seocho",
-     "short": "서초",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "gangdong_subs",
-     "short": "강동",
+     "code": "gangbuk_subs",
+     "short": "강북",
      "service_type": "Subscription",
-     "provider": "교보문고"
+     "provider": "부커스"
     },
     {
-     "code": "songpa_subs",
-     "short": "송파",
+     "code": "gwangjin_subs",
+     "short": "광진",
      "service_type": "Subscription",
-     "provider": "교보문고"
+     "provider": "부커스"
     },
     {
-     "code": "yangcheon_subs",
-     "short": "양천",
+     "code": "sen_subs",
+     "short": "서울교육청",
      "service_type": "Subscription",
-     "provider": "교보문고"
+     "provider": "서울시교육청"
     }
    ],
-   "score": 77,
-   "checked_at": "2026-12-27"
-  },
-  {
-   "title": "자전거 도둑",
-   "author": "박완서",
-   "publisher": "어린이작가정신",
-   "matched_title": "The Bicycle Thief 세트 영어로 읽는 자전거 도둑",
-   "image_url": "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/880/480D170114880/L480D170114880.jpg",
-   "library_count": 5,
-   "counts": {
-    "kyobo": 5,
-    "yes24": 0,
-    "other": 0
-   },
-   "libraries": [
-    {
-     "code": "gangdong_subs",
-     "short": "강동",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seodaemun_subs",
-     "short": "서대문",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seocho_subs",
-     "short": "서초",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "songpa_subs",
-     "short": "송파",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yangcheon_subs",
-     "short": "양천",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    }
-   ],
-   "score": 77,
-   "checked_at": "2026-12-27"
+   "score": 92,
+   "checked_at": "2026-12-29",
+   "replaced_matched_title": "피케티가 되살린 마르크스 자본론"
   },
   {
    "title": "자전거 여행",
@@ -130337,50 +129583,6 @@
    ],
    "score": 92,
    "checked_at": "2026-12-28"
-  },
-  {
-   "title": "사라진 스푼",
-   "author": "샘 킨",
-   "publisher": "해나무",
-   "matched_title": "청소년을 위한 사라진 스푼",
-   "image_url": "https://ebook.gwangjinlib.seoul.kr:446/upload/21221/content/ebook/4801164051602/L4801164051602.jpg",
-   "library_count": 4,
-   "counts": {
-    "kyobo": 3,
-    "yes24": 0,
-    "other": 1
-   },
-   "libraries": [
-    {
-     "code": "gwangjin",
-     "short": "광진",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "sen_owned",
-     "short": "서울교육청",
-     "service_type": "Owned",
-     "provider": "웅진OPMS"
-    },
-    {
-     "code": "seocho",
-     "short": "서초",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "jungnang",
-     "short": "중랑",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    }
-   ],
-   "score": 77,
-   "checked_at": "2026-12-27",
-   "carried_libraries": [
-    "jungnang"
-   ]
   },
   {
    "title": "상냥한 폭력의 시대",
@@ -132701,41 +131903,6 @@
      "short": "서울교육청",
      "service_type": "Subscription",
      "provider": "서울시교육청"
-    }
-   ],
-   "score": 77,
-   "checked_at": "2026-12-27"
-  },
-  {
-   "title": "딥 워크",
-   "author": "칼 뉴포트",
-   "publisher": "세종서적",
-   "matched_title": "디지털 미니멀리즘 : 딥 워크를 뛰어넘는 삶의 원칙",
-   "image_url": "https://image.yes24.com/goods/75734504/XL",
-   "library_count": 3,
-   "counts": {
-    "kyobo": 0,
-    "yes24": 2,
-    "other": 1
-   },
-   "libraries": [
-    {
-     "code": "gwanak",
-     "short": "관악",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "sen_owned",
-     "short": "서울교육청",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "jongno",
-     "short": "종로",
-     "service_type": "Owned",
-     "provider": "YES24"
     }
    ],
    "score": 77,
@@ -141467,6 +140634,85 @@
    "score": 49,
    "reason": "low_score",
    "rule": 2
+  },
+  {
+   "title": "풍수",
+   "author": "김진명",
+   "checked_at": "2026-12-29",
+   "score": 27,
+   "reason": "other_book",
+   "rule": 2,
+   "was": "풍수전쟁"
+  },
+  {
+   "title": "티핑 포인트",
+   "author": "말콤 글래드웰",
+   "checked_at": "2026-12-29",
+   "score": 27,
+   "reason": "other_book",
+   "rule": 2,
+   "was": "티핑 포인트의 설계자들"
+  },
+  {
+   "title": "크로이체르 소나타",
+   "author": "레프 톨스토이",
+   "checked_at": "2026-12-29",
+   "score": -1,
+   "reason": "other_book",
+   "was": "듣는 크로이체르 소나타"
+  },
+  {
+   "title": "나는 생각이 너무 많아",
+   "author": "크리스텔 프티콜랭",
+   "checked_at": "2026-12-29",
+   "score": -1,
+   "reason": "other_book",
+   "was": "나는 생각이 너무 많아 생존편"
+  },
+  {
+   "title": "누구를 위하여 종은 울리나",
+   "author": "어니스트 헤밍웨이",
+   "checked_at": "2026-12-29",
+   "score": 42,
+   "reason": "other_book",
+   "rule": 2,
+   "was": "20분 고전읽기28- 누구를 위하여 종은 울리나"
+  },
+  {
+   "title": "일기",
+   "author": "황정은",
+   "checked_at": "2026-12-29",
+   "score": 42,
+   "reason": "other_book",
+   "rule": 2,
+   "was": "작은 일기"
+  },
+  {
+   "title": "자전거 도둑",
+   "author": "박완서",
+   "checked_at": "2026-12-29",
+   "score": 42,
+   "reason": "other_book",
+   "rule": 2,
+   "was": "The Bicycle Thief 세트 영어로 읽는 자전거 도둑"
+  },
+  {
+   "title": "사라진 스푼",
+   "author": "샘 킨",
+   "checked_at": "2026-12-29",
+   "score": 64,
+   "reason": "other_book",
+   "rule": 2,
+   "was": "청소년을 위한 사라진 스푼"
+  },
+  {
+   "title": "딥 워크",
+   "author": "칼 뉴포트",
+   "checked_at": "2026-12-29",
+   "score": 42,
+   "reason": "other_book",
+   "rule": 2,
+   "was": "디지털 미니멀리즘 : 딥 워크를 뛰어넘는 삶의 원칙"
   }
  ],
  "generated_at": "2026-12-28"
