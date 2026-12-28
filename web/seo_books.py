@@ -280,22 +280,65 @@ def _marked(raw):
     return kept
 
 
+# Edition marks that may stand before the title ('[큰글자도서] 코스모스', '(개정판)', '리커버') (12-29).
+_EDITION_RE = re.compile(r"(큰글자|큰글씨)(도서|책|판)?|(전면)?개정(증보)?판?|증보판|리커버(판|에디션)?|"
+                         r"(특별|한정|보급|기념|최신)판|완역(본|판)?|무삭제(판|완역본)?|합본|양장(본|판)?")
+_FOREIGN_LEAD_RE = re.compile(r"영어로\s*읽는|영어\s*원서로\s*(보는|읽는)")
+
+
 def _prefix_allowed(prefix, author):
-    """What may stand before the title in the same book: the author's name ('강원국의',
-    '법륜 스님의', '러셀'), a series name ('영어고전335'), numbers, or earlier titles of a
-    collection ending in '/' or '·' ('양반전·허생전·호질 외')."""
+    """What may stand before the title in the same book: the author's name or a part of it
+    ('강원국의', '칼 세이건의', '법륜 스님의', '러셀'), a series name ('영어고전335'), an edition
+    mark ('[큰글자도서]', '(개정판)'), numbers, or earlier titles of a collection ending in
+    '/' or '·' ('양반전·허생전·호질 외')."""
     if re.search(r"[/·]\s*$", prefix):
         return True
-    names = {word for word in re.split(r"[^0-9a-z가-힣]+", clean_author(author).lower()) if len(word) >= 2}
-    names.add(_match_text(clean_author(author)))
-    for word in re.split(r"[^0-9a-z가-힣]+", prefix.lower()):
-        if not word or word.isdigit() or _SERIES_RE.match(word) or word in _HONORIFICS:
+    prefix = _FOREIGN_LEAD_RE.sub(" ", prefix.lower())
+    words = [word for word in re.split(r"[^0-9a-z가-힣]+", prefix) if word]
+    author_text = _match_text(clean_author(author))
+    index = 0
+    while index < len(words):
+        word = words[index]
+        if word.isdigit() or _SERIES_RE.match(word) or word in _HONORIFICS or _EDITION_RE.fullmatch(word):
+            index += 1
             continue
-        bare = word[:-1] if word.endswith("의") else word
-        if bare in names or bare in _HONORIFICS or any(bare == name + "스님" for name in names):
-            continue
-        return False
+        # The longest run of words that is (part of) the author's name, '의' or '스님' after it.
+        for stop in range(len(words), index, -1):
+            name = re.sub(r"(스님)?의?$", "", "".join(words[index:stop]))
+            if len(name) >= 2 and name in author_text:
+                index = stop
+                break
+        else:
+            return False
     return True
+
+
+_FOREIGN_RE = re.compile(r"영문판|원서|원작\s*그대로\s*읽는|영어로\s*읽는|영어\s*소설|영어고전|english\s*classics|영어\s*번역본|"
+                         r"영한\s*대역|(독일|불|프랑스|일본|중국|러시아|스페인)어\s*판|원작\s*(독일|프랑스|일본|중국|러시아)어", re.I)
+
+
+def foreign_edition(title):
+    """'영문판', '독일어판' ... when the library's book is in another language than Korean, else ''.
+    A Korean edition held in 2+ libraries is always taken first (12-29)."""
+    found = _FOREIGN_RE.search(str(title or ""))
+    if not found:
+        return ""
+    text = found.group(0).replace(" ", "")
+    if "대역" in text:
+        return "영한대역"
+    language = re.search(r"(독일|불|프랑스|일본|중국|러시아|스페인)어", text)
+    return f"{language.group(0)}판" if language else "영문판"
+
+
+def maybe_foreign(title):
+    """No language named, but a long English title or Russian letters: taken only after the
+    Korean editions ('셜록 홈즈의 모험, 아서 코난 도일: The Adventures of Sherlock Holmes')."""
+    title = str(title or "")
+    return len(re.findall(r"[A-Za-z]{2,}", title)) >= 4 or bool(re.search(r"[А-Яа-я]", title))
+
+
+# One part of a work ('예브게니 오네긴 5-6부', '에티카 파트 01') is not the work.
+_PART_RE = re.compile(r"\d+\s*[-~]\s*\d+\s*(부|권)|파트\s*\d+")
 
 
 def other_book(title, author, item_title):
@@ -315,6 +358,8 @@ def other_book(title, author, item_title):
     for word in _FORM_WORDS:
         if word in text and word not in wanted:
             return f"another form ({word})"
+    if _PART_RE.search(str(item_title)) and not _PART_RE.search(str(title)):
+        return "one part only"
     reason = ""
     start = text.find(wanted)
     while start >= 0:
