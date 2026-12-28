@@ -1220,6 +1220,16 @@ class BookIdentityTests(unittest.TestCase):
             self.assertEqual(builder._check(candidate)[0]["matched_title"], english["title"],
                              "with no Korean edition in 2 libraries, the English one keeps the page")
 
+    def test_a_pair_settled_by_hand_needs_no_exact_author_spelling(self):
+        import seo_books
+        libraries = [{"code": code} for code in ("mapo", "gangnam", "nowon")]
+        candidate = {"title": "누구를 위하여 종은 울리나", "author": "어니스트 헤밍웨이"}
+        item = {"title": "누구를 위하여 종은 울리나", "author": "어네스트 헤밍웨이", "libraries": libraries}
+        self.assertIn("저자 일치", seo_books._score_match(candidate, item)[1])
+        other = {**candidate, "title": "노인과 바다"}
+        self.assertNotIn("저자 일치", seo_books._score_match(other, {**item, "title": "노인과 바다"})[1],
+                         "only the books in the table")
+
     def test_no_book_page_is_tied_to_another_book(self):
         import seo_books
         for book in seo_books.get_seo_books():
