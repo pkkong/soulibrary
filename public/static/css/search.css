@@ -7558,6 +7558,9 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
 .page-detail .detail-panel.detail-info { margin-top: 0; text-align: center; }
 .page-detail .detail-panel.detail-libs { margin-top: var(--gap-group); }
 .page-detail .detail-title { margin: 0; font: var(--t-title); color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+/* '삼총사 영문판': the library's book is in another language. Plain small grey words that stay
+   together and go to the next line with the last word of the title when it wraps. */
+.page-detail .detail-title-edition { font: var(--t-sub); line-height: inherit; color: var(--sub); white-space: nowrap; }
 /* '손원평 · 다즐링 외 N개 판': one line, the author still a link. The dot stays with the author when it wraps. */
 .page-detail .detail-meta { display: block; margin: 4px 0 0; color: var(--sub); font: var(--t-sub); word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
 .page-detail .detail-meta-row, .page-detail .detail-meta-v, .page-detail .detail-meta-text { display: inline; color: inherit; font: inherit; }
