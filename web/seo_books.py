@@ -399,7 +399,10 @@ def _score_match(candidate, item):
             reasons.append("제목 불일치")
 
     if author and item_author:
-        if author == item_author or _same_author(candidate.get("author"), item.get("author")):
+        # A pair settled by hand as the same book (data/seo_book_identity.tsv) needs no exact spelling of
+        # the author: '어네스트 헤밍웨이' for '어니스트 헤밍웨이' (12-29).
+        if (author == item_author or _same_author(candidate.get("author"), item.get("author"))
+                or _identity_verdict(candidate.get("title"), candidate.get("author"), item.get("title")) == "same"):
             score += 25
             reasons.append("저자 일치")
         elif author in item_author or item_author in author:
