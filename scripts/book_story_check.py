@@ -33,7 +33,8 @@ def _sentences(text):
 
 
 def check(paths):
-    slugs = {book["slug"] for book in seo_books.get_seo_books()}
+    pages = {book["slug"]: book for book in seo_books.get_seo_books()}
+    slugs = set(pages)
     errors = []
     seen = {}
     for path in paths:
@@ -43,6 +44,12 @@ def check(paths):
         problems = []
         if slug not in slugs:
             problems.append("slug가 책 페이지에 없음")
+        else:
+            # The page must show the book the write-up is about: '시크릿' was '위대한 시크릿' (12-29).
+            page = pages[slug]
+            matched = (page.get("snapshot") or {}).get("matched_title") or ""
+            if matched and seo_books.other_book(page["title"], page.get("author"), matched):
+                problems.append(f"책 페이지가 다른 책에 연결됨: 도서관의 책은 『{matched}』")
         if not meta.get("title") or not meta.get("updated"):
             problems.append("frontmatter title/updated 없음")
         plain = _plain(body).strip()

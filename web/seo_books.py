@@ -218,6 +218,117 @@ def _same_author(left, right):
     return len(left) >= 2 and left == right
 
 
+IDENTITY_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "seo_book_identity.tsv")
+_IDENTITY_CACHE = {"mtime": None, "rows": []}
+# Words that make a book another form of the work, unless the page's own title has them (12-29).
+_FORM_WORDS = ("만화", "청소년", "어린이", "다이제스트", "요약", "줄거리", "눈높이클래식", "계림세계명작")
+# Series names that stand before the title of the same book ('영어고전335 헨릭 입센의 민중의 적').
+_SERIES_RE = re.compile(r"^(영어고전|englishclassics)\d*$")
+_HONORIFICS = {"스님"}
+
+
+def _identity_rows():
+    """By-hand judgments (data/seo_book_identity.tsv): title, author, the library's title
+    ('*' matches any text), 'same' or 'other'."""
+    try:
+        mtime = os.path.getmtime(IDENTITY_PATH)
+    except OSError:
+        return []
+    if _IDENTITY_CACHE["mtime"] != mtime:
+        rows = []
+        with open(IDENTITY_PATH, "r", encoding="utf-8") as f:
+            for line in f:
+                parts = line.rstrip("\n").split("\t")
+                if line.startswith("#") or len(parts) < 4 or parts[3].strip() not in ("same", "other"):
+                    continue
+                # A whole title is compared as search compares it; one with '*' as written, spaces aside.
+                pattern = _glob_text(parts[2]) if "*" in parts[2] else _match_text(parts[2])
+                rows.append((_match_text(parts[0]), _match_text(clean_author(parts[1])), pattern, parts[3].strip()))
+        _IDENTITY_CACHE.update({"mtime": mtime, "rows": rows})
+    return _IDENTITY_CACHE["rows"]
+
+
+def _glob_text(value):
+    return re.sub(r"\s+", " ", str(value or "").lower()).strip()
+
+
+def _identity_verdict(title, author, item_title):
+    import fnmatch
+
+    title, author = _match_text(title), _match_text(clean_author(author))
+    for row_title, row_author, pattern, verdict in _identity_rows():
+        if row_title != title or (row_author and row_author != author):
+            continue
+        if fnmatch.fnmatchcase(_glob_text(item_title), pattern) if "*" in pattern else _match_text(item_title) == pattern:
+            return verdict
+    return ""
+
+
+def _char_kind(char):
+    return "digit" if char.isdigit() else "latin" if char.isascii() else "hangul"
+
+
+def _marked(raw):
+    """The title as _match_text keeps it, each kept letter with its place in `raw` and whether a
+    word starts there (after a space or mark, or where letters turn into digits or Latin)."""
+    kept = []
+    for index, char in enumerate(str(raw or "").lower()):
+        if not re.match(r"[0-9a-z가-힣]", char):
+            continue
+        starts = not kept or kept[-1][1] != index - 1 or _char_kind(kept[-1][0]) != _char_kind(char)
+        kept.append((char, index, starts))
+    return kept
+
+
+def _prefix_allowed(prefix, author):
+    """What may stand before the title in the same book: the author's name ('강원국의',
+    '법륜 스님의', '러셀'), a series name ('영어고전335'), numbers, or earlier titles of a
+    collection ending in '/' or '·' ('양반전·허생전·호질 외')."""
+    if re.search(r"[/·]\s*$", prefix):
+        return True
+    names = {word for word in re.split(r"[^0-9a-z가-힣]+", clean_author(author).lower()) if len(word) >= 2}
+    names.add(_match_text(clean_author(author)))
+    for word in re.split(r"[^0-9a-z가-힣]+", prefix.lower()):
+        if not word or word.isdigit() or _SERIES_RE.match(word) or word in _HONORIFICS:
+            continue
+        bare = word[:-1] if word.endswith("의") else word
+        if bare in names or bare in _HONORIFICS or any(bare == name + "스님" for name in names):
+            continue
+        return False
+    return True
+
+
+def other_book(title, author, item_title):
+    """Why the library's book `item_title` is another book than the page `title` by `author`,
+    or "" when it may be the same. It is another book when the title stands in it after words
+    that are not the author's name ('위대한 시크릿', '청소년을 위한 사라진 스푼'), runs on into
+    another word ('풍수전쟁', '티핑 포인트의 설계자들'), or it is another form ('만화판').
+    data/seo_book_identity.tsv settles a pair by hand first."""
+    verdict = _identity_verdict(title, author, item_title)
+    if verdict:
+        return "" if verdict == "same" else "listed as another book"
+    wanted = _match_text(title)
+    kept = _marked(item_title)
+    text = "".join(char for char, _index, _starts in kept)
+    if not wanted or wanted == text or wanted not in text:
+        return ""
+    for word in _FORM_WORDS:
+        if word in text and word not in wanted:
+            return f"another form ({word})"
+    reason = ""
+    start = text.find(wanted)
+    while start >= 0:
+        end = start + len(wanted)
+        if (end < len(kept) and not kept[end][2]) or not kept[start][2]:
+            reason = reason or "title runs into another word"
+        elif start == 0 or _prefix_allowed(str(item_title).lower()[: kept[start][1]], author):
+            return ""
+        else:
+            reason = "other words before the title"
+        start = text.find(wanted, start + 1)
+    return reason
+
+
 def _score_match(candidate, item):
     title = _match_text(candidate.get("title"))
     item_title = _match_text(item.get("title"))
@@ -297,6 +408,9 @@ def _best_validation_match(candidate, items):
             continue
         # '토지' is never taken for '토지. 15': one side only, or another number, is another book.
         if volumes_differ(candidate.get("title"), item.get("title")):
+            continue
+        # '시크릿' is never taken for '위대한 시크릿' (12-29).
+        if other_book(candidate.get("title"), candidate.get("author"), item.get("title")):
             continue
         score, reasons = _score_match(candidate, item)
         if score > best_score:

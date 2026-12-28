@@ -1125,6 +1125,78 @@ class VolumeLinkTests(unittest.TestCase):
         self.assertEqual((kept["title"], kept["matched_title"]), ("토지", "토지. 15(4부 3권)"))
 
 
+class BookIdentityTests(unittest.TestCase):
+    """12-29: /books/시크릿 showed 『위대한 시크릿』: a title that only held the page's title was
+    taken for the same book, in the first 20 results, before the real one (40th) was looked at."""
+
+    def test_words_before_or_after_the_title_make_another_book(self):
+        import seo_books
+        other = seo_books.other_book
+        for title, author, found in [
+            ("시크릿", "론다 번", "위대한 시크릿"),
+            ("일기", "황정은", "작은 일기"),
+            ("몰입의 즐거움", "미하이 칙센트미하이", "달리기, 몰입의 즐거움"),
+            ("자본론", "카를 마르크스", "피케티가 되살린 마르크스 자본론"),
+            ("딥 워크", "칼 뉴포트", "디지털 미니멀리즘 : 딥 워크를 뛰어넘는 삶의 원칙"),
+            ("풍수", "김진명", "풍수전쟁"),
+            ("티핑 포인트", "말콤 글래드웰", "티핑 포인트의 설계자들"),
+            ("사라진 스푼", "샘 킨", "청소년을 위한 사라진 스푼"),
+            ("더 골", "엘리 골드렛", "The Goal(더 골)(만화판)"),
+            ("자전거 도둑", "박완서", "The Bicycle Thief 세트 영어로 읽는 자전거 도둑"),
+            ("삼총사", "알렉상드르 뒤마", "삼총사 브라젤론 자작"),
+        ]:
+            self.assertTrue(other(title, author, found), (title, found))
+        for title, author, found in [
+            ("시크릿", "론다 번", "시크릿"),
+            ("어른답게 말합니다", "강원국", "강원국의 어른답게 말합니다"),
+            ("서양철학사", "버트런드 러셀", "러셀 서양철학사"),
+            ("반야심경 강의", "법륜", "법륜 스님의 반야심경 강의"),
+            ("민중의 적", "헨릭 입센", "영어고전335 헨릭 입센의 민중의 적(English Classics335 An Enemy of the People)"),
+            ("허생전", "박지원", "양반전·허생전·호질 외"),
+            ("향연", "플라톤", "소크라테스의 변명/국가/향연"),
+            ("토지", "박경리", "토지. 15(4부 3권)"),
+            ("백치", "도스토옙스키", "백치1"),
+            ("겨울 나그네", "최인호", "겨울나그네 1"),
+            ("데미안", "헤르만 헤세", "데미안 : 나를 찾아가는 길"),
+            ("마켓 사이클의 법칙", "하워드 막스", "하워드 막스 투자와 마켓 사이클의 법칙"),  # by hand
+        ]:
+            self.assertEqual(other(title, author, found), "", (title, found))
+
+    def test_catalog_check_looks_past_a_similar_book_for_the_right_one(self):
+        import live_search.service  # noqa: F401  (search timeouts read before the builder sets its own)
+        with patch.dict(os.environ):
+            import build_seo_book_catalog as builder
+        libraries = [{"code": code, "short": code} for code in ("mapo", "gangnam", "nowon")]
+        filler = [{"title": f"허즈번드 시크릿 {n}", "author": "리안 모리아티", "libraries": libraries, "counts": {}}
+                  for n in range(25)]
+        items = [{"title": "위대한 시크릿", "author": "론다 번", "publisher": "알에이치코리아", "image_url": "https://x/c.jpg",
+                  "libraries": libraries, "counts": {}}, *filler,
+                 {"title": "시크릿", "author": "론다 번", "publisher": "살림Biz", "image_url": "https://x/s.jpg",
+                  "libraries": libraries, "counts": {}}]
+        with patch.object(builder, "live_search", return_value={"items": items, "total": len(items)}):
+            record = builder._check({"title": "시크릿", "author": "론다 번"})[0]
+        self.assertEqual((record["matched_title"], record["publisher"]), ("시크릿", "살림Biz"))
+
+    def test_no_book_page_is_tied_to_another_book(self):
+        import seo_books
+        for book in seo_books.get_seo_books():
+            matched = (book.get("snapshot") or {}).get("matched_title")
+            if matched:
+                self.assertEqual(seo_books.other_book(book["title"], book.get("author"), matched), "",
+                                 (book["title"], matched))
+
+    def test_story_check_stops_a_write_up_on_another_books_page(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import book_story_check
+        import seo_books
+        page = dict(seo_books.get_seo_book_by_slug("시크릿"))
+        page["snapshot"] = {**page["snapshot"], "matched_title": "위대한 시크릿"}
+        story = ROOT / "content" / "books" / "시크릿.md"
+        with patch.object(seo_books, "get_seo_books", return_value=[page]):
+            problems = dict(book_story_check.check([story])).get("시크릿.md") or []
+        self.assertTrue(any("다른 책" in problem for problem in problems), problems)
+
+
 class CatalogRefreshSafetyTests(unittest.TestCase):
     """12-27: the weekly refresh took 중랑 755 -> 61 books when 중랑 timed out, and dropped books
     whose author lost a middle initial in search ('마셜 B. 로젠버그' / '마셜 로젠버그')."""
