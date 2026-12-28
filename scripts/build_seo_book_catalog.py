@@ -123,7 +123,8 @@ def _check(candidate, known=None):
     Returns the record or the rejection, and the libraries that did not fully answer.
     The first 20 books are judged as before; a short title missing there ('사슴', '연수') is
     looked for in the rest of the same answer (up to 100 books, no new request), and a miss
-    in an answer cut even there says "cut" in its rejection: not proof the book is gone."""
+    in an answer cut even there says "cut" in its rejection: not proof the book is gone.
+    Books in another language are judged only when no Korean edition passes."""
     payload = live_search(
         query=candidate["title"],
         field="title",
@@ -134,11 +135,23 @@ def _check(candidate, known=None):
     )
     items = (payload or {}).get("items") or []
     pinned = seo_books.link_title(candidate["title"], known)
-    for shown in (items[:FIRST_BOOKS], items):
-        record, rejection = _judge(candidate, candidate["title"], shown)
-        if not record and pinned != candidate["title"]:
-            record, rejection = _judge(candidate, pinned, shown)
-        if record or len(items) <= FIRST_BOOKS:
+    # A Korean edition first; an English or German one only when no Korean one passes (12-29).
+    titles = [(item or {}).get("title") for item in items]
+    named = [item for item, title in zip(items, titles) if not seo_books.foreign_edition(title)]
+    korean = [item for item, title in zip(items, titles)
+              if not seo_books.foreign_edition(title) and not seo_books.maybe_foreign(title)]
+    pools = []
+    for pool in (korean, named, items):  # each wider than the last
+        if not pools or len(pool) > len(pools[-1]):
+            pools.append(pool)
+    for pool in pools:
+        for shown in (pool[:FIRST_BOOKS], pool):
+            record, rejection = _judge(candidate, candidate["title"], shown)
+            if not record and pinned != candidate["title"]:
+                record, rejection = _judge(candidate, pinned, shown)
+            if record or len(pool) <= FIRST_BOOKS:
+                break
+        if record:
             break
     if not record and int((payload or {}).get("total") or len(items)) > len(items):
         rejection = {**rejection, "cut": True}

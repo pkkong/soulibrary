@@ -1177,6 +1177,49 @@ class BookIdentityTests(unittest.TestCase):
             record = builder._check({"title": "시크릿", "author": "론다 번"})[0]
         self.assertEqual((record["matched_title"], record["publisher"]), ("시크릿", "살림Biz"))
 
+    def test_edition_marks_and_part_of_the_author_name_stay_the_same_book(self):
+        import seo_books
+        for title, author, found in [
+            ("코스모스", "칼 세이건", "칼 세이건의 코스모스"),
+            ("코스모스", "칼 세이건", "[큰글자도서] 코스모스"),
+            ("채식주의자", "한강", "(개정판) 채식주의자"),
+            ("채식주의자", "한강", "리커버 채식주의자"),
+            ("자전거 도둑", "박완서", "영어로 읽는 자전거 도둑"),
+        ]:
+            self.assertEqual(seo_books.other_book(title, author, found), "", (title, found))
+        self.assertTrue(seo_books.other_book("예브게니 오네긴", "푸시킨", "예브게니 오네긴 5-6부"))
+        self.assertTrue(seo_books.other_book("코스모스", "칼 세이건", "[큰글자도서] 우주의 코스모스"))
+
+    def test_language_of_the_edition(self):
+        import seo_books
+        for found, label in [
+            ("삼총사 / The Three Musketeers (영문판)", "영문판"),
+            ("셜록 홈즈의 모험 - 영어 원서로 보는 고전 소설", "영문판"),
+            ("영어고전335 헨릭 입센의 민중의 적(English Classics335 An Enemy of the People)", "영문판"),
+            ("베니스에서의 죽음 (Der Tod in Venedig) 고품격 원작 독일어판", "독일어판"),
+            ("미 비포 유(Me Before You)", ""),
+            ("필경사 바틀비", ""),
+        ]:
+            self.assertEqual(seo_books.foreign_edition(found), label, found)
+        self.assertTrue(seo_books.maybe_foreign("셜록 홈즈의 모험, 아서 코난 도일: The Adventures of Sherlock Holmes"))
+        self.assertFalse(seo_books.maybe_foreign("미 비포 유(Me Before You)"))
+
+    def test_catalog_takes_a_korean_edition_before_an_english_one(self):
+        import live_search.service  # noqa: F401
+        with patch.dict(os.environ):
+            import build_seo_book_catalog as builder
+        libraries = [{"code": code, "short": code} for code in ("mapo", "gangnam", "nowon")]
+        english = {"title": "필경사 바틀비(Bartleby the Scrivener) - 고품격 시청각 영문판", "author": "허먼 멜빌",
+                   "image_url": "https://x/e.jpg", "libraries": libraries, "counts": {}}
+        korean = {"title": "필경사 바틀비", "author": "허먼 멜빌", "publisher": "새움", "image_url": "https://x/k.jpg",
+                  "libraries": libraries, "counts": {}}
+        candidate = {"title": "필경사 바틀비", "author": "허먼 멜빌"}
+        with patch.object(builder, "live_search", return_value={"items": [english, korean]}):
+            self.assertEqual(builder._check(candidate)[0]["matched_title"], "필경사 바틀비")
+        with patch.object(builder, "live_search", return_value={"items": [english, {**korean, "libraries": libraries[:1]}]}):
+            self.assertEqual(builder._check(candidate)[0]["matched_title"], english["title"],
+                             "with no Korean edition in 2 libraries, the English one keeps the page")
+
     def test_no_book_page_is_tied_to_another_book(self):
         import seo_books
         for book in seo_books.get_seo_books():
