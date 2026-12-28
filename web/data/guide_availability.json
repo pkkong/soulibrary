@@ -130,6 +130,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "나는-나로-살기로-했다": {
+    "fields": {
+     "brcd": "4801187119846",
+     "code": "dobong",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000006306",
+     "title": "나는 나로 살기로 했다"
+    },
+    "found_at": "2026-12-28"
+   },
    "나의-돈키호테": {
     "fields": {
      "brcd": "4801161571769",
@@ -285,6 +298,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "돌이킬-수-있는": {
+    "fields": {
+     "brcd": "4801189015382",
+     "code": "dobong",
+     "ctgr_id": "110111",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1113558501",
+     "title": "돌이킬 수 있는"
+    },
+    "found_at": "2026-12-28"
+   },
    "동물농장": {
     "fields": {
      "brcd": "450D000222040",
@@ -350,6 +376,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "명상록": {
+    "fields": {
+     "brcd": "4801187142370",
+     "code": "dobong",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000068301",
+     "title": "명상록"
+    },
+    "found_at": "2026-12-28"
+   },
    "물고기는-존재하지-않는다": {
     "fields": {
      "brcd": "4801189327157",
@@ -362,6 +401,19 @@
      "title": "물고기는 존재하지 않는다"
     },
     "found_at": "2026-12-15"
+   },
+   "미움받을-용기": {
+    "fields": {
+     "brcd": "4808996991342",
+     "code": "dobong",
+     "ctgr_id": "0747",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2001794101",
+     "title": "미움받을 용기"
+    },
+    "found_at": "2026-12-28"
    },
    "방구석-미술관": {
     "fields": {
@@ -453,6 +505,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "세상의-마지막-기차역": {
+    "fields": {
+     "brcd": "4801191043755",
+     "code": "dobong",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2009136801",
+     "title": "세상의 마지막 기차역"
+    },
+    "found_at": "2026-12-28"
+   },
    "숙명": {
     "fields": {
      "brcd": "4801165077250",
@@ -465,6 +530,19 @@
      "title": "숙명"
     },
     "found_at": "2026-12-27"
+   },
+   "슬픔을-공부하는-슬픔": {
+    "fields": {
+     "brcd": "4801160401968",
+     "code": "dobong",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1112166401",
+     "title": "슬픔을 공부하는 슬픔"
+    },
+    "found_at": "2026-12-28"
    },
    "시간은-흐르지-않는다": {
     "fields": {
@@ -569,6 +647,19 @@
      "title": "연애의 행방"
     },
     "found_at": "2026-12-15"
+   },
+   "오늘-밤-세계에서-이-사랑이-사라진다-해도": {
+    "fields": {
+     "brcd": "4801191043298",
+     "code": "dobong",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2002396601",
+     "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도"
+    },
+    "found_at": "2026-12-28"
    },
    "오리지널스": {
     "fields": {
@@ -698,6 +789,19 @@
      "title": "차라투스트라는 이렇게 말했다"
     },
     "found_at": "2026-12-27"
+   },
+   "창문-넘어-도망친-100세-노인": {
+    "fields": {
+     "brcd": "4808932916194",
+     "code": "dobong",
+     "ctgr_id": "1115",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2001724001",
+     "title": "창문 넘어 도망친 100세 노인"
+    },
+    "found_at": "2026-12-28"
    },
    "트로피컬-나이트": {
     "fields": {
@@ -873,6 +977,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "나는-나로-살기로-했다": {
+    "fields": {
+     "brcd": "4801187119846",
+     "code": "dongdaemun",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "나는 나로 살기로 했다"
+    },
+    "found_at": "2026-12-28"
+   },
    "나의-돈키호테": {
     "fields": {
      "brcd": "4801161571769",
@@ -1018,6 +1134,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "돌이킬-수-있는": {
+    "fields": {
+     "brcd": "67726345",
+     "code": "dongdaemun",
+     "ctgr_id": "1101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "돌이킬 수 있는"
+    },
+    "found_at": "2026-12-28"
+   },
    "동물농장": {
     "fields": {
      "brcd": "4801157955207",
@@ -1078,6 +1206,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "명상록": {
+    "fields": {
+     "brcd": "480N241131990",
+     "code": "dongdaemun",
+     "ctgr_id": "0729",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "명상록"
+    },
+    "found_at": "2026-12-28"
+   },
    "물고기는-존재하지-않는다": {
     "fields": {
      "brcd": "4801189327157",
@@ -1089,6 +1229,18 @@
      "title": "물고기는 존재하지 않는다"
     },
     "found_at": "2026-12-15"
+   },
+   "미움받을-용기": {
+    "fields": {
+     "brcd": "17644377",
+     "code": "dongdaemun",
+     "ctgr_id": "0745",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "미움받을 용기"
+    },
+    "found_at": "2026-12-28"
    },
    "방구석-미술관": {
     "fields": {
@@ -1113,6 +1265,18 @@
      "title": "방금 떠나온 세계"
     },
     "found_at": "2026-12-15"
+   },
+   "부의-추월차선": {
+    "fields": {
+     "brcd": "10982768",
+     "code": "dongdaemun",
+     "ctgr_id": "0109",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "부의 추월차선"
+    },
+    "found_at": "2026-12-28"
    },
    "불편한-편의점-2": {
     "fields": {
@@ -1162,6 +1326,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "세상의-마지막-기차역": {
+    "fields": {
+     "brcd": "110042866",
+     "code": "dongdaemun",
+     "ctgr_id": "1105",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "세상의 마지막 기차역"
+    },
+    "found_at": "2026-12-28"
+   },
    "숙명": {
     "fields": {
      "brcd": "4801165077250",
@@ -1173,6 +1349,18 @@
      "title": "숙명"
     },
     "found_at": "2026-12-27"
+   },
+   "슬픔을-공부하는-슬픔": {
+    "fields": {
+     "brcd": "4801160401968",
+     "code": "dongdaemun",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "슬픔을 공부하는 슬픔"
+    },
+    "found_at": "2026-12-28"
    },
    "시간은-흐르지-않는다": {
     "fields": {
@@ -1269,6 +1457,18 @@
      "title": "연애의 행방(20만부 기념 개정증보판)"
     },
     "found_at": "2026-12-15"
+   },
+   "오늘-밤-세계에서-이-사랑이-사라진다-해도": {
+    "fields": {
+     "brcd": "102725880",
+     "code": "dongdaemun",
+     "ctgr_id": "1105",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도"
+    },
+    "found_at": "2026-12-28"
    },
    "오늘-밤은-굶고-자야지": {
     "fields": {
@@ -1401,6 +1601,18 @@
      "title": "차라투스트라는 이렇게 말했다"
     },
     "found_at": "2026-12-27"
+   },
+   "창문-넘어-도망친-100세-노인": {
+    "fields": {
+     "brcd": "4808932916194",
+     "code": "dongdaemun",
+     "ctgr_id": "1115",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "창문 넘어 도망친 100세 노인"
+    },
+    "found_at": "2026-12-28"
    },
    "트로피컬-나이트": {
     "fields": {
@@ -1560,6 +1772,18 @@
     },
     "found_at": "2026-12-27"
    },
+   "나는-나로-살기로-했다": {
+    "fields": {
+     "brcd": "4801187119846",
+     "code": "dongjak",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "나는 나로 살기로 했다"
+    },
+    "found_at": "2026-12-28"
+   },
    "나의-돈키호테": {
     "fields": {
      "brcd": "4801161571769",
@@ -1682,6 +1906,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "돌이킬-수-있는": {
+    "fields": {
+     "brcd": "4801166688769",
+     "code": "dongjak",
+     "ctgr_id": "110111",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1113558501",
+     "title": "돌이킬 수 있는"
+    },
+    "found_at": "2026-12-28"
+   },
    "동물농장": {
     "fields": {
      "brcd": "4801157955207",
@@ -1705,6 +1942,42 @@
      "title": "멋진 신세계"
     },
     "found_at": "2026-12-15"
+   },
+   "명상록": {
+    "fields": {
+     "brcd": "4801187142370",
+     "code": "dongjak",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "명상록"
+    },
+    "found_at": "2026-12-28"
+   },
+   "물고기는-존재하지-않는다": {
+    "fields": {
+     "brcd": "4801189327157",
+     "code": "dongjak",
+     "ctgr_id": "1903",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "물고기는 존재하지 않는다"
+    },
+    "found_at": "2026-12-28"
+   },
+   "미움받을-용기": {
+    "fields": {
+     "brcd": "4801168340771",
+     "code": "dongjak",
+     "ctgr_id": "0745",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "미움받을 용기"
+    },
+    "found_at": "2026-12-28"
    },
    "방구석-미술관": {
     "fields": {
@@ -1789,6 +2062,18 @@
      "title": "생각정리스킬"
     },
     "found_at": "2026-12-16"
+   },
+   "세상의-마지막-기차역": {
+    "fields": {
+     "brcd": "4801191043755",
+     "code": "dongjak",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "세상의 마지막 기차역"
+    },
+    "found_at": "2026-12-28"
    },
    "숙명": {
     "fields": {
@@ -2154,6 +2439,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "김미경의-마흔-수업": {
+    "fields": {
+     "code": "eunpyeong",
+     "content_id": "117474995",
+     "platform_code": "Eunpyeong",
+     "service_type": "Owned",
+     "title": "김미경의 마흔 수업 : 이미 늦었다고 생각하는 당신을 위한"
+    },
+    "found_at": "2026-12-28"
+   },
    "나의-돈키호테": {
     "fields": {
      "code": "eunpyeong",
@@ -2224,6 +2519,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "돌이킬-수-있는": {
+    "fields": {
+     "code": "eunpyeong",
+     "content_id": "370746741",
+     "platform_code": "Eunpyeong",
+     "service_type": "Owned",
+     "title": "돌이킬 수 있는"
+    },
+    "found_at": "2026-12-28"
+   },
    "동물농장": {
     "fields": {
      "code": "eunpyeong",
@@ -2273,6 +2578,16 @@
      "title": "물고기는 존재하지 않는다 : 상실, 사랑 그리고 숨어 있는 삶의 질서에 관한 이야기"
     },
     "found_at": "2026-12-15"
+   },
+   "미움받을-용기": {
+    "fields": {
+     "code": "eunpyeong",
+     "content_id": "17644377",
+     "platform_code": "Eunpyeong",
+     "service_type": "Owned",
+     "title": "미움받을 용기"
+    },
+    "found_at": "2026-12-28"
    },
    "부의-추월차선": {
     "fields": {
@@ -2543,6 +2858,16 @@
      "title": "천년의 금서"
     },
     "found_at": "2026-12-27"
+   },
+   "트렌드-코리아-2026": {
+    "fields": {
+     "code": "eunpyeong",
+     "content_id": "373412627",
+     "platform_code": "Eunpyeong",
+     "service_type": "Owned",
+     "title": "트렌드 코리아 2026 - 2026 대한민국 소비트렌드 전망"
+    },
+    "found_at": "2026-12-28"
    },
    "트로피컬-나이트": {
     "fields": {
@@ -3172,6 +3497,16 @@
     },
     "found_at": "2026-12-27"
    },
+   "나는-나로-살기로-했다": {
+    "fields": {
+     "code": "gangdong_owned",
+     "goods_id": "55285061",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "나는 나로 살기로 했다"
+    },
+    "found_at": "2026-12-28"
+   },
    "나의-돈키호테": {
     "fields": {
      "code": "gangdong_owned",
@@ -3272,6 +3607,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "돌이킬-수-있는": {
+    "fields": {
+     "code": "gangdong_owned",
+     "goods_id": "67726345",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "돌이킬 수 있는"
+    },
+    "found_at": "2026-12-28"
+   },
    "마르타의-일": {
     "fields": {
      "code": "gangdong_owned",
@@ -3311,6 +3656,36 @@
      "title": "멋진 신세계"
     },
     "found_at": "2026-12-15"
+   },
+   "명상록": {
+    "fields": {
+     "code": "gangdong_owned",
+     "goods_id": "59935970",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "명상록 : 철학자 황제가 전쟁터에서 자신에게 쓴 일기"
+    },
+    "found_at": "2026-12-28"
+   },
+   "물고기는-존재하지-않는다": {
+    "fields": {
+     "code": "gangdong_owned",
+     "goods_id": "105993437",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "물고기는 존재하지 않는다 : 상실, 사랑 그리고 숨어 있는 삶의 질서에 관한 이야기"
+    },
+    "found_at": "2026-12-28"
+   },
+   "미움받을-용기": {
+    "fields": {
+     "code": "gangdong_owned",
+     "goods_id": "17644377",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "미움받을 용기"
+    },
+    "found_at": "2026-12-28"
    },
    "방구석-미술관": {
     "fields": {
@@ -3352,6 +3727,16 @@
     },
     "found_at": "2026-12-16"
    },
+   "비가-오면-열리는-상점": {
+    "fields": {
+     "code": "gangdong_owned",
+     "goods_id": "118858272",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "비가 오면 열리는 상점"
+    },
+    "found_at": "2026-12-28"
+   },
    "비하인드-도어": {
     "fields": {
      "code": "gangdong_owned",
@@ -3381,6 +3766,16 @@
      "title": "생각정리 스킬 : 명쾌하게 생각하고 정리하고 말하는 법"
     },
     "found_at": "2026-12-16"
+   },
+   "세상의-마지막-기차역": {
+    "fields": {
+     "code": "gangdong_owned",
+     "goods_id": "110042866",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "세상의 마지막 기차역"
+    },
+    "found_at": "2026-12-28"
    },
    "숙명": {
     "fields": {
@@ -3452,6 +3847,16 @@
     },
     "found_at": "2026-12-16"
    },
+   "어서-오세요-휴남동-서점입니다": {
+    "fields": {
+     "code": "gangdong_owned",
+     "goods_id": "106337382",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "어서 오세요, 휴남동 서점입니다"
+    },
+    "found_at": "2026-12-28"
+   },
    "여덟-단어": {
     "fields": {
      "code": "gangdong_owned",
@@ -3501,6 +3906,16 @@
      "title": "오리지널스"
     },
     "found_at": "2026-12-16"
+   },
+   "위버멘쉬": {
+    "fields": {
+     "code": "gangdong_owned",
+     "goods_id": "144117444",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "위버멘쉬 : 누구의 시선도 아닌, 내 의지대로 살겠다는 선언"
+    },
+    "found_at": "2026-12-28"
    },
    "이기적-유전자": {
     "fields": {
@@ -3734,6 +4149,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "나는-나로-살기로-했다": {
+    "fields": {
+     "code": "gangnam",
+     "content_id": "KB001161",
+     "platform_code": "Gangnam",
+     "service_type": "Owned",
+     "title": "나는 나로 살기로 했다"
+    },
+    "found_at": "2026-12-28"
+   },
    "나의-돈키호테": {
     "fields": {
      "code": "gangnam",
@@ -3854,6 +4279,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "돌이킬-수-있는": {
+    "fields": {
+     "code": "gangnam",
+     "content_id": "KB003400",
+     "platform_code": "Gangnam",
+     "service_type": "Owned",
+     "title": "돌이킬 수 있는"
+    },
+    "found_at": "2026-12-28"
+   },
    "동물농장": {
     "fields": {
      "code": "gangnam",
@@ -3904,6 +4339,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "명상록": {
+    "fields": {
+     "code": "gangnam",
+     "content_id": "KB005251",
+     "platform_code": "Gangnam",
+     "service_type": "Owned",
+     "title": "명상록"
+    },
+    "found_at": "2026-12-28"
+   },
    "물고기는-존재하지-않는다": {
     "fields": {
      "code": "gangnam",
@@ -3913,6 +4358,16 @@
      "title": "물고기는 존재하지 않는다"
     },
     "found_at": "2026-12-15"
+   },
+   "미움받을-용기": {
+    "fields": {
+     "code": "gangnam",
+     "content_id": "KB000468",
+     "platform_code": "Gangnam",
+     "service_type": "Owned",
+     "title": "미움받을 용기"
+    },
+    "found_at": "2026-12-28"
    },
    "방구석-미술관": {
     "fields": {
@@ -3933,6 +4388,16 @@
      "title": "방금 떠나온 세계"
     },
     "found_at": "2026-12-15"
+   },
+   "부의-추월차선": {
+    "fields": {
+     "code": "gangnam",
+     "content_id": "KB000271",
+     "platform_code": "Gangnam",
+     "service_type": "Owned",
+     "title": "부의 추월차선"
+    },
+    "found_at": "2026-12-28"
    },
    "불편한-편의점-2": {
     "fields": {
@@ -3974,6 +4439,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "세상의-마지막-기차역": {
+    "fields": {
+     "code": "gangnam",
+     "content_id": "KB005569",
+     "platform_code": "Gangnam",
+     "service_type": "Owned",
+     "title": "세상의 마지막 기차역"
+    },
+    "found_at": "2026-12-28"
+   },
    "숙명": {
     "fields": {
      "code": "gangnam",
@@ -3983,6 +4458,16 @@
      "title": "숙명"
     },
     "found_at": "2026-12-27"
+   },
+   "슬픔을-공부하는-슬픔": {
+    "fields": {
+     "code": "gangnam",
+     "content_id": "KB002670",
+     "platform_code": "Gangnam",
+     "service_type": "Owned",
+     "title": "슬픔을 공부하는 슬픔"
+    },
+    "found_at": "2026-12-28"
    },
    "시간은-흐르지-않는다": {
     "fields": {
@@ -4063,6 +4548,16 @@
      "title": "연애의 행방"
     },
     "found_at": "2026-12-15"
+   },
+   "오늘-밤-세계에서-이-사랑이-사라진다-해도": {
+    "fields": {
+     "code": "gangnam",
+     "content_id": "Y102725880",
+     "platform_code": "Gangnam",
+     "service_type": "Owned",
+     "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도"
+    },
+    "found_at": "2026-12-28"
    },
    "오늘-밤은-굶고-자야지": {
     "fields": {
@@ -4183,6 +4678,16 @@
      "title": "차라투스트라는 이렇게 말했다"
     },
     "found_at": "2026-12-27"
+   },
+   "창문-넘어-도망친-100세-노인": {
+    "fields": {
+     "code": "gangnam",
+     "content_id": "KB000725",
+     "platform_code": "Gangnam",
+     "service_type": "Owned",
+     "title": "창문 넘어 도망친 100세 노인"
+    },
+    "found_at": "2026-12-28"
    },
    "트로피컬-나이트": {
     "fields": {
@@ -4326,6 +4831,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "나는-나로-살기로-했다": {
+    "fields": {
+     "code": "gangseo",
+     "goods_id": "55285061",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "나는 나로 살기로 했다"
+    },
+    "found_at": "2026-12-28"
+   },
    "나의-돈키호테": {
     "fields": {
      "code": "gangseo",
@@ -4436,6 +4951,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "돌이킬-수-있는": {
+    "fields": {
+     "code": "gangseo",
+     "goods_id": "67726345",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "돌이킬 수 있는"
+    },
+    "found_at": "2026-12-28"
+   },
    "동물농장": {
     "fields": {
      "code": "gangseo",
@@ -4486,6 +5011,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "명상록": {
+    "fields": {
+     "code": "gangseo",
+     "goods_id": "59935970",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "명상록"
+    },
+    "found_at": "2026-12-28"
+   },
    "물고기는-존재하지-않는다": {
     "fields": {
      "code": "gangseo",
@@ -4495,6 +5030,16 @@
      "title": "물고기는 존재하지 않는다"
     },
     "found_at": "2026-12-15"
+   },
+   "미움받을-용기": {
+    "fields": {
+     "code": "gangseo",
+     "goods_id": "17644377",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "미움받을 용기"
+    },
+    "found_at": "2026-12-28"
    },
    "방구석-미술관": {
     "fields": {
@@ -4576,6 +5121,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "세상의-마지막-기차역": {
+    "fields": {
+     "code": "gangseo",
+     "goods_id": "110042866",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "세상의 마지막 기차역"
+    },
+    "found_at": "2026-12-28"
+   },
    "숙명": {
     "fields": {
      "code": "gangseo",
@@ -4585,6 +5140,16 @@
      "title": "숙명"
     },
     "found_at": "2026-12-27"
+   },
+   "슬픔을-공부하는-슬픔": {
+    "fields": {
+     "code": "gangseo",
+     "goods_id": "69238148",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "슬픔을 공부하는 슬픔"
+    },
+    "found_at": "2026-12-28"
    },
    "시간은-흐르지-않는다": {
     "fields": {
@@ -4665,6 +5230,16 @@
      "title": "연애의 행방"
     },
     "found_at": "2026-12-15"
+   },
+   "오늘-밤-세계에서-이-사랑이-사라진다-해도": {
+    "fields": {
+     "code": "gangseo",
+     "goods_id": "102725880",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도"
+    },
+    "found_at": "2026-12-28"
    },
    "오늘-밤은-굶고-자야지": {
     "fields": {
@@ -4775,6 +5350,16 @@
      "title": "차라투스트라는 이렇게 말했다"
     },
     "found_at": "2026-12-27"
+   },
+   "창문-넘어-도망친-100세-노인": {
+    "fields": {
+     "code": "gangseo",
+     "goods_id": "13421392",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "창문 넘어 도망친 100세 노인"
+    },
+    "found_at": "2026-12-28"
    },
    "파이-이야기": {
     "fields": {
@@ -4908,6 +5493,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "나는-나로-살기로-했다": {
+    "fields": {
+     "code": "geumcheon",
+     "content_id": "220200274",
+     "platform_code": "Bookcube",
+     "service_type": "Owned",
+     "title": "나는 나로 살기로 했다(개정증보판)"
+    },
+    "found_at": "2026-12-28"
+   },
    "나의-돈키호테": {
     "fields": {
      "code": "geumcheon",
@@ -5018,6 +5613,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "돌이킬-수-있는": {
+    "fields": {
+     "code": "geumcheon",
+     "content_id": "181204499",
+     "platform_code": "Bookcube",
+     "service_type": "Owned",
+     "title": "돌이킬 수 있는"
+    },
+    "found_at": "2026-12-28"
+   },
    "동물농장": {
     "fields": {
      "code": "geumcheon",
@@ -5058,6 +5663,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "명상록": {
+    "fields": {
+     "code": "geumcheon",
+     "content_id": "230406328",
+     "platform_code": "Bookcube",
+     "service_type": "Owned",
+     "title": "명상록"
+    },
+    "found_at": "2026-12-28"
+   },
    "물고기는-존재하지-않는다": {
     "fields": {
      "code": "geumcheon",
@@ -5067,6 +5682,16 @@
      "title": "물고기는 존재하지 않는다"
     },
     "found_at": "2026-12-15"
+   },
+   "미움받을-용기": {
+    "fields": {
+     "code": "geumcheon",
+     "content_id": "230102470",
+     "platform_code": "Bookcube",
+     "service_type": "Owned",
+     "title": "미움받을 용기 (200만 부 기념 스페셜 에디션)"
+    },
+    "found_at": "2026-12-28"
    },
    "방구석-미술관": {
     "fields": {
@@ -5158,6 +5783,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "세상의-마지막-기차역": {
+    "fields": {
+     "code": "geumcheon",
+     "content_id": "220805376",
+     "platform_code": "Bookcube",
+     "service_type": "Owned",
+     "title": "세상의 마지막 기차역"
+    },
+    "found_at": "2026-12-28"
+   },
    "숙명": {
     "fields": {
      "code": "geumcheon",
@@ -5247,6 +5882,16 @@
      "title": "연애의 행방(20만부 기념 개정증보판)"
     },
     "found_at": "2026-12-15"
+   },
+   "오늘-밤-세계에서-이-사랑이-사라진다-해도": {
+    "fields": {
+     "code": "geumcheon",
+     "content_id": "F0000172",
+     "platform_code": "Bookcube",
+     "service_type": "Owned",
+     "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도"
+    },
+    "found_at": "2026-12-28"
    },
    "오늘-밤은-굶고-자야지": {
     "fields": {
@@ -5490,6 +6135,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "나는-나로-살기로-했다": {
+    "fields": {
+     "brcd": "4801187119846",
+     "code": "guro",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "나는 나로 살기로 했다"
+    },
+    "found_at": "2026-12-28"
+   },
    "나의-돈키호테": {
     "fields": {
      "brcd": "4801161571769",
@@ -5637,6 +6294,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "돌이킬-수-있는": {
+    "fields": {
+     "brcd": "4801189015382",
+     "code": "guro",
+     "ctgr_id": "110111",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "돌이킬 수 있는"
+    },
+    "found_at": "2026-12-28"
+   },
    "동물농장": {
     "fields": {
      "brcd": "4808959951178",
@@ -5697,6 +6366,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "명상록": {
+    "fields": {
+     "brcd": "4801187142370",
+     "code": "guro",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "명상록"
+    },
+    "found_at": "2026-12-28"
+   },
    "물고기는-존재하지-않는다": {
     "fields": {
      "brcd": "4801189327157",
@@ -5708,6 +6389,18 @@
      "title": "물고기는 존재하지 않는다"
     },
     "found_at": "2026-12-15"
+   },
+   "미움받을-용기": {
+    "fields": {
+     "brcd": "4808996991342",
+     "code": "guro",
+     "ctgr_id": "0747",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "미움받을 용기"
+    },
+    "found_at": "2026-12-28"
    },
    "방구석-미술관": {
     "fields": {
@@ -5793,6 +6486,30 @@
     },
     "found_at": "2026-12-15"
    },
+   "세상의-마지막-기차역": {
+    "fields": {
+     "brcd": "4801191043755",
+     "code": "guro",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "세상의 마지막 기차역"
+    },
+    "found_at": "2026-12-28"
+   },
+   "슬픔을-공부하는-슬픔": {
+    "fields": {
+     "brcd": "4801160401968",
+     "code": "guro",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "슬픔을 공부하는 슬픔"
+    },
+    "found_at": "2026-12-28"
+   },
    "시간은-흐르지-않는다": {
     "fields": {
      "brcd": "4808965708063",
@@ -5876,6 +6593,18 @@
      "title": "연애의 행방(20만부 기념 개정증보판)"
     },
     "found_at": "2026-12-15"
+   },
+   "오늘-밤-세계에서-이-사랑이-사라진다-해도": {
+    "fields": {
+     "brcd": "4801191043298",
+     "code": "guro",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도"
+    },
+    "found_at": "2026-12-28"
    },
    "오늘-밤은-굶고-자야지": {
     "fields": {
@@ -6022,6 +6751,18 @@
     },
     "found_at": "2026-12-27"
    },
+   "창문-넘어-도망친-100세-노인": {
+    "fields": {
+     "brcd": "4808932916194",
+     "code": "guro",
+     "ctgr_id": "1117",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "창문 넘어 도망친 100세 노인"
+    },
+    "found_at": "2026-12-28"
+   },
    "트로피컬-나이트": {
     "fields": {
      "brcd": "4801160408332",
@@ -6161,6 +6902,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "나는-나로-살기로-했다": {
+    "fields": {
+     "code": "gwanak",
+     "goods_id": "55285061",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "나는 나로 살기로 했다"
+    },
+    "found_at": "2026-12-28"
+   },
    "나의-돈키호테": {
     "fields": {
      "code": "gwanak",
@@ -6251,6 +7002,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "돌이킬-수-있는": {
+    "fields": {
+     "code": "gwanak",
+     "goods_id": "67726345",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "돌이킬 수 있는"
+    },
+    "found_at": "2026-12-28"
+   },
    "마르타의-일": {
     "fields": {
      "code": "gwanak",
@@ -6300,6 +7061,16 @@
      "title": "물고기는 존재하지 않는다 : 상실, 사랑 그리고 숨어 있는 삶의 질서에 관한 이야기"
     },
     "found_at": "2026-12-15"
+   },
+   "미움받을-용기": {
+    "fields": {
+     "code": "gwanak",
+     "goods_id": "17644377",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "미움받을 용기"
+    },
+    "found_at": "2026-12-28"
    },
    "방구석-미술관": {
     "fields": {
@@ -6381,6 +7152,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "세상의-마지막-기차역": {
+    "fields": {
+     "code": "gwanak",
+     "goods_id": "110042866",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "세상의 마지막 기차역"
+    },
+    "found_at": "2026-12-28"
+   },
    "숙명": {
     "fields": {
      "code": "gwanak",
@@ -6390,6 +7171,16 @@
      "title": "숙명"
     },
     "found_at": "2026-12-27"
+   },
+   "슬픔을-공부하는-슬픔": {
+    "fields": {
+     "code": "gwanak",
+     "goods_id": "69238148",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "슬픔을 공부하는 슬픔"
+    },
+    "found_at": "2026-12-28"
    },
    "시간은-흐르지-않는다": {
     "fields": {
@@ -6470,6 +7261,16 @@
      "title": "연애의 행방"
     },
     "found_at": "2026-12-15"
+   },
+   "오늘-밤-세계에서-이-사랑이-사라진다-해도": {
+    "fields": {
+     "code": "gwanak",
+     "goods_id": "102725880",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도"
+    },
+    "found_at": "2026-12-28"
    },
    "오늘-밤은-굶고-자야지": {
     "fields": {
@@ -6580,6 +7381,16 @@
      "title": "차라투스트라는 이렇게 말했다 - 니체전집 13"
     },
     "found_at": "2026-12-27"
+   },
+   "창문-넘어-도망친-100세-노인": {
+    "fields": {
+     "code": "gwanak",
+     "goods_id": "13421392",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "창문 넘어 도망친 100세 노인"
+    },
+    "found_at": "2026-12-28"
    },
    "트로피컬-나이트": {
     "fields": {
@@ -6722,6 +7533,18 @@
      "title": "그냥 하지 말라"
     },
     "found_at": "2026-12-27"
+   },
+   "나는-나로-살기로-했다": {
+    "fields": {
+     "brcd": "4801187119846",
+     "code": "gwangjin",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "나는 나로 살기로 했다"
+    },
+    "found_at": "2026-12-28"
    },
    "나의-돈키호테": {
     "fields": {
@@ -6871,6 +7694,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "돌이킬-수-있는": {
+    "fields": {
+     "brcd": "4801189015382",
+     "code": "gwangjin",
+     "ctgr_id": "110111",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "돌이킬 수 있는"
+    },
+    "found_at": "2026-12-28"
+   },
    "동물농장": {
     "fields": {
      "brcd": "4808931022780",
@@ -6931,6 +7766,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "명상록": {
+    "fields": {
+     "brcd": "4801187142370",
+     "code": "gwangjin",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "명상록"
+    },
+    "found_at": "2026-12-28"
+   },
    "물고기는-존재하지-않는다": {
     "fields": {
      "brcd": "4801189327157",
@@ -6943,6 +7790,18 @@
      "title": "물고기는 존재하지 않는다"
     },
     "found_at": "2026-12-16"
+   },
+   "미움받을-용기": {
+    "fields": {
+     "brcd": "4808996991342",
+     "code": "gwangjin",
+     "ctgr_id": "0747",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "미움받을 용기"
+    },
+    "found_at": "2026-12-28"
    },
    "방구석-미술관": {
     "fields": {
@@ -7039,6 +7898,18 @@
      "title": "생각정리스킬"
     },
     "found_at": "2026-12-16"
+   },
+   "세상의-마지막-기차역": {
+    "fields": {
+     "brcd": "4801191043755",
+     "code": "gwangjin",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "세상의 마지막 기차역"
+    },
+    "found_at": "2026-12-28"
    },
    "숙명": {
     "fields": {
@@ -7159,6 +8030,18 @@
      "title": "연애의 행방"
     },
     "found_at": "2026-12-16"
+   },
+   "오늘-밤-세계에서-이-사랑이-사라진다-해도": {
+    "fields": {
+     "brcd": "4801191043298",
+     "code": "gwangjin",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도"
+    },
+    "found_at": "2026-12-28"
    },
    "오늘-밤은-굶고-자야지": {
     "fields": {
@@ -7304,6 +8187,18 @@
      "title": "차라투스트라는 이렇게 말했다"
     },
     "found_at": "2026-12-27"
+   },
+   "창문-넘어-도망친-100세-노인": {
+    "fields": {
+     "brcd": "4808932916194",
+     "code": "gwangjin",
+     "ctgr_id": "1117",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "창문 넘어 도망친 100세 노인"
+    },
+    "found_at": "2026-12-28"
    },
    "트로피컬-나이트": {
     "fields": {
@@ -7583,6 +8478,16 @@
     },
     "found_at": "2026-12-16"
    },
+   "명상록": {
+    "fields": {
+     "code": "jongno",
+     "goods_id": "59935970",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "명상록 : 철학자 황제가 전쟁터에서 자신에게 쓴 일기"
+    },
+    "found_at": "2026-12-28"
+   },
    "방구석-미술관": {
     "fields": {
      "code": "jongno",
@@ -7642,6 +8547,16 @@
      "title": "생각정리스킬"
     },
     "found_at": "2026-12-16"
+   },
+   "세상의-마지막-기차역": {
+    "fields": {
+     "code": "jongno",
+     "goods_id": "110042866",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "세상의 마지막 기차역"
+    },
+    "found_at": "2026-12-28"
    },
    "숙명": {
     "fields": {
@@ -7996,6 +8911,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "나는-나로-살기로-했다": {
+    "fields": {
+     "brcd": "4801187119846",
+     "code": "junggu",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "나는 나로 살기로 했다"
+    },
+    "found_at": "2026-12-28"
+   },
    "나의-돈키호테": {
     "fields": {
      "brcd": "4801161571769",
@@ -8136,6 +9063,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "돌이킬-수-있는": {
+    "fields": {
+     "brcd": "4801189015382",
+     "code": "junggu",
+     "ctgr_id": "110111",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "돌이킬 수 있는"
+    },
+    "found_at": "2026-12-28"
+   },
    "동물농장": {
     "fields": {
      "brcd": "4808931026252",
@@ -8186,6 +9125,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "명상록": {
+    "fields": {
+     "brcd": "4802160000694",
+     "code": "junggu",
+     "ctgr_id": "0729",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "명상록(문예교양선서 10)"
+    },
+    "found_at": "2026-12-28"
+   },
    "물고기는-존재하지-않는다": {
     "fields": {
      "brcd": "4801189327157",
@@ -8198,6 +9149,18 @@
      "title": "물고기는 존재하지 않는다"
     },
     "found_at": "2026-12-15"
+   },
+   "미움받을-용기": {
+    "fields": {
+     "brcd": "4808996991342",
+     "code": "junggu",
+     "ctgr_id": "0747",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "미움받을 용기"
+    },
+    "found_at": "2026-12-28"
    },
    "방구석-미술관": {
     "fields": {
@@ -8300,6 +9263,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "세상의-마지막-기차역": {
+    "fields": {
+     "brcd": "4801191043755",
+     "code": "junggu",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2009136801",
+     "title": "세상의 마지막 기차역"
+    },
+    "found_at": "2026-12-28"
+   },
    "숙명": {
     "fields": {
      "brcd": "4801165077250",
@@ -8311,6 +9287,19 @@
      "title": "숙명"
     },
     "found_at": "2026-12-27"
+   },
+   "슬픔을-공부하는-슬픔": {
+    "fields": {
+     "brcd": "4801160401968",
+     "code": "junggu",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1112166401",
+     "title": "슬픔을 공부하는 슬픔"
+    },
+    "found_at": "2026-12-28"
    },
    "시간은-흐르지-않는다": {
     "fields": {
@@ -8396,6 +9385,18 @@
      "title": "연애의 행방"
     },
     "found_at": "2026-12-15"
+   },
+   "오늘-밤-세계에서-이-사랑이-사라진다-해도": {
+    "fields": {
+     "brcd": "4801191043298",
+     "code": "junggu",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도"
+    },
+    "found_at": "2026-12-28"
    },
    "오리지널스": {
     "fields": {
@@ -8531,6 +9532,18 @@
      "title": "차라투스트라는 이렇게 말했다"
     },
     "found_at": "2026-12-27"
+   },
+   "창문-넘어-도망친-100세-노인": {
+    "fields": {
+     "brcd": "4808932916194",
+     "code": "junggu",
+     "ctgr_id": "1117",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "창문 넘어 도망친 100세 노인"
+    },
+    "found_at": "2026-12-28"
    },
    "트로피컬-나이트": {
     "fields": {
@@ -8700,6 +9713,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "나는-나로-살기로-했다": {
+    "fields": {
+     "brcd": "4801187119846",
+     "code": "jungnang",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000006306",
+     "title": "나는 나로 살기로 했다"
+    },
+    "found_at": "2026-12-28"
+   },
    "나의-돈키호테": {
     "fields": {
      "brcd": "4801161571769",
@@ -8856,6 +9882,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "돌이킬-수-있는": {
+    "fields": {
+     "brcd": "4801189015382",
+     "code": "jungnang",
+     "ctgr_id": "110111",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1113558501",
+     "title": "돌이킬 수 있는"
+    },
+    "found_at": "2026-12-28"
+   },
    "동물농장": {
     "fields": {
      "brcd": "4808966710911",
@@ -8921,6 +9960,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "명상록": {
+    "fields": {
+     "brcd": "4801187142370",
+     "code": "jungnang",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000068301",
+     "title": "명상록"
+    },
+    "found_at": "2026-12-28"
+   },
    "물고기는-존재하지-않는다": {
     "fields": {
      "brcd": "4801189327157",
@@ -8933,6 +9985,19 @@
      "title": "물고기는 존재하지 않는다"
     },
     "found_at": "2026-12-15"
+   },
+   "미움받을-용기": {
+    "fields": {
+     "brcd": "4808996991342",
+     "code": "jungnang",
+     "ctgr_id": "0747",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2001794101",
+     "title": "미움받을 용기"
+    },
+    "found_at": "2026-12-28"
    },
    "방구석-미술관": {
     "fields": {
@@ -9024,6 +10089,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "세상의-마지막-기차역": {
+    "fields": {
+     "brcd": "4801191043755",
+     "code": "jungnang",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2009136801",
+     "title": "세상의 마지막 기차역"
+    },
+    "found_at": "2026-12-28"
+   },
    "숙명": {
     "fields": {
      "brcd": "4801165077250",
@@ -9036,6 +10114,19 @@
      "title": "숙명"
     },
     "found_at": "2026-12-27"
+   },
+   "슬픔을-공부하는-슬픔": {
+    "fields": {
+     "brcd": "4801160401968",
+     "code": "jungnang",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1112166401",
+     "title": "슬픔을 공부하는 슬픔"
+    },
+    "found_at": "2026-12-28"
    },
    "시간은-흐르지-않는다": {
     "fields": {
@@ -9141,6 +10232,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "오늘-밤-세계에서-이-사랑이-사라진다-해도": {
+    "fields": {
+     "brcd": "4801191043298",
+     "code": "jungnang",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2002396601",
+     "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도"
+    },
+    "found_at": "2026-12-28"
+   },
    "오늘-밤은-굶고-자야지": {
     "fields": {
      "brcd": "4801160403641",
@@ -9218,6 +10322,19 @@
     },
     "found_at": "2026-12-27"
    },
+   "이어령의-마지막-수업": {
+    "fields": {
+     "brcd": "4801170400524",
+     "code": "jungnang",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000115007",
+     "title": "이어령의 마지막 수업"
+    },
+    "found_at": "2026-12-28"
+   },
    "작은-아씨들": {
     "fields": {
      "brcd": "4808925568584",
@@ -9282,6 +10399,19 @@
      "title": "차라투스트라는 이렇게 말했다"
     },
     "found_at": "2026-12-27"
+   },
+   "창문-넘어-도망친-100세-노인": {
+    "fields": {
+     "brcd": "4808932916194",
+     "code": "jungnang",
+     "ctgr_id": "1117",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2001724001",
+     "title": "창문 넘어 도망친 100세 노인"
+    },
+    "found_at": "2026-12-28"
    },
    "트로피컬-나이트": {
     "fields": {
@@ -9457,6 +10587,18 @@
     },
     "found_at": "2026-12-16"
    },
+   "나는-나로-살기로-했다": {
+    "fields": {
+     "brcd": "4801187119846",
+     "code": "mapo",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "나는 나로 살기로 했다"
+    },
+    "found_at": "2026-12-28"
+   },
    "내가-원하는-것을-나도-모를-때": {
     "fields": {
      "brcd": "4801130627879",
@@ -9578,6 +10720,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "돌이킬-수-있는": {
+    "fields": {
+     "brcd": "4801189015382",
+     "code": "mapo",
+     "ctgr_id": "110111",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "돌이킬 수 있는"
+    },
+    "found_at": "2026-12-28"
+   },
    "동물농장": {
     "fields": {
      "brcd": "4808991146549",
@@ -9638,6 +10792,18 @@
     },
     "found_at": "2026-12-16"
    },
+   "명상록": {
+    "fields": {
+     "brcd": "4808931005974",
+     "code": "mapo",
+     "ctgr_id": "0729",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "명상록 (문예 세계문학선 64)"
+    },
+    "found_at": "2026-12-28"
+   },
    "물고기는-존재하지-않는다": {
     "fields": {
      "brcd": "4801189327157",
@@ -9649,6 +10815,18 @@
      "title": "물고기는 존재하지 않는다"
     },
     "found_at": "2026-12-16"
+   },
+   "미움받을-용기": {
+    "fields": {
+     "brcd": "4808996991342",
+     "code": "mapo",
+     "ctgr_id": "0747",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "미움받을 용기"
+    },
+    "found_at": "2026-12-28"
    },
    "방구석-미술관": {
     "fields": {
@@ -9673,6 +10851,18 @@
      "title": "방금 떠나온 세계"
     },
     "found_at": "2026-12-16"
+   },
+   "부의-추월차선": {
+    "fields": {
+     "brcd": "4801187444726",
+     "code": "mapo",
+     "ctgr_id": "010901",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "부의 추월차선"
+    },
+    "found_at": "2026-12-28"
    },
    "불편한-편의점-2": {
     "fields": {
@@ -9721,6 +10911,18 @@
      "title": "생각정리스킬"
     },
     "found_at": "2026-12-16"
+   },
+   "세상의-마지막-기차역": {
+    "fields": {
+     "brcd": "4801191043755",
+     "code": "mapo",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "세상의 마지막 기차역"
+    },
+    "found_at": "2026-12-28"
    },
    "숙명": {
     "fields": {
@@ -9841,6 +11043,18 @@
      "title": "연애의 행방"
     },
     "found_at": "2026-12-16"
+   },
+   "오늘-밤-세계에서-이-사랑이-사라진다-해도": {
+    "fields": {
+     "brcd": "4801191043298",
+     "code": "mapo",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도"
+    },
+    "found_at": "2026-12-28"
    },
    "오늘-밤은-굶고-자야지": {
     "fields": {
@@ -9973,6 +11187,18 @@
      "title": "직지. 1"
     },
     "found_at": "2026-12-16"
+   },
+   "창문-넘어-도망친-100세-노인": {
+    "fields": {
+     "brcd": "4808932916194",
+     "code": "mapo",
+     "ctgr_id": "1117",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "창문 넘어 도망친 100세 노인"
+    },
+    "found_at": "2026-12-28"
    },
    "파이-이야기": {
     "fields": {
@@ -10141,6 +11367,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "나는-나로-살기로-했다": {
+    "fields": {
+     "brcd": "4801187119846",
+     "code": "nowon",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000006306",
+     "title": "나는 나로 살기로 했다"
+    },
+    "found_at": "2026-12-28"
+   },
    "나의-돈키호테": {
     "fields": {
      "brcd": "4801161571769",
@@ -10284,6 +11523,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "돌이킬-수-있는": {
+    "fields": {
+     "brcd": "4801189015382",
+     "code": "nowon",
+     "ctgr_id": "110111",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1113558501",
+     "title": "돌이킬 수 있는"
+    },
+    "found_at": "2026-12-28"
+   },
    "동물농장": {
     "fields": {
      "brcd": "4801157955207",
@@ -10323,6 +11575,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "명상록": {
+    "fields": {
+     "brcd": "4801187142370",
+     "code": "nowon",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000068301",
+     "title": "명상록"
+    },
+    "found_at": "2026-12-28"
+   },
    "물고기는-존재하지-않는다": {
     "fields": {
      "brcd": "4801189327157",
@@ -10335,6 +11600,19 @@
      "title": "물고기는 존재하지 않는다"
     },
     "found_at": "2026-12-15"
+   },
+   "미움받을-용기": {
+    "fields": {
+     "brcd": "4808996991342",
+     "code": "nowon",
+     "ctgr_id": "0747",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2001794101",
+     "title": "미움받을 용기"
+    },
+    "found_at": "2026-12-28"
    },
    "방구석-미술관": {
     "fields": {
@@ -10413,6 +11691,19 @@
      "title": "사장학개론"
     },
     "found_at": "2026-12-15"
+   },
+   "세상의-마지막-기차역": {
+    "fields": {
+     "brcd": "4801191043755",
+     "code": "nowon",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2009136801",
+     "title": "세상의 마지막 기차역"
+    },
+    "found_at": "2026-12-28"
    },
    "숙명": {
     "fields": {
@@ -10543,6 +11834,19 @@
      "title": "연애의 행방"
     },
     "found_at": "2026-12-15"
+   },
+   "오늘-밤-세계에서-이-사랑이-사라진다-해도": {
+    "fields": {
+     "brcd": "4801191043298",
+     "code": "nowon",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2002396601",
+     "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도"
+    },
+    "found_at": "2026-12-28"
    },
    "오늘-밤은-굶고-자야지": {
     "fields": {
@@ -10685,6 +11989,19 @@
      "title": "차라투스트라는 이렇게 말했다"
     },
     "found_at": "2026-12-27"
+   },
+   "창문-넘어-도망친-100세-노인": {
+    "fields": {
+     "brcd": "4808932916194",
+     "code": "nowon",
+     "ctgr_id": "1115",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2001724001",
+     "title": "창문 넘어 도망친 100세 노인"
+    },
+    "found_at": "2026-12-28"
    },
    "트로피컬-나이트": {
     "fields": {
@@ -10840,6 +12157,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "나는-나로-살기로-했다": {
+    "fields": {
+     "code": "sen_owned",
+     "content_id": "979IP1187119890",
+     "platform_code": "SeoulEducation",
+     "service_type": "Owned",
+     "title": "나는 나로 살기로 했다"
+    },
+    "found_at": "2026-12-28"
+   },
    "노랜드": {
     "fields": {
      "code": "sen_owned",
@@ -10910,6 +12237,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "돌이킬-수-있는": {
+    "fields": {
+     "code": "sen_owned",
+     "content_id": "1210YB504000061",
+     "platform_code": "SeoulEducation",
+     "service_type": "Owned",
+     "title": "돌이킬 수 있는"
+    },
+    "found_at": "2026-12-28"
+   },
    "동물농장": {
     "fields": {
      "code": "sen_owned",
@@ -10959,6 +12296,16 @@
      "title": "물고기는 존재하지 않는다"
     },
     "found_at": "2026-12-15"
+   },
+   "미움받을-용기": {
+    "fields": {
+     "code": "sen_owned",
+     "content_id": "480KB8996991342",
+     "platform_code": "SeoulEducation",
+     "service_type": "Owned",
+     "title": "미움받을 용기"
+    },
+    "found_at": "2026-12-28"
    },
    "방구석-미술관": {
     "fields": {
@@ -11030,6 +12377,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "세상의-마지막-기차역": {
+    "fields": {
+     "code": "sen_owned",
+     "content_id": "110042866",
+     "platform_code": "SeoulEducation",
+     "service_type": "Owned",
+     "title": "세상의 마지막 기차역"
+    },
+    "found_at": "2026-12-28"
+   },
    "숙명": {
     "fields": {
      "code": "sen_owned",
@@ -11039,6 +12396,16 @@
      "title": "숙명"
     },
     "found_at": "2026-12-15"
+   },
+   "숨결이-바람-될-때": {
+    "fields": {
+     "code": "sen_owned",
+     "content_id": "978IP8965961956",
+     "platform_code": "SeoulEducation",
+     "service_type": "Owned",
+     "title": "숨결이 바람 될 때"
+    },
+    "found_at": "2026-12-28"
    },
    "슬픔을-공부하는-슬픔": {
     "fields": {
@@ -11385,6 +12752,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "나는-나로-살기로-했다": {
+    "fields": {
+     "brcd": "4801187119846",
+     "code": "seocho",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "나는 나로 살기로 했다"
+    },
+    "found_at": "2026-12-28"
+   },
    "나의-돈키호테": {
     "fields": {
      "brcd": "4801161571769",
@@ -11522,6 +12901,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "돌이킬-수-있는": {
+    "fields": {
+     "brcd": "4801189015382",
+     "code": "seocho",
+     "ctgr_id": "110111",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1113558501",
+     "title": "돌이킬 수 있는"
+    },
+    "found_at": "2026-12-28"
+   },
    "동물농장": {
     "fields": {
      "brcd": "4808971724477",
@@ -11583,6 +12975,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "명상록": {
+    "fields": {
+     "brcd": "4801168273994",
+     "code": "seocho",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000068301",
+     "title": "명상록"
+    },
+    "found_at": "2026-12-28"
+   },
    "물고기는-존재하지-않는다": {
     "fields": {
      "brcd": "4801189327157",
@@ -11595,6 +13000,18 @@
      "title": "물고기는 존재하지 않는다"
     },
     "found_at": "2026-12-15"
+   },
+   "미움받을-용기": {
+    "fields": {
+     "brcd": "4808996991342",
+     "code": "seocho",
+     "ctgr_id": "0747",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "미움받을 용기"
+    },
+    "found_at": "2026-12-28"
    },
    "방구석-미술관": {
     "fields": {
@@ -11620,6 +13037,18 @@
      "title": "방금 떠나온 세계"
     },
     "found_at": "2026-12-15"
+   },
+   "부의-추월차선": {
+    "fields": {
+     "brcd": "4808994702346",
+     "code": "seocho",
+     "ctgr_id": "0109",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "부의 추월차선"
+    },
+    "found_at": "2026-12-28"
    },
    "불편한-편의점-2": {
     "fields": {
@@ -11672,6 +13101,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "세상의-마지막-기차역": {
+    "fields": {
+     "brcd": "4801191043755",
+     "code": "seocho",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2009136801",
+     "title": "세상의 마지막 기차역"
+    },
+    "found_at": "2026-12-28"
+   },
    "숙명": {
     "fields": {
      "brcd": "4801165077250",
@@ -11683,6 +13125,18 @@
      "title": "숙명"
     },
     "found_at": "2026-12-27"
+   },
+   "슬픔을-공부하는-슬픔": {
+    "fields": {
+     "brcd": "4801160401968",
+     "code": "seocho",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "슬픔을 공부하는 슬픔"
+    },
+    "found_at": "2026-12-28"
    },
    "시간은-흐르지-않는다": {
     "fields": {
@@ -11781,6 +13235,19 @@
      "title": "연애의 행방"
     },
     "found_at": "2026-12-15"
+   },
+   "오늘-밤-세계에서-이-사랑이-사라진다-해도": {
+    "fields": {
+     "brcd": "4801191043298",
+     "code": "seocho",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2002396601",
+     "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도"
+    },
+    "found_at": "2026-12-28"
    },
    "오늘-밤은-굶고-자야지": {
     "fields": {
@@ -11917,6 +13384,18 @@
      "title": "차라투스트라는 이렇게 말했다"
     },
     "found_at": "2026-12-27"
+   },
+   "창문-넘어-도망친-100세-노인": {
+    "fields": {
+     "brcd": "4808932916194",
+     "code": "seocho",
+     "ctgr_id": "1117",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "창문 넘어 도망친 100세 노인"
+    },
+    "found_at": "2026-12-28"
    },
    "트로피컬-나이트": {
     "fields": {
@@ -12077,6 +13556,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "나는-나로-살기로-했다": {
+    "fields": {
+     "brcd": "4801187119846",
+     "code": "seodaemun_owned",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "나는 나로 살기로 했다"
+    },
+    "found_at": "2026-12-28"
+   },
    "나의-돈키호테": {
     "fields": {
      "brcd": "4801161571769",
@@ -12197,6 +13688,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "돌이킬-수-있는": {
+    "fields": {
+     "brcd": "4801189015382",
+     "code": "seodaemun_owned",
+     "ctgr_id": "110111",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "돌이킬 수 있는"
+    },
+    "found_at": "2026-12-28"
+   },
    "동물농장": {
     "fields": {
      "brcd": "4801157955207",
@@ -12245,6 +13748,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "명상록": {
+    "fields": {
+     "brcd": "4801168273994",
+     "code": "seodaemun_owned",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000068301",
+     "title": "명상록"
+    },
+    "found_at": "2026-12-28"
+   },
    "물고기는-존재하지-않는다": {
     "fields": {
      "brcd": "4801189327157",
@@ -12256,6 +13772,18 @@
      "title": "물고기는 존재하지 않는다"
     },
     "found_at": "2026-12-15"
+   },
+   "미움받을-용기": {
+    "fields": {
+     "brcd": "4808996991342",
+     "code": "seodaemun_owned",
+     "ctgr_id": "0747",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "미움받을 용기"
+    },
+    "found_at": "2026-12-28"
    },
    "방구석-미술관": {
     "fields": {
@@ -12328,6 +13856,18 @@
      "title": "생각정리스킬"
     },
     "found_at": "2026-12-15"
+   },
+   "세상의-마지막-기차역": {
+    "fields": {
+     "brcd": "4801191043755",
+     "code": "seodaemun_owned",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "세상의 마지막 기차역"
+    },
+    "found_at": "2026-12-28"
    },
    "숙명": {
     "fields": {
@@ -12581,6 +14121,18 @@
     },
     "found_at": "2026-12-27"
    },
+   "창문-넘어-도망친-100세-노인": {
+    "fields": {
+     "brcd": "4808932916194",
+     "code": "seodaemun_owned",
+     "ctgr_id": "1117",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "창문 넘어 도망친 100세 노인"
+    },
+    "found_at": "2026-12-28"
+   },
    "파이-이야기": {
     "fields": {
      "brcd": "4808972882435",
@@ -12633,6 +14185,19 @@
     },
     "found_at": "2026-12-27"
    },
+   "bulpyeonhan-pyeonuijeom": {
+    "fields": {
+     "brcd": "4801161571189",
+     "code": "seongdong",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1101838905",
+     "title": "불편한 편의점"
+    },
+    "found_at": "2026-12-28"
+   },
    "가난의-문법": {
     "fields": {
      "brcd": "4801156758519",
@@ -12683,6 +14248,19 @@
      "title": "강원국의 글쓰기"
     },
     "found_at": "2026-12-27"
+   },
+   "골든아워": {
+    "fields": {
+     "brcd": "4808965962823",
+     "code": "seongdong",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1113171201",
+     "title": "골든아워. 1"
+    },
+    "found_at": "2026-12-28"
    },
    "그-많던-싱아는-누가-다-먹었을까": {
     "fields": {
@@ -12748,6 +14326,32 @@
      "title": "기분이 태도가 되지 않게"
     },
     "found_at": "2026-12-27"
+   },
+   "나는-나로-살기로-했다": {
+    "fields": {
+     "brcd": "4801187119846",
+     "code": "seongdong",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000006306",
+     "title": "나는 나로 살기로 했다"
+    },
+    "found_at": "2026-12-28"
+   },
+   "나의-돈키호테": {
+    "fields": {
+     "brcd": "4801161571769",
+     "code": "seongdong",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1101838905",
+     "title": "나의 돈키호테"
+    },
+    "found_at": "2026-12-28"
    },
    "너를-아끼며-살아라": {
     "fields": {
@@ -12839,6 +14443,32 @@
     },
     "found_at": "2026-12-27"
    },
+   "돈의-속성": {
+    "fields": {
+     "brcd": "4801188331797",
+     "code": "seongdong",
+     "ctgr_id": "010901",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000083703",
+     "title": "돈의 속성(200쇄 리커버에디션)"
+    },
+    "found_at": "2026-12-28"
+   },
+   "돌이킬-수-있는": {
+    "fields": {
+     "brcd": "4801189015382",
+     "code": "seongdong",
+     "ctgr_id": "110111",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1113558501",
+     "title": "돌이킬 수 있는"
+    },
+    "found_at": "2026-12-28"
+   },
    "마르타의-일": {
     "fields": {
      "brcd": "4801160402866",
@@ -12891,6 +14521,45 @@
     },
     "found_at": "2026-12-27"
    },
+   "명상록": {
+    "fields": {
+     "brcd": "4801187142370",
+     "code": "seongdong",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000068301",
+     "title": "명상록"
+    },
+    "found_at": "2026-12-28"
+   },
+   "물고기는-존재하지-않는다": {
+    "fields": {
+     "brcd": "4801189327157",
+     "code": "seongdong",
+     "ctgr_id": "1903",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2005635101",
+     "title": "물고기는 존재하지 않는다"
+    },
+    "found_at": "2026-12-28"
+   },
+   "미움받을-용기": {
+    "fields": {
+     "brcd": "4808996991342",
+     "code": "seongdong",
+     "ctgr_id": "0747",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2001794101",
+     "title": "미움받을 용기"
+    },
+    "found_at": "2026-12-28"
+   },
    "방구석-미술관": {
     "fields": {
      "brcd": "4808968331862",
@@ -12930,6 +14599,32 @@
     },
     "found_at": "2026-12-27"
    },
+   "부의-추월차선": {
+    "fields": {
+     "brcd": "4808994702346",
+     "code": "seongdong",
+     "ctgr_id": "010901",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2002053601",
+     "title": "부의 추월차선"
+    },
+    "found_at": "2026-12-28"
+   },
+   "비가-오면-열리는-상점": {
+    "fields": {
+     "brcd": "4801198173899",
+     "code": "seongdong",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1117625801",
+     "title": "비가 오면 열리는 상점"
+    },
+    "found_at": "2026-12-28"
+   },
    "사업을-한다는-것": {
     "fields": {
      "brcd": "4801196621958",
@@ -12942,6 +14637,19 @@
      "title": "사업을 한다는 것"
     },
     "found_at": "2026-12-27"
+   },
+   "사장학개론": {
+    "fields": {
+     "brcd": "4801188331889",
+     "code": "seongdong",
+     "ctgr_id": "0115",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000083703",
+     "title": "사장학개론"
+    },
+    "found_at": "2026-12-28"
    },
    "서울-자가에-대기업-다니는-김-부장-이야기": {
     "fields": {
@@ -12969,6 +14677,32 @@
     },
     "found_at": "2026-12-23"
    },
+   "세상의-마지막-기차역": {
+    "fields": {
+     "brcd": "4801191043755",
+     "code": "seongdong",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2009136801",
+     "title": "세상의 마지막 기차역"
+    },
+    "found_at": "2026-12-28"
+   },
+   "슬픔을-공부하는-슬픔": {
+    "fields": {
+     "brcd": "4801160401968",
+     "code": "seongdong",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1112166401",
+     "title": "슬픔을 공부하는 슬픔"
+    },
+    "found_at": "2026-12-28"
+   },
    "시간은-흐르지-않는다": {
     "fields": {
      "brcd": "4808965708063",
@@ -12994,6 +14728,19 @@
      "title": "싱크 어게인"
     },
     "found_at": "2026-12-27"
+   },
+   "아라의-소설": {
+    "fields": {
+     "brcd": "4801197873066",
+     "code": "seongdong",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1112640701",
+     "title": "아라의 소설"
+    },
+    "found_at": "2026-12-28"
    },
    "아무튼-술": {
     "fields": {
@@ -13047,6 +14794,19 @@
     },
     "found_at": "2026-12-27"
    },
+   "어서-오세요-휴남동-서점입니다": {
+    "fields": {
+     "brcd": "4801197377144",
+     "code": "seongdong",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1113544301",
+     "title": "어서 오세요, 휴남동 서점입니다"
+    },
+    "found_at": "2026-12-28"
+   },
    "여덟-단어": {
     "fields": {
      "brcd": "4808956056531",
@@ -13072,6 +14832,19 @@
      "title": "연애의 행방"
     },
     "found_at": "2026-12-27"
+   },
+   "오늘-밤-세계에서-이-사랑이-사라진다-해도": {
+    "fields": {
+     "brcd": "4801191043298",
+     "code": "seongdong",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2002396601",
+     "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도"
+    },
+    "found_at": "2026-12-28"
    },
    "우리가-빛의-속도로-갈-수-없다면": {
     "fields": {
@@ -13099,6 +14872,18 @@
     },
     "found_at": "2026-12-18"
    },
+   "위버멘쉬": {
+    "fields": {
+     "brcd": "480D250443410",
+     "code": "seongdong",
+     "ctgr_id": "0733",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "위버멘쉬"
+    },
+    "found_at": "2026-12-28"
+   },
    "이기적-유전자": {
     "fields": {
      "brcd": "4808932473901",
@@ -13111,6 +14896,19 @@
      "title": "이기적 유전자(40주년 기념판)"
     },
     "found_at": "2026-12-27"
+   },
+   "이어령의-마지막-수업": {
+    "fields": {
+     "brcd": "4801170400524",
+     "code": "seongdong",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000115007",
+     "title": "이어령의 마지막 수업"
+    },
+    "found_at": "2026-12-28"
    },
    "작은-아씨들": {
     "fields": {
@@ -13125,6 +14923,32 @@
     },
     "found_at": "2026-12-27"
    },
+   "저주토끼": {
+    "fields": {
+     "brcd": "4801187206423",
+     "code": "seongdong",
+     "ctgr_id": "110103",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1106263101",
+     "title": "저주 토끼"
+    },
+    "found_at": "2026-12-28"
+   },
+   "존리의-부자되기-습관": {
+    "fields": {
+     "brcd": "4801187481721",
+     "code": "seongdong",
+     "ctgr_id": "010901",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1113593801",
+     "title": "존리의 부자되기 습관"
+    },
+    "found_at": "2026-12-28"
+   },
    "지리의-힘": {
     "fields": {
      "brcd": "4808993178692",
@@ -13137,6 +14961,19 @@
      "title": "지리의 힘"
     },
     "found_at": "2026-12-27"
+   },
+   "창문-넘어-도망친-100세-노인": {
+    "fields": {
+     "brcd": "4808932916194",
+     "code": "seongdong",
+     "ctgr_id": "1115",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2001724001",
+     "title": "창문 넘어 도망친 100세 노인"
+    },
+    "found_at": "2026-12-28"
    },
    "코리안-티처": {
     "fields": {
@@ -13304,6 +15141,16 @@
     },
     "found_at": "2026-12-16"
    },
+   "골든아워": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "PRD000164713",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "골든아워 1 [2024 개정판]"
+    },
+    "found_at": "2026-12-28"
+   },
    "공간이-만든-공간": {
     "fields": {
      "code": "seoul",
@@ -13373,6 +15220,16 @@
      "title": "그냥 하지 말라 - 당신의 모든 것이 메시지다"
     },
     "found_at": "2026-12-27"
+   },
+   "나는-나로-살기로-했다": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "PRD000143755",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "나는 나로 살기로 했다 [개정증보판]"
+    },
+    "found_at": "2026-12-28"
    },
    "남편의-아름다움": {
     "fields": {
@@ -13454,6 +15311,16 @@
     },
     "found_at": "2026-12-27"
    },
+   "돈의-속성": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "90703686",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "돈의 속성"
+    },
+    "found_at": "2026-12-28"
+   },
    "동물농장": {
     "fields": {
      "code": "seoul",
@@ -13514,6 +15381,36 @@
     },
     "found_at": "2026-12-16"
    },
+   "명상록": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "CPP0000084198",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "명상록"
+    },
+    "found_at": "2026-12-28"
+   },
+   "물고기는-존재하지-않는다": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "PRD000143690",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "물고기는 존재하지 않는다"
+    },
+    "found_at": "2026-12-28"
+   },
+   "미움받을-용기": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "17644377",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "미움받을 용기"
+    },
+    "found_at": "2026-12-28"
+   },
    "방구석-노트북-하나로-월급-독립-프로젝트": {
     "fields": {
      "code": "seoul",
@@ -13543,6 +15440,16 @@
      "title": "변신"
     },
     "found_at": "2026-12-27"
+   },
+   "부의-추월차선": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "10982768",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "부의 추월차선"
+    },
+    "found_at": "2026-12-28"
    },
    "비가-오면-열리는-상점": {
     "fields": {
@@ -13594,6 +15501,16 @@
     },
     "found_at": "2026-12-22"
    },
+   "세상의-마지막-기차역": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "296248365",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "세상의 마지막 기차역"
+    },
+    "found_at": "2026-12-28"
+   },
    "소설가라는-이상한-직업": {
     "fields": {
      "code": "seoul",
@@ -13613,6 +15530,26 @@
      "title": "숙명"
     },
     "found_at": "2026-12-27"
+   },
+   "숨결이-바람-될-때": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "PRD000129899",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "숨결이 바람 될 때"
+    },
+    "found_at": "2026-12-28"
+   },
+   "슬픔을-공부하는-슬픔": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "PRD000142222",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "슬픔을 공부하는 슬픔"
+    },
+    "found_at": "2026-12-28"
    },
    "심판": {
     "fields": {
@@ -13663,6 +15600,16 @@
      "title": "어른의 어휘력 : 말에 품격을 더하고 세상을 올바르게 이해하는 힘"
     },
     "found_at": "2026-12-16"
+   },
+   "어서-오세요-휴남동-서점입니다": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "PRD000143689",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "어서 오세요, 휴남동 서점입니다"
+    },
+    "found_at": "2026-12-28"
    },
    "여덟-단어": {
     "fields": {
@@ -13874,6 +15821,16 @@
     },
     "found_at": "2026-12-27"
    },
+   "창문-넘어-도망친-100세-노인": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "13421392",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "창문 넘어 도망친 100세 노인"
+    },
+    "found_at": "2026-12-28"
+   },
    "채근담": {
     "fields": {
      "code": "seoul",
@@ -13903,6 +15860,16 @@
      "title": "톰 소여의 모험"
     },
     "found_at": "2026-12-16"
+   },
+   "트로피컬-나이트": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "PRD000148238",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "트로피컬 나이트"
+    },
+    "found_at": "2026-12-28"
    },
    "파이-이야기": {
     "fields": {
@@ -14024,6 +15991,19 @@
      "title": "그냥 하지 말라"
     },
     "found_at": "2026-12-15"
+   },
+   "나는-나로-살기로-했다": {
+    "fields": {
+     "brcd": "4801187119846",
+     "code": "yangcheon_owned",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000006306",
+     "title": "나는 나로 살기로 했다"
+    },
+    "found_at": "2026-12-28"
    },
    "나의-돈키호테": {
     "fields": {
@@ -14164,6 +16144,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "돌이킬-수-있는": {
+    "fields": {
+     "brcd": "4801189015382",
+     "code": "yangcheon_owned",
+     "ctgr_id": "110111",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1113558501",
+     "title": "돌이킬 수 있는"
+    },
+    "found_at": "2026-12-28"
+   },
    "동물농장": {
     "fields": {
      "brcd": "M0042307",
@@ -14226,6 +16219,19 @@
      "title": "물고기는 존재하지 않는다"
     },
     "found_at": "2026-12-15"
+   },
+   "미움받을-용기": {
+    "fields": {
+     "brcd": "4808996991342",
+     "code": "yangcheon_owned",
+     "ctgr_id": "0747",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2001794101",
+     "title": "미움받을 용기"
+    },
+    "found_at": "2026-12-28"
    },
    "방구석-미술관": {
     "fields": {
@@ -14353,6 +16359,19 @@
     },
     "found_at": "2026-12-27"
    },
+   "슬픔을-공부하는-슬픔": {
+    "fields": {
+     "brcd": "4801160401968",
+     "code": "yangcheon_owned",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1112166401",
+     "title": "슬픔을 공부하는 슬픔"
+    },
+    "found_at": "2026-12-28"
+   },
    "시간은-흐르지-않는다": {
     "fields": {
      "brcd": "4808965708063",
@@ -14453,6 +16472,19 @@
      "title": "연애의 행방"
     },
     "found_at": "2026-12-15"
+   },
+   "오늘-밤-세계에서-이-사랑이-사라진다-해도": {
+    "fields": {
+     "brcd": "4801191043298",
+     "code": "yangcheon_owned",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2002396601",
+     "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도"
+    },
+    "found_at": "2026-12-28"
    },
    "오늘-밤은-굶고-자야지": {
     "fields": {
@@ -14605,6 +16637,19 @@
      "title": "차라투스트라는 이렇게 말했다"
     },
     "found_at": "2026-12-27"
+   },
+   "창문-넘어-도망친-100세-노인": {
+    "fields": {
+     "brcd": "4808932916194",
+     "code": "yangcheon_owned",
+     "ctgr_id": "1115",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2001724001",
+     "title": "창문 넘어 도망친 100세 노인"
+    },
+    "found_at": "2026-12-28"
    },
    "트로피컬-나이트": {
     "fields": {
@@ -14772,6 +16817,31 @@
     },
     "found_at": "2026-12-16"
    },
+   "나는-나로-살기로-했다": {
+    "fields": {
+     "brcd": "4801187119846",
+     "code": "yongsan",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "나는 나로 살기로 했다(100쇄 기념 스페셜 에디션)"
+    },
+    "found_at": "2026-12-28"
+   },
+   "나의-돈키호테": {
+    "fields": {
+     "brcd": "4801161571769",
+     "code": "yongsan",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1101838905",
+     "title": "나의 돈키호테"
+    },
+    "found_at": "2026-12-28"
+   },
    "내가-원하는-것을-나도-모를-때": {
     "fields": {
      "brcd": "4801130627879",
@@ -14897,6 +16967,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "돌이킬-수-있는": {
+    "fields": {
+     "brcd": "4801189015382",
+     "code": "yongsan",
+     "ctgr_id": "110111",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "돌이킬 수 있는"
+    },
+    "found_at": "2026-12-28"
+   },
    "동물농장": {
     "fields": {
      "brcd": "4801157955207",
@@ -14958,6 +17040,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "명상록": {
+    "fields": {
+     "brcd": "4801187142370",
+     "code": "yongsan",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "명상록"
+    },
+    "found_at": "2026-12-28"
+   },
    "물고기는-존재하지-않는다": {
     "fields": {
      "brcd": "4801189327157",
@@ -14970,6 +17064,18 @@
      "title": "물고기는 존재하지 않는다"
     },
     "found_at": "2026-12-16"
+   },
+   "미움받을-용기": {
+    "fields": {
+     "brcd": "4808996991342",
+     "code": "yongsan",
+     "ctgr_id": "0747",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "미움받을 용기"
+    },
+    "found_at": "2026-12-28"
    },
    "방구석-미술관": {
     "fields": {
@@ -15071,6 +17177,19 @@
     },
     "found_at": "2026-12-27"
    },
+   "세상의-마지막-기차역": {
+    "fields": {
+     "brcd": "4801191043755",
+     "code": "yongsan",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2009136801",
+     "title": "세상의 마지막 기차역"
+    },
+    "found_at": "2026-12-28"
+   },
    "숙명": {
     "fields": {
      "brcd": "4801165077250",
@@ -15082,6 +17201,18 @@
      "title": "숙명"
     },
     "found_at": "2026-12-27"
+   },
+   "슬픔을-공부하는-슬픔": {
+    "fields": {
+     "brcd": "4801160401968",
+     "code": "yongsan",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "슬픔을 공부하는 슬픔"
+    },
+    "found_at": "2026-12-28"
    },
    "시간은-흐르지-않는다": {
     "fields": {
@@ -15182,6 +17313,19 @@
      "title": "연애의 행방"
     },
     "found_at": "2026-12-16"
+   },
+   "오늘-밤-세계에서-이-사랑이-사라진다-해도": {
+    "fields": {
+     "brcd": "4801191043298",
+     "code": "yongsan",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2002396601",
+     "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도"
+    },
+    "found_at": "2026-12-28"
    },
    "오늘-밤은-굶고-자야지": {
     "fields": {
@@ -15330,6 +17474,18 @@
     },
     "found_at": "2026-12-27"
    },
+   "창문-넘어-도망친-100세-노인": {
+    "fields": {
+     "brcd": "4808932916194",
+     "code": "yongsan",
+     "ctgr_id": "1115",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "창문 넘어 도망친 100세 노인"
+    },
+    "found_at": "2026-12-28"
+   },
    "트로피컬-나이트": {
     "fields": {
      "brcd": "4801160408332",
@@ -15382,13 +17538,37 @@
    }
   }
  },
- "generated_at": "2026-12-27T10:00+09:00",
+ "generated_at": "2026-12-28T10:39+09:00",
  "libraries": {
   "dobong": {
    "books": [
     {
+     "reserved": 0,
+     "slug": "bulpyeonhan-pyeonuijeom",
+     "status": "loaned"
+    },
+    {
+     "slug": "이어령의-마지막-수업",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "어서-오세요-휴남동-서점입니다",
+     "status": "loaned"
+    },
+    {
      "slug": "그냥-하지-말라",
      "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "돈의-속성",
+     "status": "loaned"
+    },
+    {
+     "reserved": 1,
+     "slug": "물고기는-존재하지-않는다",
+     "status": "loaned"
     },
     {
      "slug": "여덟-단어",
@@ -15403,6 +17583,10 @@
      "status": "available"
     },
     {
+     "slug": "골든아워",
+     "status": "available"
+    },
+    {
      "slug": "노랜드",
      "status": "available"
     },
@@ -15411,13 +17595,17 @@
      "status": "available"
     },
     {
-     "reserved": 0,
-     "slug": "멋진-신세계",
-     "status": "loaned"
+     "slug": "나는-나로-살기로-했다",
+     "status": "available"
     },
     {
-     "slug": "방구석-미술관",
+     "slug": "멋진-신세계",
      "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "방구석-미술관",
+     "status": "loaned"
     },
     {
      "slug": "어디서-살-것인가",
@@ -15429,8 +17617,12 @@
      "status": "loaned"
     },
     {
-     "reserved": 0,
-     "slug": "bulpyeonhan-pyeonuijeom",
+     "slug": "나의-돈키호테",
+     "status": "available"
+    },
+    {
+     "reserved": 1,
+     "slug": "위버멘쉬",
      "status": "loaned"
     },
     {
@@ -15443,6 +17635,19 @@
      "status": "available"
     },
     {
+     "reserved": 0,
+     "slug": "돌이킬-수-있는",
+     "status": "loaned"
+    },
+    {
+     "slug": "비가-오면-열리는-상점",
+     "status": "available"
+    },
+    {
+     "slug": "창문-넘어-도망친-100세-노인",
+     "status": "available"
+    },
+    {
      "slug": "도시는-무엇으로-사는가",
      "status": "available"
     },
@@ -15451,354 +17656,28 @@
      "status": "available"
     },
     {
+     "slug": "존리의-부자되기-습관",
+     "status": "available"
+    },
+    {
      "slug": "불편한-편의점-2",
      "status": "available"
     },
     {
-     "slug": "시간은-흐르지-않는다",
+     "slug": "아라의-소설",
      "status": "available"
     },
     {
-     "reserved": 0,
-     "slug": "가재가-노래하는-곳",
-     "status": "loaned"
-    },
-    {
-     "slug": "마흔에-읽는-니체",
-     "status": "available"
-    },
-    {
-     "slug": "방금-떠나온-세계",
-     "status": "available"
-    },
-    {
-     "slug": "싱크-어게인",
-     "status": "available"
-    },
-    {
-     "slug": "이어령의-마지막-수업",
-     "status": "available"
-    },
-    {
-     "slug": "그-산이-정말-거기-있었을까",
-     "status": "available"
-    },
-    {
-     "slug": "동물농장",
-     "status": "available"
-    },
-    {
-     "slug": "숙명",
-     "status": "available"
-    },
-    {
-     "slug": "프랑켄슈타인",
-     "status": "available"
-    },
-    {
-     "slug": "강원국의-글쓰기",
-     "status": "available"
-    },
-    {
-     "slug": "말투-하나-바꿨을-뿐인데",
+     "slug": "세상의-마지막-기차역",
      "status": "available"
     },
     {
      "reserved": 3,
-     "slug": "차라투스트라는-이렇게-말했다",
+     "slug": "미움받을-용기",
      "status": "loaned"
     },
     {
-     "slug": "ai-이후의-세계",
-     "status": "available"
-    },
-    {
-     "slug": "어른의-어휘력",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "그-많던-싱아는-누가-다-먹었을까",
-     "status": "loaned"
-    },
-    {
-     "reserved": 0,
-     "slug": "녹나무의-여신",
-     "status": "loaned"
-    },
-    {
-     "reserved": 1,
-     "slug": "돈의-속성",
-     "status": "loaned"
-    },
-    {
-     "slug": "오만과-편견",
-     "status": "available"
-    },
-    {
-     "slug": "파이-이야기",
-     "status": "available"
-    },
-    {
-     "slug": "대통령의-글쓰기",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "데미안",
-     "status": "loaned"
-    },
-    {
-     "slug": "마르타의-일",
-     "status": "available"
-    },
-    {
-     "slug": "우리가-빛의-속도로-갈-수-없다면",
-     "status": "available"
-    }
-   ],
-   "checked_at": "2026-12-27T10:00+09:00",
-   "guide": "dobong"
-  },
-  "dongdaemun": {
-   "books": [
-    {
-     "reserved": 0,
-     "slug": "그냥-하지-말라",
-     "status": "loaned"
-    },
-    {
-     "slug": "여덟-단어",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "달러구트-꿈-백화점",
-     "status": "loaned"
-    },
-    {
-     "reserved": 0,
-     "slug": "도파민네이션",
-     "status": "loaned"
-    },
-    {
-     "slug": "노랜드",
-     "status": "available"
-    },
-    {
-     "slug": "공간이-만든-공간",
-     "status": "available"
-    },
-    {
-     "slug": "멋진-신세계",
-     "status": "available"
-    },
-    {
-     "slug": "방구석-미술관",
-     "status": "available"
-    },
-    {
-     "slug": "어디서-살-것인가",
-     "status": "available"
-    },
-    {
-     "slug": "연애의-행방",
-     "status": "available"
-    },
-    {
-     "slug": "bulpyeonhan-pyeonuijeom",
-     "status": "available"
-    },
-    {
-     "reserved": 1,
-     "slug": "이기적-유전자",
-     "status": "loaned"
-    },
-    {
-     "reserved": 0,
-     "slug": "군주론",
-     "status": "loaned"
-    },
-    {
-     "slug": "도시는-무엇으로-사는가",
-     "status": "available"
-    },
-    {
-     "slug": "생각정리스킬",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "불편한-편의점-2",
-     "status": "loaned"
-    },
-    {
-     "slug": "시간은-흐르지-않는다",
-     "status": "available"
-    },
-    {
-     "slug": "가재가-노래하는-곳",
-     "status": "available"
-    },
-    {
-     "slug": "마흔에-읽는-니체",
-     "status": "available"
-    },
-    {
-     "slug": "방금-떠나온-세계",
-     "status": "available"
-    },
-    {
-     "slug": "싱크-어게인",
-     "status": "available"
-    },
-    {
-     "slug": "이어령의-마지막-수업",
-     "status": "available"
-    },
-    {
-     "slug": "그-산이-정말-거기-있었을까",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "동물농장",
-     "status": "loaned"
-    },
-    {
-     "slug": "숙명",
-     "status": "available"
-    },
-    {
-     "slug": "프랑켄슈타인",
-     "status": "available"
-    },
-    {
-     "slug": "강원국의-글쓰기",
-     "status": "available"
-    },
-    {
-     "slug": "말투-하나-바꿨을-뿐인데",
-     "status": "available"
-    },
-    {
-     "slug": "차라투스트라는-이렇게-말했다",
-     "status": "available"
-    },
-    {
-     "slug": "ai-이후의-세계",
-     "status": "available"
-    },
-    {
-     "slug": "어른의-어휘력",
-     "status": "available"
-    },
-    {
-     "slug": "그-많던-싱아는-누가-다-먹었을까",
-     "status": "available"
-    },
-    {
-     "slug": "녹나무의-여신",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "돈의-속성",
-     "status": "loaned"
-    },
-    {
-     "slug": "오만과-편견",
-     "status": "available"
-    },
-    {
-     "slug": "파이-이야기",
-     "status": "available"
-    },
-    {
-     "slug": "대통령의-글쓰기",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "데미안",
-     "status": "loaned"
-    },
-    {
-     "reserved": 0,
-     "slug": "마르타의-일",
-     "status": "loaned"
-    },
-    {
-     "slug": "우리가-빛의-속도로-갈-수-없다면",
-     "status": "available"
-    }
-   ],
-   "checked_at": "2026-12-27T10:00+09:00",
-   "guide": "dongdaemun"
-  },
-  "dongjak": {
-   "books": [
-    {
-     "slug": "여덟-단어",
-     "status": "available"
-    },
-    {
-     "slug": "달러구트-꿈-백화점",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "도파민네이션",
-     "status": "loaned"
-    },
-    {
-     "slug": "노랜드",
-     "status": "available"
-    },
-    {
-     "slug": "공간이-만든-공간",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "멋진-신세계",
-     "status": "loaned"
-    },
-    {
-     "slug": "방구석-미술관",
-     "status": "available"
-    },
-    {
-     "slug": "어디서-살-것인가",
-     "status": "available"
-    },
-    {
-     "slug": "연애의-행방",
-     "status": "available"
-    },
-    {
-     "slug": "bulpyeonhan-pyeonuijeom",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "이기적-유전자",
-     "status": "loaned"
-    },
-    {
-     "slug": "군주론",
-     "status": "available"
-    },
-    {
-     "slug": "도시는-무엇으로-사는가",
-     "status": "available"
-    },
-    {
-     "slug": "생각정리스킬",
-     "status": "available"
-    },
-    {
-     "slug": "불편한-편의점-2",
+     "slug": "부의-추월차선",
      "status": "available"
     },
     {
@@ -15806,79 +17685,7 @@
      "status": "available"
     },
     {
-     "reserved": 0,
-     "slug": "가재가-노래하는-곳",
-     "status": "loaned"
-    },
-    {
-     "slug": "방금-떠나온-세계",
-     "status": "available"
-    },
-    {
-     "slug": "싱크-어게인",
-     "status": "available"
-    },
-    {
-     "slug": "이어령의-마지막-수업",
-     "status": "available"
-    },
-    {
-     "slug": "그-산이-정말-거기-있었을까",
-     "status": "available"
-    },
-    {
-     "slug": "동물농장",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "숙명",
-     "status": "loaned"
-    },
-    {
-     "slug": "프랑켄슈타인",
-     "status": "available"
-    },
-    {
-     "slug": "ai-이후의-세계",
-     "status": "available"
-    },
-    {
-     "slug": "어른의-어휘력",
-     "status": "available"
-    },
-    {
-     "reserved": 1,
-     "slug": "그-많던-싱아는-누가-다-먹었을까",
-     "status": "loaned"
-    },
-    {
-     "slug": "녹나무의-여신",
-     "status": "available"
-    },
-    {
-     "slug": "돈의-속성",
-     "status": "available"
-    },
-    {
-     "reserved": 10,
-     "slug": "오만과-편견",
-     "status": "loaned"
-    },
-    {
-     "slug": "파이-이야기",
-     "status": "available"
-    },
-    {
-     "slug": "우리가-빛의-속도로-갈-수-없다면",
-     "status": "available"
-    },
-    {
-     "slug": "작은-아씨들",
-     "status": "available"
-    },
-    {
-     "slug": "어서-오세요-휴남동-서점입니다",
+     "slug": "오늘-밤-세계에서-이-사랑이-사라진다-해도",
      "status": "available"
     },
     {
@@ -15886,34 +17693,402 @@
      "status": "available"
     },
     {
-     "slug": "하쿠바산장-살인사건",
+     "reserved": 0,
+     "slug": "가재가-노래하는-곳",
+     "status": "loaned"
+    },
+    {
+     "slug": "마흔에-읽는-니체",
      "status": "available"
     },
     {
-     "slug": "감정은-습관이다",
+     "reserved": 0,
+     "slug": "명상록",
+     "status": "loaned"
+    },
+    {
+     "slug": "방금-떠나온-세계",
      "status": "available"
+    },
+    {
+     "slug": "슬픔을-공부하는-슬픔",
+     "status": "available"
+    }
+   ],
+   "checked_at": "2026-12-28T10:39+09:00",
+   "guide": "dobong"
+  },
+  "dongdaemun": {
+   "books": [
+    {
+     "slug": "bulpyeonhan-pyeonuijeom",
+     "status": "available"
+    },
+    {
+     "slug": "이어령의-마지막-수업",
+     "status": "available"
+    },
+    {
+     "slug": "어서-오세요-휴남동-서점입니다",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "그냥-하지-말라",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "돈의-속성",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "물고기는-존재하지-않는다",
+     "status": "loaned"
+    },
+    {
+     "slug": "여덟-단어",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "달러구트-꿈-백화점",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "도파민네이션",
+     "status": "loaned"
     },
     {
      "slug": "골든아워",
      "status": "available"
     },
     {
-     "slug": "변신",
+     "slug": "노랜드",
      "status": "available"
     },
     {
-     "slug": "아무튼-술",
+     "slug": "공간이-만든-공간",
+     "status": "available"
+    },
+    {
+     "slug": "나는-나로-살기로-했다",
+     "status": "available"
+    },
+    {
+     "slug": "멋진-신세계",
+     "status": "available"
+    },
+    {
+     "slug": "방구석-미술관",
+     "status": "available"
+    },
+    {
+     "slug": "어디서-살-것인가",
+     "status": "available"
+    },
+    {
+     "slug": "연애의-행방",
+     "status": "available"
+    },
+    {
+     "slug": "나의-돈키호테",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "위버멘쉬",
+     "status": "loaned"
+    },
+    {
+     "reserved": 1,
+     "slug": "이기적-유전자",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "군주론",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "돌이킬-수-있는",
+     "status": "loaned"
+    },
+    {
+     "slug": "비가-오면-열리는-상점",
+     "status": "available"
+    },
+    {
+     "slug": "창문-넘어-도망친-100세-노인",
+     "status": "available"
+    },
+    {
+     "slug": "도시는-무엇으로-사는가",
+     "status": "available"
+    },
+    {
+     "slug": "생각정리스킬",
+     "status": "available"
+    },
+    {
+     "slug": "존리의-부자되기-습관",
+     "status": "available"
+    },
+    {
+     "slug": "불편한-편의점-2",
+     "status": "available"
+    },
+    {
+     "slug": "아라의-소설",
+     "status": "available"
+    },
+    {
+     "slug": "세상의-마지막-기차역",
+     "status": "available"
+    },
+    {
+     "reserved": 1,
+     "slug": "미움받을-용기",
+     "status": "loaned"
+    },
+    {
+     "slug": "부의-추월차선",
+     "status": "available"
+    },
+    {
+     "slug": "시간은-흐르지-않는다",
+     "status": "available"
+    },
+    {
+     "slug": "오늘-밤-세계에서-이-사랑이-사라진다-해도",
+     "status": "available"
+    },
+    {
+     "slug": "저주토끼",
+     "status": "available"
+    },
+    {
+     "slug": "가재가-노래하는-곳",
+     "status": "available"
+    },
+    {
+     "slug": "마흔에-읽는-니체",
+     "status": "available"
+    },
+    {
+     "slug": "명상록",
+     "status": "available"
+    },
+    {
+     "slug": "방금-떠나온-세계",
+     "status": "available"
+    },
+    {
+     "slug": "슬픔을-공부하는-슬픔",
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-27T10:00+09:00",
+   "checked_at": "2026-12-28T10:39+09:00",
+   "guide": "dongdaemun"
+  },
+  "dongjak": {
+   "books": [
+    {
+     "slug": "bulpyeonhan-pyeonuijeom",
+     "status": "available"
+    },
+    {
+     "slug": "이어령의-마지막-수업",
+     "status": "available"
+    },
+    {
+     "slug": "어서-오세요-휴남동-서점입니다",
+     "status": "available"
+    },
+    {
+     "slug": "돈의-속성",
+     "status": "available"
+    },
+    {
+     "slug": "물고기는-존재하지-않는다",
+     "status": "available"
+    },
+    {
+     "slug": "여덟-단어",
+     "status": "available"
+    },
+    {
+     "slug": "달러구트-꿈-백화점",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "도파민네이션",
+     "status": "loaned"
+    },
+    {
+     "slug": "골든아워",
+     "status": "available"
+    },
+    {
+     "slug": "노랜드",
+     "status": "available"
+    },
+    {
+     "slug": "공간이-만든-공간",
+     "status": "available"
+    },
+    {
+     "slug": "나는-나로-살기로-했다",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "멋진-신세계",
+     "status": "loaned"
+    },
+    {
+     "slug": "방구석-미술관",
+     "status": "available"
+    },
+    {
+     "slug": "어디서-살-것인가",
+     "status": "available"
+    },
+    {
+     "slug": "연애의-행방",
+     "status": "available"
+    },
+    {
+     "slug": "나의-돈키호테",
+     "status": "available"
+    },
+    {
+     "reserved": 1,
+     "slug": "위버멘쉬",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "이기적-유전자",
+     "status": "loaned"
+    },
+    {
+     "slug": "군주론",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "돌이킬-수-있는",
+     "status": "loaned"
+    },
+    {
+     "slug": "창문-넘어-도망친-100세-노인",
+     "status": "available"
+    },
+    {
+     "slug": "도시는-무엇으로-사는가",
+     "status": "available"
+    },
+    {
+     "slug": "생각정리스킬",
+     "status": "available"
+    },
+    {
+     "slug": "존리의-부자되기-습관",
+     "status": "available"
+    },
+    {
+     "slug": "불편한-편의점-2",
+     "status": "available"
+    },
+    {
+     "slug": "세상의-마지막-기차역",
+     "status": "available"
+    },
+    {
+     "slug": "미움받을-용기",
+     "status": "available"
+    },
+    {
+     "slug": "부의-추월차선",
+     "status": "available"
+    },
+    {
+     "slug": "시간은-흐르지-않는다",
+     "status": "available"
+    },
+    {
+     "slug": "오늘-밤-세계에서-이-사랑이-사라진다-해도",
+     "status": "available"
+    },
+    {
+     "slug": "저주토끼",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "가재가-노래하는-곳",
+     "status": "loaned"
+    },
+    {
+     "slug": "명상록",
+     "status": "available"
+    },
+    {
+     "slug": "방금-떠나온-세계",
+     "status": "available"
+    },
+    {
+     "slug": "슬픔을-공부하는-슬픔",
+     "status": "available"
+    },
+    {
+     "slug": "싱크-어게인",
+     "status": "available"
+    },
+    {
+     "slug": "그-산이-정말-거기-있었을까",
+     "status": "available"
+    },
+    {
+     "slug": "동물농장",
+     "status": "available"
+    },
+    {
+     "slug": "사장학개론",
+     "status": "available"
+    }
+   ],
+   "checked_at": "2026-12-28T10:39+09:00",
    "guide": "dongjak"
   },
   "eunpyeong": {
    "books": [
     {
+     "reserved": 0,
+     "slug": "bulpyeonhan-pyeonuijeom",
+     "status": "loaned"
+    },
+    {
+     "slug": "이어령의-마지막-수업",
+     "status": "available"
+    },
+    {
+     "slug": "어서-오세요-휴남동-서점입니다",
+     "status": "available"
+    },
+    {
      "slug": "그냥-하지-말라",
      "status": "available"
+    },
+    {
+     "reserved": 1,
+     "slug": "물고기는-존재하지-않는다",
+     "status": "loaned"
     },
     {
      "slug": "여덟-단어",
@@ -15929,13 +18104,51 @@
      "status": "available"
     },
     {
+     "slug": "골든아워",
+     "status": "available"
+    },
+    {
      "reserved": 0,
      "slug": "노랜드",
      "status": "loaned"
     },
     {
+     "slug": "나의-돈키호테",
+     "status": "available"
+    },
+    {
+     "reserved": 2,
+     "slug": "위버멘쉬",
+     "status": "loaned"
+    },
+    {
+     "reserved": 1,
+     "slug": "돌이킬-수-있는",
+     "status": "loaned"
+    },
+    {
+     "slug": "비가-오면-열리는-상점",
+     "status": "available"
+    },
+    {
+     "slug": "창문-넘어-도망친-100세-노인",
+     "status": "available"
+    },
+    {
+     "slug": "아라의-소설",
+     "status": "available"
+    },
+    {
+     "slug": "세상의-마지막-기차역",
+     "status": "available"
+    },
+    {
+     "slug": "미움받을-용기",
+     "status": "available"
+    },
+    {
      "reserved": 0,
-     "slug": "bulpyeonhan-pyeonuijeom",
+     "slug": "부의-추월차선",
      "status": "loaned"
     },
     {
@@ -15943,47 +18156,9 @@
      "status": "available"
     },
     {
-     "slug": "마흔에-읽는-니체",
-     "status": "available"
-    },
-    {
-     "slug": "이어령의-마지막-수업",
-     "status": "available"
-    },
-    {
      "reserved": 0,
-     "slug": "동물농장",
+     "slug": "오늘-밤-세계에서-이-사랑이-사라진다-해도",
      "status": "loaned"
-    },
-    {
-     "slug": "차라투스트라는-이렇게-말했다",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "ai-이후의-세계",
-     "status": "loaned"
-    },
-    {
-     "slug": "오만과-편견",
-     "status": "available"
-    },
-    {
-     "slug": "파이-이야기",
-     "status": "available"
-    },
-    {
-     "slug": "대통령의-글쓰기",
-     "status": "available"
-    },
-    {
-     "reserved": 1,
-     "slug": "데미안",
-     "status": "loaned"
-    },
-    {
-     "slug": "어서-오세요-휴남동-서점입니다",
-     "status": "available"
     },
     {
      "reserved": 5,
@@ -15991,7 +18166,59 @@
      "status": "loaned"
     },
     {
-     "slug": "골든아워",
+     "slug": "마흔에-읽는-니체",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "동물농장",
+     "status": "loaned"
+    },
+    {
+     "slug": "사장학개론",
+     "status": "available"
+    },
+    {
+     "slug": "트로피컬-나이트",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "오리지널스",
+     "status": "loaned"
+    },
+    {
+     "slug": "차라투스트라는-이렇게-말했다",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "ai-이후의-세계",
+     "status": "loaned"
+    },
+    {
+     "slug": "오만과-편견",
+     "status": "available"
+    },
+    {
+     "slug": "파이-이야기",
+     "status": "available"
+    },
+    {
+     "slug": "글자전쟁",
+     "status": "available"
+    },
+    {
+     "slug": "대통령의-글쓰기",
+     "status": "available"
+    },
+    {
+     "reserved": 1,
+     "slug": "데미안",
+     "status": "loaned"
+    },
+    {
+     "slug": "직지",
      "status": "available"
     },
     {
@@ -16007,85 +18234,15 @@
      "status": "available"
     },
     {
-     "slug": "나의-돈키호테",
+     "slug": "트렌드-코리아-2026",
      "status": "available"
     },
     {
-     "slug": "아라의-소설",
-     "status": "available"
-    },
-    {
-     "reserved": 1,
-     "slug": "위버멘쉬",
-     "status": "loaned"
-    },
-    {
-     "slug": "내면소통",
-     "status": "available"
-    },
-    {
-     "slug": "비가-오면-열리는-상점",
-     "status": "available"
-    },
-    {
-     "slug": "직지",
-     "status": "available"
-    },
-    {
-     "reserved": 2,
-     "slug": "파견자들",
-     "status": "loaned"
-    },
-    {
-     "reserved": 1,
-     "slug": "물고기는-존재하지-않는다",
-     "status": "loaned"
-    },
-    {
-     "slug": "사장학개론",
-     "status": "available"
-    },
-    {
-     "slug": "책은-도끼다",
-     "status": "available"
-    },
-    {
-     "slug": "트로피컬-나이트",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "오리지널스",
-     "status": "loaned"
-    },
-    {
-     "reserved": 0,
-     "slug": "천년의-금서",
-     "status": "loaned"
-    },
-    {
-     "slug": "위대한-개츠비",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "지구-끝의-온실",
-     "status": "loaned"
-    },
-    {
-     "slug": "사이보그가-되다",
-     "status": "available"
-    },
-    {
-     "slug": "메밀꽃-필-무렵",
-     "status": "available"
-    },
-    {
-     "slug": "부의-추월차선",
+     "slug": "김미경의-마흔-수업",
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-27T10:00+09:00",
+   "checked_at": "2026-12-28T10:39+09:00",
    "guide": "eunpyeong"
   },
   "gangbuk": {
@@ -16259,8 +18416,32 @@
   "gangdong_owned": {
    "books": [
     {
+     "reserved": 3,
+     "slug": "bulpyeonhan-pyeonuijeom",
+     "status": "loaned"
+    },
+    {
+     "slug": "이어령의-마지막-수업",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "어서-오세요-휴남동-서점입니다",
+     "status": "loaned"
+    },
+    {
      "slug": "그냥-하지-말라",
      "status": "available"
+    },
+    {
+     "reserved": 5,
+     "slug": "돈의-속성",
+     "status": "loaned"
+    },
+    {
+     "reserved": 2,
+     "slug": "물고기는-존재하지-않는다",
+     "status": "loaned"
     },
     {
      "reserved": 1,
@@ -16278,6 +18459,10 @@
      "status": "loaned"
     },
     {
+     "slug": "골든아워",
+     "status": "available"
+    },
+    {
      "reserved": 2,
      "slug": "노랜드",
      "status": "loaned"
@@ -16285,6 +18470,11 @@
     {
      "slug": "공간이-만든-공간",
      "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "나는-나로-살기로-했다",
+     "status": "loaned"
     },
     {
      "reserved": 0,
@@ -16304,12 +18494,29 @@
      "status": "available"
     },
     {
-     "reserved": 3,
-     "slug": "bulpyeonhan-pyeonuijeom",
+     "slug": "나의-돈키호테",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "위버멘쉬",
      "status": "loaned"
     },
     {
      "slug": "이기적-유전자",
+     "status": "available"
+    },
+    {
+     "reserved": 3,
+     "slug": "돌이킬-수-있는",
+     "status": "loaned"
+    },
+    {
+     "slug": "비가-오면-열리는-상점",
+     "status": "available"
+    },
+    {
+     "slug": "창문-넘어-도망친-100세-노인",
      "status": "available"
     },
     {
@@ -16321,12 +18528,42 @@
      "status": "available"
     },
     {
-     "reserved": 2,
+     "slug": "존리의-부자되기-습관",
+     "status": "available"
+    },
+    {
+     "reserved": 1,
      "slug": "불편한-편의점-2",
      "status": "loaned"
     },
     {
+     "slug": "아라의-소설",
+     "status": "available"
+    },
+    {
+     "slug": "세상의-마지막-기차역",
+     "status": "available"
+    },
+    {
+     "reserved": 1,
+     "slug": "미움받을-용기",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "부의-추월차선",
+     "status": "loaned"
+    },
+    {
      "slug": "시간은-흐르지-않는다",
+     "status": "available"
+    },
+    {
+     "slug": "오늘-밤-세계에서-이-사랑이-사라진다-해도",
+     "status": "available"
+    },
+    {
+     "slug": "저주토끼",
      "status": "available"
     },
     {
@@ -16340,111 +18577,56 @@
      "status": "loaned"
     },
     {
+     "reserved": 5,
+     "slug": "명상록",
+     "status": "loaned"
+    },
+    {
      "reserved": 0,
      "slug": "방금-떠나온-세계",
      "status": "loaned"
     },
     {
-     "slug": "이어령의-마지막-수업",
-     "status": "available"
+     "reserved": 1,
+     "slug": "슬픔을-공부하는-슬픔",
+     "status": "loaned"
     },
     {
      "slug": "그-산이-정말-거기-있었을까",
      "status": "available"
-    },
-    {
-     "reserved": 2,
-     "slug": "숙명",
-     "status": "loaned"
-    },
-    {
-     "reserved": 4,
-     "slug": "프랑켄슈타인",
-     "status": "loaned"
-    },
-    {
-     "slug": "강원국의-글쓰기",
-     "status": "available"
-    },
-    {
-     "slug": "말투-하나-바꿨을-뿐인데",
-     "status": "available"
-    },
-    {
-     "reserved": 2,
-     "slug": "차라투스트라는-이렇게-말했다",
-     "status": "loaned"
-    },
-    {
-     "reserved": 0,
-     "slug": "ai-이후의-세계",
-     "status": "loaned"
-    },
-    {
-     "slug": "어른의-어휘력",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "그-많던-싱아는-누가-다-먹었을까",
-     "status": "loaned"
-    },
-    {
-     "reserved": 1,
-     "slug": "녹나무의-여신",
-     "status": "loaned"
-    },
-    {
-     "reserved": 5,
-     "slug": "돈의-속성",
-     "status": "loaned"
-    },
-    {
-     "slug": "파이-이야기",
-     "status": "available"
-    },
-    {
-     "slug": "대통령의-글쓰기",
-     "status": "available"
-    },
-    {
-     "slug": "마르타의-일",
-     "status": "available"
-    },
-    {
-     "slug": "저주토끼",
-     "status": "available"
-    },
-    {
-     "slug": "하쿠바산장-살인사건",
-     "status": "available"
-    },
-    {
-     "slug": "감정은-습관이다",
-     "status": "available"
-    },
-    {
-     "slug": "골든아워",
-     "status": "available"
-    },
-    {
-     "slug": "비하인드-도어",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "자유론",
-     "status": "loaned"
     }
    ],
-   "checked_at": "2026-12-27T10:00+09:00",
+   "checked_at": "2026-12-28T10:39+09:00",
    "guide": "gangdong"
   },
   "gangnam": {
    "books": [
     {
-     "slug": "그냥-하지-말라",
+     "reserved": 1,
+     "slug": "bulpyeonhan-pyeonuijeom",
+     "status": "loaned"
+    },
+    {
+     "slug": "이어령의-마지막-수업",
      "status": "available"
+    },
+    {
+     "reserved": 3,
+     "slug": "어서-오세요-휴남동-서점입니다",
+     "status": "loaned"
+    },
+    {
+     "slug": "그냥-하지-말라",
+     "status": "failed"
+    },
+    {
+     "slug": "돈의-속성",
+     "status": "available"
+    },
+    {
+     "reserved": 3,
+     "slug": "물고기는-존재하지-않는다",
+     "status": "loaned"
     },
     {
      "slug": "여덟-단어",
@@ -16455,163 +18637,167 @@
      "status": "available"
     },
     {
-     "slug": "노랜드",
+     "slug": "골든아워",
      "status": "available"
+    },
+    {
+     "slug": "노랜드",
+     "status": "failed"
     },
     {
      "slug": "공간이-만든-공간",
-     "status": "failed"
+     "status": "available"
+    },
+    {
+     "slug": "나는-나로-살기로-했다",
+     "status": "available"
     },
     {
      "slug": "멋진-신세계",
-     "status": "available"
+     "status": "failed"
     },
     {
      "slug": "방구석-미술관",
-     "status": "failed"
-    },
-    {
-     "slug": "어디서-살-것인가",
      "status": "available"
     },
     {
-     "slug": "연애의-행방",
+     "slug": "어디서-살-것인가",
      "status": "failed"
     },
     {
-     "reserved": 1,
-     "slug": "bulpyeonhan-pyeonuijeom",
-     "status": "loaned"
+     "slug": "연애의-행방",
+     "status": "available"
+    },
+    {
+     "slug": "나의-돈키호테",
+     "status": "available"
+    },
+    {
+     "slug": "위버멘쉬",
+     "status": "failed"
     },
     {
      "slug": "이기적-유전자",
-     "status": "failed"
+     "status": "available"
     },
     {
      "slug": "군주론",
      "status": "available"
     },
     {
+     "reserved": 3,
+     "slug": "돌이킬-수-있는",
+     "status": "loaned"
+    },
+    {
+     "slug": "비가-오면-열리는-상점",
+     "status": "available"
+    },
+    {
+     "slug": "창문-넘어-도망친-100세-노인",
+     "status": "available"
+    },
+    {
      "slug": "도시는-무엇으로-사는가",
-     "status": "failed"
+     "status": "available"
     },
     {
      "slug": "생각정리스킬",
      "status": "available"
     },
     {
+     "slug": "존리의-부자되기-습관",
+     "status": "failed"
+    },
+    {
      "slug": "불편한-편의점-2",
      "status": "failed"
     },
     {
-     "slug": "시간은-흐르지-않는다",
-     "status": "failed"
+     "slug": "아라의-소설",
+     "status": "available"
     },
     {
+     "slug": "세상의-마지막-기차역",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "미움받을-용기",
+     "status": "loaned"
+    },
+    {
+     "slug": "부의-추월차선",
+     "status": "available"
+    },
+    {
+     "slug": "시간은-흐르지-않는다",
+     "status": "available"
+    },
+    {
+     "slug": "오늘-밤-세계에서-이-사랑이-사라진다-해도",
+     "status": "available"
+    },
+    {
+     "slug": "저주토끼",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
      "slug": "가재가-노래하는-곳",
-     "status": "failed"
+     "status": "loaned"
     },
     {
      "slug": "마흔에-읽는-니체",
      "status": "available"
     },
     {
+     "reserved": 2,
+     "slug": "명상록",
+     "status": "loaned"
+    },
+    {
      "slug": "방금-떠나온-세계",
      "status": "available"
     },
     {
-     "slug": "싱크-어게인",
-     "status": "available"
-    },
-    {
-     "slug": "이어령의-마지막-수업",
-     "status": "available"
-    },
-    {
-     "slug": "그-산이-정말-거기-있었을까",
-     "status": "available"
-    },
-    {
-     "slug": "동물농장",
-     "status": "available"
-    },
-    {
-     "slug": "숙명",
-     "status": "available"
-    },
-    {
-     "slug": "프랑켄슈타인",
-     "status": "available"
-    },
-    {
-     "slug": "강원국의-글쓰기",
-     "status": "available"
-    },
-    {
-     "slug": "말투-하나-바꿨을-뿐인데",
-     "status": "failed"
-    },
-    {
-     "slug": "차라투스트라는-이렇게-말했다",
-     "status": "available"
-    },
-    {
-     "slug": "ai-이후의-세계",
-     "status": "available"
-    },
-    {
-     "slug": "어른의-어휘력",
-     "status": "available"
-    },
-    {
-     "slug": "그-많던-싱아는-누가-다-먹었을까",
-     "status": "available"
-    },
-    {
-     "slug": "녹나무의-여신",
-     "status": "available"
-    },
-    {
-     "slug": "돈의-속성",
-     "status": "available"
-    },
-    {
-     "reserved": 10,
-     "slug": "오만과-편견",
+     "reserved": 0,
+     "slug": "슬픔을-공부하는-슬픔",
      "status": "loaned"
     },
     {
-     "slug": "파이-이야기",
-     "status": "available"
-    },
-    {
-     "slug": "대통령의-글쓰기",
-     "status": "available"
-    },
-    {
-     "slug": "데미안",
-     "status": "available"
-    },
-    {
-     "slug": "마르타의-일",
-     "status": "failed"
-    },
-    {
-     "slug": "우리가-빛의-속도로-갈-수-없다면",
-     "status": "available"
-    },
-    {
-     "slug": "작은-아씨들",
+     "slug": "싱크-어게인",
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-27T10:00+09:00",
+   "checked_at": "2026-12-28T10:39+09:00",
    "guide": "gangnam"
   },
   "gangseo": {
    "books": [
     {
+     "slug": "bulpyeonhan-pyeonuijeom",
+     "status": "available"
+    },
+    {
+     "slug": "이어령의-마지막-수업",
+     "status": "available"
+    },
+    {
+     "slug": "어서-오세요-휴남동-서점입니다",
+     "status": "available"
+    },
+    {
      "slug": "그냥-하지-말라",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "돈의-속성",
+     "status": "loaned"
+    },
+    {
+     "slug": "물고기는-존재하지-않는다",
      "status": "available"
     },
     {
@@ -16629,7 +18815,15 @@
      "status": "available"
     },
     {
+     "slug": "골든아워",
+     "status": "available"
+    },
+    {
      "slug": "공간이-만든-공간",
+     "status": "available"
+    },
+    {
+     "slug": "나는-나로-살기로-했다",
      "status": "available"
     },
     {
@@ -16650,8 +18844,13 @@
      "status": "available"
     },
     {
-     "slug": "bulpyeonhan-pyeonuijeom",
+     "slug": "나의-돈키호테",
      "status": "available"
+    },
+    {
+     "reserved": 1,
+     "slug": "위버멘쉬",
+     "status": "loaned"
     },
     {
      "reserved": 0,
@@ -16663,6 +18862,18 @@
      "status": "available"
     },
     {
+     "slug": "돌이킬-수-있는",
+     "status": "available"
+    },
+    {
+     "slug": "비가-오면-열리는-상점",
+     "status": "available"
+    },
+    {
+     "slug": "창문-넘어-도망친-100세-노인",
+     "status": "available"
+    },
+    {
      "slug": "도시는-무엇으로-사는가",
      "status": "available"
     },
@@ -16671,11 +18882,40 @@
      "status": "available"
     },
     {
+     "slug": "존리의-부자되기-습관",
+     "status": "available"
+    },
+    {
      "slug": "불편한-편의점-2",
      "status": "available"
     },
     {
+     "slug": "아라의-소설",
+     "status": "available"
+    },
+    {
+     "slug": "세상의-마지막-기차역",
+     "status": "available"
+    },
+    {
+     "slug": "미움받을-용기",
+     "status": "available"
+    },
+    {
+     "slug": "부의-추월차선",
+     "status": "available"
+    },
+    {
      "slug": "시간은-흐르지-않는다",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "오늘-밤-세계에서-이-사랑이-사라진다-해도",
+     "status": "loaned"
+    },
+    {
+     "slug": "저주토끼",
      "status": "available"
     },
     {
@@ -16688,107 +18928,58 @@
      "status": "available"
     },
     {
+     "reserved": 1,
+     "slug": "명상록",
+     "status": "loaned"
+    },
+    {
      "slug": "방금-떠나온-세계",
      "status": "available"
     },
     {
-     "slug": "싱크-어게인",
-     "status": "available"
-    },
-    {
-     "slug": "이어령의-마지막-수업",
-     "status": "available"
-    },
-    {
-     "slug": "그-산이-정말-거기-있었을까",
-     "status": "available"
-    },
-    {
-     "slug": "동물농장",
-     "status": "available"
-    },
-    {
-     "slug": "숙명",
-     "status": "available"
-    },
-    {
-     "slug": "프랑켄슈타인",
-     "status": "available"
-    },
-    {
-     "slug": "강원국의-글쓰기",
-     "status": "available"
-    },
-    {
-     "slug": "말투-하나-바꿨을-뿐인데",
-     "status": "available"
-    },
-    {
      "reserved": 0,
-     "slug": "차라투스트라는-이렇게-말했다",
+     "slug": "슬픔을-공부하는-슬픔",
      "status": "loaned"
     },
     {
-     "reserved": 1,
-     "slug": "ai-이후의-세계",
-     "status": "loaned"
-    },
-    {
-     "slug": "어른의-어휘력",
-     "status": "available"
-    },
-    {
-     "slug": "그-많던-싱아는-누가-다-먹었을까",
-     "status": "available"
-    },
-    {
-     "slug": "녹나무의-여신",
-     "status": "available"
-    },
-    {
-     "slug": "돈의-속성",
-     "status": "available"
-    },
-    {
-     "slug": "오만과-편견",
-     "status": "available"
-    },
-    {
-     "slug": "파이-이야기",
-     "status": "available"
-    },
-    {
-     "slug": "대통령의-글쓰기",
-     "status": "available"
-    },
-    {
-     "slug": "데미안",
-     "status": "available"
-    },
-    {
-     "slug": "마르타의-일",
-     "status": "available"
-    },
-    {
-     "slug": "작은-아씨들",
-     "status": "available"
-    },
-    {
-     "slug": "어서-오세요-휴남동-서점입니다",
+     "slug": "싱크-어게인",
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-27T10:00+09:00",
+   "checked_at": "2026-12-28T10:39+09:00",
    "guide": "gangseo"
   },
   "geumcheon": {
    "books": [
     {
+     "reserved": 0,
+     "slug": "bulpyeonhan-pyeonuijeom",
+     "status": "loaned"
+    },
+    {
+     "slug": "이어령의-마지막-수업",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "어서-오세요-휴남동-서점입니다",
+     "status": "loaned"
+    },
+    {
      "slug": "그냥-하지-말라",
      "status": "available"
     },
     {
-     "reserved": 2,
+     "reserved": 0,
+     "slug": "돈의-속성",
+     "status": "loaned"
+    },
+    {
+     "slug": "물고기는-존재하지-않는다",
+     "status": "available"
+    },
+    {
+     "reserved": 1,
      "slug": "달러구트-꿈-백화점",
      "status": "loaned"
     },
@@ -16798,6 +18989,10 @@
      "status": "loaned"
     },
     {
+     "slug": "골든아워",
+     "status": "available"
+    },
+    {
      "slug": "노랜드",
      "status": "available"
     },
@@ -16805,6 +19000,10 @@
      "reserved": 0,
      "slug": "공간이-만든-공간",
      "status": "loaned"
+    },
+    {
+     "slug": "나는-나로-살기로-했다",
+     "status": "available"
     },
     {
      "slug": "멋진-신세계",
@@ -16823,8 +19022,13 @@
      "status": "available"
     },
     {
-     "slug": "bulpyeonhan-pyeonuijeom",
+     "slug": "나의-돈키호테",
      "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "위버멘쉬",
+     "status": "loaned"
     },
     {
      "reserved": 0,
@@ -16836,7 +19040,19 @@
      "status": "available"
     },
     {
+     "slug": "돌이킬-수-있는",
+     "status": "available"
+    },
+    {
+     "slug": "비가-오면-열리는-상점",
+     "status": "available"
+    },
+    {
      "slug": "생각정리스킬",
+     "status": "available"
+    },
+    {
+     "slug": "존리의-부자되기-습관",
      "status": "available"
     },
     {
@@ -16844,7 +19060,33 @@
      "status": "available"
     },
     {
+     "slug": "아라의-소설",
+     "status": "available"
+    },
+    {
+     "slug": "세상의-마지막-기차역",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "미움받을-용기",
+     "status": "loaned"
+    },
+    {
+     "slug": "부의-추월차선",
+     "status": "available"
+    },
+    {
      "slug": "시간은-흐르지-않는다",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "오늘-밤-세계에서-이-사랑이-사라진다-해도",
+     "status": "loaned"
+    },
+    {
+     "slug": "저주토끼",
      "status": "available"
     },
     {
@@ -16856,15 +19098,21 @@
      "status": "available"
     },
     {
+     "reserved": 0,
+     "slug": "명상록",
+     "status": "loaned"
+    },
+    {
      "slug": "방금-떠나온-세계",
      "status": "available"
     },
     {
-     "slug": "싱크-어게인",
-     "status": "available"
+     "reserved": 0,
+     "slug": "슬픔을-공부하는-슬픔",
+     "status": "loaned"
     },
     {
-     "slug": "이어령의-마지막-수업",
+     "slug": "싱크-어게인",
      "status": "available"
     },
     {
@@ -16875,94 +19123,35 @@
      "reserved": 0,
      "slug": "동물농장",
      "status": "loaned"
-    },
-    {
-     "reserved": 0,
-     "slug": "숙명",
-     "status": "loaned"
-    },
-    {
-     "slug": "강원국의-글쓰기",
-     "status": "available"
-    },
-    {
-     "slug": "ai-이후의-세계",
-     "status": "available"
-    },
-    {
-     "slug": "녹나무의-여신",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "돈의-속성",
-     "status": "loaned"
-    },
-    {
-     "slug": "대통령의-글쓰기",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "데미안",
-     "status": "loaned"
-    },
-    {
-     "slug": "마르타의-일",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "우리가-빛의-속도로-갈-수-없다면",
-     "status": "loaned"
-    },
-    {
-     "reserved": 0,
-     "slug": "어서-오세요-휴남동-서점입니다",
-     "status": "loaned"
-    },
-    {
-     "slug": "저주토끼",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "하쿠바산장-살인사건",
-     "status": "loaned"
-    },
-    {
-     "slug": "가난의-문법",
-     "status": "available"
-    },
-    {
-     "slug": "골든아워",
-     "status": "available"
-    },
-    {
-     "slug": "변신",
-     "status": "available"
-    },
-    {
-     "slug": "비하인드-도어",
-     "status": "available"
-    },
-    {
-     "slug": "아무튼-술",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "자유론",
-     "status": "loaned"
     }
    ],
-   "checked_at": "2026-12-27T10:00+09:00",
+   "checked_at": "2026-12-28T10:39+09:00",
    "guide": "geumcheon"
   },
   "guro": {
    "books": [
     {
+     "slug": "bulpyeonhan-pyeonuijeom",
+     "status": "available"
+    },
+    {
+     "slug": "이어령의-마지막-수업",
+     "status": "available"
+    },
+    {
+     "slug": "어서-오세요-휴남동-서점입니다",
+     "status": "available"
+    },
+    {
      "slug": "그냥-하지-말라",
+     "status": "available"
+    },
+    {
+     "slug": "돈의-속성",
+     "status": "available"
+    },
+    {
+     "slug": "물고기는-존재하지-않는다",
      "status": "available"
     },
     {
@@ -16976,315 +19165,6 @@
     },
     {
      "slug": "도파민네이션",
-     "status": "available"
-    },
-    {
-     "slug": "노랜드",
-     "status": "available"
-    },
-    {
-     "slug": "공간이-만든-공간",
-     "status": "available"
-    },
-    {
-     "slug": "멋진-신세계",
-     "status": "available"
-    },
-    {
-     "slug": "방구석-미술관",
-     "status": "available"
-    },
-    {
-     "slug": "어디서-살-것인가",
-     "status": "available"
-    },
-    {
-     "slug": "연애의-행방",
-     "status": "available"
-    },
-    {
-     "slug": "bulpyeonhan-pyeonuijeom",
-     "status": "available"
-    },
-    {
-     "slug": "이기적-유전자",
-     "status": "available"
-    },
-    {
-     "slug": "군주론",
-     "status": "available"
-    },
-    {
-     "slug": "도시는-무엇으로-사는가",
-     "status": "available"
-    },
-    {
-     "slug": "생각정리스킬",
-     "status": "available"
-    },
-    {
-     "slug": "불편한-편의점-2",
-     "status": "available"
-    },
-    {
-     "slug": "시간은-흐르지-않는다",
-     "status": "available"
-    },
-    {
-     "slug": "가재가-노래하는-곳",
-     "status": "available"
-    },
-    {
-     "slug": "마흔에-읽는-니체",
-     "status": "available"
-    },
-    {
-     "slug": "방금-떠나온-세계",
-     "status": "available"
-    },
-    {
-     "slug": "이어령의-마지막-수업",
-     "status": "available"
-    },
-    {
-     "slug": "그-산이-정말-거기-있었을까",
-     "status": "available"
-    },
-    {
-     "slug": "동물농장",
-     "status": "available"
-    },
-    {
-     "slug": "프랑켄슈타인",
-     "status": "available"
-    },
-    {
-     "slug": "강원국의-글쓰기",
-     "status": "available"
-    },
-    {
-     "slug": "말투-하나-바꿨을-뿐인데",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "차라투스트라는-이렇게-말했다",
-     "status": "loaned"
-    },
-    {
-     "slug": "ai-이후의-세계",
-     "status": "available"
-    },
-    {
-     "slug": "어른의-어휘력",
-     "status": "available"
-    },
-    {
-     "slug": "그-많던-싱아는-누가-다-먹었을까",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "녹나무의-여신",
-     "status": "loaned"
-    },
-    {
-     "slug": "돈의-속성",
-     "status": "available"
-    },
-    {
-     "slug": "오만과-편견",
-     "status": "available"
-    },
-    {
-     "slug": "대통령의-글쓰기",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "데미안",
-     "status": "loaned"
-    },
-    {
-     "slug": "마르타의-일",
-     "status": "available"
-    },
-    {
-     "slug": "우리가-빛의-속도로-갈-수-없다면",
-     "status": "available"
-    },
-    {
-     "slug": "작은-아씨들",
-     "status": "available"
-    },
-    {
-     "slug": "어서-오세요-휴남동-서점입니다",
-     "status": "available"
-    },
-    {
-     "slug": "저주토끼",
-     "status": "available"
-    }
-   ],
-   "checked_at": "2026-12-27T10:00+09:00",
-   "guide": "guro"
-  },
-  "gwanak": {
-   "books": [
-    {
-     "slug": "그냥-하지-말라",
-     "status": "available"
-    },
-    {
-     "slug": "여덟-단어",
-     "status": "available"
-    },
-    {
-     "slug": "달러구트-꿈-백화점",
-     "status": "available"
-    },
-    {
-     "slug": "도파민네이션",
-     "status": "available"
-    },
-    {
-     "slug": "노랜드",
-     "status": "available"
-    },
-    {
-     "slug": "공간이-만든-공간",
-     "status": "available"
-    },
-    {
-     "slug": "멋진-신세계",
-     "status": "available"
-    },
-    {
-     "slug": "방구석-미술관",
-     "status": "available"
-    },
-    {
-     "slug": "어디서-살-것인가",
-     "status": "available"
-    },
-    {
-     "slug": "연애의-행방",
-     "status": "available"
-    },
-    {
-     "reserved": 1,
-     "slug": "bulpyeonhan-pyeonuijeom",
-     "status": "loaned"
-    },
-    {
-     "reserved": 0,
-     "slug": "이기적-유전자",
-     "status": "loaned"
-    },
-    {
-     "reserved": 0,
-     "slug": "군주론",
-     "status": "loaned"
-    },
-    {
-     "slug": "도시는-무엇으로-사는가",
-     "status": "available"
-    },
-    {
-     "slug": "생각정리스킬",
-     "status": "available"
-    },
-    {
-     "slug": "불편한-편의점-2",
-     "status": "available"
-    },
-    {
-     "slug": "시간은-흐르지-않는다",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "가재가-노래하는-곳",
-     "status": "loaned"
-    },
-    {
-     "slug": "마흔에-읽는-니체",
-     "status": "available"
-    },
-    {
-     "slug": "방금-떠나온-세계",
-     "status": "available"
-    },
-    {
-     "slug": "싱크-어게인",
-     "status": "available"
-    },
-    {
-     "slug": "이어령의-마지막-수업",
-     "status": "available"
-    },
-    {
-     "slug": "숙명",
-     "status": "available"
-    },
-    {
-     "slug": "강원국의-글쓰기",
-     "status": "available"
-    },
-    {
-     "slug": "말투-하나-바꿨을-뿐인데",
-     "status": "available"
-    },
-    {
-     "slug": "차라투스트라는-이렇게-말했다",
-     "status": "available"
-    },
-    {
-     "slug": "ai-이후의-세계",
-     "status": "available"
-    },
-    {
-     "slug": "어른의-어휘력",
-     "status": "available"
-    },
-    {
-     "slug": "돈의-속성",
-     "status": "available"
-    },
-    {
-     "slug": "오만과-편견",
-     "status": "available"
-    },
-    {
-     "slug": "대통령의-글쓰기",
-     "status": "available"
-    },
-    {
-     "slug": "마르타의-일",
-     "status": "available"
-    },
-    {
-     "slug": "작은-아씨들",
-     "status": "available"
-    },
-    {
-     "slug": "어서-오세요-휴남동-서점입니다",
-     "status": "available"
-    },
-    {
-     "slug": "저주토끼",
-     "status": "available"
-    },
-    {
-     "slug": "하쿠바산장-살인사건",
-     "status": "available"
-    },
-    {
-     "slug": "가난의-문법",
-     "status": "available"
-    },
-    {
-     "slug": "감정은-습관이다",
      "status": "available"
     },
     {
@@ -17292,37 +19172,15 @@
      "status": "available"
     },
     {
-     "slug": "비하인드-도어",
-     "status": "available"
-    }
-   ],
-   "checked_at": "2026-12-27T10:00+09:00",
-   "guide": "gwanak"
-  },
-  "gwangjin": {
-   "books": [
-    {
-     "slug": "그냥-하지-말라",
-     "status": "available"
-    },
-    {
-     "slug": "여덟-단어",
-     "status": "available"
-    },
-    {
-     "slug": "달러구트-꿈-백화점",
-     "status": "available"
-    },
-    {
-     "slug": "도파민네이션",
-     "status": "available"
-    },
-    {
      "slug": "노랜드",
      "status": "available"
     },
     {
      "slug": "공간이-만든-공간",
+     "status": "available"
+    },
+    {
+     "slug": "나는-나로-살기로-했다",
      "status": "available"
     },
     {
@@ -17342,7 +19200,11 @@
      "status": "available"
     },
     {
-     "slug": "bulpyeonhan-pyeonuijeom",
+     "slug": "나의-돈키호테",
+     "status": "available"
+    },
+    {
+     "slug": "위버멘쉬",
      "status": "available"
     },
     {
@@ -17354,172 +19216,17 @@
      "status": "available"
     },
     {
-     "slug": "도시는-무엇으로-사는가",
-     "status": "available"
-    },
-    {
-     "slug": "생각정리스킬",
-     "status": "available"
-    },
-    {
-     "slug": "불편한-편의점-2",
-     "status": "available"
-    },
-    {
-     "slug": "시간은-흐르지-않는다",
-     "status": "available"
-    },
-    {
-     "slug": "가재가-노래하는-곳",
-     "status": "available"
-    },
-    {
-     "slug": "마흔에-읽는-니체",
-     "status": "available"
-    },
-    {
-     "slug": "방금-떠나온-세계",
-     "status": "available"
-    },
-    {
-     "slug": "싱크-어게인",
-     "status": "available"
-    },
-    {
-     "slug": "이어령의-마지막-수업",
-     "status": "available"
-    },
-    {
-     "reserved": 1,
-     "slug": "그-산이-정말-거기-있었을까",
-     "status": "loaned"
-    },
-    {
-     "reserved": 5,
-     "slug": "동물농장",
-     "status": "loaned"
-    },
-    {
-     "slug": "숙명",
-     "status": "available"
-    },
-    {
-     "slug": "프랑켄슈타인",
-     "status": "available"
-    },
-    {
-     "slug": "강원국의-글쓰기",
-     "status": "available"
-    },
-    {
-     "slug": "말투-하나-바꿨을-뿐인데",
-     "status": "available"
-    },
-    {
-     "reserved": 5,
-     "slug": "차라투스트라는-이렇게-말했다",
-     "status": "loaned"
-    },
-    {
-     "slug": "ai-이후의-세계",
-     "status": "available"
-    },
-    {
-     "slug": "어른의-어휘력",
-     "status": "available"
-    },
-    {
-     "reserved": 1,
-     "slug": "그-많던-싱아는-누가-다-먹었을까",
-     "status": "loaned"
-    },
-    {
-     "slug": "녹나무의-여신",
-     "status": "available"
-    },
-    {
-     "slug": "돈의-속성",
-     "status": "available"
-    },
-    {
-     "slug": "오만과-편견",
-     "status": "available"
-    },
-    {
-     "slug": "대통령의-글쓰기",
-     "status": "available"
-    },
-    {
      "reserved": 0,
-     "slug": "데미안",
+     "slug": "돌이킬-수-있는",
      "status": "loaned"
     },
     {
-     "slug": "마르타의-일",
+     "slug": "비가-오면-열리는-상점",
      "status": "available"
     },
     {
-     "slug": "우리가-빛의-속도로-갈-수-없다면",
+     "slug": "창문-넘어-도망친-100세-노인",
      "status": "available"
-    },
-    {
-     "slug": "작은-아씨들",
-     "status": "available"
-    }
-   ],
-   "checked_at": "2026-12-27T10:00+09:00",
-   "guide": "gwangjin"
-  },
-  "jongno": {
-   "books": [
-    {
-     "slug": "그냥-하지-말라",
-     "status": "available"
-    },
-    {
-     "slug": "여덟-단어",
-     "status": "available"
-    },
-    {
-     "slug": "달러구트-꿈-백화점",
-     "status": "available"
-    },
-    {
-     "slug": "도파민네이션",
-     "status": "available"
-    },
-    {
-     "slug": "노랜드",
-     "status": "available"
-    },
-    {
-     "slug": "공간이-만든-공간",
-     "status": "available"
-    },
-    {
-     "slug": "멋진-신세계",
-     "status": "available"
-    },
-    {
-     "slug": "방구석-미술관",
-     "status": "available"
-    },
-    {
-     "slug": "어디서-살-것인가",
-     "status": "available"
-    },
-    {
-     "slug": "bulpyeonhan-pyeonuijeom",
-     "status": "available"
-    },
-    {
-     "slug": "이기적-유전자",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "군주론",
-     "status": "loaned"
     },
     {
      "slug": "도시는-무엇으로-사는가",
@@ -17530,90 +19237,36 @@
      "status": "available"
     },
     {
+     "slug": "존리의-부자되기-습관",
+     "status": "available"
+    },
+    {
      "slug": "불편한-편의점-2",
      "status": "available"
     },
     {
-     "reserved": 0,
+     "slug": "아라의-소설",
+     "status": "available"
+    },
+    {
+     "slug": "세상의-마지막-기차역",
+     "status": "available"
+    },
+    {
+     "reserved": 1,
+     "slug": "미움받을-용기",
+     "status": "loaned"
+    },
+    {
+     "slug": "부의-추월차선",
+     "status": "available"
+    },
+    {
      "slug": "시간은-흐르지-않는다",
-     "status": "loaned"
-    },
-    {
-     "slug": "가재가-노래하는-곳",
      "status": "available"
     },
     {
-     "slug": "마흔에-읽는-니체",
-     "status": "available"
-    },
-    {
-     "slug": "방금-떠나온-세계",
-     "status": "available"
-    },
-    {
-     "slug": "싱크-어게인",
-     "status": "available"
-    },
-    {
-     "slug": "이어령의-마지막-수업",
-     "status": "available"
-    },
-    {
-     "slug": "숙명",
-     "status": "available"
-    },
-    {
-     "slug": "프랑켄슈타인",
-     "status": "available"
-    },
-    {
-     "slug": "강원국의-글쓰기",
-     "status": "available"
-    },
-    {
-     "slug": "말투-하나-바꿨을-뿐인데",
-     "status": "available"
-    },
-    {
-     "slug": "차라투스트라는-이렇게-말했다",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "ai-이후의-세계",
-     "status": "loaned"
-    },
-    {
-     "slug": "어른의-어휘력",
-     "status": "available"
-    },
-    {
-     "slug": "그-많던-싱아는-누가-다-먹었을까",
-     "status": "available"
-    },
-    {
-     "slug": "녹나무의-여신",
-     "status": "available"
-    },
-    {
-     "slug": "돈의-속성",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "파이-이야기",
-     "status": "loaned"
-    },
-    {
-     "slug": "대통령의-글쓰기",
-     "status": "available"
-    },
-    {
-     "slug": "마르타의-일",
-     "status": "available"
-    },
-    {
-     "slug": "어서-오세요-휴남동-서점입니다",
+     "slug": "오늘-밤-세계에서-이-사랑이-사라진다-해도",
      "status": "available"
     },
     {
@@ -17621,29 +19274,387 @@
      "status": "available"
     },
     {
-     "slug": "하쿠바산장-살인사건",
+     "slug": "가재가-노래하는-곳",
      "status": "available"
     },
     {
-     "slug": "감정은-습관이다",
+     "slug": "마흔에-읽는-니체",
      "status": "available"
     },
     {
-     "slug": "비하인드-도어",
+     "slug": "명상록",
      "status": "available"
     },
     {
-     "slug": "아무튼-술",
+     "slug": "방금-떠나온-세계",
+     "status": "available"
+    },
+    {
+     "slug": "슬픔을-공부하는-슬픔",
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-27T10:00+09:00",
-   "guide": "jongno"
+   "checked_at": "2026-12-28T10:39+09:00",
+   "guide": "guro"
   },
-  "junggu": {
+  "gwanak": {
    "books": [
     {
+     "reserved": 1,
+     "slug": "bulpyeonhan-pyeonuijeom",
+     "status": "loaned"
+    },
+    {
+     "slug": "이어령의-마지막-수업",
+     "status": "available"
+    },
+    {
+     "slug": "어서-오세요-휴남동-서점입니다",
+     "status": "available"
+    },
+    {
      "slug": "그냥-하지-말라",
+     "status": "available"
+    },
+    {
+     "slug": "돈의-속성",
+     "status": "available"
+    },
+    {
+     "slug": "물고기는-존재하지-않는다",
+     "status": "available"
+    },
+    {
+     "slug": "여덟-단어",
+     "status": "available"
+    },
+    {
+     "slug": "달러구트-꿈-백화점",
+     "status": "available"
+    },
+    {
+     "slug": "도파민네이션",
+     "status": "available"
+    },
+    {
+     "slug": "골든아워",
+     "status": "available"
+    },
+    {
+     "slug": "노랜드",
+     "status": "available"
+    },
+    {
+     "slug": "공간이-만든-공간",
+     "status": "available"
+    },
+    {
+     "slug": "나는-나로-살기로-했다",
+     "status": "available"
+    },
+    {
+     "reserved": 1,
+     "slug": "멋진-신세계",
+     "status": "loaned"
+    },
+    {
+     "slug": "방구석-미술관",
+     "status": "available"
+    },
+    {
+     "slug": "어디서-살-것인가",
+     "status": "available"
+    },
+    {
+     "slug": "연애의-행방",
+     "status": "available"
+    },
+    {
+     "slug": "나의-돈키호테",
+     "status": "available"
+    },
+    {
+     "slug": "위버멘쉬",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "이기적-유전자",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "군주론",
+     "status": "loaned"
+    },
+    {
+     "slug": "돌이킬-수-있는",
+     "status": "available"
+    },
+    {
+     "slug": "비가-오면-열리는-상점",
+     "status": "available"
+    },
+    {
+     "slug": "창문-넘어-도망친-100세-노인",
+     "status": "available"
+    },
+    {
+     "slug": "도시는-무엇으로-사는가",
+     "status": "available"
+    },
+    {
+     "slug": "생각정리스킬",
+     "status": "available"
+    },
+    {
+     "slug": "존리의-부자되기-습관",
+     "status": "available"
+    },
+    {
+     "slug": "불편한-편의점-2",
+     "status": "available"
+    },
+    {
+     "slug": "아라의-소설",
+     "status": "available"
+    },
+    {
+     "slug": "세상의-마지막-기차역",
+     "status": "available"
+    },
+    {
+     "slug": "미움받을-용기",
+     "status": "available"
+    },
+    {
+     "slug": "부의-추월차선",
+     "status": "available"
+    },
+    {
+     "slug": "시간은-흐르지-않는다",
+     "status": "available"
+    },
+    {
+     "slug": "오늘-밤-세계에서-이-사랑이-사라진다-해도",
+     "status": "available"
+    },
+    {
+     "slug": "저주토끼",
+     "status": "available"
+    },
+    {
+     "slug": "가재가-노래하는-곳",
+     "status": "available"
+    },
+    {
+     "slug": "마흔에-읽는-니체",
+     "status": "available"
+    },
+    {
+     "slug": "방금-떠나온-세계",
+     "status": "available"
+    },
+    {
+     "slug": "슬픔을-공부하는-슬픔",
+     "status": "available"
+    },
+    {
+     "slug": "싱크-어게인",
+     "status": "available"
+    }
+   ],
+   "checked_at": "2026-12-28T10:39+09:00",
+   "guide": "gwanak"
+  },
+  "gwangjin": {
+   "books": [
+    {
+     "slug": "bulpyeonhan-pyeonuijeom",
+     "status": "available"
+    },
+    {
+     "slug": "이어령의-마지막-수업",
+     "status": "available"
+    },
+    {
+     "slug": "어서-오세요-휴남동-서점입니다",
+     "status": "available"
+    },
+    {
+     "slug": "그냥-하지-말라",
+     "status": "available"
+    },
+    {
+     "slug": "돈의-속성",
+     "status": "available"
+    },
+    {
+     "slug": "물고기는-존재하지-않는다",
+     "status": "available"
+    },
+    {
+     "slug": "여덟-단어",
+     "status": "available"
+    },
+    {
+     "slug": "달러구트-꿈-백화점",
+     "status": "available"
+    },
+    {
+     "slug": "도파민네이션",
+     "status": "available"
+    },
+    {
+     "slug": "골든아워",
+     "status": "available"
+    },
+    {
+     "slug": "노랜드",
+     "status": "available"
+    },
+    {
+     "slug": "공간이-만든-공간",
+     "status": "available"
+    },
+    {
+     "slug": "나는-나로-살기로-했다",
+     "status": "available"
+    },
+    {
+     "slug": "멋진-신세계",
+     "status": "available"
+    },
+    {
+     "slug": "방구석-미술관",
+     "status": "available"
+    },
+    {
+     "slug": "어디서-살-것인가",
+     "status": "available"
+    },
+    {
+     "slug": "연애의-행방",
+     "status": "available"
+    },
+    {
+     "slug": "나의-돈키호테",
+     "status": "available"
+    },
+    {
+     "slug": "위버멘쉬",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "이기적-유전자",
+     "status": "loaned"
+    },
+    {
+     "slug": "군주론",
+     "status": "available"
+    },
+    {
+     "slug": "돌이킬-수-있는",
+     "status": "available"
+    },
+    {
+     "slug": "비가-오면-열리는-상점",
+     "status": "available"
+    },
+    {
+     "slug": "창문-넘어-도망친-100세-노인",
+     "status": "available"
+    },
+    {
+     "slug": "도시는-무엇으로-사는가",
+     "status": "available"
+    },
+    {
+     "slug": "생각정리스킬",
+     "status": "available"
+    },
+    {
+     "slug": "존리의-부자되기-습관",
+     "status": "available"
+    },
+    {
+     "slug": "불편한-편의점-2",
+     "status": "available"
+    },
+    {
+     "slug": "아라의-소설",
+     "status": "available"
+    },
+    {
+     "slug": "세상의-마지막-기차역",
+     "status": "available"
+    },
+    {
+     "slug": "미움받을-용기",
+     "status": "available"
+    },
+    {
+     "slug": "부의-추월차선",
+     "status": "available"
+    },
+    {
+     "slug": "시간은-흐르지-않는다",
+     "status": "available"
+    },
+    {
+     "slug": "오늘-밤-세계에서-이-사랑이-사라진다-해도",
+     "status": "available"
+    },
+    {
+     "slug": "저주토끼",
+     "status": "available"
+    },
+    {
+     "slug": "가재가-노래하는-곳",
+     "status": "available"
+    },
+    {
+     "slug": "마흔에-읽는-니체",
+     "status": "available"
+    },
+    {
+     "reserved": 1,
+     "slug": "명상록",
+     "status": "loaned"
+    },
+    {
+     "slug": "방금-떠나온-세계",
+     "status": "available"
+    },
+    {
+     "slug": "슬픔을-공부하는-슬픔",
+     "status": "available"
+    }
+   ],
+   "checked_at": "2026-12-28T10:39+09:00",
+   "guide": "gwangjin"
+  },
+  "jongno": {
+   "books": [
+    {
+     "slug": "bulpyeonhan-pyeonuijeom",
+     "status": "available"
+    },
+    {
+     "slug": "이어령의-마지막-수업",
+     "status": "available"
+    },
+    {
+     "slug": "어서-오세요-휴남동-서점입니다",
+     "status": "available"
+    },
+    {
+     "slug": "그냥-하지-말라",
+     "status": "available"
+    },
+    {
+     "slug": "돈의-속성",
      "status": "available"
     },
     {
@@ -17679,11 +19690,11 @@
      "status": "available"
     },
     {
-     "slug": "연애의-행방",
+     "slug": "나의-돈키호테",
      "status": "available"
     },
     {
-     "slug": "bulpyeonhan-pyeonuijeom",
+     "slug": "위버멘쉬",
      "status": "available"
     },
     {
@@ -17694,6 +19705,10 @@
      "reserved": 0,
      "slug": "군주론",
      "status": "loaned"
+    },
+    {
+     "slug": "비가-오면-열리는-상점",
+     "status": "available"
     },
     {
      "slug": "도시는-무엇으로-사는가",
@@ -17708,7 +19723,24 @@
      "status": "available"
     },
     {
+     "slug": "아라의-소설",
+     "status": "available"
+    },
+    {
+     "slug": "세상의-마지막-기차역",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
      "slug": "시간은-흐르지-않는다",
+     "status": "loaned"
+    },
+    {
+     "slug": "오늘-밤-세계에서-이-사랑이-사라진다-해도",
+     "status": "available"
+    },
+    {
+     "slug": "저주토끼",
      "status": "available"
     },
     {
@@ -17720,27 +19752,33 @@
      "status": "available"
     },
     {
+     "reserved": 3,
+     "slug": "명상록",
+     "status": "loaned"
+    },
+    {
      "slug": "방금-떠나온-세계",
      "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "슬픔을-공부하는-슬픔",
+     "status": "loaned"
     },
     {
      "slug": "싱크-어게인",
      "status": "available"
     },
     {
-     "slug": "이어령의-마지막-수업",
-     "status": "available"
-    },
-    {
-     "slug": "그-산이-정말-거기-있었을까",
-     "status": "available"
-    },
-    {
-     "slug": "동물농장",
-     "status": "available"
-    },
-    {
      "slug": "숙명",
+     "status": "available"
+    },
+    {
+     "slug": "숨결이-바람-될-때",
+     "status": "available"
+    },
+    {
+     "slug": "트로피컬-나이트",
      "status": "available"
     },
     {
@@ -17756,24 +19794,33 @@
      "status": "available"
     },
     {
-     "reserved": 1,
      "slug": "차라투스트라는-이렇게-말했다",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "slug": "ai-이후의-세계",
      "status": "available"
-    },
+    }
+   ],
+   "checked_at": "2026-12-28T10:39+09:00",
+   "guide": "jongno"
+  },
+  "junggu": {
+   "books": [
     {
-     "slug": "어른의-어휘력",
+     "slug": "bulpyeonhan-pyeonuijeom",
      "status": "available"
     },
     {
-     "slug": "그-많던-싱아는-누가-다-먹었을까",
+     "slug": "이어령의-마지막-수업",
      "status": "available"
     },
     {
-     "slug": "녹나무의-여신",
+     "slug": "어서-오세요-휴남동-서점입니다",
+     "status": "available"
+    },
+    {
+     "slug": "그냥-하지-말라",
      "status": "available"
     },
     {
@@ -17781,31 +19828,149 @@
      "status": "available"
     },
     {
-     "slug": "오만과-편견",
+     "slug": "물고기는-존재하지-않는다",
      "status": "available"
     },
     {
-     "slug": "파이-이야기",
+     "slug": "여덟-단어",
      "status": "available"
     },
     {
-     "slug": "대통령의-글쓰기",
+     "slug": "달러구트-꿈-백화점",
      "status": "available"
     },
     {
-     "slug": "우리가-빛의-속도로-갈-수-없다면",
+     "slug": "도파민네이션",
      "status": "available"
     },
     {
-     "slug": "작은-아씨들",
+     "slug": "골든아워",
      "status": "available"
     },
     {
-     "slug": "어서-오세요-휴남동-서점입니다",
+     "slug": "노랜드",
+     "status": "available"
+    },
+    {
+     "slug": "공간이-만든-공간",
+     "status": "available"
+    },
+    {
+     "slug": "나는-나로-살기로-했다",
+     "status": "available"
+    },
+    {
+     "slug": "멋진-신세계",
+     "status": "available"
+    },
+    {
+     "slug": "방구석-미술관",
+     "status": "available"
+    },
+    {
+     "slug": "어디서-살-것인가",
+     "status": "available"
+    },
+    {
+     "slug": "연애의-행방",
+     "status": "available"
+    },
+    {
+     "slug": "나의-돈키호테",
+     "status": "available"
+    },
+    {
+     "slug": "위버멘쉬",
+     "status": "available"
+    },
+    {
+     "slug": "이기적-유전자",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "군주론",
+     "status": "loaned"
+    },
+    {
+     "reserved": 1,
+     "slug": "돌이킬-수-있는",
+     "status": "loaned"
+    },
+    {
+     "slug": "비가-오면-열리는-상점",
+     "status": "available"
+    },
+    {
+     "slug": "창문-넘어-도망친-100세-노인",
+     "status": "available"
+    },
+    {
+     "slug": "도시는-무엇으로-사는가",
+     "status": "available"
+    },
+    {
+     "slug": "생각정리스킬",
+     "status": "available"
+    },
+    {
+     "slug": "존리의-부자되기-습관",
+     "status": "available"
+    },
+    {
+     "slug": "불편한-편의점-2",
+     "status": "available"
+    },
+    {
+     "slug": "세상의-마지막-기차역",
+     "status": "available"
+    },
+    {
+     "slug": "미움받을-용기",
+     "status": "available"
+    },
+    {
+     "slug": "부의-추월차선",
+     "status": "available"
+    },
+    {
+     "slug": "시간은-흐르지-않는다",
+     "status": "available"
+    },
+    {
+     "slug": "오늘-밤-세계에서-이-사랑이-사라진다-해도",
+     "status": "available"
+    },
+    {
+     "slug": "저주토끼",
+     "status": "available"
+    },
+    {
+     "slug": "가재가-노래하는-곳",
+     "status": "available"
+    },
+    {
+     "slug": "마흔에-읽는-니체",
+     "status": "available"
+    },
+    {
+     "slug": "명상록",
+     "status": "available"
+    },
+    {
+     "slug": "방금-떠나온-세계",
+     "status": "available"
+    },
+    {
+     "slug": "슬픔을-공부하는-슬픔",
+     "status": "available"
+    },
+    {
+     "slug": "싱크-어게인",
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-27T10:00+09:00",
+   "checked_at": "2026-12-28T10:39+09:00",
    "guide": "junggu"
   },
   "jungnang": {
@@ -17986,7 +20151,28 @@
   "mapo": {
    "books": [
     {
+     "slug": "bulpyeonhan-pyeonuijeom",
+     "status": "available"
+    },
+    {
+     "slug": "이어령의-마지막-수업",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "어서-오세요-휴남동-서점입니다",
+     "status": "loaned"
+    },
+    {
      "slug": "그냥-하지-말라",
+     "status": "available"
+    },
+    {
+     "slug": "돈의-속성",
+     "status": "available"
+    },
+    {
+     "slug": "물고기는-존재하지-않는다",
      "status": "available"
     },
     {
@@ -18003,11 +20189,19 @@
      "status": "available"
     },
     {
+     "slug": "골든아워",
+     "status": "available"
+    },
+    {
      "slug": "노랜드",
      "status": "available"
     },
     {
      "slug": "공간이-만든-공간",
+     "status": "available"
+    },
+    {
+     "slug": "나는-나로-살기로-했다",
      "status": "available"
     },
     {
@@ -18027,15 +20221,29 @@
      "status": "available"
     },
     {
-     "slug": "bulpyeonhan-pyeonuijeom",
-     "status": "available"
+     "reserved": 7,
+     "slug": "위버멘쉬",
+     "status": "loaned"
     },
     {
+     "reserved": 0,
      "slug": "이기적-유전자",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "군주론",
+     "status": "available"
+    },
+    {
+     "slug": "돌이킬-수-있는",
+     "status": "available"
+    },
+    {
+     "slug": "비가-오면-열리는-상점",
+     "status": "available"
+    },
+    {
+     "slug": "창문-넘어-도망친-100세-노인",
      "status": "available"
     },
     {
@@ -18047,12 +20255,41 @@
      "status": "available"
     },
     {
+     "slug": "존리의-부자되기-습관",
+     "status": "available"
+    },
+    {
      "reserved": 0,
      "slug": "불편한-편의점-2",
      "status": "loaned"
     },
     {
+     "slug": "아라의-소설",
+     "status": "available"
+    },
+    {
+     "slug": "세상의-마지막-기차역",
+     "status": "available"
+    },
+    {
+     "reserved": 2,
+     "slug": "미움받을-용기",
+     "status": "loaned"
+    },
+    {
+     "slug": "부의-추월차선",
+     "status": "available"
+    },
+    {
      "slug": "시간은-흐르지-않는다",
+     "status": "available"
+    },
+    {
+     "slug": "오늘-밤-세계에서-이-사랑이-사라진다-해도",
+     "status": "available"
+    },
+    {
+     "slug": "저주토끼",
      "status": "available"
     },
     {
@@ -18064,102 +20301,53 @@
      "status": "available"
     },
     {
+     "slug": "명상록",
+     "status": "available"
+    },
+    {
      "slug": "방금-떠나온-세계",
+     "status": "available"
+    },
+    {
+     "slug": "슬픔을-공부하는-슬픔",
      "status": "available"
     },
     {
      "slug": "싱크-어게인",
      "status": "available"
+    }
+   ],
+   "checked_at": "2026-12-28T10:39+09:00",
+   "guide": "mapo"
+  },
+  "nowon": {
+   "books": [
+    {
+     "reserved": 79,
+     "slug": "bulpyeonhan-pyeonuijeom",
+     "status": "loaned"
     },
     {
      "slug": "이어령의-마지막-수업",
      "status": "available"
     },
     {
-     "slug": "그-산이-정말-거기-있었을까",
-     "status": "available"
-    },
-    {
-     "reserved": 1,
-     "slug": "동물농장",
-     "status": "loaned"
-    },
-    {
-     "slug": "숙명",
-     "status": "available"
-    },
-    {
-     "slug": "프랑켄슈타인",
-     "status": "available"
-    },
-    {
-     "slug": "강원국의-글쓰기",
-     "status": "available"
-    },
-    {
-     "slug": "말투-하나-바꿨을-뿐인데",
-     "status": "available"
-    },
-    {
-     "slug": "ai-이후의-세계",
-     "status": "available"
-    },
-    {
-     "slug": "어른의-어휘력",
-     "status": "available"
-    },
-    {
-     "slug": "그-많던-싱아는-누가-다-먹었을까",
-     "status": "available"
-    },
-    {
-     "slug": "녹나무의-여신",
-     "status": "available"
-    },
-    {
-     "slug": "돈의-속성",
-     "status": "available"
-    },
-    {
-     "reserved": 1,
-     "slug": "오만과-편견",
-     "status": "loaned"
-    },
-    {
-     "slug": "파이-이야기",
-     "status": "available"
-    },
-    {
-     "reserved": 1,
-     "slug": "데미안",
-     "status": "loaned"
-    },
-    {
-     "slug": "마르타의-일",
-     "status": "available"
-    },
-    {
-     "slug": "우리가-빛의-속도로-갈-수-없다면",
-     "status": "available"
-    },
-    {
-     "slug": "작은-아씨들",
-     "status": "available"
-    },
-    {
-     "reserved": 1,
      "slug": "어서-오세요-휴남동-서점입니다",
-     "status": "loaned"
-    }
-   ],
-   "checked_at": "2026-12-27T10:00+09:00",
-   "guide": "mapo"
-  },
-  "nowon": {
-   "books": [
+     "status": "available"
+    },
     {
      "slug": "그냥-하지-말라",
      "status": "available"
+    },
+    {
+     "reserved": 14,
+     "slug": "돈의-속성",
+     "status": "loaned"
+    },
+    {
+     "reserved": 18,
+     "slug": "물고기는-존재하지-않는다",
+     "status": "loaned"
     },
     {
      "slug": "여덟-단어",
@@ -18175,6 +20363,10 @@
      "status": "available"
     },
     {
+     "slug": "골든아워",
+     "status": "available"
+    },
+    {
      "slug": "노랜드",
      "status": "available"
     },
@@ -18182,6 +20374,10 @@
      "reserved": 0,
      "slug": "공간이-만든-공간",
      "status": "loaned"
+    },
+    {
+     "slug": "나는-나로-살기로-했다",
+     "status": "available"
     },
     {
      "reserved": 1,
@@ -18202,8 +20398,12 @@
      "status": "loaned"
     },
     {
-     "reserved": 79,
-     "slug": "bulpyeonhan-pyeonuijeom",
+     "slug": "나의-돈키호테",
+     "status": "available"
+    },
+    {
+     "reserved": 11,
+     "slug": "위버멘쉬",
      "status": "loaned"
     },
     {
@@ -18217,7 +20417,20 @@
      "status": "loaned"
     },
     {
+     "reserved": 1,
+     "slug": "돌이킬-수-있는",
+     "status": "loaned"
+    },
+    {
+     "slug": "창문-넘어-도망친-100세-노인",
+     "status": "available"
+    },
+    {
      "slug": "도시는-무엇으로-사는가",
+     "status": "available"
+    },
+    {
+     "slug": "존리의-부자되기-습관",
      "status": "available"
     },
     {
@@ -18225,7 +20438,33 @@
      "status": "available"
     },
     {
+     "slug": "아라의-소설",
+     "status": "available"
+    },
+    {
+     "slug": "세상의-마지막-기차역",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "미움받을-용기",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "부의-추월차선",
+     "status": "loaned"
+    },
+    {
      "slug": "시간은-흐르지-않는다",
+     "status": "available"
+    },
+    {
+     "slug": "오늘-밤-세계에서-이-사랑이-사라진다-해도",
+     "status": "available"
+    },
+    {
+     "slug": "저주토끼",
      "status": "available"
     },
     {
@@ -18239,7 +20478,16 @@
      "status": "loaned"
     },
     {
+     "reserved": 0,
+     "slug": "명상록",
+     "status": "loaned"
+    },
+    {
      "slug": "방금-떠나온-세계",
+     "status": "available"
+    },
+    {
+     "slug": "슬픔을-공부하는-슬픔",
      "status": "available"
     },
     {
@@ -18247,104 +20495,36 @@
      "status": "available"
     },
     {
-     "slug": "이어령의-마지막-수업",
-     "status": "available"
-    },
-    {
      "reserved": 0,
      "slug": "그-산이-정말-거기-있었을까",
      "status": "loaned"
-    },
-    {
-     "reserved": 4,
-     "slug": "동물농장",
-     "status": "loaned"
-    },
-    {
-     "reserved": 0,
-     "slug": "숙명",
-     "status": "loaned"
-    },
-    {
-     "slug": "프랑켄슈타인",
-     "status": "available"
-    },
-    {
-     "reserved": 1,
-     "slug": "차라투스트라는-이렇게-말했다",
-     "status": "loaned"
-    },
-    {
-     "slug": "ai-이후의-세계",
-     "status": "available"
-    },
-    {
-     "slug": "어른의-어휘력",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "그-많던-싱아는-누가-다-먹었을까",
-     "status": "loaned"
-    },
-    {
-     "reserved": 0,
-     "slug": "녹나무의-여신",
-     "status": "loaned"
-    },
-    {
-     "reserved": 14,
-     "slug": "돈의-속성",
-     "status": "loaned"
-    },
-    {
-     "reserved": 4,
-     "slug": "오만과-편견",
-     "status": "loaned"
-    },
-    {
-     "reserved": 0,
-     "slug": "파이-이야기",
-     "status": "loaned"
-    },
-    {
-     "reserved": 30,
-     "slug": "데미안",
-     "status": "loaned"
-    },
-    {
-     "slug": "우리가-빛의-속도로-갈-수-없다면",
-     "status": "available"
-    },
-    {
-     "slug": "작은-아씨들",
-     "status": "available"
-    },
-    {
-     "slug": "어서-오세요-휴남동-서점입니다",
-     "status": "available"
-    },
-    {
-     "slug": "저주토끼",
-     "status": "available"
-    },
-    {
-     "slug": "하쿠바산장-살인사건",
-     "status": "available"
-    },
-    {
-     "slug": "가난의-문법",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-27T10:00+09:00",
+   "checked_at": "2026-12-28T10:39+09:00",
    "guide": "nowon"
   },
   "sen_owned": {
    "books": [
     {
+     "slug": "bulpyeonhan-pyeonuijeom",
+     "status": "available"
+    },
+    {
+     "slug": "이어령의-마지막-수업",
+     "status": "available"
+    },
+    {
      "slug": "그냥-하지-말라",
      "status": "available"
+    },
+    {
+     "slug": "돈의-속성",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "물고기는-존재하지-않는다",
+     "status": "loaned"
     },
     {
      "slug": "여덟-단어",
@@ -18360,11 +20540,19 @@
      "status": "available"
     },
     {
+     "slug": "골든아워",
+     "status": "available"
+    },
+    {
      "slug": "노랜드",
      "status": "available"
     },
     {
      "slug": "공간이-만든-공간",
+     "status": "available"
+    },
+    {
+     "slug": "나는-나로-살기로-했다",
      "status": "available"
     },
     {
@@ -18382,11 +20570,6 @@
     {
      "slug": "연애의-행방",
      "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "bulpyeonhan-pyeonuijeom",
-     "status": "loaned"
     },
     {
      "reserved": 1,
@@ -18398,6 +20581,14 @@
      "status": "available"
     },
     {
+     "slug": "돌이킬-수-있는",
+     "status": "available"
+    },
+    {
+     "slug": "비가-오면-열리는-상점",
+     "status": "available"
+    },
+    {
      "slug": "도시는-무엇으로-사는가",
      "status": "available"
     },
@@ -18406,11 +20597,33 @@
      "status": "available"
     },
     {
+     "slug": "존리의-부자되기-습관",
+     "status": "available"
+    },
+    {
      "slug": "불편한-편의점-2",
      "status": "available"
     },
     {
+     "slug": "세상의-마지막-기차역",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "미움받을-용기",
+     "status": "loaned"
+    },
+    {
+     "reserved": 1,
+     "slug": "부의-추월차선",
+     "status": "loaned"
+    },
+    {
      "slug": "시간은-흐르지-않는다",
+     "status": "available"
+    },
+    {
+     "slug": "저주토끼",
      "status": "available"
     },
     {
@@ -18427,11 +20640,11 @@
      "status": "loaned"
     },
     {
-     "slug": "싱크-어게인",
+     "slug": "슬픔을-공부하는-슬픔",
      "status": "available"
     },
     {
-     "slug": "이어령의-마지막-수업",
+     "slug": "싱크-어게인",
      "status": "available"
     },
     {
@@ -18443,36 +20656,42 @@
      "status": "available"
     },
     {
+     "slug": "사장학개론",
+     "status": "available"
+    },
+    {
      "slug": "숙명",
      "status": "available"
     },
     {
-     "slug": "프랑켄슈타인",
+     "slug": "숨결이-바람-될-때",
      "status": "available"
     },
     {
-     "slug": "강원국의-글쓰기",
+     "slug": "트로피컬-나이트",
      "status": "available"
-    },
+    }
+   ],
+   "checked_at": "2026-12-28T10:39+09:00",
+   "guide": "sen"
+  },
+  "seocho": {
+   "books": [
     {
-     "slug": "말투-하나-바꿨을-뿐인데",
-     "status": "available"
-    },
-    {
-     "reserved": 1,
-     "slug": "차라투스트라는-이렇게-말했다",
+     "reserved": 3,
+     "slug": "bulpyeonhan-pyeonuijeom",
      "status": "loaned"
     },
     {
-     "slug": "ai-이후의-세계",
+     "slug": "이어령의-마지막-수업",
      "status": "available"
     },
     {
-     "slug": "어른의-어휘력",
+     "slug": "어서-오세요-휴남동-서점입니다",
      "status": "available"
     },
     {
-     "slug": "그-많던-싱아는-누가-다-먹었을까",
+     "slug": "그냥-하지-말라",
      "status": "available"
     },
     {
@@ -18480,51 +20699,16 @@
      "status": "available"
     },
     {
-     "reserved": 0,
-     "slug": "오만과-편견",
+     "reserved": 10,
+     "slug": "물고기는-존재하지-않는다",
      "status": "loaned"
-    },
-    {
-     "slug": "파이-이야기",
-     "status": "available"
-    },
-    {
-     "slug": "대통령의-글쓰기",
-     "status": "available"
-    },
-    {
-     "reserved": 5,
-     "slug": "데미안",
-     "status": "loaned"
-    },
-    {
-     "slug": "우리가-빛의-속도로-갈-수-없다면",
-     "status": "available"
-    },
-    {
-     "slug": "작은-아씨들",
-     "status": "available"
-    },
-    {
-     "slug": "저주토끼",
-     "status": "available"
-    }
-   ],
-   "checked_at": "2026-12-27T10:00+09:00",
-   "guide": "sen"
-  },
-  "seocho": {
-   "books": [
-    {
-     "slug": "그냥-하지-말라",
-     "status": "available"
     },
     {
      "slug": "여덟-단어",
      "status": "available"
     },
     {
-     "reserved": 3,
+     "reserved": 4,
      "slug": "달러구트-꿈-백화점",
      "status": "loaned"
     },
@@ -18534,6 +20718,10 @@
      "status": "loaned"
     },
     {
+     "slug": "골든아워",
+     "status": "available"
+    },
+    {
      "reserved": 0,
      "slug": "노랜드",
      "status": "loaned"
@@ -18541,6 +20729,11 @@
     {
      "slug": "공간이-만든-공간",
      "status": "available"
+    },
+    {
+     "reserved": 1,
+     "slug": "나는-나로-살기로-했다",
+     "status": "loaned"
     },
     {
      "reserved": 4,
@@ -18561,8 +20754,12 @@
      "status": "loaned"
     },
     {
-     "reserved": 2,
-     "slug": "bulpyeonhan-pyeonuijeom",
+     "slug": "나의-돈키호테",
+     "status": "available"
+    },
+    {
+     "reserved": 5,
+     "slug": "위버멘쉬",
      "status": "loaned"
     },
     {
@@ -18575,6 +20772,19 @@
      "status": "available"
     },
     {
+     "reserved": 4,
+     "slug": "돌이킬-수-있는",
+     "status": "loaned"
+    },
+    {
+     "slug": "비가-오면-열리는-상점",
+     "status": "available"
+    },
+    {
+     "slug": "창문-넘어-도망친-100세-노인",
+     "status": "available"
+    },
+    {
      "slug": "도시는-무엇으로-사는가",
      "status": "available"
     },
@@ -18583,654 +20793,98 @@
      "status": "available"
     },
     {
-     "reserved": 3,
+     "slug": "존리의-부자되기-습관",
+     "status": "available"
+    },
+    {
+     "reserved": 4,
      "slug": "불편한-편의점-2",
-     "status": "loaned"
-    },
-    {
-     "slug": "시간은-흐르지-않는다",
-     "status": "available"
-    },
-    {
-     "reserved": 5,
-     "slug": "가재가-노래하는-곳",
-     "status": "loaned"
-    },
-    {
-     "slug": "마흔에-읽는-니체",
-     "status": "available"
-    },
-    {
-     "slug": "방금-떠나온-세계",
-     "status": "available"
-    },
-    {
-     "slug": "싱크-어게인",
-     "status": "available"
-    },
-    {
-     "slug": "이어령의-마지막-수업",
-     "status": "available"
-    },
-    {
-     "slug": "그-산이-정말-거기-있었을까",
-     "status": "available"
-    },
-    {
-     "slug": "동물농장",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "숙명",
-     "status": "loaned"
-    },
-    {
-     "slug": "프랑켄슈타인",
-     "status": "available"
-    },
-    {
-     "slug": "강원국의-글쓰기",
-     "status": "available"
-    },
-    {
-     "slug": "말투-하나-바꿨을-뿐인데",
-     "status": "available"
-    },
-    {
-     "reserved": 8,
-     "slug": "차라투스트라는-이렇게-말했다",
-     "status": "loaned"
-    },
-    {
-     "reserved": 0,
-     "slug": "ai-이후의-세계",
-     "status": "loaned"
-    },
-    {
-     "slug": "어른의-어휘력",
-     "status": "available"
-    },
-    {
-     "reserved": 5,
-     "slug": "그-많던-싱아는-누가-다-먹었을까",
-     "status": "loaned"
-    },
-    {
-     "slug": "녹나무의-여신",
-     "status": "available"
-    },
-    {
-     "slug": "돈의-속성",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "오만과-편견",
-     "status": "loaned"
-    },
-    {
-     "slug": "파이-이야기",
-     "status": "available"
-    },
-    {
-     "slug": "대통령의-글쓰기",
-     "status": "available"
-    },
-    {
-     "reserved": 2,
-     "slug": "데미안",
-     "status": "loaned"
-    },
-    {
-     "slug": "마르타의-일",
-     "status": "available"
-    },
-    {
-     "slug": "우리가-빛의-속도로-갈-수-없다면",
-     "status": "available"
-    }
-   ],
-   "checked_at": "2026-12-27T10:00+09:00",
-   "guide": "seocho"
-  },
-  "seodaemun_owned": {
-   "books": [
-    {
-     "slug": "그냥-하지-말라",
-     "status": "available"
-    },
-    {
-     "slug": "여덟-단어",
-     "status": "available"
-    },
-    {
-     "slug": "달러구트-꿈-백화점",
-     "status": "available"
-    },
-    {
-     "slug": "도파민네이션",
-     "status": "available"
-    },
-    {
-     "slug": "노랜드",
-     "status": "available"
-    },
-    {
-     "slug": "공간이-만든-공간",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "멋진-신세계",
-     "status": "loaned"
-    },
-    {
-     "slug": "방구석-미술관",
-     "status": "available"
-    },
-    {
-     "slug": "어디서-살-것인가",
-     "status": "available"
-    },
-    {
-     "slug": "연애의-행방",
-     "status": "available"
-    },
-    {
-     "slug": "bulpyeonhan-pyeonuijeom",
-     "status": "available"
-    },
-    {
-     "slug": "이기적-유전자",
-     "status": "available"
-    },
-    {
-     "slug": "군주론",
-     "status": "available"
-    },
-    {
-     "slug": "도시는-무엇으로-사는가",
-     "status": "available"
-    },
-    {
-     "slug": "생각정리스킬",
-     "status": "available"
-    },
-    {
-     "slug": "시간은-흐르지-않는다",
-     "status": "available"
-    },
-    {
-     "slug": "가재가-노래하는-곳",
-     "status": "available"
-    },
-    {
-     "slug": "방금-떠나온-세계",
-     "status": "available"
-    },
-    {
-     "slug": "싱크-어게인",
-     "status": "available"
-    },
-    {
-     "slug": "이어령의-마지막-수업",
-     "status": "available"
-    },
-    {
-     "slug": "그-산이-정말-거기-있었을까",
-     "status": "available"
-    },
-    {
-     "reserved": 4,
-     "slug": "동물농장",
-     "status": "loaned"
-    },
-    {
-     "reserved": 0,
-     "slug": "숙명",
-     "status": "loaned"
-    },
-    {
-     "slug": "프랑켄슈타인",
-     "status": "available"
-    },
-    {
-     "slug": "강원국의-글쓰기",
-     "status": "available"
-    },
-    {
-     "slug": "말투-하나-바꿨을-뿐인데",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "차라투스트라는-이렇게-말했다",
-     "status": "loaned"
-    },
-    {
-     "slug": "어른의-어휘력",
-     "status": "available"
-    },
-    {
-     "slug": "그-많던-싱아는-누가-다-먹었을까",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "녹나무의-여신",
-     "status": "loaned"
-    },
-    {
-     "reserved": 1,
-     "slug": "돈의-속성",
-     "status": "loaned"
-    },
-    {
-     "slug": "오만과-편견",
-     "status": "available"
-    },
-    {
-     "slug": "파이-이야기",
-     "status": "available"
-    },
-    {
-     "slug": "대통령의-글쓰기",
-     "status": "available"
-    },
-    {
-     "slug": "데미안",
-     "status": "available"
-    },
-    {
-     "slug": "마르타의-일",
-     "status": "available"
-    },
-    {
-     "slug": "우리가-빛의-속도로-갈-수-없다면",
-     "status": "available"
-    },
-    {
-     "slug": "작은-아씨들",
-     "status": "available"
-    },
-    {
-     "slug": "어서-오세요-휴남동-서점입니다",
-     "status": "available"
-    },
-    {
-     "slug": "저주토끼",
-     "status": "available"
-    }
-   ],
-   "checked_at": "2026-12-27T10:00+09:00",
-   "guide": "seodaemun"
-  },
-  "seongdong": {
-   "books": [
-    {
-     "slug": "그냥-하지-말라",
-     "status": "available"
-    },
-    {
-     "slug": "여덟-단어",
-     "status": "available"
-    },
-    {
-     "slug": "달러구트-꿈-백화점",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "도파민네이션",
-     "status": "loaned"
-    },
-    {
-     "slug": "노랜드",
-     "status": "available"
-    },
-    {
-     "reserved": 1,
-     "slug": "멋진-신세계",
-     "status": "loaned"
-    },
-    {
-     "slug": "방구석-미술관",
-     "status": "available"
-    },
-    {
-     "slug": "어디서-살-것인가",
-     "status": "available"
-    },
-    {
-     "slug": "연애의-행방",
-     "status": "available"
-    },
-    {
-     "slug": "이기적-유전자",
-     "status": "available"
-    },
-    {
-     "slug": "시간은-흐르지-않는다",
-     "status": "available"
-    },
-    {
-     "slug": "가재가-노래하는-곳",
-     "status": "available"
-    },
-    {
-     "slug": "방금-떠나온-세계",
-     "status": "available"
-    },
-    {
-     "slug": "싱크-어게인",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "그-산이-정말-거기-있었을까",
-     "status": "loaned"
-    },
-    {
-     "slug": "프랑켄슈타인",
-     "status": "available"
-    },
-    {
-     "slug": "강원국의-글쓰기",
-     "status": "available"
-    },
-    {
-     "slug": "말투-하나-바꿨을-뿐인데",
-     "status": "available"
-    },
-    {
-     "slug": "어른의-어휘력",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "그-많던-싱아는-누가-다-먹었을까",
-     "status": "loaned"
-    },
-    {
-     "slug": "녹나무의-여신",
-     "status": "available"
-    },
-    {
-     "slug": "파이-이야기",
-     "status": "available"
-    },
-    {
-     "slug": "대통령의-글쓰기",
-     "status": "available"
-    },
-    {
-     "reserved": 3,
-     "slug": "데미안",
-     "status": "loaned"
-    },
-    {
-     "slug": "마르타의-일",
-     "status": "available"
-    },
-    {
-     "slug": "우리가-빛의-속도로-갈-수-없다면",
-     "status": "available"
-    },
-    {
-     "slug": "작은-아씨들",
-     "status": "available"
-    },
-    {
-     "slug": "가난의-문법",
-     "status": "available"
-    },
-    {
-     "slug": "감정은-습관이다",
-     "status": "available"
-    },
-    {
-     "slug": "변신",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "아무튼-술",
-     "status": "loaned"
-    },
-    {
-     "slug": "기분이-태도가-되지-않게",
-     "status": "available"
-    },
-    {
-     "slug": "지리의-힘",
-     "status": "available"
-    },
-    {
-     "slug": "말-그릇",
-     "status": "available"
-    },
-    {
-     "slug": "파견자들",
-     "status": "available"
-    },
-    {
-     "slug": "기록하기로-했습니다",
-     "status": "available"
-    },
-    {
-     "slug": "코리안-티처",
-     "status": "available"
-    },
-    {
-     "slug": "80일간의-세계-일주",
-     "status": "available"
-    },
-    {
-     "slug": "사업을-한다는-것",
-     "status": "available"
-    },
-    {
-     "slug": "안네의-일기",
-     "status": "available"
-    }
-   ],
-   "checked_at": "2026-12-27T10:00+09:00",
-   "guide": "seongdong"
-  },
-  "seoul": {
-   "books": [
-    {
-     "slug": "그냥-하지-말라",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "여덟-단어",
-     "status": "loaned"
-    },
-    {
-     "reserved": 10,
-     "slug": "달러구트-꿈-백화점",
-     "status": "loaned"
-    },
-    {
-     "reserved": 0,
-     "slug": "도파민네이션",
-     "status": "loaned"
-    },
-    {
-     "reserved": 0,
-     "slug": "노랜드",
-     "status": "loaned"
-    },
-    {
-     "slug": "공간이-만든-공간",
-     "status": "available"
-    },
-    {
-     "reserved": 2,
-     "slug": "연애의-행방",
-     "status": "loaned"
-    },
-    {
-     "reserved": 10,
-     "slug": "bulpyeonhan-pyeonuijeom",
-     "status": "loaned"
-    },
-    {
-     "reserved": 10,
-     "slug": "이기적-유전자",
-     "status": "loaned"
-    },
-    {
-     "reserved": 0,
-     "slug": "군주론",
-     "status": "loaned"
-    },
-    {
-     "reserved": 0,
-     "slug": "도시는-무엇으로-사는가",
-     "status": "loaned"
-    },
-    {
-     "slug": "생각정리스킬",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "가재가-노래하는-곳",
-     "status": "loaned"
-    },
-    {
-     "reserved": 3,
-     "slug": "마흔에-읽는-니체",
-     "status": "loaned"
-    },
-    {
-     "reserved": 0,
-     "slug": "방금-떠나온-세계",
-     "status": "loaned"
-    },
-    {
-     "slug": "싱크-어게인",
-     "status": "available"
-    },
-    {
-     "slug": "이어령의-마지막-수업",
-     "status": "available"
-    },
-    {
-     "slug": "그-산이-정말-거기-있었을까",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "동물농장",
-     "status": "loaned"
-    },
-    {
-     "reserved": 4,
-     "slug": "숙명",
-     "status": "loaned"
-    },
-    {
-     "slug": "프랑켄슈타인",
-     "status": "available"
-    },
-    {
-     "slug": "말투-하나-바꿨을-뿐인데",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "차라투스트라는-이렇게-말했다",
-     "status": "loaned"
-    },
-    {
-     "slug": "ai-이후의-세계",
-     "status": "available"
-    },
-    {
-     "slug": "어른의-어휘력",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "그-많던-싱아는-누가-다-먹었을까",
-     "status": "loaned"
-    },
-    {
-     "reserved": 0,
-     "slug": "오만과-편견",
-     "status": "loaned"
-    },
-    {
-     "slug": "파이-이야기",
-     "status": "available"
-    },
-    {
-     "slug": "대통령의-글쓰기",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "데미안",
-     "status": "loaned"
-    },
-    {
-     "slug": "마르타의-일",
-     "status": "available"
-    },
-    {
-     "reserved": 5,
-     "slug": "우리가-빛의-속도로-갈-수-없다면",
-     "status": "loaned"
-    },
-    {
-     "reserved": 0,
-     "slug": "하쿠바산장-살인사건",
-     "status": "loaned"
-    },
-    {
-     "slug": "가난의-문법",
-     "status": "available"
-    },
-    {
-     "reserved": 2,
-     "slug": "변신",
-     "status": "loaned"
-    },
-    {
-     "slug": "비하인드-도어",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "아무튼-술",
-     "status": "loaned"
-    },
-    {
-     "slug": "자유론",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "사람을-얻는-지혜",
      "status": "loaned"
     },
     {
      "slug": "아라의-소설",
      "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "세상의-마지막-기차역",
+     "status": "loaned"
+    },
+    {
+     "reserved": 3,
+     "slug": "미움받을-용기",
+     "status": "loaned"
+    },
+    {
+     "slug": "부의-추월차선",
+     "status": "available"
+    },
+    {
+     "slug": "시간은-흐르지-않는다",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "오늘-밤-세계에서-이-사랑이-사라진다-해도",
+     "status": "loaned"
+    },
+    {
+     "reserved": 2,
+     "slug": "저주토끼",
+     "status": "loaned"
+    },
+    {
+     "reserved": 4,
+     "slug": "가재가-노래하는-곳",
+     "status": "loaned"
+    },
+    {
+     "slug": "마흔에-읽는-니체",
+     "status": "available"
+    },
+    {
+     "reserved": 1,
+     "slug": "명상록",
+     "status": "loaned"
+    },
+    {
+     "slug": "방금-떠나온-세계",
+     "status": "available"
+    },
+    {
+     "reserved": 2,
+     "slug": "슬픔을-공부하는-슬픔",
+     "status": "loaned"
     }
    ],
-   "checked_at": "2026-12-27T10:00+09:00",
-   "guide": "seoul"
+   "checked_at": "2026-12-28T10:39+09:00",
+   "guide": "seocho"
   },
-  "yangcheon_owned": {
+  "seodaemun_owned": {
    "books": [
     {
+     "slug": "bulpyeonhan-pyeonuijeom",
+     "status": "available"
+    },
+    {
+     "slug": "이어령의-마지막-수업",
+     "status": "available"
+    },
+    {
+     "slug": "어서-오세요-휴남동-서점입니다",
+     "status": "available"
+    },
+    {
      "slug": "그냥-하지-말라",
+     "status": "available"
+    },
+    {
+     "reserved": 1,
+     "slug": "돈의-속성",
+     "status": "loaned"
+    },
+    {
+     "slug": "물고기는-존재하지-않는다",
      "status": "available"
     },
     {
@@ -19243,145 +20897,6 @@
     },
     {
      "slug": "도파민네이션",
-     "status": "available"
-    },
-    {
-     "slug": "공간이-만든-공간",
-     "status": "available"
-    },
-    {
-     "slug": "멋진-신세계",
-     "status": "available"
-    },
-    {
-     "slug": "방구석-미술관",
-     "status": "available"
-    },
-    {
-     "slug": "어디서-살-것인가",
-     "status": "available"
-    },
-    {
-     "slug": "연애의-행방",
-     "status": "available"
-    },
-    {
-     "reserved": 16,
-     "slug": "bulpyeonhan-pyeonuijeom",
-     "status": "loaned"
-    },
-    {
-     "slug": "이기적-유전자",
-     "status": "available"
-    },
-    {
-     "slug": "군주론",
-     "status": "available"
-    },
-    {
-     "slug": "도시는-무엇으로-사는가",
-     "status": "available"
-    },
-    {
-     "slug": "생각정리스킬",
-     "status": "available"
-    },
-    {
-     "slug": "불편한-편의점-2",
-     "status": "available"
-    },
-    {
-     "slug": "시간은-흐르지-않는다",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "가재가-노래하는-곳",
-     "status": "loaned"
-    },
-    {
-     "slug": "방금-떠나온-세계",
-     "status": "available"
-    },
-    {
-     "slug": "싱크-어게인",
-     "status": "available"
-    },
-    {
-     "slug": "이어령의-마지막-수업",
-     "status": "available"
-    },
-    {
-     "slug": "동물농장",
-     "status": "available"
-    },
-    {
-     "slug": "숙명",
-     "status": "available"
-    },
-    {
-     "slug": "강원국의-글쓰기",
-     "status": "available"
-    },
-    {
-     "slug": "말투-하나-바꿨을-뿐인데",
-     "status": "available"
-    },
-    {
-     "slug": "차라투스트라는-이렇게-말했다",
-     "status": "available"
-    },
-    {
-     "slug": "어른의-어휘력",
-     "status": "available"
-    },
-    {
-     "slug": "녹나무의-여신",
-     "status": "available"
-    },
-    {
-     "slug": "돈의-속성",
-     "status": "available"
-    },
-    {
-     "slug": "오만과-편견",
-     "status": "available"
-    },
-    {
-     "slug": "파이-이야기",
-     "status": "available"
-    },
-    {
-     "slug": "대통령의-글쓰기",
-     "status": "available"
-    },
-    {
-     "slug": "데미안",
-     "status": "available"
-    },
-    {
-     "slug": "마르타의-일",
-     "status": "available"
-    },
-    {
-     "slug": "우리가-빛의-속도로-갈-수-없다면",
-     "status": "available"
-    },
-    {
-     "slug": "작은-아씨들",
-     "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "어서-오세요-휴남동-서점입니다",
-     "status": "loaned"
-    },
-    {
-     "slug": "저주토끼",
-     "status": "available"
-    },
-    {
-     "slug": "하쿠바산장-살인사건",
      "status": "available"
     },
     {
@@ -19389,17 +20904,700 @@
      "status": "available"
     },
     {
-     "slug": "변신",
+     "slug": "노랜드",
+     "status": "available"
+    },
+    {
+     "slug": "공간이-만든-공간",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "나는-나로-살기로-했다",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "멋진-신세계",
+     "status": "loaned"
+    },
+    {
+     "slug": "방구석-미술관",
+     "status": "available"
+    },
+    {
+     "slug": "어디서-살-것인가",
+     "status": "available"
+    },
+    {
+     "slug": "연애의-행방",
+     "status": "available"
+    },
+    {
+     "slug": "나의-돈키호테",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "이기적-유전자",
+     "status": "loaned"
+    },
+    {
+     "slug": "군주론",
+     "status": "available"
+    },
+    {
+     "slug": "돌이킬-수-있는",
+     "status": "available"
+    },
+    {
+     "slug": "비가-오면-열리는-상점",
+     "status": "available"
+    },
+    {
+     "slug": "창문-넘어-도망친-100세-노인",
+     "status": "available"
+    },
+    {
+     "slug": "도시는-무엇으로-사는가",
+     "status": "available"
+    },
+    {
+     "slug": "생각정리스킬",
+     "status": "available"
+    },
+    {
+     "slug": "존리의-부자되기-습관",
+     "status": "available"
+    },
+    {
+     "slug": "세상의-마지막-기차역",
+     "status": "available"
+    },
+    {
+     "slug": "미움받을-용기",
+     "status": "available"
+    },
+    {
+     "slug": "부의-추월차선",
+     "status": "available"
+    },
+    {
+     "slug": "시간은-흐르지-않는다",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "오늘-밤-세계에서-이-사랑이-사라진다-해도",
+     "status": "loaned"
+    },
+    {
+     "slug": "저주토끼",
+     "status": "available"
+    },
+    {
+     "slug": "가재가-노래하는-곳",
+     "status": "available"
+    },
+    {
+     "reserved": 2,
+     "slug": "명상록",
+     "status": "loaned"
+    },
+    {
+     "slug": "방금-떠나온-세계",
+     "status": "available"
+    },
+    {
+     "slug": "슬픔을-공부하는-슬픔",
+     "status": "available"
+    },
+    {
+     "slug": "싱크-어게인",
+     "status": "available"
+    },
+    {
+     "slug": "그-산이-정말-거기-있었을까",
+     "status": "available"
+    },
+    {
+     "reserved": 4,
+     "slug": "동물농장",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "숙명",
+     "status": "loaned"
+    }
+   ],
+   "checked_at": "2026-12-28T10:39+09:00",
+   "guide": "seodaemun"
+  },
+  "seongdong": {
+   "books": [
+    {
+     "reserved": 0,
+     "slug": "bulpyeonhan-pyeonuijeom",
+     "status": "loaned"
+    },
+    {
+     "slug": "이어령의-마지막-수업",
+     "status": "available"
+    },
+    {
+     "slug": "어서-오세요-휴남동-서점입니다",
+     "status": "available"
+    },
+    {
+     "slug": "그냥-하지-말라",
+     "status": "available"
+    },
+    {
+     "slug": "돈의-속성",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "물고기는-존재하지-않는다",
+     "status": "loaned"
+    },
+    {
+     "slug": "여덟-단어",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "달러구트-꿈-백화점",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "도파민네이션",
+     "status": "loaned"
+    },
+    {
+     "slug": "골든아워",
+     "status": "available"
+    },
+    {
+     "slug": "노랜드",
+     "status": "available"
+    },
+    {
+     "slug": "나는-나로-살기로-했다",
+     "status": "available"
+    },
+    {
+     "reserved": 1,
+     "slug": "멋진-신세계",
+     "status": "loaned"
+    },
+    {
+     "slug": "방구석-미술관",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "어디서-살-것인가",
+     "status": "loaned"
+    },
+    {
+     "slug": "연애의-행방",
+     "status": "available"
+    },
+    {
+     "slug": "나의-돈키호테",
+     "status": "available"
+    },
+    {
+     "reserved": 1,
+     "slug": "위버멘쉬",
+     "status": "loaned"
+    },
+    {
+     "slug": "이기적-유전자",
+     "status": "available"
+    },
+    {
+     "reserved": 2,
+     "slug": "돌이킬-수-있는",
+     "status": "loaned"
+    },
+    {
+     "slug": "비가-오면-열리는-상점",
+     "status": "available"
+    },
+    {
+     "slug": "창문-넘어-도망친-100세-노인",
+     "status": "available"
+    },
+    {
+     "slug": "존리의-부자되기-습관",
+     "status": "available"
+    },
+    {
+     "slug": "아라의-소설",
+     "status": "available"
+    },
+    {
+     "slug": "세상의-마지막-기차역",
+     "status": "available"
+    },
+    {
+     "slug": "미움받을-용기",
+     "status": "available"
+    },
+    {
+     "slug": "부의-추월차선",
+     "status": "available"
+    },
+    {
+     "slug": "시간은-흐르지-않는다",
+     "status": "available"
+    },
+    {
+     "slug": "오늘-밤-세계에서-이-사랑이-사라진다-해도",
+     "status": "available"
+    },
+    {
+     "slug": "저주토끼",
+     "status": "available"
+    },
+    {
+     "slug": "가재가-노래하는-곳",
+     "status": "available"
+    },
+    {
+     "reserved": 3,
+     "slug": "명상록",
+     "status": "loaned"
+    },
+    {
+     "slug": "방금-떠나온-세계",
+     "status": "available"
+    },
+    {
+     "slug": "슬픔을-공부하는-슬픔",
+     "status": "available"
+    },
+    {
+     "slug": "싱크-어게인",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "그-산이-정말-거기-있었을까",
+     "status": "loaned"
+    },
+    {
+     "slug": "사장학개론",
+     "status": "available"
+    },
+    {
+     "slug": "프랑켄슈타인",
+     "status": "available"
+    },
+    {
+     "slug": "강원국의-글쓰기",
+     "status": "available"
+    },
+    {
+     "slug": "말투-하나-바꿨을-뿐인데",
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-27T10:00+09:00",
+   "checked_at": "2026-12-28T10:39+09:00",
+   "guide": "seongdong"
+  },
+  "seoul": {
+   "books": [
+    {
+     "reserved": 10,
+     "slug": "bulpyeonhan-pyeonuijeom",
+     "status": "loaned"
+    },
+    {
+     "slug": "이어령의-마지막-수업",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "어서-오세요-휴남동-서점입니다",
+     "status": "loaned"
+    },
+    {
+     "slug": "그냥-하지-말라",
+     "status": "available"
+    },
+    {
+     "reserved": 8,
+     "slug": "돈의-속성",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "물고기는-존재하지-않는다",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "여덟-단어",
+     "status": "loaned"
+    },
+    {
+     "reserved": 10,
+     "slug": "달러구트-꿈-백화점",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "도파민네이션",
+     "status": "loaned"
+    },
+    {
+     "slug": "골든아워",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "노랜드",
+     "status": "loaned"
+    },
+    {
+     "slug": "공간이-만든-공간",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "나는-나로-살기로-했다",
+     "status": "loaned"
+    },
+    {
+     "reserved": 2,
+     "slug": "연애의-행방",
+     "status": "loaned"
+    },
+    {
+     "reserved": 10,
+     "slug": "이기적-유전자",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "군주론",
+     "status": "loaned"
+    },
+    {
+     "slug": "비가-오면-열리는-상점",
+     "status": "available"
+    },
+    {
+     "slug": "창문-넘어-도망친-100세-노인",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "도시는-무엇으로-사는가",
+     "status": "loaned"
+    },
+    {
+     "slug": "생각정리스킬",
+     "status": "available"
+    },
+    {
+     "slug": "아라의-소설",
+     "status": "available"
+    },
+    {
+     "slug": "세상의-마지막-기차역",
+     "status": "available"
+    },
+    {
+     "reserved": 3,
+     "slug": "미움받을-용기",
+     "status": "loaned"
+    },
+    {
+     "reserved": 4,
+     "slug": "부의-추월차선",
+     "status": "loaned"
+    },
+    {
+     "slug": "오늘-밤-세계에서-이-사랑이-사라진다-해도",
+     "status": "available"
+    },
+    {
+     "reserved": 3,
+     "slug": "가재가-노래하는-곳",
+     "status": "loaned"
+    },
+    {
+     "reserved": 4,
+     "slug": "마흔에-읽는-니체",
+     "status": "loaned"
+    },
+    {
+     "reserved": 2,
+     "slug": "명상록",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "방금-떠나온-세계",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "슬픔을-공부하는-슬픔",
+     "status": "loaned"
+    },
+    {
+     "slug": "싱크-어게인",
+     "status": "available"
+    },
+    {
+     "slug": "그-산이-정말-거기-있었을까",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "동물농장",
+     "status": "loaned"
+    },
+    {
+     "reserved": 5,
+     "slug": "숙명",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "숨결이-바람-될-때",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "트로피컬-나이트",
+     "status": "loaned"
+    },
+    {
+     "slug": "프랑켄슈타인",
+     "status": "available"
+    },
+    {
+     "slug": "말투-하나-바꿨을-뿐인데",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "차라투스트라는-이렇게-말했다",
+     "status": "loaned"
+    },
+    {
+     "slug": "ai-이후의-세계",
+     "status": "available"
+    }
+   ],
+   "checked_at": "2026-12-28T10:39+09:00",
+   "guide": "seoul"
+  },
+  "yangcheon_owned": {
+   "books": [
+    {
+     "reserved": 15,
+     "slug": "bulpyeonhan-pyeonuijeom",
+     "status": "loaned"
+    },
+    {
+     "slug": "이어령의-마지막-수업",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "어서-오세요-휴남동-서점입니다",
+     "status": "loaned"
+    },
+    {
+     "slug": "그냥-하지-말라",
+     "status": "available"
+    },
+    {
+     "slug": "돈의-속성",
+     "status": "available"
+    },
+    {
+     "slug": "물고기는-존재하지-않는다",
+     "status": "available"
+    },
+    {
+     "slug": "여덟-단어",
+     "status": "available"
+    },
+    {
+     "slug": "달러구트-꿈-백화점",
+     "status": "available"
+    },
+    {
+     "slug": "도파민네이션",
+     "status": "available"
+    },
+    {
+     "slug": "골든아워",
+     "status": "available"
+    },
+    {
+     "slug": "공간이-만든-공간",
+     "status": "available"
+    },
+    {
+     "slug": "나는-나로-살기로-했다",
+     "status": "available"
+    },
+    {
+     "slug": "멋진-신세계",
+     "status": "available"
+    },
+    {
+     "slug": "방구석-미술관",
+     "status": "available"
+    },
+    {
+     "slug": "어디서-살-것인가",
+     "status": "available"
+    },
+    {
+     "slug": "연애의-행방",
+     "status": "available"
+    },
+    {
+     "slug": "나의-돈키호테",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "위버멘쉬",
+     "status": "loaned"
+    },
+    {
+     "slug": "이기적-유전자",
+     "status": "available"
+    },
+    {
+     "slug": "군주론",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "돌이킬-수-있는",
+     "status": "loaned"
+    },
+    {
+     "slug": "비가-오면-열리는-상점",
+     "status": "available"
+    },
+    {
+     "slug": "창문-넘어-도망친-100세-노인",
+     "status": "available"
+    },
+    {
+     "slug": "도시는-무엇으로-사는가",
+     "status": "available"
+    },
+    {
+     "slug": "생각정리스킬",
+     "status": "available"
+    },
+    {
+     "slug": "존리의-부자되기-습관",
+     "status": "available"
+    },
+    {
+     "slug": "불편한-편의점-2",
+     "status": "available"
+    },
+    {
+     "slug": "아라의-소설",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "미움받을-용기",
+     "status": "loaned"
+    },
+    {
+     "slug": "부의-추월차선",
+     "status": "available"
+    },
+    {
+     "slug": "시간은-흐르지-않는다",
+     "status": "available"
+    },
+    {
+     "slug": "오늘-밤-세계에서-이-사랑이-사라진다-해도",
+     "status": "available"
+    },
+    {
+     "slug": "저주토끼",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "가재가-노래하는-곳",
+     "status": "loaned"
+    },
+    {
+     "slug": "방금-떠나온-세계",
+     "status": "available"
+    },
+    {
+     "slug": "슬픔을-공부하는-슬픔",
+     "status": "available"
+    },
+    {
+     "slug": "싱크-어게인",
+     "status": "available"
+    },
+    {
+     "slug": "동물농장",
+     "status": "available"
+    },
+    {
+     "slug": "사장학개론",
+     "status": "available"
+    },
+    {
+     "slug": "숙명",
+     "status": "available"
+    }
+   ],
+   "checked_at": "2026-12-28T10:39+09:00",
    "guide": "yangcheon"
   },
   "yongsan": {
    "books": [
     {
+     "slug": "bulpyeonhan-pyeonuijeom",
+     "status": "available"
+    },
+    {
+     "slug": "이어령의-마지막-수업",
+     "status": "available"
+    },
+    {
+     "slug": "어서-오세요-휴남동-서점입니다",
+     "status": "available"
+    },
+    {
      "slug": "그냥-하지-말라",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "돈의-속성",
+     "status": "loaned"
+    },
+    {
+     "slug": "물고기는-존재하지-않는다",
      "status": "available"
     },
     {
@@ -19416,11 +21614,19 @@
      "status": "available"
     },
     {
+     "slug": "골든아워",
+     "status": "available"
+    },
+    {
      "slug": "노랜드",
      "status": "available"
     },
     {
      "slug": "공간이-만든-공간",
+     "status": "available"
+    },
+    {
+     "slug": "나는-나로-살기로-했다",
      "status": "available"
     },
     {
@@ -19441,7 +21647,11 @@
      "status": "loaned"
     },
     {
-     "slug": "bulpyeonhan-pyeonuijeom",
+     "slug": "나의-돈키호테",
+     "status": "available"
+    },
+    {
+     "slug": "위버멘쉬",
      "status": "available"
     },
     {
@@ -19453,6 +21663,18 @@
      "status": "available"
     },
     {
+     "slug": "돌이킬-수-있는",
+     "status": "available"
+    },
+    {
+     "slug": "비가-오면-열리는-상점",
+     "status": "available"
+    },
+    {
+     "slug": "창문-넘어-도망친-100세-노인",
+     "status": "available"
+    },
+    {
      "slug": "도시는-무엇으로-사는가",
      "status": "available"
     },
@@ -19461,12 +21683,41 @@
      "status": "available"
     },
     {
+     "slug": "존리의-부자되기-습관",
+     "status": "available"
+    },
+    {
      "slug": "불편한-편의점-2",
+     "status": "available"
+    },
+    {
+     "slug": "아라의-소설",
+     "status": "available"
+    },
+    {
+     "slug": "세상의-마지막-기차역",
+     "status": "available"
+    },
+    {
+     "slug": "미움받을-용기",
+     "status": "available"
+    },
+    {
+     "slug": "부의-추월차선",
      "status": "available"
     },
     {
      "slug": "시간은-흐르지-않는다",
      "status": "available"
+    },
+    {
+     "slug": "오늘-밤-세계에서-이-사랑이-사라진다-해도",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "저주토끼",
+     "status": "loaned"
     },
     {
      "slug": "가재가-노래하는-곳",
@@ -19477,95 +21728,21 @@
      "status": "available"
     },
     {
+     "reserved": 0,
+     "slug": "명상록",
+     "status": "loaned"
+    },
+    {
      "slug": "방금-떠나온-세계",
      "status": "available"
     },
     {
-     "slug": "싱크-어게인",
-     "status": "available"
-    },
-    {
-     "slug": "이어령의-마지막-수업",
-     "status": "available"
-    },
-    {
-     "slug": "그-산이-정말-거기-있었을까",
-     "status": "available"
-    },
-    {
-     "reserved": 2,
-     "slug": "동물농장",
-     "status": "loaned"
-    },
-    {
-     "slug": "숙명",
-     "status": "available"
-    },
-    {
-     "slug": "프랑켄슈타인",
-     "status": "available"
-    },
-    {
-     "slug": "강원국의-글쓰기",
-     "status": "available"
-    },
-    {
-     "slug": "말투-하나-바꿨을-뿐인데",
-     "status": "available"
-    },
-    {
-     "reserved": 1,
-     "slug": "차라투스트라는-이렇게-말했다",
-     "status": "loaned"
-    },
-    {
-     "slug": "ai-이후의-세계",
-     "status": "available"
-    },
-    {
-     "slug": "어른의-어휘력",
-     "status": "available"
-    },
-    {
-     "slug": "그-많던-싱아는-누가-다-먹었을까",
-     "status": "available"
-    },
-    {
-     "slug": "녹나무의-여신",
-     "status": "available"
-    },
-    {
      "reserved": 0,
-     "slug": "돈의-속성",
+     "slug": "슬픔을-공부하는-슬픔",
      "status": "loaned"
-    },
-    {
-     "slug": "오만과-편견",
-     "status": "available"
-    },
-    {
-     "slug": "파이-이야기",
-     "status": "available"
-    },
-    {
-     "reserved": 1,
-     "slug": "데미안",
-     "status": "loaned"
-    },
-    {
-     "slug": "마르타의-일",
-     "status": "available"
-    },
-    {
-     "slug": "우리가-빛의-속도로-갈-수-없다면",
-     "status": "available"
-    },
-    {
-     "slug": "작은-아씨들",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-27T10:00+09:00",
+   "checked_at": "2026-12-28T10:39+09:00",
    "guide": "yongsan"
   }
  },
