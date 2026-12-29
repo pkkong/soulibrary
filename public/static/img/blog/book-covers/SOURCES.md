@@ -292,3 +292,8 @@ Local files in this directory are used to compose Soulib blog recommendation her
 | `siddhartha-hesse-munhakdongne.jpg` | `https://image.yes24.com/goods/67723866/XL` |
 | `nietzsche-ubermensch-heeut.jpg` | `https://image.yes24.com/goods/161401496/XL` |
 | `aimez-vous-brahms-sagan-bumwoo.jpg` | `https://image.yes24.com/goods/175454/XL` |
+| `walden-thoreau-200th-edition.jpg` | `https://image.yes24.com/goods/66446815/XL` |
+| `mind-is-flat-nick-chater-whalebooks.jpg` | `https://image.yes24.com/goods/104744075/XL` |
+| `inner-communication-kim-joohan.jpg` | `https://image.yes24.com/goods/118413261/XL` |
+| `selfish-gene-dawkins-eulyoo-40th.jpg` | `https://image.yes24.com/goods/69642225/XL` |
+| `camphor-keeper-higashino-somy.jpg` | `https://image.yes24.com/goods/89386272/XL` |
