@@ -41490,6 +41490,141 @@
    "checked_at": "2026-12-28"
   },
   {
+   "title": "엄마의 말 그릇",
+   "author": "김윤나",
+   "publisher": "카시오페아",
+   "matched_title": "엄마의 말 그릇",
+   "image_url": "https://image.yes24.com/goods/126524297/XL",
+   "library_count": 19,
+   "counts": {
+    "kyobo": 12,
+    "yes24": 3,
+    "other": 4
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "gangdong_owned",
+     "short": "강동",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "gangbuk",
+     "short": "강북",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "gangseo",
+     "short": "강서",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "guro",
+     "short": "구로",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "geumcheon",
+     "short": "금천",
+     "service_type": "Owned",
+     "provider": "북큐브"
+    },
+    {
+     "code": "nowon",
+     "short": "노원",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "dobong",
+     "short": "도봉",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "dongdaemun",
+     "short": "동대문",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "dongjak",
+     "short": "동작",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "sen_owned",
+     "short": "서울교육청",
+     "service_type": "Owned",
+     "provider": "알라딘"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seongdong",
+     "short": "성동",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "yangcheon_owned",
+     "short": "양천",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "yongsan",
+     "short": "용산",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "eunpyeong",
+     "short": "은평",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "jongno",
+     "short": "종로",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "junggu",
+     "short": "중구",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "jungnang",
+     "short": "중랑",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 96,
+   "checked_at": "2026-12-30",
+   "carried_libraries": [
+    "gangbuk",
+    "jungnang"
+   ]
+  },
+  {
    "title": "에고라는 적",
    "author": "라이언 홀리데이",
    "publisher": "흐름출판",
@@ -49435,6 +49570,131 @@
    "carried_libraries": [
     "jungnang"
    ]
+  },
+  {
+   "title": "생각한다는 착각",
+   "author": "닉 채터",
+   "publisher": "웨일북(whalebooks)",
+   "matched_title": "생각한다는 착각",
+   "image_url": "https://image.yes24.com/goods/104744075/XL",
+   "library_count": 18,
+   "counts": {
+    "kyobo": 11,
+    "yes24": 4,
+    "other": 3
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "교보전자책"
+    },
+    {
+     "code": "gangdong_owned",
+     "short": "강동",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "gangseo",
+     "short": "강서",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "gwanak",
+     "short": "관악",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "gwangjin",
+     "short": "광진",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "nowon",
+     "short": "노원",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "dobong",
+     "short": "도봉",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "dongdaemun",
+     "short": "동대문",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "dongjak",
+     "short": "동작",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "mapo",
+     "short": "마포",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seodaemun_owned",
+     "short": "서대문",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "sen_owned",
+     "short": "서울교육청",
+     "service_type": "Owned",
+     "provider": "알라딘"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seongdong",
+     "short": "성동",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "yongsan",
+     "short": "용산",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "eunpyeong",
+     "short": "은평",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "jongno",
+     "short": "종로",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "junggu",
+     "short": "중구",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 96,
+   "checked_at": "2026-12-30"
   },
   {
    "title": "십 년 가게",
@@ -57808,125 +58068,6 @@
    ]
   },
   {
-   "title": "엄마의 말 그릇",
-   "author": "김윤나",
-   "publisher": "카시오페아",
-   "matched_title": "엄마의 말 그릇 : 비울수록 사랑을 더 채우는",
-   "image_url": "https://image.yes24.com/goods/126524297/M",
-   "library_count": 17,
-   "counts": {
-    "kyobo": 11,
-    "yes24": 2,
-    "other": 4
-   },
-   "libraries": [
-    {
-     "code": "gangnam",
-     "short": "강남",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "gangbuk",
-     "short": "강북",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "gangseo",
-     "short": "강서",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "guro",
-     "short": "구로",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "geumcheon",
-     "short": "금천",
-     "service_type": "Owned",
-     "provider": "북큐브"
-    },
-    {
-     "code": "nowon",
-     "short": "노원",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "dobong",
-     "short": "도봉",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "dongdaemun",
-     "short": "동대문",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "dongjak",
-     "short": "동작",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "sen_owned",
-     "short": "서울교육청",
-     "service_type": "Owned",
-     "provider": "알라딘"
-    },
-    {
-     "code": "seocho",
-     "short": "서초",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yangcheon_owned",
-     "short": "양천",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yongsan",
-     "short": "용산",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "eunpyeong",
-     "short": "은평",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "jongno",
-     "short": "종로",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "junggu",
-     "short": "중구",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "jungnang",
-     "short": "중랑",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    }
-   ],
-   "score": 81,
-   "checked_at": "2026-12-03"
-  },
-  {
    "title": "오은영의 화해",
    "author": "오은영",
    "publisher": "코리아닷컴",
@@ -65134,6 +65275,140 @@
    ]
   },
   {
+   "title": "미래는 생성되지 않는다",
+   "author": "박주용",
+   "publisher": "동아시아",
+   "matched_title": "미래는 생성되지 않는다",
+   "image_url": "https://files.bookers.life/cover/VUNQMDAwMDAwMDI2Mg==/20240724/m_9788962623338.jpg",
+   "library_count": 16,
+   "counts": {
+    "kyobo": 15,
+    "yes24": 0,
+    "other": 4
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "교보전자책"
+    },
+    {
+     "code": "gwangjin",
+     "short": "광진",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "nowon",
+     "short": "노원",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "dobong",
+     "short": "도봉",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "dongdaemun",
+     "short": "동대문",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "dongjak",
+     "short": "동작",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seongdong",
+     "short": "성동",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "yangcheon_owned",
+     "short": "양천",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "junggu",
+     "short": "중구",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "jungnang",
+     "short": "중랑",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "gangdong_subs",
+     "short": "강동",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "gangbuk_subs",
+     "short": "강북",
+     "service_type": "Subscription",
+     "provider": "부커스"
+    },
+    {
+     "code": "gwangjin_subs",
+     "short": "광진",
+     "service_type": "Subscription",
+     "provider": "부커스"
+    },
+    {
+     "code": "seodaemun_subs",
+     "short": "서대문",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "sen_subs",
+     "short": "서울교육청",
+     "service_type": "Subscription",
+     "provider": "서울시교육청"
+    },
+    {
+     "code": "seocho_subs",
+     "short": "서초",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "songpa_subs",
+     "short": "송파",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "yangcheon_subs",
+     "short": "양천",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 96,
+   "checked_at": "2026-12-30",
+   "carried_libraries": [
+    "jungnang"
+   ]
+  },
+  {
    "title": "벌거벗은 한국사: 근현대편",
    "author": "tvN STORY 〈벌거벗은 한국사〉 제작팀 저, 최태성 감수",
    "publisher": "프런트페이지",
@@ -71891,119 +72166,6 @@
    ]
   },
   {
-   "title": "미래는 생성되지 않는다",
-   "author": "박주용",
-   "publisher": "동아시아",
-   "matched_title": "미래는 생성되지 않는다",
-   "image_url": "https://files.bookers.life/cover/VUNQMDAwMDAwMDI2Mg==/20240724/m_9788962623338.jpg",
-   "library_count": 15,
-   "counts": {
-    "kyobo": 13,
-    "yes24": 0,
-    "other": 3
-   },
-   "libraries": [
-    {
-     "code": "gangnam",
-     "short": "강남",
-     "service_type": "Owned",
-     "provider": "교보전자책"
-    },
-    {
-     "code": "gwangjin",
-     "short": "광진",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "nowon",
-     "short": "노원",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "dobong",
-     "short": "도봉",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "dongdaemun",
-     "short": "동대문",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "dongjak",
-     "short": "동작",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seocho",
-     "short": "서초",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yangcheon_owned",
-     "short": "양천",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "junggu",
-     "short": "중구",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "jungnang",
-     "short": "중랑",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "gangdong_subs",
-     "short": "강동",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "gangbuk_subs",
-     "short": "강북",
-     "service_type": "Subscription",
-     "provider": "부커스"
-    },
-    {
-     "code": "seodaemun_subs",
-     "short": "서대문",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "sen_subs",
-     "short": "서울교육청",
-     "service_type": "Subscription",
-     "provider": "서울시교육청"
-    },
-    {
-     "code": "songpa_subs",
-     "short": "송파",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yangcheon_subs",
-     "short": "양천",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    }
-   ],
-   "score": 96,
-   "checked_at": "2026-12-03"
-  },
-  {
    "title": "바람의 노래를 들어라",
    "author": "무라카미 하루키",
    "publisher": "문학사상",
@@ -76407,6 +76569,116 @@
    ]
   },
   {
+   "title": "김호연의 작업실",
+   "author": "김호연",
+   "publisher": "서랍의날씨",
+   "matched_title": "김호연의 작업실",
+   "image_url": "https://elib.seoul.go.kr/Resources/images/ALADIN/Msize/313257036.jpg",
+   "library_count": 14,
+   "counts": {
+    "kyobo": 10,
+    "yes24": 0,
+    "other": 5
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "nowon",
+     "short": "노원",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "dobong",
+     "short": "도봉",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "dongdaemun",
+     "short": "동대문",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seoul",
+     "short": "서울도서관",
+     "service_type": "Owned",
+     "provider": "AL"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "jungnang",
+     "short": "중랑",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "gangdong_subs",
+     "short": "강동",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "gangbuk_subs",
+     "short": "강북",
+     "service_type": "Subscription",
+     "provider": "부커스"
+    },
+    {
+     "code": "gwangjin_subs",
+     "short": "광진",
+     "service_type": "Subscription",
+     "provider": "부커스"
+    },
+    {
+     "code": "seodaemun_subs",
+     "short": "서대문",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "sen_subs",
+     "short": "서울교육청",
+     "service_type": "Subscription",
+     "provider": "서울시교육청"
+    },
+    {
+     "code": "seocho_subs",
+     "short": "서초",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "songpa_subs",
+     "short": "송파",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    },
+    {
+     "code": "yangcheon_subs",
+     "short": "양천",
+     "service_type": "Subscription",
+     "provider": "교보문고"
+    }
+   ],
+   "score": 96,
+   "checked_at": "2026-12-30",
+   "carried_libraries": [
+    "jungnang"
+   ]
+  },
+  {
    "title": "나는 나를 파괴할 권리가 있다",
    "author": "김영하",
    "publisher": "문학동네",
@@ -76715,6 +76987,107 @@
    ],
    "score": 96,
    "checked_at": "2026-12-11"
+  },
+  {
+   "title": "내 마음이 지옥일 때 부처가 말했다",
+   "author": "코이케 류노스케",
+   "publisher": "웅진지식하우스",
+   "matched_title": "내 마음이 지옥일 때 부처가 말했다",
+   "image_url": "https://image.yes24.com/goods/154833273/XL",
+   "library_count": 14,
+   "counts": {
+    "kyobo": 10,
+    "yes24": 2,
+    "other": 2
+   },
+   "libraries": [
+    {
+     "code": "gangnam",
+     "short": "강남",
+     "service_type": "Owned",
+     "provider": "교보전자책"
+    },
+    {
+     "code": "gangdong_owned",
+     "short": "강동",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "gwangjin",
+     "short": "광진",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "geumcheon",
+     "short": "금천",
+     "service_type": "Owned",
+     "provider": "교보문고전자책"
+    },
+    {
+     "code": "nowon",
+     "short": "노원",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "dobong",
+     "short": "도봉",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "dongdaemun",
+     "short": "동대문",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "dongjak",
+     "short": "동작",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "mapo",
+     "short": "마포",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seodaemun_owned",
+     "short": "서대문",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "seocho",
+     "short": "서초",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "yangcheon_owned",
+     "short": "양천",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "yongsan",
+     "short": "용산",
+     "service_type": "Owned",
+     "provider": "교보문고"
+    },
+    {
+     "code": "jongno",
+     "short": "종로",
+     "service_type": "Owned",
+     "provider": "YES24"
+    }
+   ],
+   "score": 96,
+   "checked_at": "2026-12-30"
   },
   {
    "title": "데카메론",
@@ -83116,101 +83489,6 @@
    "carried_libraries": [
     "gangbuk"
    ]
-  },
-  {
-   "title": "내 마음이 지옥일 때 부처가 말했다",
-   "author": "코이케 류노스케",
-   "publisher": "웅진지식하우스",
-   "matched_title": "내 마음이 지옥일 때 부처가 말했다",
-   "image_url": "https://image.yes24.com/goods/154833273/M",
-   "library_count": 13,
-   "counts": {
-    "kyobo": 10,
-    "yes24": 1,
-    "other": 2
-   },
-   "libraries": [
-    {
-     "code": "gangnam",
-     "short": "강남",
-     "service_type": "Owned",
-     "provider": "교보전자책"
-    },
-    {
-     "code": "gangdong_owned",
-     "short": "강동",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "gwangjin",
-     "short": "광진",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "geumcheon",
-     "short": "금천",
-     "service_type": "Owned",
-     "provider": "교보문고전자책"
-    },
-    {
-     "code": "nowon",
-     "short": "노원",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "dobong",
-     "short": "도봉",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "dongdaemun",
-     "short": "동대문",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "dongjak",
-     "short": "동작",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "mapo",
-     "short": "마포",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seodaemun_owned",
-     "short": "서대문",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seocho",
-     "short": "서초",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yangcheon_owned",
-     "short": "양천",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yongsan",
-     "short": "용산",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    }
-   ],
-   "score": 96,
-   "checked_at": "2026-12-03"
   },
   {
    "title": "냉정과 열정 사이",
@@ -89895,95 +90173,6 @@
     "gangbuk",
     "jungnang"
    ]
-  },
-  {
-   "title": "김호연의 작업실",
-   "author": "김호연",
-   "publisher": "서랍의날씨",
-   "matched_title": "김호연의 작업실",
-   "image_url": "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/372/4801161692372/L4801161692372.jpg",
-   "library_count": 12,
-   "counts": {
-    "kyobo": 9,
-    "yes24": 0,
-    "other": 3
-   },
-   "libraries": [
-    {
-     "code": "gangnam",
-     "short": "강남",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "nowon",
-     "short": "노원",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "dobong",
-     "short": "도봉",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "dongdaemun",
-     "short": "동대문",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seocho",
-     "short": "서초",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "jungnang",
-     "short": "중랑",
-     "service_type": "Owned",
-     "provider": "교보문고"
-    },
-    {
-     "code": "gangdong_subs",
-     "short": "강동",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "gangbuk_subs",
-     "short": "강북",
-     "service_type": "Subscription",
-     "provider": "부커스"
-    },
-    {
-     "code": "seodaemun_subs",
-     "short": "서대문",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "sen_subs",
-     "short": "서울교육청",
-     "service_type": "Subscription",
-     "provider": "서울시교육청"
-    },
-    {
-     "code": "songpa_subs",
-     "short": "송파",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yangcheon_subs",
-     "short": "양천",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    }
-   ],
-   "score": 96,
-   "checked_at": "2026-12-03"
   },
   {
    "title": "깨끗한 존경",
@@ -110274,7 +110463,7 @@
    "author": "서혜듬",
    "publisher": "안전가옥",
    "matched_title": "온 마음을 모아",
-   "image_url": "https://ebook.yangcheon.or.kr/upload/22911/content/ebook/4801194891032/L4801194891032.jpg",
+   "image_url": "https://eb.nowonlib.kr/upload/24236/content/ebook/4801194891032/L4801194891032.jpg",
    "library_count": 9,
    "counts": {
     "kyobo": 8,
@@ -110338,7 +110527,10 @@
     }
    ],
    "score": 92,
-   "checked_at": "2026-12-03"
+   "checked_at": "2026-12-30",
+   "carried_libraries": [
+    "jungnang"
+   ]
   },
   {
    "title": "우리들의 블루스",
@@ -129334,50 +129526,6 @@
    "checked_at": "2026-12-28"
   },
   {
-   "title": "광기의 역사",
-   "author": "미셸 푸코",
-   "publisher": "e퍼플",
-   "matched_title": "광기의 역사 제1권",
-   "image_url": "https://dcontent.dkyobobook.co.kr/library/001/DRMContent/fed5/ebook/630/480D210704630/L480D210704630.jpg",
-   "library_count": 4,
-   "counts": {
-    "kyobo": 4,
-    "yes24": 0,
-    "other": 0
-   },
-   "libraries": [
-    {
-     "code": "gangdong_subs",
-     "short": "강동",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "seodaemun_subs",
-     "short": "서대문",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "songpa_subs",
-     "short": "송파",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    },
-    {
-     "code": "yangcheon_subs",
-     "short": "양천",
-     "service_type": "Subscription",
-     "provider": "교보문고"
-    }
-   ],
-   "score": 77,
-   "checked_at": "2026-12-03",
-   "missed": 1,
-   "missed_at": "2026-12-28",
-   "missed_reason": "low_score"
-  },
-  {
    "title": "기브 앤 테이크",
    "author": "애덤 그랜트",
    "publisher": "생각연구소",
@@ -130381,6 +130529,47 @@
    "carried_libraries": [
     "jungnang"
    ]
+  },
+  {
+   "title": "삼체 1부",
+   "author": "류츠신",
+   "publisher": "자음과모음",
+   "matched_title": "삼체 1부",
+   "image_url": "https://image.yes24.com/goods/116421936/XL",
+   "library_count": 4,
+   "counts": {
+    "kyobo": 0,
+    "yes24": 1,
+    "other": 3
+   },
+   "libraries": [
+    {
+     "code": "gangseo",
+     "short": "강서",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "geumcheon",
+     "short": "금천",
+     "service_type": "Owned",
+     "provider": "북큐브"
+    },
+    {
+     "code": "sen_owned",
+     "short": "서울교육청",
+     "service_type": "Owned",
+     "provider": "YES24"
+    },
+    {
+     "code": "eunpyeong",
+     "short": "은평",
+     "service_type": "Owned",
+     "provider": "Eunpyeong"
+    }
+   ],
+   "score": 92,
+   "checked_at": "2026-12-30"
   },
   {
    "title": "상냥한 폭력의 시대",
@@ -133314,41 +133503,6 @@
    ]
   },
   {
-   "title": "삼체 1부",
-   "author": "류츠신",
-   "publisher": "자음과모음",
-   "matched_title": "삼체 1부",
-   "image_url": "https://image.yes24.com/goods/116421936/M",
-   "library_count": 3,
-   "counts": {
-    "kyobo": 0,
-    "yes24": 1,
-    "other": 2
-   },
-   "libraries": [
-    {
-     "code": "gangseo",
-     "short": "강서",
-     "service_type": "Owned",
-     "provider": "YES24"
-    },
-    {
-     "code": "geumcheon",
-     "short": "금천",
-     "service_type": "Owned",
-     "provider": "북큐브"
-    },
-    {
-     "code": "sen_owned",
-     "short": "서울교육청",
-     "service_type": "Owned",
-     "provider": "YES24"
-    }
-   ],
-   "score": 92,
-   "checked_at": "2026-12-09"
-  },
-  {
    "title": "생쥐와 인간",
    "author": "존 스타인벡",
    "publisher": "포레스트 위즈덤",
@@ -134577,7 +134731,7 @@
    "author": "에쿠니 가오리",
    "publisher": "소담출판사",
    "matched_title": "도쿄 타워",
-   "image_url": "https://image.yes24.com/goods/113752070/M",
+   "image_url": "https://image.yes24.com/goods/113752070/XL",
    "library_count": 2,
    "counts": {
     "kyobo": 0,
@@ -134599,7 +134753,7 @@
     }
    ],
    "score": 64,
-   "checked_at": "2026-12-03"
+   "checked_at": "2026-12-30"
   },
   {
    "title": "돈으로 살 수 없는 것들",
@@ -141467,7 +141621,15 @@
    "score": 49,
    "reason": "low_score",
    "rule": 2
+  },
+  {
+   "title": "광기의 역사",
+   "author": "미셸 푸코",
+   "checked_at": "2026-12-30",
+   "score": -33,
+   "reason": "low_score",
+   "rule": 2
   }
  ],
- "generated_at": "2026-12-28"
+ "generated_at": "2026-12-30"
 }
