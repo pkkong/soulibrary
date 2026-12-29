@@ -367,6 +367,11 @@ BLOG_SEARCH_CARD_COVERS = {
     "싯다르타": "/static/img/blog/book-covers/siddhartha-hesse-munhakdongne.jpg",
     "니체의 초월자": "/static/img/blog/book-covers/nietzsche-ubermensch-heeut.jpg",
     "브람스를 좋아하세요": "/static/img/blog/book-covers/aimez-vous-brahms-sagan-bumwoo.jpg",
+    "월든": "/static/img/blog/book-covers/walden-thoreau-200th-edition.jpg",
+    "생각한다는 착각": "/static/img/blog/book-covers/mind-is-flat-nick-chater-whalebooks.jpg",
+    "내면소통": "/static/img/blog/book-covers/inner-communication-kim-joohan.jpg",
+    "이기적 유전자": "/static/img/blog/book-covers/selfish-gene-dawkins-eulyoo-40th.jpg",
+    "녹나무의 파수꾼": "/static/img/blog/book-covers/camphor-keeper-higashino-somy.jpg",
 }
 CATEGORY_ALIASES = {
     "이용 안내": "guide",
