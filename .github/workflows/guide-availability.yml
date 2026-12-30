@@ -50,7 +50,9 @@ jobs:
   record:
     if: github.event_name != 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # The recorder's own budget is 25 minutes (normal mornings take 17-20); the step
+    # stops at 28 and the job at 35, so the commit below still runs after a cut-short run.
+    timeout-minutes: 35
     permissions:
       contents: write
       actions: write
@@ -75,9 +77,13 @@ jobs:
         run: python scripts/guide_availability_regression_test.py
 
       - name: Record this morning's loan status
+        timeout-minutes: 28
         run: python scripts/build_guide_availability.py --time-budget 1500
 
+      # Also after a failed or timed-out record step: the recorder saves after every
+      # library, so what it finished (and the book numbers it found) is kept.
       - name: Commit record and trigger deploy
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
