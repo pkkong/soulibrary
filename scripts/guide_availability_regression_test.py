@@ -161,6 +161,25 @@ class CheckLibraryTests(unittest.TestCase):
         for text, stage in cases.items():
             self.assertEqual(ga.failure_stage(text), stage, text)
 
+    def test_new_book_numbers_are_searched_a_page_at_a_time(self):
+        # 12-31: a new page list needs ~30 new numbers per library; one run does at most
+        # 24 (in page order) and still asks the statuses, the rest follow next morning.
+        known = {f"k{i}": {"fields": {"code": "mapo", "brcd": str(i)}} for i in range(5)}
+        books = [book(f"k{i}") for i in range(5)] + [book(f"n{i}") for i in range(35)]
+        rows, failures, stats, finder, asker = self.run_check(
+            books, known,
+            find=lambda code, b: ({"code": code, "brcd": b["slug"]}, False),
+            ask=lambda fields, title: ({"status": "available"}, 0.1),
+        )
+        self.assertEqual(finder.call_count, ga.NEW_SEARCHES_PER_RUN)
+        self.assertEqual([c.args[1]["slug"] for c in finder.call_args_list], [f"n{i}" for i in range(24)])
+        self.assertEqual(stats["searches_left"], 11)
+        self.assertEqual(len(rows), 5 + 24, "statuses for every book with a number")
+        rows, failures, stats, finder, asker = self.run_check(books, known, find=lambda code, b: ({"code": code}, False),
+                                                              ask=lambda fields, title: ({"status": "available"}, 0.1))
+        self.assertEqual([c.args[1]["slug"] for c in finder.call_args_list], [f"n{i}" for i in range(24, 35)],
+                         "the next run carries on")
+
     def test_a_wait_past_the_time_budget_ends_the_library(self):
         books = [book(str(i)) for i in range(5)]
         ids = {b["slug"]: {"fields": {"code": "mapo", "brcd": b["slug"]}} for b in books}
@@ -278,6 +297,35 @@ class RecordFileTests(unittest.TestCase):
         with mock.patch.object(ga, "_now", return_value=ga._now() + timedelta(hours=21)):
             self.run_job({"mapo": (ok, 0), "jongno": (ok, 0)})
         self.assertNotEqual(self.path.read_text(encoding="utf-8"), before, "rewritten so the check time does not pass 48 hours")
+
+    def test_each_library_is_saved_as_it_ends(self):
+        # A run cut short (budget, the job's time limit) keeps the libraries finished
+        # so far and the book numbers found, instead of losing the whole morning.
+        ok = [{"slug": "a", "status": "available"}]
+        saved = []
+        real_write = ga._write
+
+        def write(path, data, when):
+            real_write(path, data, when)
+            saved.append(sorted(json.loads(Path(path).read_text(encoding="utf-8"))["libraries"]))
+            if len(saved) == 1:
+                raise KeyboardInterrupt("job stopped")
+
+        with mock.patch.object(ga, "_write", side_effect=write):
+            with self.assertRaises(KeyboardInterrupt):
+                self.run_job({"mapo": (ok, 0), "jongno": (ok, 0)})
+        data = json.loads(self.path.read_text(encoding="utf-8"))
+        self.assertEqual(len(data["libraries"]), 1, "the first library finished is on disk")
+        self.assertEqual(len(data["book_ids"]), 1)
+
+    def test_the_job_commits_what_a_cut_short_run_saved(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/guide-availability.yml").read_text(encoding="utf-8")
+        record = workflow.split("- name: Record this morning's loan status", 1)[1].split("- name:", 1)[0]
+        commit = workflow.split("- name: Commit record and trigger deploy", 1)[1].split("run:", 1)[0]
+        self.assertIn("--time-budget 1500", record)
+        self.assertIn("timeout-minutes: 28", record)
+        self.assertIn("if: ${{ !cancelled() }}", commit)
+        self.assertIn("timeout-minutes: 35", workflow.split("record:", 1)[1].split("steps:", 1)[0])
 
     def test_record_holds_no_personal_or_search_data(self):
         data = self.run_job({"mapo": ([{"slug": "a", "status": "loaned", "reserved": 2}], 0), "jongno": ([], 0)})
