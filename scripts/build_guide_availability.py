@@ -21,6 +21,11 @@ previous record and gets no new one. Every failure is logged with its time,
 step (search or status) and where the connection broke.
 The live search's breaker (skip a library for 5 minutes after 2 failures) is
 switched off here: this job paces and stops libraries by its own rules.
+A library searches at most NEW_SEARCHES_PER_RUN new book numbers a run (in the
+page's order), so a day with many new books (a new page list) still leaves time
+for the status checks; the rest are searched on the following mornings.
+The file is saved after every library, so a run cut short (time budget, the
+job's time limit) keeps every library finished so far and every number found.
 With --probe it only checks one book per library and prints whether this
 machine can read each library (used before the daily job is turned on).
 
@@ -36,7 +41,7 @@ import re
 import sys
 import threading
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlencode
@@ -77,6 +82,7 @@ GIVE_UP_AFTER = 5  # this many failures in a row: stop asking this library (one 
 BACKOFF_SEC = (30, 60, 120)  # wait before the next request after 1, 2, 3+ failures in a row
 RETRY_AFTER_SEC = 300  # a stopped library is retried no sooner than this after it stopped
 RETRY_MIN_LEFT_SEC = 180  # and only if at least this much of the time budget is left then
+NEW_SEARCHES_PER_RUN = 24  # new book numbers one library looks up per run (the page shows 24)
 
 _status_app = Flask(__name__)
 _status_app.register_blueprint(status_api_bp)
@@ -331,6 +337,9 @@ def check_library(code, books, ids, delay, deadline):
             known = None
         if known and (known.get("fields") or _days_since(known.get("searched_at"), today) < MISSING_RETRY_DAYS):
             continue
+        if stats["searches"] >= NEW_SEARCHES_PER_RUN:
+            stats["searches_left"] = stats.get("searches_left", 0) + 1  # next morning
+            continue
         if time.monotonic() > deadline or not pacer.wait(deadline):
             break
         stats["searches"] += 1
@@ -403,6 +412,14 @@ def read_data(path):
     return {"version": VERSION, "libraries": {}, "book_ids": {}}
 
 
+def _write(path, data, when):
+    data["generated_at"] = when.isoformat(timespec="minutes")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    os.replace(tmp, path)
+
+
 def run(args):
     path = Path(args.out)
     old = read_data(path)
@@ -413,6 +430,12 @@ def run(args):
         targets = [t for t in targets if t[0] in wanted or t[1] in wanted]
     deadline = time.monotonic() + args.time_budget
     started_at = _now()
+    newest_old = max((entry.get("checked_at") or "" for entry in old["libraries"].values()), default="")
+    try:
+        old_age_h = (started_at - datetime.fromisoformat(newest_old)).total_seconds() / 3600
+    except ValueError:
+        old_age_h = 9999
+    stale = old_age_h >= STALE_REWRITE_HOURS
 
     def one(target):
         key, code = target
@@ -438,13 +461,18 @@ def run(args):
         print(f"{label}{key:13} {code:16} candidates={len(books):2} searches={stats['searches']:2} "
               f"search_failures={stats['search_failures']:2} status_ok={ok:2} status_failed={failures:2} "
               f"available={sum(1 for r in rows if r.get('status') == 'available'):2} "
-              f"{'recorded' if recorded else 'stopped (5 in a row)' if stats.get('gave_up') else 'NOT recorded (kept previous)'}",
+              f"{'recorded' if recorded else 'stopped (5 in a row)' if stats.get('gave_up') else 'NOT recorded (kept previous)'}"
+              f"{' searches_left=' + str(stats['searches_left']) if stats.get('searches_left') else ''}",
               flush=True)
+        # Saved as each library ends, so a run cut short keeps what it did.
+        if stale or _comparable(data) != _comparable(old):
+            _write(path, data, started_at)
         return stats.get("gave_up")
 
     stopped = []
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-        for result in pool.map(one, targets):
+        for future in as_completed([pool.submit(one, target) for target in targets]):
+            result = future.result()
             if record(*result):
                 stopped.append((*result[:2], result[-1].get("stopped_at") or time.monotonic()))
 
@@ -468,23 +496,14 @@ def run(args):
     if retry:
         print(f"Retrying once: {', '.join(code for _key, code, _start in retry)}", flush=True)
         with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-            for result in pool.map(again, retry):
-                record(*result, label="retry ")
+            for future in as_completed([pool.submit(again, item) for item in retry]):
+                record(*future.result(), label="retry ")
 
     changed = _comparable(data) != _comparable(old)
-    newest_old = max((entry.get("checked_at") or "" for entry in old["libraries"].values()), default="")
-    try:
-        old_age_h = (started_at - datetime.fromisoformat(newest_old)).total_seconds() / 3600
-    except ValueError:
-        old_age_h = 9999
-    if not changed and old_age_h < STALE_REWRITE_HOURS:
+    if not changed and not stale:
         print("No result changed; file left as is.")
         return 0
-    data["generated_at"] = started_at.isoformat(timespec="minutes")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    os.replace(tmp, path)
+    _write(path, data, started_at)
     print(f"Wrote {path} ({sum(1 for recorded in summary.values() if recorded)}/{len(summary)} libraries recorded).")
     return 0
 
