@@ -1748,8 +1748,9 @@ def _guide_book_list(guide, record, limit=24):
 
     Each item is a copy of the catalog book with "guide_state" ("available" or
     "loaned" as the record said, None when the record does not have the book) and,
-    for the first GUIDE_LIVE_CHECK_BOOKS with a known book number,
-    "guide_status_lib" for asking its status again."""
+    for those of the first GUIDE_LIVE_CHECK_BOOKS with a state and a known book number,
+    "guide_status_lib" for asking its status again. When the record knows fewer than
+    half of the books, no book carries a state or a book number."""
     usual, total = _guide_books(guide, limit=limit)
     if not record:
         return [dict(book, guide_state=None, guide_status_lib=None) for book in usual], total
@@ -1758,10 +1759,16 @@ def _guide_book_list(guide, record, limit=24):
     by_slug = {slug: picks[slug] for slug in record["order"] if slug in picks}
     books = []
     for index, book in enumerate(guide_availability.order_books(record, by_slug, usual, limit=limit)):
-        lib = record["ids"].get(book.get("slug")) if index < GUIDE_LIVE_CHECK_BOOKS else None
         state = record["status"].get(book.get("slug"))
-        books.append(dict(book, guide_state=state if state in ("available", "loaned") else None,
-                          guide_status_lib=lib))
+        state = state if state in ("available", "loaned") else None
+        # Asked again only where the record already put a mark, so the page's own
+        # check never marks a card the record left blank.
+        lib = record["ids"].get(book.get("slug")) if index < GUIDE_LIVE_CHECK_BOOKS and state else None
+        books.append(dict(book, guide_state=state, guide_status_lib=lib))
+    # A record that knows fewer than half of the page's books (made before the list
+    # changed) would mark only a few cards: the page then shows no marks at all.
+    if sum(1 for book in books if book["guide_state"]) * 2 < len(books):
+        return [dict(book, guide_state=None, guide_status_lib=None) for book in usual], total
     return books, total
 
 
@@ -1998,7 +2005,7 @@ def library_guide_page(key):
         record = None
     books, book_total = _guide_book_list(guide, record)
     guide_check = None
-    if record:
+    if record and any(book["guide_state"] for book in books):
         # The headline counts the books on the page as the record found them; the
         # page's own later checks change the marks only, never these numbers.
         checked = [book for book in books if book["guide_state"]]

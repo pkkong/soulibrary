@@ -2403,6 +2403,54 @@ class GuidePageRecordTests(unittest.TestCase):
         self.assertEqual(len(marks), 24)
         self.assertEqual(sum(1 for _c, text in marks if text == ""), 4)
 
+    def test_a_record_that_knows_fewer_than_half_shows_no_marks(self):
+        # 12-31: right after the page lists changed, the morning record still holds the
+        # old books; marking 2-7 of 24 cards left blank lines and an odd headline.
+        before = self.page({})
+        data = self.data()
+        page_books = data["libraries"]["nowon"]["books"][:24]
+        data["libraries"]["nowon"]["books"] = page_books[:11]  # 11 of 24
+        html = self.page(data)
+        self.assertNotIn("guide-checked", html)
+        self.assertNotIn("확인했을 때", html)
+        self.assertNotIn("guide-book-mark", html, "no mark line, so no blank line under the cover")
+        self.assertNotIn("has-marks", html)
+        self.assertNotIn("data-status-lib", html, "the page asks nothing again either")
+        self.assertIn("대출 상태는 책 상세에서 확인할 수 있어요.", html)
+        self.assertEqual(re.findall(r'href="/books/([^"]+)"', html), re.findall(r'href="/books/([^"]+)"', before))
+        data["libraries"]["nowon"]["books"] = page_books[:12]  # half: as before
+        html = self.page(data)
+        self.assertEqual(self.headline(html), "12월 17일 오전 6:40에 확인했을 때 12권 중 2권을 빌릴 수 있었어요.")
+        self.assertEqual(len(self.marks(html)), 24)
+
+    def test_the_page_asks_again_only_for_marked_books(self):
+        data = self.data()
+        books = data["libraries"]["nowon"]["books"]
+        books[3]["status"] = "failed"  # in the record, but no state
+        html = self.page(data)
+        asked = re.findall(r'<span class="guide-book-mark[^"]*" data-status-lib="[^"]*">([^<]*)</span>', html)
+        self.assertEqual(len(asked), 7, "the failed book, among the first 8, is not asked")
+        self.assertNotIn("", asked, "a card the record left blank is never marked by the page")
+
+    def test_small_guides_follow_the_same_half_rule(self):
+        from app_search import _guide_book_list
+        from library_guides import get_library_guide
+        for key, shown in (("seongbuk", 5), ("yeongdeungpo", 7)):
+            guide = get_library_guide(key)
+            plain, _total = _guide_book_list(guide, None)
+            slugs = [book["slug"] for book in plain]
+            self.assertEqual(len(slugs), shown, key)
+            need = (shown + 1) // 2
+            for known, marked in ((need - 1, False), (need, True)):
+                record = {"label": "x", "status": {slug: "available" for slug in slugs[:known]},
+                          "order": slugs[:known], "ids": {slug: {"code": key} for slug in slugs[:known]}}
+                books, _total = _guide_book_list(guide, record)
+                states = [book["guide_state"] for book in books]
+                self.assertEqual(any(states), marked, (key, known))
+                if not marked:
+                    self.assertEqual([book["slug"] for book in books], slugs)
+                    self.assertFalse(any(book["guide_status_lib"] for book in books))
+
     def test_old_missing_or_broken_records_show_the_page_as_before(self):
         before = self.page({})
         for data in (self.data(checked_at="2026-12-15T11:59+09:00"),  # 48 h and 1 minute
@@ -2511,7 +2559,10 @@ class GuideBookPickTests(unittest.TestCase):
         other = next(book["slug"] for book in get_seo_books()
                      if book["slug"] not in page and any(lib.get("code") == "mapo"
                                                          for lib in (book.get("snapshot") or {}).get("libraries") or []))
-        record = {"label": "x", "status": {other: "available", page[5]: "available"}, "order": [other, page[5]], "ids": {}}
+        known = [page[5]] + page[12:24]  # half the page, plus a book from before
+        status = {slug: "loaned" for slug in known}
+        status.update({other: "available", page[5]: "available"})
+        record = {"label": "x", "status": status, "order": [other] + known, "ids": {}}
         books, _total = _guide_book_list(guide, record)
         slugs = [book["slug"] for book in books]
         self.assertNotIn(other, slugs)
