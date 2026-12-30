@@ -2423,5 +2423,98 @@ class GuidePageRecordTests(unittest.TestCase):
         self.assertEqual(self.ga.time_label(datetime.fromisoformat("2026-12-15T12:30+09:00")), "12월 15일 오후 12:30")
 
 
+from collections import Counter  # noqa: E402
+
+from seo_books import get_seo_books  # noqa: E402
+
+
+class GuideBookPickTests(unittest.TestCase):
+    """Guide pages' '인기 전자책' lists (12-30): held by the guide, at most two guide pages per
+    book, well-known books first, the same on every visit."""
+
+    @staticmethod
+    def fake(slug, holders, count):
+        libraries = [{"code": code, "service_type": "Subscription" if code.endswith("_subs") else "Owned"}
+                     for code in holders]
+        return {"slug": slug, "title": slug, "snapshot": {"image_url": "x", "holding_count": count,
+                                                         "libraries": libraries}}
+
+    def test_rules_on_a_small_catalog(self):
+        import guide_books
+        guides = [{"key": key, "codes": [key]} for key in ("a", "b", "c")]
+        books = [self.fake(f"top{i}", ["a", "b", "c"], 30 - i) for i in range(3)]
+        books += [self.fake(f"mid{i}", ["a", "b", "c"], 20) for i in range(6)]
+        books += [self.fake("rare", ["a", "b", "c"], 3), self.fake("only-c", ["c"], 25)]
+        with patch.object(guide_books, "PAGE_BOOKS", 4):
+            picks = guide_books.pick_books(guides, books, limit=4)
+        seen = Counter(book["slug"] for chosen in picks.values() for book in chosen)
+        self.assertTrue(all(count <= 2 for count in seen.values()), seen)
+        self.assertNotIn("rare", seen)  # held by few libraries: only to fill up
+        self.assertIn("only-c", [book["slug"] for book in picks["c"]])
+        self.assertNotIn("only-c", [book["slug"] for book in picks["a"] + picks["b"]])
+        for chosen in picks.values():  # most-held first on the page
+            counts = [book["snapshot"]["holding_count"] for book in chosen]
+            self.assertEqual(counts, sorted(counts, reverse=True))
+        self.assertEqual(picks, guide_books.pick_books(guides, books, limit=4))
+
+    def test_a_guide_with_few_books_still_fills_its_page(self):
+        import guide_books
+        guides = [{"key": key, "codes": [key]} for key in ("a", "b", "c")]
+        books = [self.fake(f"b{i}", ["a", "b", "c"], 30 - i) for i in range(2)] + [self.fake("low", ["c"], 2)]
+        picks = guide_books.pick_books(guides, books, limit=3)
+        self.assertEqual({key: len(chosen) for key, chosen in picks.items()}, {"a": 2, "b": 2, "c": 3})
+
+    def test_the_owned_collection_goes_first(self):
+        import guide_books
+        guide = {"key": "gwangjin", "codes": ["gwangjin", "gwangjin_subs"]}
+        books = [self.fake("subs-only", ["gwangjin_subs"], 30), self.fake("owned", ["gwangjin"], 20)]
+        with patch.object(guide_books, "PAGE_BOOKS", 1):
+            picks = guide_books.pick_books([guide], books, limit=1)
+        self.assertEqual([book["slug"] for book in picks["gwangjin"]], ["owned"])
+
+    def test_real_guide_pages(self):
+        from app_search import _guide_books, get_library_guides
+        guides = get_library_guides()
+        shown = {}
+        for guide in guides:
+            books, total = _guide_books(guide)
+            codes = set(guide["codes"])
+            self.assertEqual(len(books), min(24, total), guide["key"])
+            for book in books:
+                self.assertTrue(any(lib.get("code") in codes for lib in book["snapshot"]["libraries"]),
+                                (guide["key"], book["slug"]))
+            shown[guide["key"]] = [book["slug"] for book in books]
+        pages = Counter(slug for slugs in shown.values() for slug in slugs)
+        full = [key for key, slugs in shown.items() if len(slugs) == 24]
+        self.assertGreater(len(pages), 24 * len(full) // 3)  # was about 2 pages' worth before 12-30
+        self.assertEqual(shown, {guide["key"]: [book["slug"] for book in _guide_books(guide)[0]] for guide in guides})
+
+    def test_the_morning_check_asks_for_the_page_books(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import build_guide_availability as builder
+        from app_search import _guide_books
+        from library_guides import get_library_guide
+        for key, code in (("gwangjin", "gwangjin"), ("mapo", "mapo"), ("sen", "sen_owned")):
+            page = [book["slug"] for book in _guide_books(get_library_guide(key))[0]]
+            asked = [book["slug"] for book in builder.candidates(code, 40, key)]
+            self.assertEqual(asked[:len(page)], page, key)
+
+    def test_an_older_record_adds_no_other_books(self):
+        import guide_availability
+        from app_search import _guide_book_list, _guide_books
+        from library_guides import get_library_guide
+        guide = get_library_guide("mapo")
+        page = [book["slug"] for book in _guide_books(guide)[0]]
+        other = next(book["slug"] for book in get_seo_books()
+                     if book["slug"] not in page and any(lib.get("code") == "mapo"
+                                                         for lib in (book.get("snapshot") or {}).get("libraries") or []))
+        record = {"label": "x", "status": {other: "available", page[5]: "available"}, "order": [other, page[5]], "ids": {}}
+        books, _total = _guide_book_list(guide, record)
+        slugs = [book["slug"] for book in books]
+        self.assertNotIn(other, slugs)
+        self.assertEqual(slugs[0], page[5])
+        self.assertEqual(sorted(slugs), sorted(page))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
