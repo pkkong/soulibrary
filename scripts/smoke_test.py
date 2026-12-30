@@ -1951,7 +1951,7 @@ def main():
     assert_blog_topic_formats(client, posts)
     guide_blog = assert_response(client, "/blog/category/guide")
     guide_blog_body = guide_blog.get_data(as_text=True)
-    if "blog-primary-list" not in guide_blog_body or "서울 전자도서관을 처음 이용할 때 준비할 것" not in guide_blog_body:
+    if "blog-primary-list" not in guide_blog_body or "서울온 도서관 회원증 등록부터 전자책 대출까지" not in guide_blog_body:
         raise AssertionError("blog category filter did not render guide posts")
     for category in blog_categories:
         topic_path = f"/blog/category/{category['slug']}"
@@ -2020,7 +2020,7 @@ def main():
             raise AssertionError(f"book post {post['slug']} has no reader-facing topic")
     searched_blog = assert_response(client, f"/blog?blog_q={quote('서울온')}")
     searched_blog_body = searched_blog.get_data(as_text=True)
-    if "blog-primary-list" not in searched_blog_body or "서울 전자도서관을 처음 이용할 때 준비할 것" not in searched_blog_body:
+    if "blog-primary-list" not in searched_blog_body or "서울온 도서관 회원증 등록부터 전자책 대출까지" not in searched_blog_body:
         raise AssertionError("blog search did not render matching posts")
     searched_cards = blog_primary_cards(searched_blog_body)
     if searched_blog_body.count('class="blog-search-status"') != 1 or f"검색 결과 {len(searched_cards)}편" not in searched_blog_body:
