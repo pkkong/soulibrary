@@ -1447,6 +1447,27 @@ def assert_live_smoke_shared_mode_contract():
     assert re.search(r"SHELF_SHARE_SMOKE_MODE: (warn|block)\n", workflow[indexnow_at:shared_at])
 
 
+def assert_indexnow_runs_without_app_packages():
+    """The deploy job has only plain Python. A guide change once stopped the send on a missing package (12-31)."""
+    from library_guides import get_library_guides
+
+    code = (
+        "import json, sys\n"
+        "sys.modules.update({name: None for name in ('requests', 'flask', 'bs4', 'dotenv')})\n"
+        "sys.path.insert(0, 'scripts')\n"
+        "import indexnow_submit as s\n"
+        "changed = 'web/data/library_guides_screen.json\\n' + s.CATALOG_REL\n"
+        "s._git = lambda *args: changed if args[0] == 'diff' else '{}'\n"
+        "print(json.dumps(s._changed_urls('x')))\n"
+    )
+    run = subprocess.run([sys.executable, "-c", code], cwd=ROOT_DIR, capture_output=True, text=True, check=False)
+    assert run.returncode == 0, run.stderr
+    urls = json.loads(run.stdout)
+    sent = [url.rsplit("/", 1)[-1] for url in urls if "/libraries/" in url]
+    assert sent == [guide["key"] for guide in get_library_guides()], sent
+    assert any("/books/" in url for url in urls), "book pages should be sent too"
+
+
 def assert_indexnow_base_contract():
     """IndexNow compares from the last release it went out for, so cancelled or failed runs lose nothing."""
     import contextlib
@@ -1759,6 +1780,7 @@ def main():
     assert_seoul_connect_retry_contract()
     assert_search_stream_origin_contract(client)
     assert_live_smoke_shared_mode_contract()
+    assert_indexnow_runs_without_app_packages()
     assert_indexnow_base_contract()
     assert_dns_fallback_contract()
 

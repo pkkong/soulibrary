@@ -11,13 +11,14 @@ Changed pages are worked out from the git diff:
   content/blog/<slug>.md          -> /blog/<slug> (+ /blog)
   content/books/<slug>.md         -> /books/<slug> (book write-up added or edited)
   web/data/seo_books_catalog.json -> /books/<slug> for new books or changed holdings (+ /books)
-  web/data/library_guides_research.json, web/library_guides.py -> /libraries/*
+  web/data/library_guides_{research,screen}.json, web/library_guides.py -> /libraries/*
   web/data/indexnow_full_resubmit.txt changed -> every URL in the live sitemaps
 
 The key file is served by the app at /<key>.txt (see INDEXNOW_KEY in web/app_search.py).
 """
 
 import argparse
+import ast
 import json
 import os
 import re
@@ -39,6 +40,11 @@ ENDPOINTS = (
     "https://api.indexnow.org/indexnow",
 )
 CATALOG_REL = "web/data/seo_books_catalog.json"
+GUIDE_RELS = {
+    "web/data/library_guides_research.json",
+    "web/data/library_guides_screen.json",
+    "web/library_guides.py",
+}
 # Editing this file (e.g. bumping the date inside) makes the next deploy resubmit every sitemap URL.
 FULL_RESUBMIT_REL = "web/data/indexnow_full_resubmit.txt"
 
@@ -49,6 +55,15 @@ def _key():
     if not match:
         raise SystemExit("INDEXNOW_KEY not found in web/app_search.py")
     return match.group(1)
+
+
+def _guide_keys():
+    """Guide page keys read from the source: the deploy job has no app packages (requests) to import it."""
+    tree = ast.parse((ROOT_DIR / "web" / "library_guides.py").read_text(encoding="utf-8"))
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "GUIDE_ORDER":
+            return [key for key, _area in ast.literal_eval(node.value)]
+    raise SystemExit("GUIDE_ORDER not found in web/library_guides.py")
 
 
 def _git(*args):
@@ -83,11 +98,9 @@ def _changed_urls(before):
         match = re.fullmatch(r"content/books/([^/_][^/]*)\.md", path)
         if match and (ROOT_DIR / path).exists():
             urls.append(f"{BASE}/books/{quote(match.group(1))}")
-    if any(path in {"web/data/library_guides_research.json", "web/library_guides.py"} for path in changed):
-        from library_guides import get_library_guides
-
+    if GUIDE_RELS.intersection(changed):
         urls.append(f"{BASE}/libraries")
-        urls.extend(f"{BASE}/libraries/{guide['key']}" for guide in get_library_guides())
+        urls.extend(f"{BASE}/libraries/{key}" for key in _guide_keys())
     if CATALOG_REL in changed:
         import seo_books
 
