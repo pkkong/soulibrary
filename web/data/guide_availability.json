@@ -764,6 +764,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "지적-대화를-위한-넓고-얕은-지식": {
+    "fields": {
+     "brcd": "4801190313187",
+     "code": "dobong",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1112672901",
+     "title": "지적 대화를 위한 넓고 얕은 지식 1"
+    },
+    "found_at": "2026-12-30"
+   },
    "직지": {
     "fields": {
      "brcd": "4808965708322",
@@ -1578,6 +1591,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "지적-대화를-위한-넓고-얕은-지식": {
+    "fields": {
+     "brcd": "4801190313187",
+     "code": "dongdaemun",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "지적 대화를 위한 넓고 얕은 지식. 1"
+    },
+    "found_at": "2026-12-30"
+   },
    "직지": {
     "fields": {
      "brcd": "77728314",
@@ -2316,6 +2341,18 @@
      "title": "존리의 부자되기 습관"
     },
     "found_at": "2026-12-16"
+   },
+   "지적-대화를-위한-넓고-얕은-지식": {
+    "fields": {
+     "brcd": "4801190313187",
+     "code": "dongjak",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "지적 대화를 위한 넓고 얕은 지식. 1"
+    },
+    "found_at": "2026-12-30"
    },
    "창문-넘어-도망친-100세-노인": {
     "fields": {
@@ -3977,6 +4014,16 @@
     },
     "found_at": "2026-12-16"
    },
+   "지적-대화를-위한-넓고-얕은-지식": {
+    "fields": {
+     "code": "gangdong_owned",
+     "goods_id": "89241464",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "지적 대화를 위한 넓고 얕은 지식 1"
+    },
+    "found_at": "2026-12-30"
+   },
    "직지": {
     "fields": {
      "code": "gangdong_owned",
@@ -4659,6 +4706,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "지적-대화를-위한-넓고-얕은-지식": {
+    "fields": {
+     "code": "gangnam",
+     "content_id": "KB002748",
+     "platform_code": "Gangnam",
+     "service_type": "Owned",
+     "title": "지적 대화를 위한 넓고 얕은 지식. 1"
+    },
+    "found_at": "2026-12-30"
+   },
    "직지": {
     "fields": {
      "code": "gangnam",
@@ -5331,6 +5388,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "지적-대화를-위한-넓고-얕은-지식": {
+    "fields": {
+     "code": "gangseo",
+     "goods_id": "89241464",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "지적 대화를 위한 넓고 얕은 지식 1"
+    },
+    "found_at": "2026-12-30"
+   },
    "직지": {
     "fields": {
      "code": "gangseo",
@@ -5982,6 +6049,16 @@
      "title": "존리의 부자되기 습관"
     },
     "found_at": "2026-12-15"
+   },
+   "지적-대화를-위한-넓고-얕은-지식": {
+    "fields": {
+     "code": "geumcheon",
+     "content_id": "F0000063",
+     "platform_code": "Bookcube",
+     "service_type": "Owned",
+     "title": "지적 대화를 위한 넓고 얕은 지식 1"
+    },
+    "found_at": "2026-12-30"
    },
    "직지": {
     "fields": {
@@ -6726,6 +6803,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "지적-대화를-위한-넓고-얕은-지식": {
+    "fields": {
+     "brcd": "4801190313187",
+     "code": "guro",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "지적 대화를 위한 넓고 얕은 지식. 1"
+    },
+    "found_at": "2026-12-30"
+   },
    "직지": {
     "fields": {
      "brcd": "4808965708322",
@@ -7361,6 +7450,16 @@
      "title": "존리의 부자되기 습관"
     },
     "found_at": "2026-12-15"
+   },
+   "지적-대화를-위한-넓고-얕은-지식": {
+    "fields": {
+     "code": "gwanak",
+     "goods_id": "89241464",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "지적 대화를 위한 넓고 얕은 지식 1"
+    },
+    "found_at": "2026-12-30"
    },
    "직지": {
     "fields": {
@@ -8164,6 +8263,18 @@
     },
     "found_at": "2026-12-16"
    },
+   "지적-대화를-위한-넓고-얕은-지식": {
+    "fields": {
+     "brcd": "4801190313187",
+     "code": "gwangjin",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "지적 대화를 위한 넓고 얕은 지식. 1"
+    },
+    "found_at": "2026-12-30"
+   },
    "직지": {
     "fields": {
      "brcd": "4808965708322",
@@ -8727,6 +8838,16 @@
      "title": "저주토끼"
     },
     "found_at": "2026-12-16"
+   },
+   "지적-대화를-위한-넓고-얕은-지식": {
+    "fields": {
+     "code": "jongno",
+     "goods_id": "89241464",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "지적 대화를 위한 넓고 얕은 지식 1"
+    },
+    "found_at": "2026-12-30"
    },
    "직지": {
     "fields": {
@@ -9507,6 +9628,18 @@
      "title": "존리의 부자되기 습관(10만부 기념 리커버 한정판)"
     },
     "found_at": "2026-12-15"
+   },
+   "지적-대화를-위한-넓고-얕은-지식": {
+    "fields": {
+     "brcd": "4801190313187",
+     "code": "junggu",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "지적 대화를 위한 넓고 얕은 지식. 1"
+    },
+    "found_at": "2026-12-30"
    },
    "직지": {
     "fields": {
@@ -11176,6 +11309,18 @@
     },
     "found_at": "2026-12-16"
    },
+   "지적-대화를-위한-넓고-얕은-지식": {
+    "fields": {
+     "brcd": "4801190313187",
+     "code": "mapo",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "지적 대화를 위한 넓고 얕은 지식. 1"
+    },
+    "found_at": "2026-12-30"
+   },
    "직지": {
     "fields": {
      "brcd": "4808965708322",
@@ -11964,6 +12109,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "지적-대화를-위한-넓고-얕은-지식": {
+    "fields": {
+     "brcd": "4801190313187",
+     "code": "nowon",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1112672901",
+     "title": "지적 대화를 위한 넓고 얕은 지식. 1"
+    },
+    "found_at": "2026-12-30"
+   },
    "직지": {
     "fields": {
      "brcd": "4808965708322",
@@ -12566,6 +12724,16 @@
      "title": "존리의 부자되기 습관"
     },
     "found_at": "2026-12-15"
+   },
+   "지적-대화를-위한-넓고-얕은-지식": {
+    "fields": {
+     "code": "sen_owned",
+     "content_id": "979IP1190313254",
+     "platform_code": "SeoulEducation",
+     "service_type": "Owned",
+     "title": "지적 대화를 위한 넓고 얕은 지식 1"
+    },
+    "found_at": "2026-12-30"
    },
    "직지": {
     "fields": {
@@ -13361,6 +13529,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "지적-대화를-위한-넓고-얕은-지식": {
+    "fields": {
+     "brcd": "4801190313187",
+     "code": "seocho",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "지적 대화를 위한 넓고 얕은 지식. 1"
+    },
+    "found_at": "2026-12-30"
+   },
    "직지": {
     "fields": {
      "brcd": "4808965708322",
@@ -14096,6 +14276,18 @@
      "title": "존리의 부자되기 습관"
     },
     "found_at": "2026-12-15"
+   },
+   "지적-대화를-위한-넓고-얕은-지식": {
+    "fields": {
+     "brcd": "4801190313187",
+     "code": "seodaemun_owned",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "지적 대화를 위한 넓고 얕은 지식. 1"
+    },
+    "found_at": "2026-12-30"
    },
    "직지": {
     "fields": {
@@ -14962,6 +15154,19 @@
     },
     "found_at": "2026-12-27"
    },
+   "지적-대화를-위한-넓고-얕은-지식": {
+    "fields": {
+     "brcd": "4801190313187",
+     "code": "seongdong",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1112672901",
+     "title": "지적 대화를 위한 넓고 얕은 지식 1"
+    },
+    "found_at": "2026-12-30"
+   },
    "창문-넘어-도망친-100세-노인": {
     "fields": {
      "brcd": "4808932916194",
@@ -15801,6 +16006,16 @@
     },
     "found_at": "2026-12-16"
    },
+   "지적-대화를-위한-넓고-얕은-지식": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "89241464",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "지적 대화를 위한 넓고 얕은 지식 1"
+    },
+    "found_at": "2026-12-30"
+   },
    "직지": {
     "fields": {
      "code": "seoul",
@@ -16612,6 +16827,19 @@
      "title": "존리의 부자되기 습관(10만부 기념 리커버 한정판)"
     },
     "found_at": "2026-12-15"
+   },
+   "지적-대화를-위한-넓고-얕은-지식": {
+    "fields": {
+     "brcd": "4801190313187",
+     "code": "yangcheon_owned",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1112672901",
+     "title": "지적 대화를 위한 넓고 얕은 지식. 1"
+    },
+    "found_at": "2026-12-30"
    },
    "직지": {
     "fields": {
@@ -17450,6 +17678,18 @@
     },
     "found_at": "2026-12-16"
    },
+   "지적-대화를-위한-넓고-얕은-지식": {
+    "fields": {
+     "brcd": "4801190313187",
+     "code": "yongsan",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "지적 대화를 위한 넓고 얕은 지식. 1"
+    },
+    "found_at": "2026-12-30"
+   },
    "직지": {
     "fields": {
      "brcd": "4808965708322",
@@ -17538,7 +17778,7 @@
    }
   }
  },
- "generated_at": "2026-12-29T12:58+09:00",
+ "generated_at": "2026-12-30T11:11+09:00",
  "libraries": {
   "dobong": {
    "books": [
@@ -17551,9 +17791,8 @@
      "status": "available"
     },
     {
-     "reserved": 0,
      "slug": "어서-오세요-휴남동-서점입니다",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "slug": "그냥-하지-말라",
@@ -17565,7 +17804,7 @@
      "status": "loaned"
     },
     {
-     "reserved": 1,
+     "reserved": 2,
      "slug": "물고기는-존재하지-않는다",
      "status": "loaned"
     },
@@ -17612,7 +17851,7 @@
      "status": "available"
     },
     {
-     "reserved": 1,
+     "reserved": 0,
      "slug": "연애의-행방",
      "status": "loaned"
     },
@@ -17672,6 +17911,10 @@
      "status": "available"
     },
     {
+     "slug": "지적-대화를-위한-넓고-얕은-지식",
+     "status": "available"
+    },
+    {
      "reserved": 3,
      "slug": "미움받을-용기",
      "status": "loaned"
@@ -17689,8 +17932,9 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "저주토끼",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "reserved": 0,
@@ -17709,14 +17953,9 @@
     {
      "slug": "방금-떠나온-세계",
      "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "슬픔을-공부하는-슬픔",
-     "status": "loaned"
     }
    ],
-   "checked_at": "2026-12-29T12:58+09:00",
+   "checked_at": "2026-12-30T11:11+09:00",
    "guide": "dobong"
   },
   "dongdaemun": {
@@ -17739,9 +17978,8 @@
      "status": "loaned"
     },
     {
-     "reserved": 0,
      "slug": "돈의-속성",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "reserved": 0,
@@ -17850,6 +18088,11 @@
      "status": "available"
     },
     {
+     "reserved": 0,
+     "slug": "지적-대화를-위한-넓고-얕은-지식",
+     "status": "loaned"
+    },
+    {
      "reserved": 1,
      "slug": "미움받을-용기",
      "status": "loaned"
@@ -17875,8 +18118,9 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "마흔에-읽는-니체",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "명상록",
@@ -17886,13 +18130,9 @@
      "reserved": 0,
      "slug": "방금-떠나온-세계",
      "status": "loaned"
-    },
-    {
-     "slug": "슬픔을-공부하는-슬픔",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-29T12:58+09:00",
+   "checked_at": "2026-12-30T11:11+09:00",
    "guide": "dongdaemun"
   },
   "dongjak": {
@@ -17947,9 +18187,8 @@
      "status": "available"
     },
     {
-     "reserved": 0,
      "slug": "멋진-신세계",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "slug": "방구석-미술관",
@@ -17973,17 +18212,17 @@
      "status": "loaned"
     },
     {
+     "reserved": 0,
      "slug": "이기적-유전자",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "군주론",
      "status": "available"
     },
     {
-     "reserved": 0,
      "slug": "돌이킬-수-있는",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "slug": "창문-넘어-도망친-100세-노인",
@@ -18010,12 +18249,17 @@
      "status": "available"
     },
     {
+     "slug": "지적-대화를-위한-넓고-얕은-지식",
+     "status": "available"
+    },
+    {
      "slug": "미움받을-용기",
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "부의-추월차선",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "시간은-흐르지-않는다",
@@ -18057,13 +18301,9 @@
     {
      "slug": "동물농장",
      "status": "available"
-    },
-    {
-     "slug": "사장학개론",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-29T12:58+09:00",
+   "checked_at": "2026-12-30T11:11+09:00",
    "guide": "dongjak"
   },
   "eunpyeong": {
@@ -18189,8 +18429,9 @@
      "status": "available"
     },
     {
+     "reserved": 1,
      "slug": "차라투스트라는-이렇게-말했다",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "reserved": 0,
@@ -18243,7 +18484,7 @@
      "status": "available"
     }
    ],
-   "checked_at": "2026-12-29T12:58+09:00",
+   "checked_at": "2026-12-30T11:11+09:00",
    "guide": "eunpyeong"
   },
   "gangbuk": {
@@ -18435,7 +18676,7 @@
      "status": "available"
     },
     {
-     "reserved": 5,
+     "reserved": 4,
      "slug": "돈의-속성",
      "status": "loaned"
     },
@@ -18544,6 +18785,11 @@
     {
      "slug": "세상의-마지막-기차역",
      "status": "available"
+    },
+    {
+     "reserved": 1,
+     "slug": "지적-대화를-위한-넓고-얕은-지식",
+     "status": "loaned"
     },
     {
      "reserved": 1,
@@ -18591,13 +18837,9 @@
      "reserved": 1,
      "slug": "슬픔을-공부하는-슬픔",
      "status": "loaned"
-    },
-    {
-     "slug": "그-산이-정말-거기-있었을까",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-29T12:58+09:00",
+   "checked_at": "2026-12-30T11:11+09:00",
    "guide": "gangdong"
   },
   "gangnam": {
@@ -18611,22 +18853,20 @@
      "status": "available"
     },
     {
-     "reserved": 1,
      "slug": "어서-오세요-휴남동-서점입니다",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "slug": "그냥-하지-말라",
-     "status": "failed"
+     "status": "available"
     },
     {
      "slug": "돈의-속성",
      "status": "available"
     },
     {
-     "reserved": 2,
      "slug": "물고기는-존재하지-않는다",
-     "status": "loaned"
+     "status": "failed"
     },
     {
      "slug": "여덟-단어",
@@ -18634,7 +18874,7 @@
     },
     {
      "slug": "도파민네이션",
-     "status": "available"
+     "status": "failed"
     },
     {
      "slug": "골든아워",
@@ -18642,7 +18882,7 @@
     },
     {
      "slug": "노랜드",
-     "status": "available"
+     "status": "failed"
     },
     {
      "slug": "공간이-만든-공간",
@@ -18650,23 +18890,23 @@
     },
     {
      "slug": "나는-나로-살기로-했다",
-     "status": "available"
+     "status": "failed"
     },
     {
      "slug": "멋진-신세계",
-     "status": "failed"
+     "status": "available"
     },
     {
      "slug": "방구석-미술관",
-     "status": "available"
-    },
-    {
-     "slug": "어디서-살-것인가",
      "status": "failed"
     },
     {
-     "slug": "연애의-행방",
+     "slug": "어디서-살-것인가",
      "status": "available"
+    },
+    {
+     "slug": "연애의-행방",
+     "status": "failed"
     },
     {
      "slug": "나의-돈키호테",
@@ -18674,7 +18914,7 @@
     },
     {
      "slug": "위버멘쉬",
-     "status": "failed"
+     "status": "available"
     },
     {
      "slug": "이기적-유전자",
@@ -18682,7 +18922,7 @@
     },
     {
      "slug": "군주론",
-     "status": "available"
+     "status": "failed"
     },
     {
      "reserved": 3,
@@ -18691,11 +18931,11 @@
     },
     {
      "slug": "비가-오면-열리는-상점",
-     "status": "failed"
+     "status": "available"
     },
     {
      "slug": "창문-넘어-도망친-100세-노인",
-     "status": "available"
+     "status": "failed"
     },
     {
      "slug": "도시는-무엇으로-사는가",
@@ -18719,15 +18959,20 @@
     },
     {
      "slug": "세상의-마지막-기차역",
-     "status": "failed"
-    },
-    {
-     "slug": "미움받을-용기",
      "status": "available"
     },
     {
+     "slug": "지적-대화를-위한-넓고-얕은-지식",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "미움받을-용기",
+     "status": "loaned"
+    },
+    {
      "slug": "부의-추월차선",
-     "status": "failed"
+     "status": "available"
     },
     {
      "slug": "시간은-흐르지-않는다",
@@ -18735,7 +18980,7 @@
     },
     {
      "slug": "오늘-밤-세계에서-이-사랑이-사라진다-해도",
-     "status": "available"
+     "status": "failed"
     },
     {
      "reserved": 0,
@@ -18743,18 +18988,16 @@
      "status": "loaned"
     },
     {
-     "reserved": 0,
      "slug": "가재가-노래하는-곳",
-     "status": "loaned"
+     "status": "failed"
     },
     {
      "slug": "마흔에-읽는-니체",
      "status": "available"
     },
     {
-     "reserved": 2,
      "slug": "명상록",
-     "status": "loaned"
+     "status": "failed"
     },
     {
      "slug": "방금-떠나온-세계",
@@ -18763,13 +19006,9 @@
     {
      "slug": "슬픔을-공부하는-슬픔",
      "status": "available"
-    },
-    {
-     "slug": "싱크-어게인",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-29T12:58+09:00",
+   "checked_at": "2026-12-30T11:11+09:00",
    "guide": "gangnam"
   },
   "gangseo": {
@@ -18796,9 +19035,8 @@
      "status": "loaned"
     },
     {
-     "reserved": 0,
      "slug": "물고기는-존재하지-않는다",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "reserved": 0,
@@ -18853,7 +19091,7 @@
      "status": "loaned"
     },
     {
-     "reserved": 0,
+     "reserved": 1,
      "slug": "이기적-유전자",
      "status": "loaned"
     },
@@ -18898,8 +19136,13 @@
      "status": "available"
     },
     {
-     "slug": "미움받을-용기",
+     "slug": "지적-대화를-위한-넓고-얕은-지식",
      "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "미움받을-용기",
+     "status": "loaned"
     },
     {
      "slug": "부의-추월차선",
@@ -18939,13 +19182,9 @@
     {
      "slug": "슬픔을-공부하는-슬픔",
      "status": "available"
-    },
-    {
-     "slug": "싱크-어게인",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-29T12:58+09:00",
+   "checked_at": "2026-12-30T11:11+09:00",
    "guide": "gangseo"
   },
   "geumcheon": {
@@ -19068,6 +19307,11 @@
     },
     {
      "reserved": 0,
+     "slug": "지적-대화를-위한-넓고-얕은-지식",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
      "slug": "미움받을-용기",
      "status": "loaned"
     },
@@ -19118,14 +19362,9 @@
     {
      "slug": "그-산이-정말-거기-있었을까",
      "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "동물농장",
-     "status": "loaned"
     }
    ],
-   "checked_at": "2026-12-29T12:58+09:00",
+   "checked_at": "2026-12-30T11:11+09:00",
    "guide": "geumcheon"
   },
   "guro": {
@@ -19252,6 +19491,11 @@
      "status": "available"
     },
     {
+     "reserved": 0,
+     "slug": "지적-대화를-위한-넓고-얕은-지식",
+     "status": "loaned"
+    },
+    {
      "reserved": 1,
      "slug": "미움받을-용기",
      "status": "loaned"
@@ -19287,13 +19531,9 @@
     {
      "slug": "방금-떠나온-세계",
      "status": "available"
-    },
-    {
-     "slug": "슬픔을-공부하는-슬픔",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-29T12:58+09:00",
+   "checked_at": "2026-12-30T11:11+09:00",
    "guide": "guro"
   },
   "gwanak": {
@@ -19422,6 +19662,10 @@
      "status": "available"
     },
     {
+     "slug": "지적-대화를-위한-넓고-얕은-지식",
+     "status": "available"
+    },
+    {
      "slug": "미움받을-용기",
      "status": "available"
     },
@@ -19438,8 +19682,9 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "저주토끼",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "reserved": 0,
@@ -19457,13 +19702,9 @@
     {
      "slug": "슬픔을-공부하는-슬픔",
      "status": "available"
-    },
-    {
-     "slug": "싱크-어게인",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-29T12:58+09:00",
+   "checked_at": "2026-12-30T11:11+09:00",
    "guide": "gwanak"
   },
   "gwangjin": {
@@ -19545,9 +19786,8 @@
      "status": "available"
     },
     {
-     "reserved": 0,
      "slug": "이기적-유전자",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "slug": "군주론",
@@ -19590,6 +19830,10 @@
      "status": "available"
     },
     {
+     "slug": "지적-대화를-위한-넓고-얕은-지식",
+     "status": "available"
+    },
+    {
      "slug": "미움받을-용기",
      "status": "available"
     },
@@ -19625,13 +19869,9 @@
     {
      "slug": "방금-떠나온-세계",
      "status": "available"
-    },
-    {
-     "slug": "슬픔을-공부하는-슬픔",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-29T12:58+09:00",
+   "checked_at": "2026-12-30T11:11+09:00",
    "guide": "gwangjin"
   },
   "jongno": {
@@ -19731,6 +19971,11 @@
     },
     {
      "reserved": 0,
+     "slug": "지적-대화를-위한-넓고-얕은-지식",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
      "slug": "시간은-흐르지-않는다",
      "status": "loaned"
     },
@@ -19797,13 +20042,9 @@
     {
      "slug": "차라투스트라는-이렇게-말했다",
      "status": "available"
-    },
-    {
-     "slug": "ai-이후의-세계",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-29T12:58+09:00",
+   "checked_at": "2026-12-30T11:11+09:00",
    "guide": "jongno"
   },
   "junggu": {
@@ -19927,6 +20168,10 @@
      "status": "available"
     },
     {
+     "slug": "지적-대화를-위한-넓고-얕은-지식",
+     "status": "available"
+    },
+    {
      "slug": "미움받을-용기",
      "status": "available"
     },
@@ -19965,13 +20210,9 @@
     {
      "slug": "슬픔을-공부하는-슬픔",
      "status": "available"
-    },
-    {
-     "slug": "싱크-어게인",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-29T12:58+09:00",
+   "checked_at": "2026-12-30T11:11+09:00",
    "guide": "junggu"
   },
   "jungnang": {
@@ -20180,7 +20421,7 @@
      "status": "available"
     },
     {
-     "reserved": 0,
+     "reserved": 1,
      "slug": "달러구트-꿈-백화점",
      "status": "loaned"
     },
@@ -20272,7 +20513,11 @@
      "status": "available"
     },
     {
-     "reserved": 2,
+     "slug": "지적-대화를-위한-넓고-얕은-지식",
+     "status": "available"
+    },
+    {
+     "reserved": 1,
      "slug": "미움받을-용기",
      "status": "loaned"
     },
@@ -20289,8 +20534,9 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "저주토끼",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "가재가-노래하는-곳",
@@ -20311,13 +20557,9 @@
     {
      "slug": "슬픔을-공부하는-슬픔",
      "status": "available"
-    },
-    {
-     "slug": "싱크-어게인",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-29T12:58+09:00",
+   "checked_at": "2026-12-30T11:11+09:00",
    "guide": "mapo"
   },
   "nowon": {
@@ -20394,9 +20636,8 @@
      "status": "available"
     },
     {
-     "reserved": 0,
      "slug": "연애의-행방",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "slug": "나의-돈키호테",
@@ -20408,7 +20649,7 @@
      "status": "loaned"
     },
     {
-     "reserved": 6,
+     "reserved": 7,
      "slug": "이기적-유전자",
      "status": "loaned"
     },
@@ -20444,6 +20685,10 @@
     },
     {
      "slug": "세상의-마지막-기차역",
+     "status": "available"
+    },
+    {
+     "slug": "지적-대화를-위한-넓고-얕은-지식",
      "status": "available"
     },
     {
@@ -20495,14 +20740,9 @@
     {
      "slug": "싱크-어게인",
      "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "그-산이-정말-거기-있었을까",
-     "status": "loaned"
     }
    ],
-   "checked_at": "2026-12-29T12:58+09:00",
+   "checked_at": "2026-12-30T11:11+09:00",
    "guide": "nowon"
   },
   "sen_owned": {
@@ -20520,15 +20760,17 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "돈의-속성",
-     "status": "available"
+     "status": "loaned"
     },
     {
+     "reserved": 0,
      "slug": "물고기는-존재하지-않는다",
-     "status": "available"
+     "status": "loaned"
     },
     {
-     "reserved": 2,
+     "reserved": 1,
      "slug": "여덟-단어",
      "status": "loaned"
     },
@@ -20612,13 +20854,18 @@
      "status": "available"
     },
     {
+     "slug": "지적-대화를-위한-넓고-얕은-지식",
+     "status": "available"
+    },
+    {
      "reserved": 0,
      "slug": "미움받을-용기",
      "status": "loaned"
     },
     {
+     "reserved": 0,
      "slug": "부의-추월차선",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "시간은-흐르지-않는다",
@@ -20667,13 +20914,9 @@
     {
      "slug": "숨결이-바람-될-때",
      "status": "available"
-    },
-    {
-     "slug": "트로피컬-나이트",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-29T12:58+09:00",
+   "checked_at": "2026-12-30T11:11+09:00",
    "guide": "sen"
   },
   "seocho": {
@@ -20688,8 +20931,9 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "어서-오세요-휴남동-서점입니다",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "그냥-하지-말라",
@@ -20750,9 +20994,8 @@
      "status": "available"
     },
     {
-     "reserved": 0,
      "slug": "연애의-행방",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "reserved": 0,
@@ -20765,7 +21008,7 @@
      "status": "loaned"
     },
     {
-     "reserved": 10,
+     "reserved": 9,
      "slug": "이기적-유전자",
      "status": "loaned"
     },
@@ -20774,7 +21017,7 @@
      "status": "available"
     },
     {
-     "reserved": 4,
+     "reserved": 3,
      "slug": "돌이킬-수-있는",
      "status": "loaned"
     },
@@ -20810,6 +21053,11 @@
     {
      "reserved": 0,
      "slug": "세상의-마지막-기차역",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "지적-대화를-위한-넓고-얕은-지식",
      "status": "loaned"
     },
     {
@@ -20850,16 +21098,12 @@
      "status": "loaned"
     },
     {
+     "reserved": 0,
      "slug": "방금-떠나온-세계",
-     "status": "available"
-    },
-    {
-     "reserved": 2,
-     "slug": "슬픔을-공부하는-슬픔",
      "status": "loaned"
     }
    ],
-   "checked_at": "2026-12-29T12:58+09:00",
+   "checked_at": "2026-12-30T11:11+09:00",
    "guide": "seocho"
   },
   "seodaemun_owned": {
@@ -20973,7 +21217,12 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "세상의-마지막-기차역",
+     "status": "loaned"
+    },
+    {
+     "slug": "지적-대화를-위한-넓고-얕은-지식",
      "status": "available"
     },
     {
@@ -21026,14 +21275,9 @@
      "reserved": 4,
      "slug": "동물농장",
      "status": "loaned"
-    },
-    {
-     "reserved": 0,
-     "slug": "숙명",
-     "status": "loaned"
     }
    ],
-   "checked_at": "2026-12-29T12:58+09:00",
+   "checked_at": "2026-12-30T11:11+09:00",
    "guide": "seodaemun"
   },
   "seongdong": {
@@ -21047,8 +21291,9 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "어서-오세요-휴남동-서점입니다",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "그냥-하지-말라",
@@ -21059,7 +21304,7 @@
      "status": "available"
     },
     {
-     "reserved": 1,
+     "reserved": 0,
      "slug": "물고기는-존재하지-않는다",
      "status": "loaned"
     },
@@ -21081,8 +21326,9 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "노랜드",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "나는-나로-살기로-했다",
@@ -21111,7 +21357,7 @@
      "status": "available"
     },
     {
-     "reserved": 1,
+     "reserved": 0,
      "slug": "위버멘쉬",
      "status": "loaned"
     },
@@ -21142,6 +21388,10 @@
     },
     {
      "slug": "세상의-마지막-기차역",
+     "status": "available"
+    },
+    {
+     "slug": "지적-대화를-위한-넓고-얕은-지식",
      "status": "available"
     },
     {
@@ -21201,13 +21451,9 @@
     {
      "slug": "강원국의-글쓰기",
      "status": "available"
-    },
-    {
-     "slug": "말투-하나-바꿨을-뿐인데",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-29T12:58+09:00",
+   "checked_at": "2026-12-30T11:11+09:00",
    "guide": "seongdong"
   },
   "seoul": {
@@ -21246,7 +21492,7 @@
      "status": "loaned"
     },
     {
-     "reserved": 10,
+     "reserved": 9,
      "slug": "달러구트-꿈-백화점",
      "status": "loaned"
     },
@@ -21297,9 +21543,8 @@
      "status": "available"
     },
     {
-     "reserved": 0,
      "slug": "도시는-무엇으로-사는가",
-     "status": "loaned"
+     "status": "available"
     },
     {
      "slug": "생각정리스킬",
@@ -21314,7 +21559,12 @@
      "status": "available"
     },
     {
-     "reserved": 4,
+     "reserved": 10,
+     "slug": "지적-대화를-위한-넓고-얕은-지식",
+     "status": "loaned"
+    },
+    {
+     "reserved": 5,
      "slug": "미움받을-용기",
      "status": "loaned"
     },
@@ -21328,7 +21578,7 @@
      "status": "available"
     },
     {
-     "reserved": 5,
+     "reserved": 6,
      "slug": "가재가-노래하는-곳",
      "status": "loaned"
     },
@@ -21392,13 +21642,9 @@
      "reserved": 0,
      "slug": "차라투스트라는-이렇게-말했다",
      "status": "loaned"
-    },
-    {
-     "slug": "ai-이후의-세계",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-29T12:58+09:00",
+   "checked_at": "2026-12-30T11:11+09:00",
    "guide": "seoul"
   },
   "yangcheon_owned": {
@@ -21520,6 +21766,10 @@
      "status": "available"
     },
     {
+     "slug": "지적-대화를-위한-넓고-얕은-지식",
+     "status": "available"
+    },
+    {
      "reserved": 0,
      "slug": "미움받을-용기",
      "status": "loaned"
@@ -21541,8 +21791,9 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "가재가-노래하는-곳",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "방금-떠나온-세계",
@@ -21563,13 +21814,9 @@
     {
      "slug": "사장학개론",
      "status": "available"
-    },
-    {
-     "slug": "숙명",
-     "status": "available"
     }
    ],
-   "checked_at": "2026-12-29T12:58+09:00",
+   "checked_at": "2026-12-30T11:11+09:00",
    "guide": "yangcheon"
   },
   "yongsan": {
@@ -21700,8 +21947,13 @@
      "status": "available"
     },
     {
-     "slug": "미움받을-용기",
+     "slug": "지적-대화를-위한-넓고-얕은-지식",
      "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "미움받을-용기",
+     "status": "loaned"
     },
     {
      "slug": "부의-추월차선",
@@ -21737,14 +21989,9 @@
     {
      "slug": "방금-떠나온-세계",
      "status": "available"
-    },
-    {
-     "reserved": 0,
-     "slug": "슬픔을-공부하는-슬픔",
-     "status": "loaned"
     }
    ],
-   "checked_at": "2026-12-29T12:58+09:00",
+   "checked_at": "2026-12-30T11:11+09:00",
    "guide": "yongsan"
   }
  },
