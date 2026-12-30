@@ -60,13 +60,16 @@ jobs:
       - name: Every book write-up still has its page
         run: python scripts/book_story_check.py
 
+      - name: Date the book pages whose content changed (sitemap lastmod)
+        run: python scripts/update_book_page_changes.py
+
       - name: Commit catalog and trigger deploy
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add web/data/seo_books_catalog.json
+          git add web/data/seo_books_catalog.json web/data/book_page_changes.json
           if git diff --cached --quiet; then
             echo "Catalog unchanged."
             exit 0
