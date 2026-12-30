@@ -18,6 +18,7 @@ from config import LIBRARIES, PLATFORM_LABELS, LIBRARY_SHORT
 from seo_books import _catalog_summary, catalog_generated_at, find_seo_book, foreign_edition, get_related_seo_books, get_seo_book_by_slug, get_seo_books, library_guide_key
 from library_guides import get_library_guide, get_library_guides, guides_by_app, loan_summary
 import guide_availability
+import guide_books
 from home_links import daily_books, home_guides
 from book_stories import get_book_story
 from live_search_routes import live_search_bp
@@ -1726,16 +1727,16 @@ def _related_for_book(seo_book, blog_related, limit=8):
 
 
 def _guide_books(guide, limit=24):
-    codes = set(guide["codes"])
-    picked = []
-    for book in get_seo_books():
-        snapshot = book.get("snapshot") or {}
-        if not snapshot.get("image_url"):
-            continue
-        if any(lib.get("code") in codes for lib in snapshot.get("libraries") or []):
-            picked.append(book)
-    picked.sort(key=lambda book: -_holding_count(book.get("snapshot")))
-    return picked[:limit], len(picked)
+    """The guide's own share of the catalog (guide_books.pick_books) and how many books its
+    libraries hold in all."""
+    books = get_seo_books()
+    guides = get_library_guides()
+    signature = (catalog_generated_at(), tuple(book["slug"] for book in books),
+                 tuple((item["key"], tuple(item["codes"])) for item in guides))
+    picks = guide_books.guide_picks(guides, books, signature).get(guide["key"])
+    if picks is None:  # a guide outside the list (tests): its most-held books
+        picks = guide_books.guide_holdings(guide, books)
+    return picks[:limit], len(guide_books.guide_holdings(guide, books))
 
 
 GUIDE_LIVE_CHECK_BOOKS = 8  # books whose status the page asks again once it opens
@@ -1751,14 +1752,9 @@ def _guide_book_list(guide, record, limit=24):
     usual, total = _guide_books(guide, limit=limit)
     if not record:
         return [dict(book, guide_state=None, guide_status_lib=None) for book in usual], total
-    codes = set(guide["codes"])
-    by_slug = {}
-    for slug in record["order"]:
-        book = get_seo_book_by_slug(slug)
-        snapshot = (book or {}).get("snapshot") or {}
-        if book and snapshot.get("image_url") and any(
-                lib.get("code") in codes for lib in snapshot.get("libraries") or []):
-            by_slug[slug] = book
+    # Only the guide's own picks: a record made before the picks changed adds nothing else.
+    picks = {book["slug"]: book for book in _guide_books(guide, limit=guide_books.PICK_LIMIT)[0]}
+    by_slug = {slug: picks[slug] for slug in record["order"] if slug in picks}
     books = []
     for index, book in enumerate(guide_availability.order_books(record, by_slug, usual, limit=limit)):
         lib = record["ids"].get(book.get("slug")) if index < GUIDE_LIVE_CHECK_BOOKS else None
