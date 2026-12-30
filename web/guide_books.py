@@ -15,8 +15,12 @@ pages and each page still starts with its best-known books.
   are not filled with little-known books. A guide that runs out of books under
   these rules takes its remaining books in the old order (most-held first), so
   no page shows fewer books than before.
-- The result depends only on the catalog and the guide list, so it is the same
-  on every visit and changes only when the weekly catalog does.
+- Older editions of a yearly title (트렌드 코리아 2021 when 2027 is out) are
+  never picked; see past_editions. A title that is only a number (1984) or a
+  year inside a phrase (2000년생이 온다) is not an edition.
+- The result depends only on the catalog, the guide list and the year, so it is
+  the same on every visit and changes only when the weekly catalog does (or on
+  New Year's Day, when last year's yearly titles drop out).
 
 scripts/build_guide_availability.py checks the loan status of the same books
 each morning, so the page and its morning record agree.
@@ -24,8 +28,10 @@ each morning, so the page and its morning record agree.
 
 from __future__ import annotations
 
+import re
 import threading
-from collections import Counter
+from collections import Counter, defaultdict
+from datetime import datetime, timedelta, timezone
 
 from config import LIBRARIES
 
@@ -57,19 +63,63 @@ def guide_holdings(guide, books) -> list:
     return [book for _index, book in held]
 
 
+# A year 2000-2099 standing on its own in the title, not part of a longer number or
+# of a phrase like '2000년생'.
+_EDITION_YEAR = re.compile(r"(?<![0-9])(20[0-9]{2})(?![0-9년])")
+# Words that make a one-off title with a year a yearly outlook book.
+_YEARLY_WORDS = ("트렌드", "전망")
+
+
+def this_year() -> int:
+    return (datetime.now(timezone.utc) + timedelta(hours=9)).year
+
+
+def past_editions(books, year=None) -> set:
+    """Slugs of yearly titles that are not the current edition.
+
+    - The same title with another year in the catalog: all but the newest
+      (트렌드 코리아 2016-2026 when 2027 is there).
+    - A yearly outlook title alone in the catalog (트렌드 or 전망 in it) whose
+      year has passed.
+    A title that is the number alone (1984) never counts."""
+    year = year or this_year()
+    series = defaultdict(list)
+    for book in books:
+        title = (book.get("title") or "").strip()
+        found = _EDITION_YEAR.findall(title)
+        if len(found) != 1:
+            continue
+        stem = " ".join(_EDITION_YEAR.sub(" ", title).split())
+        if not stem:
+            continue
+        series[stem].append((int(found[0]), book["slug"], title))
+    past = set()
+    for stem, editions in series.items():
+        if len(editions) > 1:
+            newest = max(edition_year for edition_year, _slug, _title in editions)
+            past.update(slug for edition_year, slug, _title in editions if edition_year < newest)
+        else:
+            edition_year, slug, title = editions[0]
+            if edition_year < year and any(word in title for word in _YEARLY_WORDS):
+                past.add(slug)
+    return past
+
+
 def owned_code(guide):
     """The guide's first owned collection (the one the morning loan check asks), or None."""
     return next((code for code in guide.get("codes") or []
                  if (LIBRARIES.get(code) or {}).get("service_type") != "Subscription"), None)
 
 
-def pick_books(guides, books, limit=PICK_LIMIT) -> dict:
+def pick_books(guides, books, limit=PICK_LIMIT, year=None) -> dict:
     """{guide key: [book, ...]} up to `limit` books each.
 
     The first PAGE_BOOKS (picked in the first rounds) come first, most-held first,
     then the rest, most-held first."""
     keys = [guide["key"] for guide in guides]
-    held = {guide["key"]: guide_holdings(guide, books) for guide in guides}
+    past = past_editions(books, year)
+    held = {guide["key"]: [book for book in guide_holdings(guide, books) if book["slug"] not in past]
+            for guide in guides}
     owned = {guide["key"]: owned_code(guide) for guide in guides}
     held_codes = {book["slug"]: {lib.get("code") for lib in (book.get("snapshot") or {}).get("libraries") or []}
                   for book in books}
@@ -107,11 +157,13 @@ def pick_books(guides, books, limit=PICK_LIMIT) -> dict:
 
 
 def guide_picks(guides, books, signature) -> dict:
-    """pick_books for the current catalog, worked out once per catalog."""
+    """pick_books for the current catalog, worked out once per catalog (and year)."""
+    year = this_year()
+    signature = (signature, year)
     with _lock:
         if _cache["signature"] == signature:
             return _cache["picks"]
-    picks = pick_books(guides, books)
+    picks = pick_books(guides, books, year=year)
     with _lock:
         _cache.update(signature=signature, picks=picks)
     return picks
