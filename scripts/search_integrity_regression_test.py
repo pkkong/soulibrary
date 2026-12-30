@@ -2569,6 +2569,29 @@ class GuideBookPickTests(unittest.TestCase):
         self.assertEqual(slugs[0], page[5])
         self.assertEqual(sorted(slugs), sorted(page))
 
+    def test_older_yearly_editions_are_not_picked(self):
+        import guide_books
+        books = [self.fake(title, ["a"], 30) for title in
+                 ("트렌드 코리아 2021", "트렌드 코리아 2022", "트렌드 코리아 2027", "1984", "2000년생이 온다",
+                  "AI 2041", "서울, 1964년 겨울", "2026 한국이 열광할 세계 트렌드", "이코노미스트 2027 세계대전망")]
+        for book in books:
+            book["title"] = book["slug"]
+        self.assertEqual(guide_books.past_editions(books, 2026), {"트렌드 코리아 2021", "트렌드 코리아 2022"})
+        self.assertEqual(guide_books.past_editions(books, 2027),
+                         {"트렌드 코리아 2021", "트렌드 코리아 2022", "2026 한국이 열광할 세계 트렌드"})
+        picks = guide_books.pick_books([{"key": "a", "codes": ["a"]}], books, limit=9, year=2027)
+        picked = {book["slug"] for book in picks["a"]}
+        self.assertIn("1984", picked, "a title that is only a number stays")
+        self.assertIn("2000년생이 온다", picked)
+        self.assertIn("트렌드 코리아 2027", picked)
+        self.assertNotIn("트렌드 코리아 2021", picked)
+        # The real catalog: no guide page lists an older 트렌드 코리아.
+        from app_search import _guide_books, get_library_guides
+        for guide in get_library_guides():
+            for book in _guide_books(guide, limit=guide_books.PICK_LIMIT)[0]:
+                found = re.fullmatch(r"트렌드 코리아 (20\d\d)", book["title"])
+                self.assertTrue(not found or found.group(1) == "2027", (guide["key"], book["title"]))
+
 
 class BookPageChangeTests(unittest.TestCase):
     """Sitemap lastmod for /books/<slug> (12-30): the day the page's content changed, not the
