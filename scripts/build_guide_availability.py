@@ -1,8 +1,8 @@
 """Record which popular e-books each district library could lend this morning.
 
 For every library guide page (/libraries/<key>) this checks up to 40 of the
-popular catalog books that the district's own (owned-collection) library holds
-and writes web/data/guide_availability.json:
+books the page lists (web/guide_books.py) that the district's own
+(owned-collection) library holds and writes web/data/guide_availability.json:
 
 - book_ids: the library's own book numbers, found once with a one-library
   live search and reused on later days (books not found are retried after a week)
@@ -55,6 +55,7 @@ os.environ["LIVE_SEARCH_BREAKER_THRESHOLD"] = "1000000"
 
 from flask import Flask  # noqa: E402
 
+import guide_books  # noqa: E402
 import seo_books  # noqa: E402
 from config import LIBRARIES  # noqa: E402
 from library_guides import get_library_guides  # noqa: E402
@@ -265,16 +266,20 @@ def guide_libraries():
     return out
 
 
-def candidates(code, limit):
-    """Popular catalog books this library holds, in the guide page's order (most-held first)."""
-    picked = []
-    for book in seo_books.get_seo_books():
-        snapshot = book.get("snapshot") or {}
-        if not snapshot.get("image_url"):
-            continue
-        if any(lib.get("code") == code for lib in snapshot.get("libraries") or []):
-            picked.append(book)
-    picked.sort(key=lambda book: -int((book.get("snapshot") or {}).get("holding_count") or (book.get("snapshot") or {}).get("library_count") or 0))
+_picks = {"books": None, "picks": {}}
+
+
+def candidates(code, limit, guide_key=None):
+    """The guide page's books (web/guide_books.py) that this library holds, in the page's order."""
+    books = seo_books.get_seo_books()
+    guides = get_library_guides()
+    if guide_key is None:
+        guide_key = next((guide["key"] for guide in guides if code in guide["codes"]), None)
+    if _picks["books"] is not books:
+        _picks.update(books=books, picks=guide_books.pick_books(guides, books))
+    picks = _picks["picks"].get(guide_key) or []
+    picked = [book for book in picks
+              if any(lib.get("code") == code for lib in (book.get("snapshot") or {}).get("libraries") or [])]
     return picked[:limit]
 
 
@@ -411,7 +416,7 @@ def run(args):
 
     def one(target):
         key, code = target
-        books = candidates(code, args.per_library)
+        books = candidates(code, args.per_library, key)
         ids = dict(data["book_ids"].get(code) or {})
         rows, failures, stats = check_library(code, books, ids, args.delay, deadline)
         return key, code, books, ids, rows, failures, stats
