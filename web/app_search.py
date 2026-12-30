@@ -19,6 +19,7 @@ from seo_books import _catalog_summary, catalog_generated_at, find_seo_book, for
 from library_guides import get_library_guide, get_library_guides, guides_by_app, loan_summary
 import guide_availability
 import guide_books
+import book_page_changes
 from home_links import daily_books, home_guides
 from book_stories import get_book_story
 from live_search_routes import live_search_bp
@@ -2309,8 +2310,14 @@ def sitemap_ebooks():
     today = time.strftime("%Y-%m-%d")
     parts = ['<?xml version="1.0" encoding="UTF-8"?>']
     parts.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
+    records = book_page_changes.load()
     for book in get_seo_books():
-        lastmod = (book.get("snapshot") or {}).get("checked_at") or today
+        # The day the page's content last changed (web/book_page_changes.py), or its write-up's
+        # "updated" day if later. A book not recorded yet keeps its holdings check day.
+        checked = _day((book.get("snapshot") or {}).get("checked_at")) or today
+        lastmod = book_page_changes.changed_day(book, checked, records)
+        story = get_book_story(book["slug"])
+        lastmod = max(lastmod, _day((story or {}).get("updated")))
         parts.append(f"<url><loc>{base}/books/{quote(book['slug'])}</loc><lastmod>{lastmod}</lastmod></url>")
     parts.append("</urlset>")
     return Response("\n".join(parts), mimetype="application/xml")

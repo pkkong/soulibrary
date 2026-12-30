@@ -2424,7 +2424,10 @@ class GuidePageRecordTests(unittest.TestCase):
 
 
 from collections import Counter  # noqa: E402
+import tempfile  # noqa: E402
+from urllib.parse import unquote  # noqa: E402
 
+from book_stories import get_book_story  # noqa: E402
 from seo_books import get_seo_books  # noqa: E402
 
 
@@ -2514,6 +2517,67 @@ class GuideBookPickTests(unittest.TestCase):
         self.assertNotIn(other, slugs)
         self.assertEqual(slugs[0], page[5])
         self.assertEqual(sorted(slugs), sorted(page))
+
+
+class BookPageChangeTests(unittest.TestCase):
+    """Sitemap lastmod for /books/<slug> (12-30): the day the page's content changed, not the
+    day its holdings were re-checked."""
+
+    def book(self, **changes):
+        snapshot = {"image_url": "https://a/1.jpg", "holding_count": 2, "library_count": 2, "checked_at": "2026-12-27",
+                    "matched_title": "책", "libraries": [{"code": "mapo", "service_type": "Owned", "provider": "교보문고"},
+                                                         {"code": "nowon", "service_type": "Owned", "provider": "YES24"}]}
+        snapshot.update(changes.pop("snapshot", {}))
+        return {"slug": "책", "title": "책", "link_title": "책", "author": "저자", "publisher": "출판사",
+                "snapshot": snapshot, **changes}
+
+    def test_only_what_a_reader_sees_counts(self):
+        import book_page_changes as changes
+        mark = changes.page_mark(self.book())
+        self.assertEqual(mark, changes.page_mark(self.book(snapshot={"checked_at": "2026-12-30",
+                                                                    "image_url": "https://b/1.jpg"})))
+        moved = {"holding_count": 1, "libraries": [{"code": "mapo", "service_type": "Owned", "provider": "교보문고"}]}
+        for other in (self.book(snapshot=moved), self.book(author="다른 저자"),
+                      self.book(snapshot={"matched_title": "책 (영문판)"})):
+            self.assertNotEqual(mark, changes.page_mark(other))
+
+    def test_a_refresh_keeps_the_day_unless_the_page_changed(self):
+        import book_page_changes as changes
+        first = changes.updated({}, [self.book()], "2026-12-27")
+        same = changes.updated(first, [self.book(snapshot={"checked_at": "2026-12-30"})], "2026-12-30")
+        self.assertEqual(same["책"]["day"], "2026-12-27")
+        moved = changes.updated(first, [self.book(publisher="다른 출판사")], "2026-12-30")
+        self.assertEqual(moved["책"]["day"], "2026-12-30")
+        self.assertEqual(changes.updated(first, [], "2026-12-30"), {})
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "changes.json")
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write(changes.dump(moved))
+            self.assertEqual(changes.load(path), moved)
+
+    def test_sitemap_dates(self):
+        import book_page_changes as changes
+        from app_search import app
+        books = get_seo_books()
+        plain = next(book for book in books if book.get("snapshot") and not get_book_story(book["slug"]))
+        story_book = next(book for book in books if book.get("snapshot") and get_book_story(book["slug"]))
+        records = {plain["slug"]: {"mark": changes.page_mark(plain), "day": "2026-12-03"},
+                   story_book["slug"]: {"mark": changes.page_mark(story_book), "day": "2026-12-01"}}
+        with patch.object(changes, "load", return_value=records):
+            body = app.test_client().get("/sitemap-ebooks.xml").get_data(as_text=True)
+        days = dict(re.findall(r"<loc>[^<]*/books/([^<]+)</loc><lastmod>([^<]+)</lastmod>", body))
+        days = {unquote(slug): day for slug, day in days.items()}
+        self.assertEqual(days[plain["slug"]], "2026-12-03")
+        self.assertEqual(days[story_book["slug"]], max("2026-12-01", get_book_story(story_book["slug"])["updated"][:10]))
+        unrecorded = next(book for book in books if book.get("snapshot") and book["slug"] not in records
+                          and not get_book_story(book["slug"]))
+        self.assertEqual(days[unrecorded["slug"]], unrecorded["snapshot"]["checked_at"][:10])
+
+    def test_the_stored_days_match_the_catalog(self):
+        import book_page_changes as changes
+        records = changes.load()
+        matched = sum(1 for book in get_seo_books() if changes.changed_day(book, "", records))
+        self.assertGreater(matched, len(get_seo_books()) * 9 // 10)
 
 
 if __name__ == "__main__":
