@@ -34,7 +34,7 @@ image_alt: 서울 전자도서관을 한 번에 빌릴 수 있는 권수가 많�
 
 ## 대출 권수와 기간은 도서관마다 다릅니다
 
-도서관 화면에서 로그인하고 대출을 누르면 끝입니다. 다만 한 번에 빌릴 수 있는 권수와 기간이 곳마다 크게 다릅니다. 아래는 소장형 전자책 기준이고 2026년 12월 31일에 각 도서관 공식 안내에서 확인했습니다.
+도서관 화면에서 로그인하고 대출을 누르면 끝입니다. 다만 한 번에 빌릴 수 있는 권수와 기간이 곳마다 크게 다릅니다. 아래는 소장형 전자책 기준이고 2027년 1월 1일에 각 도서관 공식 안내에서 확인했습니다.
 
 - [서울도서관](https://lib.seoul.go.kr/rwww/html/ko/eLibHome.jsp): 전자책·오디오북 합쳐 20권, 15일, 1회 7일 연장
 - [서울시교육청](https://e-lib.sen.go.kr/contents/rule): 10권, 7일, 1회 연장
@@ -43,6 +43,7 @@ image_alt: 서울 전자도서관을 한 번에 빌릴 수 있는 권수가 많�
 - [은평구](https://www.eplib.or.kr/eplib/menu/10193/contents/40001/contents.do): 10권, 7일, PC에서만 1회 7일 연장
 - [광진구](https://www.gwangjinlib.seoul.kr/gjinfo/menu/10043/contents/40007/contents.do): 7권, 15일, 1회 7일 연장
 - [용산구](https://www.yslibrary.or.kr/intro/menu/10040/contents/40013/contents.do): 5권, 14일, 1회 7일 연장
+- [양천구](https://lib.yangcheon.or.kr/main/site/guide/ebook.do): 5권, 14일, 1회 7일 연장
 - [강동구](https://www.gdlibrary.or.kr/sn/menu/108/elec-lib): 5권, 15일, 연장 없음
 - [송파구](https://www.splib.or.kr/intro/menu/10019/contents/40002/contents.do): 5권, 14일, 연장 없음
 - [중구](https://www.junggulib.or.kr/SJGL/menu/10024/contents/40001/contents.do): 5권, 14일
@@ -52,11 +53,10 @@ image_alt: 서울 전자도서관을 한 번에 빌릴 수 있는 권수가 많�
 - [관악구](https://lib.gwanak.go.kr/galib/menu/10018/contents/40008/contents.do): 5권, 5일, 1회 5일 연장
 - [강남구](https://ebook.gangnam.go.kr/elibinfo/inf_use.asp): 5권, 5일, 1회 5일 연장
 - [서대문구](https://lib.sdm.or.kr/sdmebook/menu/10181/contents/40049/contents.do): 3권(별도 안내 때까지 임시 7권), 14일, 1회 7일 연장
-- [양천구](https://lib.yangcheon.or.kr/main/site/guide/ebook.do): 3권, 14일, 1회 7일 연장
 - [도봉구](https://www.unilib.dobong.kr/contents.do?idx=301): 3권, 14일, 1회 7일 연장
 - [영등포구](https://www.ydplib.or.kr/intro/menu/11068/contents/40010/contents.do): 3권, 5일, 1회 3일 연장
 
-==성동구, 성북구, 강북구, 노원구, 마포구, 구로구, 금천구, 동작구는 공식 안내에서 권수와 기간을 찾지 못해 넣지 않았습니다.== 27곳을 한눈에 비교하려면 [서울 전자도서관 27곳 비교](/libraries)를 봅니다. 연장은 대부분 예약자가 없을 때만 됩니다.
+==성동구, 성북구, 강북구, 노원구, 마포구, 구로구, 금천구, 동작구는 공식 안내에서 권수와 기간을 모두 확인하지 못해 넣지 않았습니다.== 27곳을 한눈에 비교하려면 [서울 전자도서관 27곳 비교](/libraries)를 봅니다. 연장은 대부분 예약자가 없을 때만 됩니다.
 
 ## 구독형과 소장형은 이렇게 다릅니다
 
@@ -67,11 +67,11 @@ image_alt: 서울 전자도서관을 한 번에 빌릴 수 있는 권수가 많�
 - 서울시교육청: 월 5권, 14일 (부커스 앱)
 - 광진구: 월 5권, 15일 (부커스 앱)
 - 서초구: 월 5권, 14일 (본인인증 회원만)
-- 양천구: 월 5권, 매달 초기화
 - 강동구: 월 8권, 15일
 - 서대문구: 월 10권, 15일
 - 영등포구: 월 10권, 14일
 - 강서구: 월 7권, 14일
+- 양천구: 월 7권, 14일
 - 송파구: 월 3권, 14일
 
 **송파구와 교육청 구독형은 빌리는 순간 그 달 권수에서 빠집니다.** 송파구 안내에는 [반납 여부와 관계없이 월 3권](https://www.splib.or.kr/intro/menu/10019/contents/40002/contents.do)이라고 나옵니다. 교육청은 [바로 읽기만 눌러도 대출 권수에 들어간다](https://e-lib.sen.go.kr/contents/bookInf)고 적었습니다.
