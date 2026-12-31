@@ -119,8 +119,8 @@
                 <a href="/books/{{ book.slug }}" data-guide-book="{{ loop.index }}" data-tag="{{ 'morning_available' if guide_check and book.guide_state == 'available' else 'none' }}">
                     <span class="seo-book-related-cover"><img src="{{ book.snapshot.image_url }}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
                     {% if guide_check %}<span class="guide-book-mark{% if book.guide_state == 'loaned' %} is-loaned{% endif %}"{% if book.guide_status_lib %} data-status-lib="{{ book.guide_status_lib|tojson|forceescape }}"{% endif %}>{% if book.guide_state == 'available' %}대출 가능{% elif book.guide_state == 'loaned' %}대출 중{% endif %}</span>{% endif %}
-                    <span class="seo-book-related-title">{{ book.link_title or book.title }}</span>
-                    {% if book.author %}<span class="seo-book-related-author">{{ book.author }}</span>{% endif %}
+                    <span class="guide-book-text"><span class="seo-book-related-title">{{ book.link_title or book.title }}</span>
+                    {% if book.author %}<span class="seo-book-related-author">{{ book.author }}</span>{% endif %}</span>
                 </a>
             </li>
             {% endfor %}
