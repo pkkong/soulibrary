@@ -1,0 +1,38 @@
+{
+  "post": "content/blog/three-body-problem-novel-reading-order.md",
+  "hero": "public/static/img/blog/recommendations/three-body-problem-novel-reading-order/hero-cover-set.png",
+  "covers": [
+    {
+      "title": "삼체 1부(개정판)",
+      "file": "public/static/img/blog/book-covers/three-body-1-revised-jaeum.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/116421936/XL",
+        "https://image.yes24.com/goods/116421936/L"
+      ]
+    },
+    {
+      "title": "삼체 2부 암흑의 숲(개정판)",
+      "file": "public/static/img/blog/book-covers/three-body-2-dark-forest-revised-jaeum.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/116421937/XL",
+        "https://image.yes24.com/goods/116421937/L"
+      ]
+    },
+    {
+      "title": "삼체 3부 - 사신의 영생(개정판)",
+      "file": "public/static/img/blog/book-covers/three-body-3-deaths-end-revised-jaeum.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/116421938/XL",
+        "https://image.yes24.com/goods/116421938/L"
+      ]
+    },
+    {
+      "title": "삼체 0: 구상섬전",
+      "file": "public/static/img/blog/book-covers/three-body-0-ball-lightning-dasan.jpg",
+      "urls": [
+        "https://image.yes24.com/goods/153046530/XL",
+        "https://image.yes24.com/goods/153046530/L"
+      ]
+    }
+  ]
+}

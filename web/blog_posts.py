@@ -372,6 +372,10 @@ BLOG_SEARCH_CARD_COVERS = {
     "내면소통": "/static/img/blog/book-covers/inner-communication-kim-joohan.jpg",
     "이기적 유전자": "/static/img/blog/book-covers/selfish-gene-dawkins-eulyoo-40th.jpg",
     "녹나무의 파수꾼": "/static/img/blog/book-covers/camphor-keeper-higashino-somy.jpg",
+    "삼체 1부(개정판)": "/static/img/blog/book-covers/three-body-1-revised-jaeum.jpg",
+    "삼체 2부 암흑의 숲(개정판)": "/static/img/blog/book-covers/three-body-2-dark-forest-revised-jaeum.jpg",
+    "삼체 3부 - 사신의 영생(개정판)": "/static/img/blog/book-covers/three-body-3-deaths-end-revised-jaeum.jpg",
+    "삼체 0: 구상섬전": "/static/img/blog/book-covers/three-body-0-ball-lightning-dasan.jpg",
 }
 CATEGORY_ALIASES = {
     "이용 안내": "guide",
