@@ -9,7 +9,7 @@ image: /static/img/blog/recommendations/three-body-problem-novel-reading-order/h
 image_alt: 삼체 1부, 삼체 2부 암흑의 숲, 삼체 3부 사신의 영생, 삼체 0 구상섬전 책 표지 세트
 ---
 
-넷플릭스 「삼체」 시즌2가 [1월 14일 6부작 전편으로 공개됩니다](https://www.wikitree.co.kr/articles/1176399). 원작은 출간 순서 그대로 1부부터 읽으면 되는데 공개일까지 남은 시간은 2주가 채 안 됩니다.
+넷플릭스 「삼체」 시즌2가 [1월 14일 6부작 전편으로 공개됩니다](https://www.wikitree.co.kr/articles/1176399). 원작은 출간 순서 그대로 1부부터 읽으면 됩니다.
 
 각 권의 결말과 시즌2의 전개는 적지 않았습니다. 책마다 어떤 이야기로 시작하는지, 지금 어디서 빌리기 수월한지까지만 담았습니다.
 
@@ -17,7 +17,7 @@ image_alt: 삼체 1부, 삼체 2부 암흑의 숲, 삼체 3부 사신의 영생,
 
 시즌1은 [넷플릭스 글로벌 톱10 영어 TV 부문에서 3주 동안 1위를 하고 93개국 톱10에 들었습니다](https://www.wikitree.co.kr/articles/1176399). 시즌1이 공개된 2024년 봄에는 원작 소설도 [예스24 7위, 알라딘 9위에 올랐습니다](https://www.ytn.co.kr/_ln/0102_202404091619278768).
 
-시즌1은 사울 듀랜드가 면벽자 지명을 받아들이며 끝났습니다. 시즌2는 거기서 [400년 뒤로 시간을 건너뛰어 면벽자 계획이 낳은 결과를](https://www.space.com/entertainment/space-movies-shows/netflixs-3-body-problem-season-2-trailer-gives-us-a-release-date-and-a-chilling-warning-they-are-coming-to-exterminate-us) 따라갑니다. ==면벽자 이야기는 1부가 아니라 2부에서 시작합니다.==
+시즌1 마지막 회에서는 물리학자 사울 듀랜드가 면벽자로 지명됐습니다. 시즌2 예고편은 [사울이 지금 몇 년도냐고 묻는 장면으로 시작해](https://www.whats-on-netflix.com/news/3-body-problem-season-2-trailer-time-jump-new-images/) 한참 뒤의 세계를 보여 줍니다. ==면벽자 이야기는 1부가 아니라 2부에서 시작합니다.==
 
 [[youtube:MEsBnTrMPjc|「삼체」 시즌2 공식 티저 예고편 (Netflix Korea 공식 채널)]]
 
