@@ -7758,6 +7758,16 @@ figure.blog-chart .blog-chart-source { margin-top: 12px; }
 .page-library-guide .guide-book-mark.is-loaned { color: var(--sub); font-weight: 400; }
 .page-library-guide .guide-books .seo-book-related-title { margin-top: 2px; font-size: 15px; line-height: 1.35; font-weight: 600; }
 .page-library-guide .guide-books:not(.has-marks) .seo-book-related-title { margin-top: 8px; }
+.page-library-guide .guide-book-text { display: flex; flex-direction: column; min-width: 0; }
+/* With marks, each card is cover / mark / text on rows shared by its whole card row: a row where no
+   card has a mark keeps no empty mark line (6px + the title's 2px = the 8px of a page without marks),
+   and in a row with marks every title starts at the same height. */
+/* The space between card rows moves from the grid's row gap (which would also open inside each card)
+   to a margin under each card; the list gives the last row's back so what follows stays put. */
+.page-library-guide .guide-books.has-marks { row-gap: 0; margin-bottom: calc(-1 * var(--gap-group)); }
+.page-library-guide .guide-books.has-marks > li { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; margin-bottom: var(--gap-group); }
+.page-library-guide .guide-books.has-marks > li > a { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+.page-library-guide .guide-books.has-marks .guide-book-mark:empty { min-height: 6px; margin-top: 0; }
 .page-library-guide .guide-books .seo-book-related-author { margin-top: 2px; color: var(--sub); font-size: 13px; line-height: 1.35; }
 @media (min-width: 560px) { .page-library-guide .guide-books { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
