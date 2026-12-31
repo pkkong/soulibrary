@@ -71,6 +71,9 @@ body {
     max-width: 100%;
     overflow-x: hidden;
 }
+/* Short and long pages keep the same width on PC, so the centred bottom menu does not move sideways
+   when a scrollbar comes and goes. Phones draw the bar over the page, so nothing changes there. */
+html { overflow-y: scroll; }
 body.sheet-open { overflow: hidden; }
 
 .app-main {
