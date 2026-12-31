@@ -2,7 +2,6 @@ import os
 import re
 import time
 import traceback
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 
 from flask import Blueprint, jsonify, request
@@ -378,22 +377,20 @@ def api_gangnam_status():
         res.raise_for_status()
         return parse_gangnam_status(res.content.decode("euc-kr", "replace"), content_id)
 
-    # The detail page answers in about 5s, the title search in about 2s, and both read the counts
-    # of this very book (matched by its id). Ask both at once and take the first that has them.
+    # The title search answers in about 2s, the detail page in about 5s, and both read the counts
+    # of this very book (matched by its id). Ask them one after the other, the quick one first:
+    # asking both at once (2026-12-22) left the slower request open while the next book was asked,
+    # and from 12-23 about a quarter of the morning record's 강남 requests failed while opening the
+    # secure connection (before: about 1 in 100). One request at a time to this site.
     status = None
-    lookups = [from_detail] + ([from_title_search] if title else [])
-    pool = ThreadPoolExecutor(max_workers=len(lookups))
-    try:
-        for future in as_completed([pool.submit(lookup) for lookup in lookups]):
-            try:
-                status = future.result()
-            except Exception as e:
-                print(f"[status error] {e}")
-                print(traceback.format_exc())
-            if status:
-                break
-    finally:
-        pool.shutdown(wait=False, cancel_futures=True)
+    for lookup in ([from_title_search] if title else []) + [from_detail]:
+        try:
+            status = lookup()
+        except Exception as e:
+            print(f"[status error] {e}")
+            print(traceback.format_exc())
+        if status:
+            break
 
     if not status:
         try:

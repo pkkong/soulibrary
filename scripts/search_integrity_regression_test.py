@@ -687,33 +687,51 @@ class OtherStatusRouteTests(unittest.TestCase):
                 self.assertEqual(value.status_code, 200); self.assertEqual(value.json["status"], expected)
                 self.assertEqual(self.get(route).json, value.json); self.assertEqual(self.session.get.call_count, 2)
 
-    def test_gangnam_title_search_answers_while_slow_detail_is_still_loading(self):
-        import threading, time
-        release = threading.Event()
-        self.addCleanup(release.set)
+    def test_gangnam_asks_one_page_at_a_time_title_search_first(self):
+        # Asking the detail page and the title search at once (12-22) left a request open while
+        # the next book was asked; the morning record's 강남 failures rose from about 1 in 100 to
+        # about 1 in 4. One request at a time, the quick title search first.
+        import threading
+        lock = threading.Lock()
+        open_now, most_open, asked = [0], [0], []
 
-        def fake_get(url, **kwargs):
-            if "book_detail.asp" in url:
-                release.wait(5)  # the slow detail page
-                return gangnam_response(gangnam_detail())
-            if "book_info.asp" in url:
-                return gangnam_response(gangnam_list(gangnam_card("111"), gangnam_card()))
-            raise AssertionError(url)
+        def answering(pages):
+            def fake_get(url, **kwargs):
+                with lock:
+                    open_now[0] += 1
+                    most_open[0] = max(most_open[0], open_now[0])
+                kind = "detail" if "book_detail.asp" in url else "search" if "strSearch" in url else "list"
+                asked.append(kind)
+                try:
+                    return gangnam_response(pages[kind])
+                finally:
+                    with lock:
+                        open_now[0] -= 1
+            return fake_get
 
-        self.session.get.reset_mock(); self.session.get.side_effect = fake_get
-        started = time.monotonic()
-        value = self.get("/api/gangnam_status?library_code=gangnam&content_id=222&title=%EA%B2%80%EC%A6%9D")
-        self.assertLess(time.monotonic() - started, 2, "the title search must not wait for the detail page")
-        self.assertEqual(value.status_code, 200)
-        self.assertEqual(value.json["status"], {"owned": 3, "loaned": 1, "reserved": 2})
-        release.set()
+        route = "/api/gangnam_status?library_code=gangnam&content_id=222&title=%EA%B2%80%EC%A6%9D"
+        found = {"owned": 3, "loaned": 1, "reserved": 2}
+        cases = (
+            ("the title search has the book", {"search": gangnam_list(gangnam_card("111"), gangnam_card())}, ["search"]),
+            ("only the detail page has it", {"search": gangnam_list(gangnam_card("111")), "detail": gangnam_detail()}, ["search", "detail"]),
+        )
+        for label, pages, order in cases:
+            with self.subTest(label):
+                status_api_routes.STATUS_CACHE.clear()
+                asked.clear(); most_open[0] = 0
+                self.session.get.reset_mock(); self.session.get.side_effect = answering(pages)
+                value = self.get(route)
+                self.assertEqual(value.status_code, 200)
+                self.assertEqual(value.json["status"], found)
+                self.assertEqual(asked, order)
+                self.assertEqual(most_open[0], 1)
+                self.assertEqual(open_now[0], 0, "no request is left open once the answer is sent")
 
-        # The title search finds only another book: the detail page's answer is still used.
-        status_api_routes.STATUS_CACHE.clear()
-        self.session.get.side_effect = lambda url, **kwargs: gangnam_response(
-            gangnam_detail() if "book_detail.asp" in url else gangnam_list(gangnam_card("111")))
-        value = self.get("/api/gangnam_status?library_code=gangnam&content_id=222&title=%EA%B2%80%EC%A6%9D")
-        self.assertEqual(value.json["status"], {"owned": 3, "loaned": 1, "reserved": 2})
+        # Without a title (an older link) the detail page is asked first, as before 12-22.
+        status_api_routes.STATUS_CACHE.clear(); asked.clear()
+        self.session.get.side_effect = answering({"detail": gangnam_detail()})
+        self.assertEqual(self.get("/api/gangnam_status?library_code=gangnam&content_id=222").json["status"], found)
+        self.assertEqual(asked, ["detail"])
 
     def test_public_api_wrong_missing_or_duplicate_record_is_failure_not_cached_zero(self):
         for route, key in (("/api/seoul_status?content_id=222", "seoul:222"), ("/api/sen_status?library_code=sen_owned&content_id=222", "sen:sen_owned:222")):
@@ -2351,6 +2369,41 @@ class GuidePageRecordTests(unittest.TestCase):
             fake_datetime.fromisoformat = self.ga.datetime.fromisoformat
             return app.test_client().get("/libraries/nowon").get_data(as_text=True)
 
+
+    def test_a_card_row_without_marks_keeps_no_empty_mark_line(self):
+        # Each card is cover / mark / text on rows shared with its card row (subgrid): a row where
+        # no card has a mark keeps no mark line, a row with one keeps every title level.
+        import re as _re
+        data = self.data(available=range(12))
+        for book in data["libraries"]["nowon"]["books"][12:]:
+            book["status"] = "failed"
+        html = self.page(data)
+        grid = html.split('<ul class="seo-book-related-grid guide-books has-marks">', 1)[1].split("</ul>", 1)[0]
+        cards = _re.findall(r"<li>(.*?)</li>", grid, _re.S)
+        self.assertEqual(len(cards), 24)
+        for card in cards:
+            # cover, mark, then title and author together in one block: three rows per card
+            self.assertRegex(card, r'(?s)<a [^>]*>\s*<span class="seo-book-related-cover">.*?</span>\s*'
+                                   r'<span class="guide-book-mark[^"]*"[^>]*>(대출 가능|대출 중|)</span>\s*'
+                                   r'<span class="guide-book-text"><span class="seo-book-related-title">')
+        self.assertEqual(sum('<span class="guide-book-mark"></span>' in card for card in cards), 12)
+        css = (ROOT / "public/static/css/search.css").read_text()
+        rules = {
+            ".page-library-guide .guide-books.has-marks": "row-gap: 0; margin-bottom: calc(-1 * var(--gap-group));",
+            ".page-library-guide .guide-books.has-marks > li": "grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; margin-bottom: var(--gap-group);",
+            ".page-library-guide .guide-books.has-marks > li > a": "grid-row: 1 / -1; grid-template-rows: subgrid; row-gap: 0;",
+            ".page-library-guide .guide-books.has-marks .guide-book-mark:empty": "min-height: 6px; margin-top: 0;",
+        }
+        for selector, needed in rules.items():
+            with self.subTest(selector):
+                body = _re.search(_re.escape(selector) + r" \{([^}]*)\}", css)
+                self.assertIsNotNone(body)
+                for part in needed.split(";"):
+                    if part.strip():
+                        self.assertIn(part.strip(), body.group(1))
+        # 6px empty line + 2px title margin = the 8px a page without marks keeps under the cover
+        self.assertIn(".page-library-guide .guide-books:not(.has-marks) .seo-book-related-title { margin-top: 8px; }", css)
+        self.assertIn(".page-library-guide .guide-books .seo-book-related-title { margin-top: 2px;", css)
     def headline(self, html):
         found = re.search(r'<p class="guide-checked">(.*?)</p>', html, re.S)
         return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", found.group(1))).strip() if found else None
@@ -2374,7 +2427,7 @@ class GuidePageRecordTests(unittest.TestCase):
         self.assertEqual(marks[:3], [("", "대출 가능"), ("", "대출 가능"), (" is-loaned", "대출 중")])
         self.assertEqual(sum(1 for _c, text in marks if text == "대출 중"), 22, "no empty mark for a recorded book")
         # The mark sits between the cover and the title.
-        self.assertRegex(html, r'seo-book-related-cover">.*?</span>\s*<span class="guide-book-mark[^"]*"[^>]*>[^<]*</span>\s*<span class="seo-book-related-title"')
+        self.assertRegex(html, r'seo-book-related-cover">.*?</span>\s*<span class="guide-book-mark[^"]*"[^>]*>[^<]*</span>\s*<span class="guide-book-text"><span class="seo-book-related-title"')
         self.assertEqual(html.count("data-status-lib="), 8, "only the first 8 books are asked again")
         self.assertNotIn("private_note", html, "only status fields reach the page")
         self.assertIn("지금 상태는 바뀌었을 수 있어요. 책을 누르면 도서관별 대출 상태가 나와요.", html)
