@@ -297,3 +297,7 @@ Local files in this directory are used to compose Soulib blog recommendation her
 | `inner-communication-kim-joohan.jpg` | `https://image.yes24.com/goods/118413261/XL` |
 | `selfish-gene-dawkins-eulyoo-40th.jpg` | `https://image.yes24.com/goods/69642225/XL` |
 | `camphor-keeper-higashino-somy.jpg` | `https://image.yes24.com/goods/89386272/XL` |
+| `three-body-1-revised-jaeum.jpg` | `https://image.yes24.com/goods/116421936/XL` |
+| `three-body-2-dark-forest-revised-jaeum.jpg` | `https://image.yes24.com/goods/116421937/XL` |
+| `three-body-3-deaths-end-revised-jaeum.jpg` | `https://image.yes24.com/goods/116421938/XL` |
+| `three-body-0-ball-lightning-dasan.jpg` | `https://image.yes24.com/goods/153046530/XL` |
