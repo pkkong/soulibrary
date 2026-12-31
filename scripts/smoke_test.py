@@ -2847,7 +2847,7 @@ def main():
     # and the page really has the book search they promise.
     for key, facts in {
         "dongdaemun": (("eligibility", "정회원만"), ("loan_limit", "1인 최대 5권, 7일(1회 7일 연장 가능)")),
-        "yangcheon": (("eligibility", "회원카드"), ("subscription", "월 5권(매월 초기화), 14일")),
+        "yangcheon": (("eligibility", "회원카드"), ("subscription", "월 7권(매월 초기화), 14일")),
         "gangdong": (("eligibility", "정회원"), ("subscription", "월 8권, 15일")),
         "mapo": (("eligibility", "회원증 소지자(정회원)"), ("signup", "방문해 회원증 발급"), ("signup", "서울온 앱으로 모바일 회원증")),
     }.items():
@@ -2891,7 +2891,7 @@ def main():
         if guide["loan_limit"] and guide["loan_limit"].split(".")[0] not in desc:
             raise AssertionError(f"/libraries/{guide['key']} description should quote the loan rule: {desc}")
     expected_titles = {
-        "yangcheon": "양천구 전자도서관 책 검색·이용방법 - 소장형 3권·14일, 교보문고·북큐브 앱 | Soulib",
+        "yangcheon": "양천구 전자도서관 책 검색·이용방법 - 소장형 5권·14일, 교보문고·북큐브 앱 | Soulib",
         "gwangjin": "광진구 전자도서관 이용방법 - 소장형 7권·15일, 교보문고·부커스 앱 | Soulib",
         "junggu": "서울 중구 전자도서관 이용방법 - 대출 5권·14일, 교보문고 앱 | Soulib",
         "dongdaemun": "동대문구 전자도서관 책 검색·이용방법 - 대출 5권·7일, 교보문고·YES24 앱 | Soulib",
