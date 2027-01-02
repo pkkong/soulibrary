@@ -117,6 +117,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "규칙-없음": {
+    "fields": {
+     "brcd": "4808925599632",
+     "code": "dobong",
+     "ctgr_id": "0115",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "규칙 없음"
+    },
+    "found_at": "2027-01-02"
+   },
    "그-많던-싱아는-누가-다-먹었을까": {
     "fields": {
      "brcd": "4808901051598",
@@ -155,6 +167,19 @@
      "title": "그냥 하지 말라"
     },
     "found_at": "2026-12-15"
+   },
+   "그릿": {
+    "fields": {
+     "brcd": "4801162540634",
+     "code": "dobong",
+     "ctgr_id": "030101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2002020201",
+     "title": "그릿(50만부 판매 기념 리커버 골드에디션)"
+    },
+    "found_at": "2027-01-02"
    },
    "꿀벌의-예언": {
     "fields": {
@@ -584,6 +609,19 @@
     },
     "found_at": "2027-01-02"
    },
+   "보랏빛-소가-온다": {
+    "fields": {
+     "brcd": "4801165347681",
+     "code": "dobong",
+     "ctgr_id": "011901",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000013301",
+     "title": "보랏빛 소가 온다"
+    },
+    "found_at": "2027-01-02"
+   },
    "부의-추월차선": {
     "fields": {
      "brcd": "4808994702346",
@@ -752,6 +790,19 @@
     },
     "found_at": "2027-01-02"
    },
+   "십-년-가게": {
+    "fields": {
+     "brcd": "4801190786608",
+     "code": "dobong",
+     "ctgr_id": "330505",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2002149101",
+     "title": "십 년 가게. 2"
+    },
+    "found_at": "2027-01-02"
+   },
    "싯다르타": {
     "fields": {
      "brcd": "4801193130705",
@@ -842,6 +893,19 @@
      "title": "어디서 살 것인가"
     },
     "found_at": "2026-12-15"
+   },
+   "어떻게-민주주의는-무너지는가": {
+    "fields": {
+     "brcd": "4801160560580",
+     "code": "dobong",
+     "ctgr_id": "1501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2003115001",
+     "title": "어떻게 민주주의는 무너지는가"
+    },
+    "found_at": "2027-01-02"
    },
    "어른의-어휘력": {
     "fields": {
@@ -1128,6 +1192,32 @@
     },
     "found_at": "2027-01-02"
    },
+   "태평천하": {
+    "fields": {
+     "brcd": "4809080000209",
+     "code": "dobong",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000032001",
+     "title": "태평천하"
+    },
+    "found_at": "2027-01-02"
+   },
+   "테오": {
+    "fields": {
+     "brcd": "4801175772893",
+     "code": "dobong",
+     "ctgr_id": "110301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2025086601",
+     "title": "테오"
+    },
+    "found_at": "2027-01-02"
+   },
    "트로피컬-나이트": {
     "fields": {
      "brcd": "4801160408332",
@@ -1167,6 +1257,19 @@
     },
     "found_at": "2026-12-27"
    },
+   "하드씽": {
+    "fields": {
+     "brcd": "4808947547031",
+     "code": "dobong",
+     "ctgr_id": "0115",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2002646201",
+     "title": "하드씽"
+    },
+    "found_at": "2027-01-02"
+   },
    "하쿠바산장-살인사건": {
     "fields": {
      "brcd": "4808925569130",
@@ -1179,6 +1282,32 @@
      "title": "하쿠바산장 살인사건"
     },
     "found_at": "2026-12-15"
+   },
+   "한여름-밤의-꿈": {
+    "fields": {
+     "brcd": "450D000020850",
+     "code": "dobong",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "002",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000013501",
+     "title": "한여름밤의 꿈"
+    },
+    "found_at": "2027-01-02"
+   },
+   "해변의-카프카": {
+    "fields": {
+     "brcd": "4808970125466",
+     "code": "dobong",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000009201",
+     "title": "해변의 카프카 1"
+    },
+    "found_at": "2027-01-02"
    }
   },
   "dongdaemun": {
@@ -1229,6 +1358,30 @@
      "title": "강원국의 글쓰기"
     },
     "found_at": "2026-12-27"
+   },
+   "개인주의자-선언": {
+    "fields": {
+     "brcd": "4808954637756",
+     "code": "dongdaemun",
+     "ctgr_id": "0723",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "개인주의자 선언"
+    },
+    "found_at": "2027-01-02"
+   },
+   "검은-꽃": {
+    "fields": {
+     "brcd": "4801197021634",
+     "code": "dongdaemun",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "검은 꽃"
+    },
+    "found_at": "2027-01-02"
    },
    "경험의-멸종": {
     "fields": {
@@ -1543,6 +1696,18 @@
     },
     "found_at": "2026-12-27"
    },
+   "마당을-나온-암탉": {
+    "fields": {
+     "brcd": "24854498",
+     "code": "dongdaemun",
+     "ctgr_id": "3105",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "마당을 나온 암탉"
+    },
+    "found_at": "2027-01-02"
+   },
    "마르타의-일": {
     "fields": {
      "brcd": "4801160402866",
@@ -1638,6 +1803,18 @@
      "title": "명상록"
     },
     "found_at": "2026-12-28"
+   },
+   "모든-요일의-여행": {
+    "fields": {
+     "brcd": "4801185459524",
+     "code": "dongdaemun",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "모든 요일의 여행"
+    },
+    "found_at": "2027-01-02"
    },
    "무기가-되는-스토리": {
     "fields": {
@@ -1880,6 +2057,18 @@
     },
     "found_at": "2026-12-27"
    },
+   "십-년-가게": {
+    "fields": {
+     "brcd": "90555403",
+     "code": "dongdaemun",
+     "ctgr_id": "330313",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "십 년 가게 2"
+    },
+    "found_at": "2027-01-02"
+   },
    "싱크-어게인": {
     "fields": {
      "brcd": "4808947547079",
@@ -1891,6 +2080,18 @@
      "title": "싱크 어게인"
     },
     "found_at": "2026-12-15"
+   },
+   "쓰기의-말들": {
+    "fields": {
+     "brcd": "4801185152517",
+     "code": "dongdaemun",
+     "ctgr_id": "0719",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "쓰기의 말들"
+    },
+    "found_at": "2027-01-02"
    },
    "아내를-모자로-착각한-남자": {
     "fields": {
@@ -1915,6 +2116,18 @@
      "title": "아라의 소설"
     },
     "found_at": "2026-12-15"
+   },
+   "아몬드": {
+    "fields": {
+     "brcd": "480D231000370",
+     "code": "dongdaemun",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "아몬드"
+    },
+    "found_at": "2027-01-02"
    },
    "아무튼-비건": {
     "fields": {
@@ -2060,6 +2273,18 @@
     },
     "found_at": "2026-12-27"
    },
+   "오페라의-유령": {
+    "fields": {
+     "brcd": "4808983398536",
+     "code": "dongdaemun",
+     "ctgr_id": "3305",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "오페라의 유령"
+    },
+    "found_at": "2027-01-02"
+   },
    "외우지-않는-공부법": {
     "fields": {
      "brcd": "4801194033746",
@@ -2083,6 +2308,18 @@
      "title": "우리가 빛의 속도로 갈 수 없다면"
     },
     "found_at": "2026-12-27"
+   },
+   "우리와-당신들": {
+    "fields": {
+     "brcd": "69294604",
+     "code": "dongdaemun",
+     "ctgr_id": "1117",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "우리와 당신들"
+    },
+    "found_at": "2027-01-02"
    },
    "웰씽킹": {
     "fields": {
@@ -2225,6 +2462,19 @@
      "platform_code": "Kyobo_New",
      "service_type": "Owned",
      "title": "청춘의 독서"
+    },
+    "found_at": "2027-01-02"
+   },
+   "최소한의-삼국지": {
+    "fields": {
+     "brcd": "4801193401584",
+     "code": "dongdaemun",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000992601",
+     "title": "최소한의 삼국지"
     },
     "found_at": "2027-01-02"
    },
@@ -2446,6 +2696,18 @@
     },
     "found_at": "2026-12-16"
    },
+   "나의-아름다운-정원": {
+    "fields": {
+     "brcd": "4808984317437",
+     "code": "dongjak",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "나의 아름다운 정원"
+    },
+    "found_at": "2027-01-02"
+   },
    "내가-원하는-것을-나도-모를-때": {
     "fields": {
      "brcd": "4801193937151",
@@ -2519,6 +2781,18 @@
      "title": "달러구트 꿈 백화점"
     },
     "found_at": "2026-12-16"
+   },
+   "달리기를-말할-때-내가-하고-싶은-이야기": {
+    "fields": {
+     "brcd": "480D230729150",
+     "code": "dongjak",
+     "ctgr_id": "050305",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "달리기를 말할 때 내가 하고 싶은 이야기"
+    },
+    "found_at": "2027-01-02"
    },
    "댈러웨이-부인": {
     "fields": {
@@ -2605,6 +2879,9 @@
     },
     "found_at": "2026-12-16"
    },
+   "레-미제라블": {
+    "searched_at": "2027-01-02"
+   },
    "로미오와-줄리엣": {
     "fields": {
      "brcd": "4801175911445",
@@ -2627,6 +2904,18 @@
      "platform_code": "Kyobo_New",
      "service_type": "Owned",
      "title": "마지막 몰입: 나를 넘어서는 힘"
+    },
+    "found_at": "2027-01-02"
+   },
+   "마케팅이다": {
+    "fields": {
+     "brcd": "4808965707820",
+     "code": "dongjak",
+     "ctgr_id": "011901",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "마케팅이다"
     },
     "found_at": "2027-01-02"
    },
@@ -2798,6 +3087,18 @@
     },
     "found_at": "2026-12-16"
    },
+   "서울-자가에-대기업-다니는-김-부장-이야기": {
+    "fields": {
+     "brcd": "4801165343997",
+     "code": "dongjak",
+     "ctgr_id": "030103",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "서울 자가에 대기업 다니는 김 부장 이야기. 1: 김부장 편"
+    },
+    "found_at": "2027-01-02"
+   },
    "세상의-마지막-기차역": {
     "fields": {
      "brcd": "4801191043755",
@@ -2857,6 +3158,18 @@
      "title": "시간은 흐르지 않는다"
     },
     "found_at": "2026-12-27"
+   },
+   "시민-불복종": {
+    "fields": {
+     "brcd": "4801157412335",
+     "code": "dongjak",
+     "ctgr_id": "330321",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "시민 불복종"
+    },
+    "found_at": "2027-01-02"
    },
    "신경-끄기의-기술": {
     "fields": {
@@ -3051,6 +3364,18 @@
     },
     "found_at": "2027-01-02"
    },
+   "월가의-영웅": {
+    "fields": {
+     "brcd": "4808957821176",
+     "code": "dongjak",
+     "ctgr_id": "010907",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "월가의 영웅"
+    },
+    "found_at": "2027-01-02"
+   },
    "위버멘쉬": {
     "fields": {
      "brcd": "480D250443410",
@@ -3209,6 +3534,32 @@
     },
     "found_at": "2027-01-02"
    },
+   "처음-만나는-양자의-세계": {
+    "fields": {
+     "brcd": "4801193937991",
+     "code": "dongjak",
+     "ctgr_id": "1909",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1114065601",
+     "title": "처음 만나는 양자의 세계"
+    },
+    "found_at": "2027-01-02"
+   },
+   "최소한의-세계사": {
+    "fields": {
+     "brcd": "4801193401676",
+     "code": "dongjak",
+     "ctgr_id": "1707",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1112576501",
+     "title": "최소한의 세계사"
+    },
+    "found_at": "2027-01-02"
+   },
    "최재천의-곤충사회": {
     "fields": {
      "brcd": "4801170402528",
@@ -3305,6 +3656,18 @@
      "title": "하쿠바산장 살인사건"
     },
     "found_at": "2026-12-16"
+   },
+   "황현필의-진보를-위한-역사": {
+    "fields": {
+     "brcd": "4801198593284",
+     "code": "dongjak",
+     "ctgr_id": "1701",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "황현필의 진보를 위한 역사"
+    },
+    "found_at": "2027-01-02"
    }
   },
   "eunpyeong": {
@@ -3338,6 +3701,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "가끔은-격하게-외로워야-한다": {
+    "fields": {
+     "code": "eunpyeong",
+     "content_id": "23623876",
+     "platform_code": "Eunpyeong",
+     "service_type": "Owned",
+     "title": "가끔은 격하게 외로워야 한다"
+    },
+    "found_at": "2027-01-02"
+   },
    "골든아워": {
     "fields": {
      "code": "eunpyeong",
@@ -3347,6 +3720,16 @@
      "title": "골든아워 1"
     },
     "found_at": "2026-12-15"
+   },
+   "과자-사면-과학-드립니다": {
+    "fields": {
+     "code": "eunpyeong",
+     "content_id": "365656925",
+     "platform_code": "Eunpyeong",
+     "service_type": "Owned",
+     "title": "과자 사면 과학 드립니다"
+    },
+    "found_at": "2027-01-02"
    },
    "그냥-하지-말라": {
     "fields": {
@@ -3405,6 +3788,16 @@
      "platform_code": "Eunpyeong",
      "service_type": "Owned",
      "title": "난중일기"
+    },
+    "found_at": "2027-01-02"
+   },
+   "내가-생각한-인생이-아니야": {
+    "fields": {
+     "code": "eunpyeong",
+     "content_id": "124845692",
+     "platform_code": "Eunpyeong",
+     "service_type": "Owned",
+     "title": "내가 생각한 인생이 아니야"
     },
     "found_at": "2027-01-02"
    },
@@ -3527,6 +3920,16 @@
      "title": "마흔에 읽는 니체"
     },
     "found_at": "2026-12-15"
+   },
+   "말뚝들": {
+    "fields": {
+     "code": "eunpyeong",
+     "content_id": "PRD000169344",
+     "platform_code": "Eunpyeong",
+     "service_type": "Owned",
+     "title": "말뚝들"
+    },
+    "found_at": "2027-01-02"
    },
    "말테의-수기": {
     "fields": {
@@ -3728,6 +4131,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "사회계약론": {
+    "fields": {
+     "code": "eunpyeong",
+     "content_id": "9788901110837",
+     "platform_code": "Eunpyeong",
+     "service_type": "Owned",
+     "title": "사회계약론 (펭귄 클래식 시리즈 -86)"
+    },
+    "found_at": "2027-01-02"
+   },
    "상록수": {
     "fields": {
      "code": "eunpyeong",
@@ -3858,6 +4271,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "오페라의-유령": {
+    "fields": {
+     "code": "eunpyeong",
+     "content_id": "9788970754499",
+     "platform_code": "Eunpyeong",
+     "service_type": "Owned",
+     "title": "오페라의 유령 (개정판)"
+    },
+    "found_at": "2027-01-02"
+   },
    "용의자들": {
     "fields": {
      "code": "eunpyeong",
@@ -3937,6 +4360,16 @@
      "title": "저주토끼"
     },
     "found_at": "2026-12-15"
+   },
+   "젊은-예술가의-초상": {
+    "fields": {
+     "code": "eunpyeong",
+     "content_id": "9788935915125",
+     "platform_code": "Eunpyeong",
+     "service_type": "Owned",
+     "title": "젊은 예술가의 초상"
+    },
+    "found_at": "2027-01-02"
    },
    "지구-끝의-온실": {
     "fields": {
@@ -4065,6 +4498,16 @@
      "platform_code": "Eunpyeong",
      "service_type": "Owned",
      "title": "허클베리 핀의 모험"
+    },
+    "found_at": "2027-01-02"
+   },
+   "홍길동전": {
+    "fields": {
+     "code": "eunpyeong",
+     "content_id": "9788966730629",
+     "platform_code": "Eunpyeong",
+     "service_type": "Owned",
+     "title": "홍길동전 [100분 고전 024]"
     },
     "found_at": "2027-01-02"
    }
@@ -4566,6 +5009,16 @@
    }
   },
   "gangdong_owned": {
+   "1등의-습관": {
+    "fields": {
+     "code": "gangdong_owned",
+     "goods_id": "27729474",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "1등의 습관"
+    },
+    "found_at": "2027-01-02"
+   },
    "1일-1페이지-세상에서-가장-짧은-교양-수업-365": {
     "fields": {
      "code": "gangdong_owned",
@@ -4866,6 +5319,9 @@
     },
     "found_at": "2026-12-28"
    },
+   "레-미제라블": {
+    "searched_at": "2027-01-02"
+   },
    "마르타의-일": {
     "fields": {
      "code": "gangdong_owned",
@@ -4885,6 +5341,16 @@
      "title": "마흔에 읽는 니체"
     },
     "found_at": "2026-12-16"
+   },
+   "말의-시나리오": {
+    "fields": {
+     "code": "gangdong_owned",
+     "goods_id": "110266733",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "말의 시나리오 : 어떤 말은 삶의 숨겨진 이야기를 들려준다"
+    },
+    "found_at": "2027-01-02"
    },
    "말투-하나-바꿨을-뿐인데": {
     "fields": {
@@ -4926,6 +5392,26 @@
     },
     "found_at": "2027-01-02"
    },
+   "모든-요일의-여행": {
+    "fields": {
+     "code": "gangdong_owned",
+     "goods_id": "29422709",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "모든 요일의 여행"
+    },
+    "found_at": "2027-01-02"
+   },
+   "무궁화꽃이-피었습니다": {
+    "fields": {
+     "code": "gangdong_owned",
+     "goods_id": "8759994",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "무궁화 꽃이 피었습니다 1"
+    },
+    "found_at": "2027-01-02"
+   },
    "물고기는-존재하지-않는다": {
     "fields": {
      "code": "gangdong_owned",
@@ -4946,6 +5432,16 @@
     },
     "found_at": "2026-12-28"
    },
+   "바깥은-여름": {
+    "fields": {
+     "code": "gangdong_owned",
+     "goods_id": "44388320",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "바깥은 여름"
+    },
+    "found_at": "2027-01-02"
+   },
    "방구석-미술관": {
     "fields": {
      "code": "gangdong_owned",
@@ -4965,6 +5461,16 @@
      "title": "방금 떠나온 세계"
     },
     "found_at": "2026-12-16"
+   },
+   "베어타운": {
+    "fields": {
+     "code": "gangdong_owned",
+     "goods_id": "60210676",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "베어타운"
+    },
+    "found_at": "2027-01-02"
    },
    "부의-인문학": {
     "fields": {
@@ -5236,6 +5742,16 @@
     },
     "found_at": "2026-12-28"
    },
+   "음악소설집": {
+    "fields": {
+     "code": "gangdong_owned",
+     "goods_id": "134732229",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "음악소설집"
+    },
+    "found_at": "2027-01-02"
+   },
    "이기적-유전자": {
     "fields": {
      "code": "gangdong_owned",
@@ -5266,6 +5782,16 @@
     },
     "found_at": "2026-12-16"
    },
+   "자기-신뢰": {
+    "fields": {
+     "code": "gangdong_owned",
+     "goods_id": "99012575",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "자기신뢰 : 인생의 모든 답은 내 안에 있다"
+    },
+    "found_at": "2027-01-02"
+   },
    "자유론": {
     "fields": {
      "code": "gangdong_owned",
@@ -5275,6 +5801,16 @@
      "title": "자유론"
     },
     "found_at": "2026-12-27"
+   },
+   "작은-땅의-야수들": {
+    "fields": {
+     "code": "gangdong_owned",
+     "goods_id": "113799635",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "작은 땅의 야수들"
+    },
+    "found_at": "2027-01-02"
    },
    "저주토끼": {
     "fields": {
@@ -5395,6 +5931,16 @@
      "title": "트로피컬 나이트"
     },
     "found_at": "2026-12-16"
+   },
+   "틀리지-않는-법": {
+    "fields": {
+     "code": "gangdong_owned",
+     "goods_id": "27968732",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "틀리지 않는 법"
+    },
+    "found_at": "2027-01-02"
    },
    "파이-이야기": {
     "fields": {
@@ -5528,6 +6074,16 @@
     },
     "found_at": "2026-12-27"
    },
+   "경제신문이-말하지-않는-경제-이야기": {
+    "fields": {
+     "code": "gangnam",
+     "content_id": "Y124831969",
+     "platform_code": "Gangnam",
+     "service_type": "Owned",
+     "title": "경제신문이 말하지 않는 경제 이야기"
+    },
+    "found_at": "2027-01-02"
+   },
    "고전이-답했다-마땅히-살아야-할-삶에-대하여": {
     "fields": {
      "code": "gangnam",
@@ -5568,6 +6124,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "군중심리": {
+    "fields": {
+     "code": "gangnam",
+     "content_id": "KB006946",
+     "platform_code": "Gangnam",
+     "service_type": "Owned",
+     "title": "군중심리"
+    },
+    "found_at": "2027-01-02"
+   },
    "그-많던-싱아는-누가-다-먹었을까": {
     "fields": {
      "code": "gangnam",
@@ -5597,6 +6163,16 @@
      "title": "그냥 하지 말라"
     },
     "found_at": "2026-12-15"
+   },
+   "꿈의-해석": {
+    "fields": {
+     "code": "gangnam",
+     "content_id": "B5550706391200",
+     "platform_code": "Gangnam",
+     "service_type": "Owned",
+     "title": "꿈의 해석 - 돋을새김 푸른책장 시리즈 008"
+    },
+    "found_at": "2027-01-02"
    },
    "나는-나로-살기로-했다": {
     "fields": {
@@ -5718,6 +6294,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "도시와-그-불확실한-벽": {
+    "fields": {
+     "code": "gangnam",
+     "content_id": "KB007395",
+     "platform_code": "Gangnam",
+     "service_type": "Owned",
+     "title": "도시와 그 불확실한 벽"
+    },
+    "found_at": "2027-01-02"
+   },
    "도파민네이션": {
     "fields": {
      "code": "gangnam",
@@ -5765,6 +6351,16 @@
      "platform_code": "Gangnam",
      "service_type": "Owned",
      "title": "로미오와 줄리엣"
+    },
+    "found_at": "2027-01-02"
+   },
+   "리틀-라이프": {
+    "fields": {
+     "code": "gangnam",
+     "content_id": "KB003453",
+     "platform_code": "Gangnam",
+     "service_type": "Owned",
+     "title": "리틀 라이프. 1"
     },
     "found_at": "2027-01-02"
    },
@@ -5867,6 +6463,16 @@
      "title": "방금 떠나온 세계"
     },
     "found_at": "2026-12-15"
+   },
+   "베어타운": {
+    "fields": {
+     "code": "gangnam",
+     "content_id": "KB001576",
+     "platform_code": "Gangnam",
+     "service_type": "Owned",
+     "title": "베어타운"
+    },
+    "found_at": "2027-01-02"
    },
    "부의-인문학": {
     "fields": {
@@ -6058,6 +6664,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "안나-카레니나": {
+    "fields": {
+     "code": "gangnam",
+     "content_id": "B9788997770328",
+     "platform_code": "Gangnam",
+     "service_type": "Owned",
+     "title": "안나 카레니나"
+    },
+    "found_at": "2027-01-02"
+   },
    "알면서도-알지-못하는-것들": {
     "fields": {
      "code": "gangnam",
@@ -6218,6 +6834,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "이중-하나는-거짓말": {
+    "fields": {
+     "code": "gangnam",
+     "content_id": "9791141607296",
+     "platform_code": "Gangnam",
+     "service_type": "Owned",
+     "title": "이중 하나는 거짓말"
+    },
+    "found_at": "2027-01-02"
+   },
    "작은-아씨들": {
     "fields": {
      "code": "gangnam",
@@ -6318,6 +6944,16 @@
     },
     "found_at": "2027-01-02"
    },
+   "최소한의-세계사": {
+    "fields": {
+     "code": "gangnam",
+     "content_id": "Y191539515",
+     "platform_code": "Gangnam",
+     "service_type": "Owned",
+     "title": "최소한의 세계사"
+    },
+    "found_at": "2027-01-02"
+   },
    "태도에-관하여": {
     "fields": {
      "code": "gangnam",
@@ -6337,6 +6973,16 @@
      "title": "트로피컬 나이트"
     },
     "found_at": "2026-12-15"
+   },
+   "틀리지-않는-법": {
+    "fields": {
+     "code": "gangnam",
+     "content_id": "Y27968732",
+     "platform_code": "Gangnam",
+     "service_type": "Owned",
+     "title": "틀리지 않는 법"
+    },
+    "found_at": "2027-01-02"
    },
    "파이-이야기": {
     "fields": {
@@ -6377,6 +7023,16 @@
      "title": "하쿠바산장 살인사건"
     },
     "found_at": "2026-12-15"
+   },
+   "한국에-남자가-너무-많아서": {
+    "fields": {
+     "code": "gangnam",
+     "content_id": "Y149401086",
+     "platform_code": "Gangnam",
+     "service_type": "Owned",
+     "title": "한국에 남자가 너무 많아서"
+    },
+    "found_at": "2027-01-02"
    },
    "행복의-기원": {
     "fields": {
@@ -6510,6 +7166,16 @@
     },
     "found_at": "2027-01-02"
    },
+   "기획자의-습관": {
+    "fields": {
+     "code": "gangseo",
+     "goods_id": "61579738",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "기획자의 습관"
+    },
+    "found_at": "2027-01-02"
+   },
    "나는-까칠하게-살기로-했다": {
     "fields": {
      "code": "gangseo",
@@ -6599,6 +7265,26 @@
      "title": "니체의 초월자"
     },
     "found_at": "2026-12-21"
+   },
+   "다가오는-말들": {
+    "fields": {
+     "code": "gangseo",
+     "goods_id": "71534713",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "다가오는 말들"
+    },
+    "found_at": "2027-01-02"
+   },
+   "다시-책으로": {
+    "fields": {
+     "code": "gangseo",
+     "goods_id": "74303559",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "다시, 책으로"
+    },
+    "found_at": "2027-01-02"
    },
    "단종애사": {
     "fields": {
@@ -6810,6 +7496,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "벌거벗은-한국사-근현대편": {
+    "fields": {
+     "code": "gangseo",
+     "goods_id": "129128491",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "벌거벗은 한국사 : 근현대편"
+    },
+    "found_at": "2027-01-02"
+   },
    "봄봄": {
     "fields": {
      "code": "gangseo",
@@ -6839,6 +7535,16 @@
      "title": "불편한 편의점 2"
     },
     "found_at": "2026-12-15"
+   },
+   "불편한-한국사": {
+    "fields": {
+     "code": "gangseo",
+     "goods_id": "135212476",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "불편한 한국사"
+    },
+    "found_at": "2027-01-02"
    },
    "블랙-쇼맨과-이름-없는-마을의-살인": {
     "fields": {
@@ -7120,6 +7826,16 @@
     },
     "found_at": "2027-01-02"
    },
+   "완벽하지-않은-것들에-대한-사랑": {
+    "fields": {
+     "code": "gangseo",
+     "goods_id": "29385089",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "완벽하지 않은 것들에 대한 사랑"
+    },
+    "found_at": "2027-01-02"
+   },
    "욕구들": {
     "fields": {
      "code": "gangseo",
@@ -7149,6 +7865,16 @@
      "title": "위버멘쉬"
     },
     "found_at": "2026-12-15"
+   },
+   "이-책은-돈-버는-법에-관한-이야기": {
+    "fields": {
+     "code": "gangseo",
+     "goods_id": "118187115",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "이 책은 돈 버는 법에 관한 이야기"
+    },
+    "found_at": "2027-01-02"
    },
    "이기적-유전자": {
     "fields": {
@@ -7270,6 +7996,16 @@
     },
     "found_at": "2026-12-28"
    },
+   "책-한번-써봅시다": {
+    "fields": {
+     "code": "gangseo",
+     "goods_id": "101511881",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "책 한번 써봅시다"
+    },
+    "found_at": "2027-01-02"
+   },
    "파견자들": {
     "fields": {
      "code": "gangseo",
@@ -7309,6 +8045,26 @@
      "title": "하쿠바산장 살인사건"
     },
     "found_at": "2026-12-15"
+   },
+   "한여름-밤의-꿈": {
+    "fields": {
+     "code": "gangseo",
+     "goods_id": "9476037",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "한 여름밤의 꿈"
+    },
+    "found_at": "2027-01-02"
+   },
+   "행복한-왕자": {
+    "fields": {
+     "code": "gangseo",
+     "goods_id": "13171507",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "행복한 왕자"
+    },
+    "found_at": "2027-01-02"
    }
   },
   "geumcheon": {
@@ -7502,6 +8258,26 @@
     },
     "found_at": "2026-12-21"
    },
+   "다시-책은-도끼다": {
+    "fields": {
+     "code": "geumcheon",
+     "content_id": "160602022",
+     "platform_code": "Bookcube",
+     "service_type": "Owned",
+     "title": "다시, 책은 도끼다"
+    },
+    "found_at": "2027-01-02"
+   },
+   "단순-생활자": {
+    "fields": {
+     "code": "geumcheon",
+     "content_id": "231200670",
+     "platform_code": "Bookcube",
+     "service_type": "Owned",
+     "title": "단순 생활자"
+    },
+    "found_at": "2027-01-02"
+   },
    "달러구트-꿈-백화점": {
     "fields": {
      "code": "geumcheon",
@@ -7582,6 +8358,16 @@
     },
     "found_at": "2026-12-27"
    },
+   "동백꽃": {
+    "fields": {
+     "code": "geumcheon",
+     "content_id": "140803707",
+     "platform_code": "Bookcube",
+     "service_type": "Owned",
+     "title": "동백꽃"
+    },
+    "found_at": "2027-01-02"
+   },
    "마르타의-일": {
     "fields": {
      "code": "geumcheon",
@@ -7611,6 +8397,16 @@
      "title": "마흔에 읽는 니체"
     },
     "found_at": "2026-12-15"
+   },
+   "말뚝들": {
+    "fields": {
+     "code": "geumcheon",
+     "content_id": "F0000485",
+     "platform_code": "Bookcube",
+     "service_type": "Owned",
+     "title": "말뚝들"
+    },
+    "found_at": "2027-01-02"
    },
    "망원동-브라더스": {
     "fields": {
@@ -7902,6 +8698,16 @@
     },
     "found_at": "2027-01-02"
    },
+   "안나-카레니나": {
+    "fields": {
+     "code": "geumcheon",
+     "content_id": "210705530",
+     "platform_code": "Bookcube",
+     "service_type": "Owned",
+     "title": "안나 카레니나"
+    },
+    "found_at": "2027-01-02"
+   },
    "어디서-살-것인가": {
     "fields": {
      "code": "geumcheon",
@@ -7992,6 +8798,16 @@
     },
     "found_at": "2027-01-02"
    },
+   "용의자들": {
+    "fields": {
+     "code": "geumcheon",
+     "content_id": "240503895",
+     "platform_code": "Bookcube",
+     "service_type": "Owned",
+     "title": "용의자들"
+    },
+    "found_at": "2027-01-02"
+   },
    "우리가-빛의-속도로-갈-수-없다면": {
     "fields": {
      "code": "geumcheon",
@@ -8031,6 +8847,16 @@
      "title": "이어령의 마지막 수업"
     },
     "found_at": "2026-12-15"
+   },
+   "인생은-호르몬": {
+    "fields": {
+     "code": "geumcheon",
+     "content_id": "F0000448",
+     "platform_code": "Bookcube",
+     "service_type": "Owned",
+     "title": "인생은 호르몬"
+    },
+    "found_at": "2027-01-02"
    },
    "자유론": {
     "fields": {
@@ -8079,6 +8905,16 @@
      "platform_code": "Bookcube",
      "service_type": "Owned",
      "title": "주식시장은 어떻게 반복되는가"
+    },
+    "found_at": "2027-01-02"
+   },
+   "주아쌤의-툭-치면-탁-나오는-영어회화": {
+    "fields": {
+     "code": "geumcheon",
+     "content_id": "F0000069",
+     "platform_code": "Bookcube",
+     "service_type": "Owned",
+     "title": "주아쌤의 툭 치면 탁 나오는 영어회화"
     },
     "found_at": "2027-01-02"
    },
@@ -8152,6 +8988,16 @@
     },
     "found_at": "2027-01-02"
    },
+   "하얼빈": {
+    "fields": {
+     "code": "geumcheon",
+     "content_id": "220801843",
+     "platform_code": "Bookcube",
+     "service_type": "Owned",
+     "title": "하얼빈"
+    },
+    "found_at": "2027-01-02"
+   },
    "하쿠바산장-살인사건": {
     "fields": {
      "code": "geumcheon",
@@ -8169,6 +9015,16 @@
      "platform_code": "Bookcube",
      "service_type": "Owned",
      "title": "할머니가 미안하다고 전해달랬어요"
+    },
+    "found_at": "2027-01-02"
+   },
+   "허삼관-매혈기": {
+    "fields": {
+     "code": "geumcheon",
+     "content_id": "231000708",
+     "platform_code": "Bookcube",
+     "service_type": "Owned",
+     "title": "허삼관 매혈기: 위화 작가 등단 40주년 기념 리커버 특별판"
     },
     "found_at": "2027-01-02"
    },
@@ -8256,6 +9112,18 @@
     },
     "found_at": "2027-01-02"
    },
+   "걸리버-여행기": {
+    "fields": {
+     "brcd": "480D161014950",
+     "code": "guro",
+     "ctgr_id": "330503",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "걸리버여행기"
+    },
+    "found_at": "2027-01-02"
+   },
    "골든아워": {
     "fields": {
      "brcd": "4808965962823",
@@ -8340,6 +9208,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "글쓰기의-최전선": {
+    "fields": {
+     "brcd": "4801192099115",
+     "code": "guro",
+     "ctgr_id": "0719",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "글쓰기의 최전선"
+    },
+    "found_at": "2027-01-02"
+   },
    "긴긴밤": {
     "fields": {
      "brcd": "4808954677158",
@@ -8349,6 +9229,19 @@
      "platform_code": "Kyobo_New",
      "service_type": "Owned",
      "title": "긴긴밤"
+    },
+    "found_at": "2027-01-02"
+   },
+   "나는-ai와-공부한다": {
+    "fields": {
+     "brcd": "4808925574103",
+     "code": "guro",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2001689101",
+     "title": "나는 AI와 공부한다"
     },
     "found_at": "2027-01-02"
    },
@@ -8439,6 +9332,18 @@
     },
     "found_at": "2026-12-21"
    },
+   "다시-책은-도끼다": {
+    "fields": {
+     "brcd": "4808956056609",
+     "code": "guro",
+     "ctgr_id": "0733",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "다시, 책은 도끼다"
+    },
+    "found_at": "2027-01-02"
+   },
    "달러구트-꿈-백화점": {
     "fields": {
      "brcd": "480D200426480",
@@ -8474,6 +9379,18 @@
      "title": "데미안"
     },
     "found_at": "2026-12-27"
+   },
+   "도둑맞은-집중력": {
+    "fields": {
+     "brcd": "4801167740985",
+     "code": "guro",
+     "ctgr_id": "0745",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "도둑맞은 집중력"
+    },
+    "found_at": "2027-01-02"
    },
    "도시는-무엇으로-사는가": {
     "fields": {
@@ -8981,6 +9898,18 @@
     },
     "found_at": "2026-12-27"
    },
+   "완벽하지-않은-것들에-대한-사랑": {
+    "fields": {
+     "brcd": "4801195322184",
+     "code": "guro",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "완벽하지 않은 것들에 대한 사랑"
+    },
+    "found_at": "2027-01-02"
+   },
    "욕구들": {
     "fields": {
      "brcd": "4801164051060",
@@ -9199,6 +10128,31 @@
     },
     "found_at": "2027-01-02"
    },
+   "천근아의-느린-아이-부모-수업": {
+    "fields": {
+     "brcd": "4808901293714",
+     "code": "guro",
+     "ctgr_id": "2515",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1112400201",
+     "title": "천근아의 느린 아이 부모 수업"
+    },
+    "found_at": "2027-01-02"
+   },
+   "톰-소여의-모험": {
+    "fields": {
+     "brcd": "4808983395443",
+     "code": "guro",
+     "ctgr_id": "3305",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "톰 소여의 모험"
+    },
+    "found_at": "2027-01-02"
+   },
    "트렌드-코리아-2027": {
     "fields": {
      "brcd": "4801124073484",
@@ -9260,6 +10214,18 @@
     },
     "found_at": "2026-12-27"
    },
+   "하얼빈": {
+    "fields": {
+     "brcd": "4808954699914",
+     "code": "guro",
+     "ctgr_id": "110105",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "하얼빈"
+    },
+    "found_at": "2027-01-02"
+   },
    "하쿠바산장-살인사건": {
     "fields": {
      "brcd": "4808925569130",
@@ -9272,6 +10238,18 @@
      "title": "하쿠바산장 살인사건"
     },
     "found_at": "2026-12-15"
+   },
+   "해저-2만-리": {
+    "fields": {
+     "brcd": "4808957592915",
+     "code": "guro",
+     "ctgr_id": "3399",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "해저 2만리"
+    },
+    "found_at": "2027-01-02"
    }
   },
   "gwanak": {
@@ -9375,6 +10353,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "기획자의-습관": {
+    "fields": {
+     "code": "gwanak",
+     "goods_id": "61579738",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "기획자의 습관"
+    },
+    "found_at": "2027-01-02"
+   },
    "나는-나로-살기로-했다": {
     "fields": {
      "code": "gwanak",
@@ -9384,6 +10372,16 @@
      "title": "나는 나로 살기로 했다"
     },
     "found_at": "2026-12-28"
+   },
+   "나를-찾아줘": {
+    "fields": {
+     "code": "gwanak",
+     "goods_id": "38827306",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "나를 찾아줘"
+    },
+    "found_at": "2027-01-02"
    },
    "나의-돈키호테": {
     "fields": {
@@ -9465,6 +10463,16 @@
     },
     "found_at": "2026-12-15"
    },
+   "도시와-그-불확실한-벽": {
+    "fields": {
+     "code": "gwanak",
+     "goods_id": "122299305",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "도시와 그 불확실한 벽"
+    },
+    "found_at": "2027-01-02"
+   },
    "도파민네이션": {
     "fields": {
      "code": "gwanak",
@@ -9495,6 +10503,26 @@
     },
     "found_at": "2026-12-28"
    },
+   "동백꽃": {
+    "fields": {
+     "code": "gwanak",
+     "goods_id": "121507244",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "동백꽃"
+    },
+    "found_at": "2027-01-02"
+   },
+   "리틀-라이프": {
+    "fields": {
+     "code": "gwanak",
+     "goods_id": "29003764",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "리틀 라이프 1"
+    },
+    "found_at": "2027-01-02"
+   },
    "마르타의-일": {
     "fields": {
      "code": "gwanak",
@@ -9515,6 +10543,16 @@
     },
     "found_at": "2027-01-02"
    },
+   "마케팅이다": {
+    "fields": {
+     "code": "gwanak",
+     "goods_id": "79634506",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "마케팅이다"
+    },
+    "found_at": "2027-01-02"
+   },
    "마흔에-읽는-니체": {
     "fields": {
      "code": "gwanak",
@@ -9524,6 +10562,16 @@
      "title": "마흔에 읽는 니체"
     },
     "found_at": "2026-12-15"
+   },
+   "말이-칼이-될-때": {
+    "fields": {
+     "code": "gwanak",
+     "goods_id": "57986201",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "말이 칼이 될 때"
+    },
+    "found_at": "2027-01-02"
    },
    "말투-하나-바꿨을-뿐인데": {
     "fields": {
@@ -9925,6 +10973,26 @@
     },
     "found_at": "2027-01-02"
    },
+   "우리는-각자의-세계가-된다": {
+    "fields": {
+     "code": "gwanak",
+     "goods_id": "117209262",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "우리는 각자의 세계가 된다 : 뇌과학과 신경과학이 밝혀낸 생후배선의 비밀"
+    },
+    "found_at": "2027-01-02"
+   },
+   "월가의-영웅": {
+    "fields": {
+     "code": "gwanak",
+     "goods_id": "60719616",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "월가의 영웅"
+    },
+    "found_at": "2027-01-02"
+   },
    "위버멘쉬": {
     "fields": {
      "code": "gwanak",
@@ -10065,6 +11133,16 @@
     },
     "found_at": "2026-12-28"
    },
+   "천근아의-느린-아이-부모-수업": {
+    "fields": {
+     "code": "gwanak",
+     "goods_id": "144105631",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "천근아의 느린 아이 부모 수업"
+    },
+    "found_at": "2027-01-02"
+   },
    "코리안-티처": {
     "fields": {
      "code": "gwanak",
@@ -10134,9 +11212,31 @@
      "title": "허클베리핀의 모험"
     },
     "found_at": "2027-01-02"
+   },
+   "황현필의-진보를-위한-역사": {
+    "fields": {
+     "code": "gwanak",
+     "goods_id": "144654098",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "황현필의 진보를 위한 역사"
+    },
+    "found_at": "2027-01-02"
    }
   },
   "gwangjin": {
+   "1차원이-되고-싶어": {
+    "fields": {
+     "brcd": "4808954682749",
+     "code": "gwangjin",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "1차원이 되고 싶어"
+    },
+    "found_at": "2027-01-02"
+   },
    "ai-이후의-세계": {
     "fields": {
      "brcd": "4801155816067",
@@ -10196,6 +11296,18 @@
      "title": "강원국의 글쓰기"
     },
     "found_at": "2026-12-27"
+   },
+   "개인주의자-선언": {
+    "fields": {
+     "brcd": "4808954637756",
+     "code": "gwangjin",
+     "ctgr_id": "0723",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "개인주의자 선언"
+    },
+    "found_at": "2027-01-02"
    },
    "골든아워": {
     "fields": {
@@ -10501,6 +11613,18 @@
     },
     "found_at": "2026-12-27"
    },
+   "라쇼몽": {
+    "fields": {
+     "brcd": "4808986429657",
+     "code": "gwangjin",
+     "ctgr_id": "1105",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "라쇼몽"
+    },
+    "found_at": "2027-01-02"
+   },
    "마르타의-일": {
     "fields": {
      "brcd": "4801160402866",
@@ -10770,6 +11894,18 @@
     },
     "found_at": "2026-12-16"
    },
+   "사양": {
+    "fields": {
+     "brcd": "4808931022933",
+     "code": "gwangjin",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "사양"
+    },
+    "found_at": "2027-01-02"
+   },
    "사장학개론": {
     "fields": {
      "brcd": "4801188331889",
@@ -10793,6 +11929,18 @@
      "title": "생각정리스킬"
     },
     "found_at": "2026-12-16"
+   },
+   "생각한다는-착각": {
+    "fields": {
+     "brcd": "4801190313996",
+     "code": "gwangjin",
+     "ctgr_id": "0747",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "생각한다는 착각"
+    },
+    "found_at": "2027-01-02"
    },
    "세상의-마지막-기차역": {
     "fields": {
@@ -10878,6 +12026,18 @@
     },
     "found_at": "2026-12-16"
    },
+   "쓰기의-말들": {
+    "fields": {
+     "brcd": "4801185152517",
+     "code": "gwangjin",
+     "ctgr_id": "0719",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "쓰기의 말들"
+    },
+    "found_at": "2027-01-02"
+   },
    "아라의-소설": {
     "fields": {
      "brcd": "4801197873066",
@@ -10889,6 +12049,18 @@
      "title": "아라의 소설"
     },
     "found_at": "2026-12-16"
+   },
+   "아몬드": {
+    "fields": {
+     "brcd": "480D231000370",
+     "code": "gwangjin",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "아몬드"
+    },
+    "found_at": "2027-01-02"
    },
    "아무튼-떡볶이": {
     "fields": {
@@ -10937,6 +12109,18 @@
      "title": "어디서 살 것인가"
     },
     "found_at": "2026-12-15"
+   },
+   "어른답게-말합니다": {
+    "fields": {
+     "brcd": "4808901250014",
+     "code": "gwangjin",
+     "ctgr_id": "0303",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "강원국의 어른답게 말합니다"
+    },
+    "found_at": "2027-01-02"
    },
    "어른의-어휘력": {
     "fields": {
@@ -11216,6 +12400,19 @@
     },
     "found_at": "2027-01-02"
    },
+   "최소한의-삼국지": {
+    "fields": {
+     "brcd": "4801193401584",
+     "code": "gwangjin",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000992601",
+     "title": "최소한의 삼국지"
+    },
+    "found_at": "2027-01-02"
+   },
    "트로피컬-나이트": {
     "fields": {
      "brcd": "4801160408332",
@@ -11249,6 +12446,18 @@
      "platform_code": "Kyobo_New",
      "service_type": "Owned",
      "title": "핑거스미스"
+    },
+    "found_at": "2027-01-02"
+   },
+   "하드씽": {
+    "fields": {
+     "brcd": "4808947547031",
+     "code": "gwangjin",
+     "ctgr_id": "0115",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "하드씽"
     },
     "found_at": "2027-01-02"
    },
@@ -11335,6 +12544,16 @@
      "title": "공간이 만든 공간 : 새로운 생각은 어떻게 만들어지는가"
     },
     "found_at": "2026-12-15"
+   },
+   "과학자의-서재": {
+    "fields": {
+     "code": "jongno",
+     "goods_id": "6586459",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "과학자의 서재"
+    },
+    "found_at": "2027-01-02"
    },
    "군주론": {
     "fields": {
@@ -11476,6 +12695,16 @@
     },
     "found_at": "2027-01-02"
    },
+   "단-한-번의-삶": {
+    "fields": {
+     "code": "jongno",
+     "goods_id": "145995471",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "단 한 번의 삶"
+    },
+    "found_at": "2027-01-02"
+   },
    "달러구트-꿈-백화점": {
     "fields": {
      "code": "jongno",
@@ -11505,6 +12734,16 @@
      "title": "대통령의 글쓰기"
     },
     "found_at": "2026-12-27"
+   },
+   "더블린-사람들": {
+    "fields": {
+     "code": "jongno",
+     "goods_id": "40763239",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "더블린 사람들 (세계 문학 BEST 영어 원서 27)"
+    },
+    "found_at": "2027-01-02"
    },
    "도시는-무엇으로-사는가": {
     "fields": {
@@ -11546,6 +12785,16 @@
     },
     "found_at": "2027-01-02"
    },
+   "라쇼몽": {
+    "fields": {
+     "code": "jongno",
+     "goods_id": "44517694",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "라쇼몽 (羅生門) : 일본어+영어+한글 번역본 소설 함께 읽기"
+    },
+    "found_at": "2027-01-02"
+   },
    "레디메이드-인생": {
     "fields": {
      "code": "jongno",
@@ -11553,6 +12802,16 @@
      "platform_code": "YES24",
      "service_type": "Owned",
      "title": "레디메이드 인생 : 한국 단편 베스트 009"
+    },
+    "found_at": "2027-01-02"
+   },
+   "리어-왕": {
+    "fields": {
+     "code": "jongno",
+     "goods_id": "9111982",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "리어왕"
     },
     "found_at": "2027-01-02"
    },
@@ -11595,6 +12854,16 @@
      "title": "마흔에 읽는 니체 : 지금 이 순간을 살기 위한 철학 수업"
     },
     "found_at": "2026-12-16"
+   },
+   "말의-시나리오": {
+    "fields": {
+     "code": "jongno",
+     "goods_id": "110266733",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "말의 시나리오 : 어떤 말은 삶의 숨겨진 이야기를 들려준다"
+    },
+    "found_at": "2027-01-02"
    },
    "말투-하나-바꿨을-뿐인데": {
     "fields": {
@@ -11643,6 +12912,16 @@
      "platform_code": "YES24",
      "service_type": "Owned",
      "title": "미술관 여행자를 위한 도슨트 북"
+    },
+    "found_at": "2027-01-02"
+   },
+   "바깥은-여름": {
+    "fields": {
+     "code": "jongno",
+     "goods_id": "44388320",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "바깥은 여름"
     },
     "found_at": "2027-01-02"
    },
@@ -11725,6 +13004,16 @@
      "title": "세상의 마지막 기차역"
     },
     "found_at": "2026-12-28"
+   },
+   "쇼코의-미소": {
+    "fields": {
+     "code": "jongno",
+     "goods_id": "32484505",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "쇼코의 미소"
+    },
+    "found_at": "2027-01-02"
    },
    "숙명": {
     "fields": {
@@ -11956,6 +13245,16 @@
     },
     "found_at": "2027-01-02"
    },
+   "작은-땅의-야수들": {
+    "fields": {
+     "code": "jongno",
+     "goods_id": "113799635",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "작은 땅의 야수들"
+    },
+    "found_at": "2027-01-02"
+   },
    "저주토끼": {
     "fields": {
      "code": "jongno",
@@ -12026,6 +13325,16 @@
     },
     "found_at": "2026-12-27"
    },
+   "페스트": {
+    "fields": {
+     "code": "jongno",
+     "goods_id": "89520284",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "페스트 (한글판+영문)"
+    },
+    "found_at": "2027-01-02"
+   },
    "프랑켄슈타인": {
     "fields": {
      "code": "jongno",
@@ -12045,6 +13354,16 @@
      "title": "하쿠바산장 살인사건"
     },
     "found_at": "2026-12-16"
+   },
+   "한국에-남자가-너무-많아서": {
+    "fields": {
+     "code": "jongno",
+     "goods_id": "149401086",
+     "platform_code": "YES24",
+     "service_type": "Owned",
+     "title": "한국에 남자가 너무 많아서"
+    },
+    "found_at": "2027-01-02"
    },
    "홍학의-자리": {
     "fields": {
@@ -12366,6 +13685,19 @@
     },
     "found_at": "2026-12-21"
    },
+   "단-한-번의-삶": {
+    "fields": {
+     "brcd": "4801191114769",
+     "code": "junggu",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000007101",
+     "title": "단 한 번의 삶"
+    },
+    "found_at": "2027-01-02"
+   },
    "달러구트-꿈-백화점": {
     "fields": {
      "brcd": "480D200426480",
@@ -12390,6 +13722,18 @@
      "title": "대통령의 글쓰기(10주년 기념 스페셜 에디션)"
     },
     "found_at": "2026-12-27"
+   },
+   "데카메론": {
+    "fields": {
+     "brcd": "4808974833046",
+     "code": "junggu",
+     "ctgr_id": "1117",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "데카메론(서해클래식 011)(서해클래식 011)"
+    },
+    "found_at": "2027-01-02"
    },
    "도시는-무엇으로-사는가": {
     "fields": {
@@ -12467,6 +13811,19 @@
     },
     "found_at": "2026-12-27"
    },
+   "디디미니의-맛있어서-평생-습관-되는-다이어트-레시피": {
+    "fields": {
+     "brcd": "4801194033104",
+     "code": "junggu",
+     "ctgr_id": "252309",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1112337002",
+     "title": "디디미니의 맛있어서 평생 습관 되는 다이어트 레시피"
+    },
+    "found_at": "2027-01-02"
+   },
    "레버리지": {
     "fields": {
      "brcd": "4801130697247",
@@ -12541,6 +13898,18 @@
     },
     "found_at": "2026-12-28"
    },
+   "모리와-함께한-화요일": {
+    "fields": {
+     "brcd": "4808952213211",
+     "code": "junggu",
+     "ctgr_id": "050303",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "모리와 함께한 화요일"
+    },
+    "found_at": "2027-01-02"
+   },
    "물고기는-존재하지-않는다": {
     "fields": {
      "brcd": "4801189327157",
@@ -12590,6 +13959,18 @@
      "title": "방금 떠나온 세계"
     },
     "found_at": "2026-12-15"
+   },
+   "보물섬": {
+    "fields": {
+     "brcd": "4808935912032",
+     "code": "junggu",
+     "ctgr_id": "3509",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "보물섬 (중학생독후감필독선 65)"
+    },
+    "found_at": "2027-01-02"
    },
    "부의-추월차선": {
     "fields": {
@@ -12692,6 +14073,18 @@
      "title": "세상의 마지막 기차역"
     },
     "found_at": "2026-12-28"
+   },
+   "쇼코의-미소": {
+    "fields": {
+     "brcd": "4808954641630",
+     "code": "junggu",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "쇼코의 미소"
+    },
+    "found_at": "2027-01-02"
    },
    "숙명": {
     "fields": {
@@ -12815,6 +14208,18 @@
      "title": "여덟 단어"
     },
     "found_at": "2026-12-15"
+   },
+   "여자의-일생": {
+    "fields": {
+     "brcd": "4808935910274",
+     "code": "junggu",
+     "ctgr_id": "3509",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "여자의 일생(중학생독후감필독선 39)"
+    },
+    "found_at": "2027-01-02"
    },
    "역사의-쓸모": {
     "fields": {
@@ -12962,6 +14367,19 @@
     },
     "found_at": "2026-12-27"
    },
+   "저속노화-식사법": {
+    "fields": {
+     "brcd": "4801141606863",
+     "code": "junggu",
+     "ctgr_id": "2301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000448002",
+     "title": "저속노화 식사법"
+    },
+    "found_at": "2027-01-02"
+   },
    "저주토끼": {
     "fields": {
      "brcd": "4801187206423",
@@ -13100,6 +14518,18 @@
     },
     "found_at": "2027-01-02"
    },
+   "태평천하": {
+    "fields": {
+     "brcd": "4808935909872",
+     "code": "junggu",
+     "ctgr_id": "3509",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "태평천하(중학생독후감필독선 27)"
+    },
+    "found_at": "2027-01-02"
+   },
    "트로피컬-나이트": {
     "fields": {
      "brcd": "4801160408332",
@@ -13174,6 +14604,18 @@
     },
     "found_at": "2027-01-02"
    },
+   "홍길동전": {
+    "fields": {
+     "brcd": "4808935910762",
+     "code": "junggu",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "홍길동전(우리 고전 다시 읽기 10)"
+    },
+    "found_at": "2027-01-02"
+   },
    "회복탄력성": {
     "fields": {
      "brcd": "4801189938773",
@@ -13227,6 +14669,19 @@
      "title": "강원국의 글쓰기"
     },
     "found_at": "2026-12-27"
+   },
+   "검은-사슴": {
+    "fields": {
+     "brcd": "4808954648905",
+     "code": "jungnang",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000646901",
+     "title": "검은 사슴"
+    },
+    "found_at": "2027-01-02"
    },
    "고전이-답했다": {
     "fields": {
@@ -13475,6 +14930,19 @@
     },
     "found_at": "2026-12-27"
    },
+   "도련님": {
+    "fields": {
+     "brcd": "4808973432981",
+     "code": "jungnang",
+     "ctgr_id": "1105",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000001401",
+     "title": "도련님"
+    },
+    "found_at": "2027-01-02"
+   },
    "도리언-그레이의-초상": {
     "fields": {
      "brcd": "4808997213641",
@@ -13640,6 +15108,32 @@
      "platform_code": "Kyobo_New",
      "service_type": "Owned",
      "title": "몸은 기억한다"
+    },
+    "found_at": "2027-01-02"
+   },
+   "몽유도원": {
+    "fields": {
+     "brcd": "4808993964103",
+     "code": "jungnang",
+     "ctgr_id": "1101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000008601",
+     "title": "몽유도원. 1"
+    },
+    "found_at": "2027-01-02"
+   },
+   "무궁화꽃이-피었습니다": {
+    "fields": {
+     "brcd": "4808993964073",
+     "code": "jungnang",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000008601",
+     "title": "무궁화 꽃이 피었습니다. 1"
     },
     "found_at": "2027-01-02"
    },
@@ -13812,6 +15306,19 @@
     },
     "found_at": "2027-01-02"
    },
+   "새는-날아가면서-뒤돌아보지-않는다": {
+    "fields": {
+     "brcd": "4801186900223",
+     "code": "jungnang",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000011101",
+     "title": "새는 날아가면서 뒤돌아보지 않는다"
+    },
+    "found_at": "2027-01-02"
+   },
    "생각정리스킬": {
     "fields": {
      "brcd": "4801195901969",
@@ -13925,6 +15432,19 @@
      "service_type": "Owned",
      "sntn_auth_code": "1001453701",
      "title": "아무튼, 비건"
+    },
+    "found_at": "2027-01-02"
+   },
+   "아주-희미한-빛으로도": {
+    "fields": {
+     "brcd": "4808954695053",
+     "code": "jungnang",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000548805",
+     "title": "아주 희미한 빛으로도"
     },
     "found_at": "2027-01-02"
    },
@@ -14136,6 +15656,19 @@
     },
     "found_at": "2027-01-02"
    },
+   "위기의-역사": {
+    "fields": {
+     "brcd": "4801169850361",
+     "code": "jungnang",
+     "ctgr_id": "010103",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1113597501",
+     "title": "위기의 역사"
+    },
+    "found_at": "2027-01-02"
+   },
    "위버멘쉬": {
     "fields": {
      "brcd": "480D250443410",
@@ -14317,6 +15850,19 @@
     },
     "found_at": "2027-01-02"
    },
+   "출근길의-주문": {
+    "fields": {
+     "brcd": "4801160402972",
+     "code": "jungnang",
+     "ctgr_id": "030103",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1112380401",
+     "title": "출근길의 주문"
+    },
+    "found_at": "2027-01-02"
+   },
    "트로피컬-나이트": {
     "fields": {
      "brcd": "4801160408332",
@@ -14343,6 +15889,19 @@
     },
     "found_at": "2026-12-27"
    },
+   "페스트": {
+    "fields": {
+     "brcd": "4801157955146",
+     "code": "jungnang",
+     "ctgr_id": "1111",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000016301",
+     "title": "페스트"
+    },
+    "found_at": "2027-01-02"
+   },
    "프랑켄슈타인": {
     "fields": {
      "brcd": "4801166815387",
@@ -14368,6 +15927,19 @@
      "title": "하쿠바산장 살인사건"
     },
     "found_at": "2026-12-15"
+   },
+   "희망-버리기-기술": {
+    "fields": {
+     "brcd": "4808901235158",
+     "code": "jungnang",
+     "ctgr_id": "030103",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2002052501",
+     "title": "희망 버리기 기술"
+    },
+    "found_at": "2027-01-02"
    }
   },
   "mapo": {
@@ -14406,6 +15978,18 @@
      "title": "가재가 노래하는 곳"
     },
     "found_at": "2026-12-16"
+   },
+   "가짜-감정": {
+    "fields": {
+     "brcd": "4801185716030",
+     "code": "mapo",
+     "ctgr_id": "0749",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "가짜 감정"
+    },
+    "found_at": "2027-01-02"
    },
    "강원국의-글쓰기": {
     "fields": {
@@ -14539,6 +16123,18 @@
     },
     "found_at": "2027-01-02"
    },
+   "김약국의-딸들": {
+    "fields": {
+     "brcd": "4808960532625",
+     "code": "mapo",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "김약국의 딸들"
+    },
+    "found_at": "2027-01-02"
+   },
    "나는-나로-살기로-했다": {
     "fields": {
      "brcd": "4801187119846",
@@ -14623,6 +16219,18 @@
      "title": "니체의 초월자"
     },
     "found_at": "2026-12-21"
+   },
+   "다가오는-말들": {
+    "fields": {
+     "brcd": "4801196587353",
+     "code": "mapo",
+     "ctgr_id": "0735",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "다가오는 말들"
+    },
+    "found_at": "2027-01-02"
    },
    "달러구트-꿈-백화점": {
     "fields": {
@@ -14792,6 +16400,18 @@
     },
     "found_at": "2026-12-28"
    },
+   "몽유도원": {
+    "fields": {
+     "brcd": "4808993964103",
+     "code": "mapo",
+     "ctgr_id": "1101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "몽유도원. 1"
+    },
+    "found_at": "2027-01-02"
+   },
    "물고기는-존재하지-않는다": {
     "fields": {
      "brcd": "4801189327157",
@@ -14899,6 +16519,18 @@
      "title": "불편한 편의점 2(단풍 에디션)"
     },
     "found_at": "2026-12-15"
+   },
+   "붉은-칼": {
+    "fields": {
+     "brcd": "4801189015429",
+     "code": "mapo",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "붉은 칼"
+    },
+    "found_at": "2027-01-02"
    },
    "비가-오면-열리는-상점": {
     "fields": {
@@ -15008,6 +16640,18 @@
     },
     "found_at": "2026-12-16"
    },
+   "아주-오래된-농담": {
+    "fields": {
+     "brcd": "4808939203976",
+     "code": "mapo",
+     "ctgr_id": "1101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "아주 오래된 농담"
+    },
+    "found_at": "2027-01-02"
+   },
    "아픔이-길이-되려면": {
     "fields": {
      "brcd": "4808962621952",
@@ -15067,6 +16711,18 @@
      "title": "어서 오세요, 휴남동 서점입니다"
     },
     "found_at": "2026-12-16"
+   },
+   "언스크립티드": {
+    "fields": {
+     "brcd": "4801187444214",
+     "code": "mapo",
+     "ctgr_id": "010901",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "언스크립티드(Unscripted)(부의 추월차선 완결판)"
+    },
+    "found_at": "2027-01-02"
    },
    "여덟-단어": {
     "fields": {
@@ -15200,6 +16856,18 @@
     },
     "found_at": "2027-01-02"
    },
+   "위기의-역사": {
+    "fields": {
+     "brcd": "4801169850361",
+     "code": "mapo",
+     "ctgr_id": "010103",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "위기의 역사"
+    },
+    "found_at": "2027-01-02"
+   },
    "위버멘쉬": {
     "fields": {
      "brcd": "480D250443410",
@@ -15269,6 +16937,18 @@
      "platform_code": "Kyobo_New",
      "service_type": "Owned",
      "title": "인스타 브레인"
+    },
+    "found_at": "2027-01-02"
+   },
+   "일하는-사람을-위한-철학": {
+    "fields": {
+     "brcd": "4801193401386",
+     "code": "mapo",
+     "ctgr_id": "0723",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "일하는 사람을 위한 철학"
     },
     "found_at": "2027-01-02"
    },
@@ -15368,6 +17048,19 @@
     },
     "found_at": "2027-01-02"
    },
+   "테오": {
+    "fields": {
+     "brcd": "4801175772893",
+     "code": "mapo",
+     "ctgr_id": "110301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2025086601",
+     "title": "테오"
+    },
+    "found_at": "2027-01-02"
+   },
    "파이-이야기": {
     "fields": {
      "brcd": "4808972882435",
@@ -15442,6 +17135,18 @@
    }
   },
   "nowon": {
+   "15소년-표류기": {
+    "fields": {
+     "brcd": "110700359",
+     "code": "nowon",
+     "ctgr_id": "3305",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "15소년 표류기"
+    },
+    "found_at": "2027-01-02"
+   },
    "ai-이후의-세계": {
     "fields": {
      "brcd": "4801155816067",
@@ -15597,6 +17302,19 @@
     },
     "found_at": "2027-01-02"
    },
+   "긴긴밤": {
+    "fields": {
+     "brcd": "4808954677158",
+     "code": "nowon",
+     "ctgr_id": "330505",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1114218301",
+     "title": "긴긴밤"
+    },
+    "found_at": "2027-01-02"
+   },
    "나는-나로-살기로-했다": {
     "fields": {
      "brcd": "4801187119846",
@@ -15727,6 +17445,19 @@
     },
     "found_at": "2026-12-27"
    },
+   "도둑맞은-집중력": {
+    "fields": {
+     "brcd": "4801167740985",
+     "code": "nowon",
+     "ctgr_id": "0745",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2015037501",
+     "title": "도둑맞은 집중력"
+    },
+    "found_at": "2027-01-02"
+   },
    "도시는-무엇으로-사는가": {
     "fields": {
      "brcd": "4808932472959",
@@ -15802,6 +17533,19 @@
      "service_type": "Owned",
      "sntn_auth_code": "2016589401",
      "title": "드디어 만나는 경제학 수업"
+    },
+    "found_at": "2027-01-02"
+   },
+   "디-에센셜-한강": {
+    "fields": {
+     "brcd": "4808954686891",
+     "code": "nowon",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000646901",
+     "title": "디 에센셜 한강"
     },
     "found_at": "2027-01-02"
    },
@@ -16000,6 +17744,19 @@
     },
     "found_at": "2027-01-02"
    },
+   "사랑에-빠지지-말-것-사랑을-할-것": {
+    "fields": {
+     "brcd": "4801191369664",
+     "code": "nowon",
+     "ctgr_id": "050503",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1121192101",
+     "title": "사랑에 빠지지 말 것 사랑을 할 것"
+    },
+    "found_at": "2027-01-02"
+   },
    "사장학개론": {
     "fields": {
      "brcd": "4801188331889",
@@ -16064,6 +17821,19 @@
      "title": "시간은 흐르지 않는다"
     },
     "found_at": "2026-12-27"
+   },
+   "시민-불복종": {
+    "fields": {
+     "brcd": "4801157412335",
+     "code": "nowon",
+     "ctgr_id": "330321",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000028601",
+     "title": "시민 불복종"
+    },
+    "found_at": "2027-01-02"
    },
    "심장보다-단단한-토마토-한-알": {
     "fields": {
@@ -16181,6 +17951,19 @@
      "title": "여덟 단어"
     },
     "found_at": "2026-12-15"
+   },
+   "여름의-빌라": {
+    "fields": {
+     "brcd": "4808954673105",
+     "code": "nowon",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1112731402",
+     "title": "여름의 빌라"
+    },
+    "found_at": "2027-01-02"
    },
    "연애의-행방": {
     "fields": {
@@ -16336,6 +18119,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "이웃집-백만장자": {
+    "fields": {
+     "brcd": "4808972773627",
+     "code": "nowon",
+     "ctgr_id": "010901",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000332401",
+     "title": "이웃집 백만장자(골드 리커버 에디션)"
+    },
+    "found_at": "2027-01-02"
+   },
    "인간-본성의-법칙": {
     "fields": {
      "brcd": "4801190182561",
@@ -16359,6 +18155,19 @@
      "service_type": "Owned",
      "sntn_auth_code": "2002215201",
      "title": "인스타 브레인"
+    },
+    "found_at": "2027-01-02"
+   },
+   "일하는-사람을-위한-철학": {
+    "fields": {
+     "brcd": "4801193401386",
+     "code": "nowon",
+     "ctgr_id": "0723",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2022988901",
+     "title": "일하는 사람을 위한 철학"
     },
     "found_at": "2027-01-02"
    },
@@ -16505,6 +18314,19 @@
     },
     "found_at": "2026-12-28"
    },
+   "채식주의자": {
+    "fields": {
+     "brcd": "4808936434595",
+     "code": "nowon",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000646901",
+     "title": "채식주의자(개정판)"
+    },
+    "found_at": "2027-01-02"
+   },
    "트로피컬-나이트": {
     "fields": {
      "brcd": "4801160408332",
@@ -16569,6 +18391,19 @@
      "title": "하쿠바산장 살인사건"
     },
     "found_at": "2026-12-15"
+   },
+   "해변의-카프카": {
+    "fields": {
+     "brcd": "4808970125466",
+     "code": "nowon",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000009201",
+     "title": "해변의 카프카 1"
+    },
+    "found_at": "2027-01-02"
    },
    "휴먼카인드": {
     "fields": {
@@ -16675,6 +18510,16 @@
     },
     "found_at": "2027-01-02"
    },
+   "과학자의-서재": {
+    "fields": {
+     "code": "sen_owned",
+     "content_id": "480KB8976776747",
+     "platform_code": "SeoulEducation",
+     "service_type": "Owned",
+     "title": "과학자의 서재"
+    },
+    "found_at": "2027-01-02"
+   },
    "군주론": {
     "fields": {
      "code": "sen_owned",
@@ -16725,6 +18570,16 @@
     },
     "found_at": "2027-01-02"
    },
+   "꿈의-해석": {
+    "fields": {
+     "code": "sen_owned",
+     "content_id": "480KB8988601945",
+     "platform_code": "SeoulEducation",
+     "service_type": "Owned",
+     "title": "꿈의 해석"
+    },
+    "found_at": "2027-01-02"
+   },
    "나는-나로-살기로-했다": {
     "fields": {
      "code": "sen_owned",
@@ -16742,6 +18597,16 @@
      "platform_code": "SeoulEducation",
      "service_type": "Owned",
      "title": "나에게 고맙다"
+    },
+    "found_at": "2027-01-02"
+   },
+   "날씨가-좋으면-찾아가겠어요": {
+    "fields": {
+     "code": "sen_owned",
+     "content_id": "480KB8952791160",
+     "platform_code": "SeoulEducation",
+     "service_type": "Owned",
+     "title": "날씨가 좋으면 찾아가겠어요"
     },
     "found_at": "2027-01-02"
    },
@@ -16825,6 +18690,16 @@
     },
     "found_at": "2027-01-02"
    },
+   "더블린-사람들": {
+    "fields": {
+     "code": "sen_owned",
+     "content_id": "480KB8901114361",
+     "platform_code": "SeoulEducation",
+     "service_type": "Owned",
+     "title": "더블린 사람들"
+    },
+    "found_at": "2027-01-02"
+   },
    "데미안": {
     "fields": {
      "code": "sen_owned",
@@ -16834,6 +18709,16 @@
      "title": "데미안"
     },
     "found_at": "2026-12-27"
+   },
+   "데카메론": {
+    "fields": {
+     "code": "sen_owned",
+     "content_id": "106025024",
+     "platform_code": "SeoulEducation",
+     "service_type": "Owned",
+     "title": "데카메론"
+    },
+    "found_at": "2027-01-02"
    },
    "도시는-무엇으로-사는가": {
     "fields": {
@@ -16985,6 +18870,26 @@
     },
     "found_at": "2026-12-15"
    },
+   "부서지는-아이들": {
+    "fields": {
+     "code": "sen_owned",
+     "content_id": "250500901",
+     "platform_code": "SeoulEducation",
+     "service_type": "Owned",
+     "title": "부서지는 아이들"
+    },
+    "found_at": "2027-01-02"
+   },
+   "부의-본능": {
+    "fields": {
+     "code": "sen_owned",
+     "content_id": "480KB1187444283",
+     "platform_code": "SeoulEducation",
+     "service_type": "Owned",
+     "title": "부의 본능"
+    },
+    "found_at": "2027-01-02"
+   },
    "부의-추월차선": {
     "fields": {
      "code": "sen_owned",
@@ -17064,6 +18969,16 @@
      "title": "숨결이 바람 될 때"
     },
     "found_at": "2026-12-28"
+   },
+   "스토너": {
+    "fields": {
+     "code": "sen_owned",
+     "content_id": "480KB8925554990",
+     "platform_code": "SeoulEducation",
+     "service_type": "Owned",
+     "title": "스토너"
+    },
+    "found_at": "2027-01-02"
    },
    "슬픔을-공부하는-슬픔": {
     "fields": {
@@ -17215,6 +19130,16 @@
     },
     "found_at": "2026-12-27"
    },
+   "우리는-각자의-세계가-된다": {
+    "fields": {
+     "code": "sen_owned",
+     "content_id": "310039467",
+     "platform_code": "SeoulEducation",
+     "service_type": "Owned",
+     "title": "우리는 각자의 세계가 된다 - 뇌과학과 신경과학이 밝혀낸 생후배선의 비밀"
+    },
+    "found_at": "2027-01-02"
+   },
    "유시민의-글쓰기-특강": {
     "fields": {
      "code": "sen_owned",
@@ -17222,6 +19147,16 @@
      "platform_code": "SeoulEducation",
      "service_type": "Owned",
      "title": "유시민의 글쓰기 특강"
+    },
+    "found_at": "2027-01-02"
+   },
+   "음악소설집": {
+    "fields": {
+     "code": "sen_owned",
+     "content_id": "134732229",
+     "platform_code": "SeoulEducation",
+     "service_type": "Owned",
+     "title": "음악소설집"
     },
     "found_at": "2027-01-02"
    },
@@ -17294,6 +19229,26 @@
      "title": "존리의 부자되기 습관"
     },
     "found_at": "2026-12-15"
+   },
+   "죽음의-수용소에서": {
+    "fields": {
+     "code": "sen_owned",
+     "content_id": "480KB8936803261",
+     "platform_code": "SeoulEducation",
+     "service_type": "Owned",
+     "title": "죽음의 수용소에서"
+    },
+    "found_at": "2027-01-02"
+   },
+   "죽음이란-무엇인가": {
+    "fields": {
+     "code": "sen_owned",
+     "content_id": "480KB8901152219",
+     "platform_code": "SeoulEducation",
+     "service_type": "Owned",
+     "title": "죽음이란 무엇인가"
+    },
+    "found_at": "2027-01-02"
    },
    "지적-대화를-위한-넓고-얕은-지식": {
     "fields": {
@@ -17482,6 +19437,31 @@
     },
     "found_at": "2026-12-27"
    },
+   "걸리버-여행기": {
+    "fields": {
+     "brcd": "4808915059955",
+     "code": "seocho",
+     "ctgr_id": "3105",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "걸리버 여행기"
+    },
+    "found_at": "2027-01-02"
+   },
+   "경제신문이-말하지-않는-경제-이야기": {
+    "fields": {
+     "brcd": "480D240209240",
+     "code": "seocho",
+     "ctgr_id": "010101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1112878109",
+     "title": "경제신문이 말하지 않는 경제 이야기"
+    },
+    "found_at": "2027-01-02"
+   },
    "골든아워": {
     "fields": {
      "brcd": "4808965962823",
@@ -17506,6 +19486,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "과자-사면-과학-드립니다": {
+    "fields": {
+     "brcd": "4801194636213",
+     "code": "seocho",
+     "ctgr_id": "3311",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1113137101",
+     "title": "과자 사면 과학 드립니다"
+    },
+    "found_at": "2027-01-02"
+   },
    "구운몽": {
     "fields": {
      "brcd": "4808939521025",
@@ -17529,6 +19522,19 @@
      "title": "군주론"
     },
     "found_at": "2026-12-15"
+   },
+   "군중심리": {
+    "fields": {
+     "brcd": "4801139700115",
+     "code": "seocho",
+     "ctgr_id": "1501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000877001",
+     "title": "군중심리"
+    },
+    "found_at": "2027-01-02"
    },
    "그-많던-싱아는-누가-다-먹었을까": {
     "fields": {
@@ -17578,6 +19584,18 @@
      "title": "나는 나로 살기로 했다"
     },
     "found_at": "2026-12-28"
+   },
+   "나를-찾아줘": {
+    "fields": {
+     "brcd": "4808971848722",
+     "code": "seocho",
+     "ctgr_id": "110305",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "나를 찾아줘"
+    },
+    "found_at": "2027-01-02"
    },
    "나의-돈키호테": {
     "fields": {
@@ -17656,6 +19674,9 @@
     },
     "found_at": "2026-12-15"
    },
+   "눈의-여왕": {
+    "searched_at": "2027-01-02"
+   },
    "달러구트-꿈-백화점": {
     "fields": {
      "brcd": "480D200426480",
@@ -17668,6 +19689,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "달리기를-말할-때-내가-하고-싶은-이야기": {
+    "fields": {
+     "brcd": "480D230729150",
+     "code": "seocho",
+     "ctgr_id": "050305",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "달리기를 말할 때 내가 하고 싶은 이야기"
+    },
+    "found_at": "2027-01-02"
+   },
    "대통령의-글쓰기": {
     "fields": {
      "brcd": "4808994612959",
@@ -17679,6 +19712,18 @@
      "title": "대통령의 글쓰기"
     },
     "found_at": "2026-12-27"
+   },
+   "덕혜옹주": {
+    "fields": {
+     "brcd": "4808963702391",
+     "code": "seocho",
+     "ctgr_id": "3305",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "덕혜옹주"
+    },
+    "found_at": "2027-01-02"
    },
    "데미안": {
     "fields": {
@@ -17778,6 +19823,18 @@
      "title": "마흔에 읽는 니체"
     },
     "found_at": "2026-12-15"
+   },
+   "말이-칼이-될-때": {
+    "fields": {
+     "brcd": "4801160560368",
+     "code": "seocho",
+     "ctgr_id": "1503",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "말이 칼이 될 때"
+    },
+    "found_at": "2027-01-02"
    },
    "말투-하나-바꿨을-뿐인데": {
     "fields": {
@@ -17890,6 +19947,18 @@
      "title": "방금 떠나온 세계"
     },
     "found_at": "2026-12-15"
+   },
+   "보바리-부인": {
+    "fields": {
+     "brcd": "4808935915118",
+     "code": "seocho",
+     "ctgr_id": "1111",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "보바리 부인 (문예 세계문학선 52)"
+    },
+    "found_at": "2027-01-02"
    },
    "부의-추월차선": {
     "fields": {
@@ -18313,6 +20382,19 @@
     },
     "found_at": "2026-12-15"
    },
+   "이중-하나는-거짓말": {
+    "fields": {
+     "brcd": "4801141601301",
+     "code": "seocho",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1001107301",
+     "title": "이중 하나는 거짓말"
+    },
+    "found_at": "2027-01-02"
+   },
    "잊기-좋은-이름": {
     "fields": {
      "brcd": "4801170400012",
@@ -18532,9 +20614,33 @@
      "title": "행복의 기원"
     },
     "found_at": "2027-01-02"
+   },
+   "히가시노-게이고의-무한도전": {
+    "fields": {
+     "brcd": "4801163890875",
+     "code": "seocho",
+     "ctgr_id": "110501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "히가시노 게이고의 무한도전"
+    },
+    "found_at": "2027-01-02"
    }
   },
   "seodaemun_owned": {
+   "15소년-표류기": {
+    "fields": {
+     "brcd": "4808983394408",
+     "code": "seodaemun_owned",
+     "ctgr_id": "3305",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "15소년 표류기"
+    },
+    "found_at": "2027-01-02"
+   },
    "bulpyeonhan-pyeonuijeom": {
     "fields": {
      "brcd": "4801161571189",
@@ -18667,6 +20773,18 @@
     },
     "found_at": "2027-01-02"
    },
+   "김약국의-딸들": {
+    "fields": {
+     "brcd": "4808960532625",
+     "code": "seodaemun_owned",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "김약국의 딸들"
+    },
+    "found_at": "2027-01-02"
+   },
    "나는-나로-살기로-했다": {
     "fields": {
      "brcd": "4801187119846",
@@ -18690,6 +20808,18 @@
      "title": "나의 돈키호테"
     },
     "found_at": "2026-12-15"
+   },
+   "날씨가-좋으면-찾아가겠어요": {
+    "fields": {
+     "brcd": "4808952791160",
+     "code": "seodaemun_owned",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "날씨가 좋으면 찾아가겠어요"
+    },
+    "found_at": "2027-01-02"
    },
    "내가-원하는-것을-나도-모를-때": {
     "fields": {
@@ -19052,6 +21182,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "사랑의-기술": {
+    "fields": {
+     "brcd": "4808931011623",
+     "code": "seodaemun_owned",
+     "ctgr_id": "0745",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "사랑의 기술"
+    },
+    "found_at": "2027-01-02"
+   },
    "생각정리스킬": {
     "fields": {
      "brcd": "4801195901969",
@@ -19195,6 +21337,18 @@
      "title": "어서 오세요, 휴남동 서점입니다"
     },
     "found_at": "2026-12-15"
+   },
+   "언스크립티드": {
+    "fields": {
+     "brcd": "4801187444214",
+     "code": "seodaemun_owned",
+     "ctgr_id": "010901",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "언스크립티드(Unscripted)(부의 추월차선 완결판)"
+    },
+    "found_at": "2027-01-02"
    },
    "엄마-반성문": {
     "fields": {
@@ -19376,6 +21530,19 @@
     },
     "found_at": "2027-01-02"
    },
+   "인생은-호르몬": {
+    "fields": {
+     "brcd": "4801155818528",
+     "code": "seodaemun_owned",
+     "ctgr_id": "1913",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2024457101",
+     "title": "인생은 호르몬"
+    },
+    "found_at": "2027-01-02"
+   },
    "작은-아씨들": {
     "fields": {
      "brcd": "4808925568584",
@@ -19484,6 +21651,31 @@
     },
     "found_at": "2026-12-28"
    },
+   "채식주의자": {
+    "fields": {
+     "brcd": "4808936434595",
+     "code": "seodaemun_owned",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000646901",
+     "title": "채식주의자(개정판)"
+    },
+    "found_at": "2027-01-02"
+   },
+   "책-한번-써봅시다": {
+    "fields": {
+     "brcd": "4801160404372",
+     "code": "seodaemun_owned",
+     "ctgr_id": "0719",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "책 한번 써봅시다"
+    },
+    "found_at": "2027-01-02"
+   },
    "천년의-금서": {
     "fields": {
      "brcd": "4808988537015",
@@ -19556,6 +21748,30 @@
      "title": "한중록(1795년 오리지널 초판본 표지디자인)"
     },
     "found_at": "2027-01-02"
+   },
+   "해저-2만-리": {
+    "fields": {
+     "brcd": "4808983396280",
+     "code": "seodaemun_owned",
+     "ctgr_id": "3305",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "해저 2만리"
+    },
+    "found_at": "2027-01-02"
+   },
+   "허삼관-매혈기": {
+    "fields": {
+     "brcd": "4808971847244",
+     "code": "seodaemun_owned",
+     "ctgr_id": "110701",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "허삼관 매혈기"
+    },
+    "found_at": "2027-01-02"
    }
   },
   "seongbuk": {},
@@ -19585,6 +21801,19 @@
      "title": "불편한 편의점"
     },
     "found_at": "2026-12-28"
+   },
+   "가끔은-격하게-외로워야-한다": {
+    "fields": {
+     "brcd": "4808950962869",
+     "code": "seongdong",
+     "ctgr_id": "030101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000843201",
+     "title": "가끔은 격하게 외로워야 한다"
+    },
+    "found_at": "2027-01-02"
    },
    "가난의-문법": {
     "fields": {
@@ -19895,6 +22124,19 @@
     },
     "found_at": "2026-12-28"
    },
+   "디디미니의-맛있어서-평생-습관-되는-다이어트-레시피": {
+    "fields": {
+     "brcd": "4801194033104",
+     "code": "seongdong",
+     "ctgr_id": "252309",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1112337002",
+     "title": "디디미니의 맛있어서 평생 습관 되는 다이어트 레시피"
+    },
+    "found_at": "2027-01-02"
+   },
    "레디메이드-인생": {
     "fields": {
      "brcd": "4809070055318",
@@ -20116,6 +22358,19 @@
     },
     "found_at": "2026-12-27"
    },
+   "부의-본능": {
+    "fields": {
+     "brcd": "4801187444283",
+     "code": "seongdong",
+     "ctgr_id": "010901",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1113380701",
+     "title": "부의 본능"
+    },
+    "found_at": "2027-01-02"
+   },
    "부의-추월차선": {
     "fields": {
      "brcd": "4808994702346",
@@ -20139,6 +22394,19 @@
      "service_type": "Owned",
      "sntn_auth_code": "1000114007",
      "title": "분쟁 지역을 읽으면 세계가 보인다"
+    },
+    "found_at": "2027-01-02"
+   },
+   "불편한-사람과-뻔뻔하게-대화하는-법": {
+    "fields": {
+     "brcd": "4801188469834",
+     "code": "seongdong",
+     "ctgr_id": "0303",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2002794801",
+     "title": "불편한 사람과 뻔뻔하게 대화하는 법"
     },
     "found_at": "2027-01-02"
    },
@@ -20217,6 +22485,19 @@
      "service_type": "Owned",
      "sntn_auth_code": "1000016201",
      "title": "상록수-심훈 장편소설"
+    },
+    "found_at": "2027-01-02"
+   },
+   "새는-날아가면서-뒤돌아보지-않는다": {
+    "fields": {
+     "brcd": "4801186900223",
+     "code": "seongdong",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000011101",
+     "title": "새는 날아가면서 뒤돌아보지 않는다"
     },
     "found_at": "2027-01-02"
    },
@@ -20337,6 +22618,19 @@
     },
     "found_at": "2027-01-02"
    },
+   "아주-오래된-농담": {
+    "fields": {
+     "brcd": "4808939203976",
+     "code": "seongdong",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000012601",
+     "title": "아주 오래된 농담"
+    },
+    "found_at": "2027-01-02"
+   },
    "안네의-일기": {
     "fields": {
      "brcd": "4808931006384",
@@ -20375,6 +22669,19 @@
      "title": "어디서 살 것인가"
     },
     "found_at": "2026-12-27"
+   },
+   "어떻게-민주주의는-무너지는가": {
+    "fields": {
+     "brcd": "4801160560580",
+     "code": "seongdong",
+     "ctgr_id": "1501",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2003115001",
+     "title": "어떻게 민주주의는 무너지는가"
+    },
+    "found_at": "2027-01-02"
    },
    "어른의-어휘력": {
     "fields": {
@@ -20466,6 +22773,19 @@
      "title": "우리들의 블루스 1"
     },
     "found_at": "2026-12-18"
+   },
+   "우리와-당신들": {
+    "fields": {
+     "brcd": "4801130620474",
+     "code": "seongdong",
+     "ctgr_id": "1117",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2001828401",
+     "title": "우리와 당신들"
+    },
+    "found_at": "2027-01-02"
    },
    "운수-좋은-날": {
     "fields": {
@@ -20661,6 +22981,19 @@
     },
     "found_at": "2026-12-28"
    },
+   "처음-만나는-양자의-세계": {
+    "fields": {
+     "brcd": "4801193937991",
+     "code": "seongdong",
+     "ctgr_id": "1909",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1114065601",
+     "title": "처음 만나는 양자의 세계"
+    },
+    "found_at": "2027-01-02"
+   },
    "코리안-티처": {
     "fields": {
      "brcd": "4801160404006",
@@ -20750,6 +23083,19 @@
      "title": "프랑켄슈타인"
     },
     "found_at": "2026-12-27"
+   },
+   "황태자비-납치사건": {
+    "fields": {
+     "brcd": "4808993964134",
+     "code": "seongdong",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000008601",
+     "title": "황태자비 납치사건"
+    },
+    "found_at": "2027-01-02"
    }
   },
   "seoul": {
@@ -20762,6 +23108,16 @@
      "title": "1984"
     },
     "found_at": "2026-12-16"
+   },
+   "1등의-습관": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "PRD000092282",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "1등의 습관"
+    },
+    "found_at": "2027-01-02"
    },
    "80일간의-세계-일주": {
     "fields": {
@@ -20926,6 +23282,16 @@
     },
     "found_at": "2026-12-16"
    },
+   "규칙-없음": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "92700921",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "규칙 없음 : 넷플릭스, 지구상 가장 빠르고 유연한 기업의 비밀"
+    },
+    "found_at": "2027-01-02"
+   },
    "그-많던-싱아는-누가-다-먹었을까": {
     "fields": {
      "code": "seoul",
@@ -20963,6 +23329,16 @@
      "platform_code": "SeoulLibrary",
      "service_type": "Owned",
      "title": "글자 전쟁"
+    },
+    "found_at": "2027-01-02"
+   },
+   "금오신화": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "PRD000159768",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "금오신화 (펭귄 클래식 14 )"
     },
     "found_at": "2027-01-02"
    },
@@ -21115,6 +23491,16 @@
      "title": "데미안"
     },
     "found_at": "2026-12-16"
+   },
+   "도련님": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "PRD000169111",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "도련님"
+    },
+    "found_at": "2027-01-02"
    },
    "도시는-무엇으로-사는가": {
     "fields": {
@@ -21306,6 +23692,16 @@
     },
     "found_at": "2026-12-28"
    },
+   "브릿마리-여기-있다": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "34192651",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "브릿마리 여기 있다"
+    },
+    "found_at": "2027-01-02"
+   },
    "비가-오면-열리는-상점": {
     "fields": {
      "code": "seoul",
@@ -21335,6 +23731,16 @@
      "title": "사람을 얻는 지혜"
     },
     "found_at": "2026-12-27"
+   },
+   "사양": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "PRD000172464",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "사양"
+    },
+    "found_at": "2027-01-02"
    },
    "생각정리스킬": {
     "fields": {
@@ -21386,6 +23792,16 @@
     },
     "found_at": "2026-12-16"
    },
+   "소크라테스의-변명": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "PRD000150657",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "소크라테스의 변명"
+    },
+    "found_at": "2027-01-02"
+   },
    "숙명": {
     "fields": {
      "code": "seoul",
@@ -21405,6 +23821,16 @@
      "title": "숨결이 바람 될 때"
     },
     "found_at": "2026-12-28"
+   },
+   "스토너": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "246525996",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "스토너 (초판본, 양장)"
+    },
+    "found_at": "2027-01-02"
    },
    "슬픔을-공부하는-슬픔": {
     "fields": {
@@ -21716,6 +24142,16 @@
     },
     "found_at": "2026-12-16"
    },
+   "죽음이란-무엇인가": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "PRD000151073",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "죽음이란 무엇인가 [10주년 기념판]"
+    },
+    "found_at": "2027-01-02"
+   },
    "지적-대화를-위한-넓고-얕은-지식": {
     "fields": {
      "code": "seoul",
@@ -21836,6 +24272,16 @@
     },
     "found_at": "2026-12-27"
    },
+   "필경사-바틀비": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "CPP0000789545",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "필경사 바틀비"
+    },
+    "found_at": "2027-01-02"
+   },
    "하쿠바산장-살인사건": {
     "fields": {
      "code": "seoul",
@@ -21853,6 +24299,16 @@
      "platform_code": "SeoulLibrary",
      "service_type": "Owned",
      "title": "햄릿 (펭귄 클래식 시리즈-73)"
+    },
+    "found_at": "2027-01-02"
+   },
+   "행복한-왕자": {
+    "fields": {
+     "code": "seoul",
+     "content_id": "CPP0000180208",
+     "platform_code": "SeoulLibrary",
+     "service_type": "Owned",
+     "title": "행복한 왕자"
     },
     "found_at": "2027-01-02"
    }
@@ -21963,6 +24419,18 @@
     },
     "found_at": "2026-12-15"
    },
+   "글쓰기의-최전선": {
+    "fields": {
+     "brcd": "160604695",
+     "code": "yangcheon_owned",
+     "ctgr_id": "0733",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "글쓰기의 최전선"
+    },
+    "found_at": "2027-01-02"
+   },
    "나는-나로-살기로-했다": {
     "fields": {
      "brcd": "4801187119846",
@@ -22001,6 +24469,32 @@
      "title": "나의 돈키호테"
     },
     "found_at": "2026-12-15"
+   },
+   "나의-아름다운-정원": {
+    "fields": {
+     "brcd": "4808984317437",
+     "code": "yangcheon_owned",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000202401",
+     "title": "나의 아름다운 정원"
+    },
+    "found_at": "2027-01-02"
+   },
+   "내가-생각한-인생이-아니야": {
+    "fields": {
+     "brcd": "4801193238173",
+     "code": "yangcheon_owned",
+     "ctgr_id": "050301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000011101",
+     "title": "내가 생각한 인생이 아니야"
+    },
+    "found_at": "2027-01-02"
    },
    "내가-원하는-것을-나도-모를-때": {
     "fields": {
@@ -22052,6 +24546,19 @@
      "title": "니체의 초월자"
     },
     "found_at": "2026-12-21"
+   },
+   "다시-책으로": {
+    "fields": {
+     "brcd": "4801190030053",
+     "code": "yangcheon_owned",
+     "ctgr_id": "0721",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2001341801",
+     "title": "다시, 책으로"
+    },
+    "found_at": "2027-01-02"
    },
    "달러구트-꿈-백화점": {
     "fields": {
@@ -22292,6 +24799,19 @@
     },
     "found_at": "2027-01-02"
    },
+   "벌거벗은-한국사-근현대편": {
+    "fields": {
+     "brcd": "4801193401133",
+     "code": "yangcheon_owned",
+     "ctgr_id": "1715",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "3001909301",
+     "title": "벌거벗은 한국사: 근현대편"
+    },
+    "found_at": "2027-01-02"
+   },
    "변신": {
     "fields": {
      "brcd": "4801159036331",
@@ -22304,6 +24824,18 @@
      "title": "변신"
     },
     "found_at": "2026-12-27"
+   },
+   "보바리-부인": {
+    "fields": {
+     "brcd": "X0144021",
+     "code": "yangcheon_owned",
+     "ctgr_id": "1101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "보바리 부인 : 문예세계문학선"
+    },
+    "found_at": "2027-01-02"
    },
    "부의-시나리오": {
     "fields": {
@@ -22367,6 +24899,19 @@
      "title": "비하인드 도어"
     },
     "found_at": "2026-12-15"
+   },
+   "사랑에-빠지지-말-것-사랑을-할-것": {
+    "fields": {
+     "brcd": "4801191369664",
+     "code": "yangcheon_owned",
+     "ctgr_id": "050503",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1121192101",
+     "title": "사랑에 빠지지 말 것 사랑을 할 것"
+    },
+    "found_at": "2027-01-02"
    },
    "사랑의-생애": {
     "fields": {
@@ -22890,6 +25435,18 @@
     },
     "found_at": "2026-12-28"
    },
+   "톰-소여의-모험": {
+    "fields": {
+     "brcd": "M0054246",
+     "code": "yangcheon_owned",
+     "ctgr_id": "1101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "톰 소여의 모험"
+    },
+    "found_at": "2027-01-02"
+   },
    "트렌드-코리아-2027": {
     "fields": {
      "brcd": "4801124073484",
@@ -22928,6 +25485,18 @@
      "title": "파이 이야기"
     },
     "found_at": "2026-12-27"
+   },
+   "평균의-종말": {
+    "fields": {
+     "brcd": "180501052",
+     "code": "yangcheon_owned",
+     "ctgr_id": "0733",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "평균의 종말"
+    },
+    "found_at": "2027-01-02"
    },
    "하쿠바산장-살인사건": {
     "fields": {
@@ -22983,6 +25552,19 @@
     },
     "found_at": "2027-01-02"
    },
+   "1차원이-되고-싶어": {
+    "fields": {
+     "brcd": "4808954682749",
+     "code": "yongsan",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1113226601",
+     "title": "1차원이 되고 싶어"
+    },
+    "found_at": "2027-01-02"
+   },
    "ai-이후의-세계": {
     "fields": {
      "brcd": "4801155816067",
@@ -23032,6 +25614,18 @@
      "title": "강원국의 글쓰기"
     },
     "found_at": "2026-12-27"
+   },
+   "검은-사슴": {
+    "fields": {
+     "brcd": "4808954648905",
+     "code": "yongsan",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "검은 사슴"
+    },
+    "found_at": "2027-01-02"
    },
    "경험의-멸종": {
     "fields": {
@@ -23368,6 +25962,19 @@
     },
     "found_at": "2026-12-27"
    },
+   "디-에센셜-한강": {
+    "fields": {
+     "brcd": "4808954686891",
+     "code": "yongsan",
+     "ctgr_id": "110101",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000646901",
+     "title": "디 에센셜 한강"
+    },
+    "found_at": "2027-01-02"
+   },
    "레슨-인-케미스트리": {
     "fields": {
      "brcd": "4801130617030",
@@ -23378,6 +25985,31 @@
      "service_type": "Owned",
      "sntn_auth_code": "2009719901",
      "title": "레슨 인 케미스트리 1"
+    },
+    "found_at": "2027-01-02"
+   },
+   "리어-왕": {
+    "fields": {
+     "brcd": "4808931005905",
+     "code": "yongsan",
+     "ctgr_id": "110301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2000013501",
+     "title": "리어 왕"
+    },
+    "found_at": "2027-01-02"
+   },
+   "마당을-나온-암탉": {
+    "fields": {
+     "brcd": "4808971968710",
+     "code": "yongsan",
+     "ctgr_id": "330505",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "마당을 나온 암탉"
     },
     "found_at": "2027-01-02"
    },
@@ -23480,6 +26112,18 @@
     },
     "found_at": "2026-12-28"
    },
+   "모리와-함께한-화요일": {
+    "fields": {
+     "brcd": "4808952213211",
+     "code": "yongsan",
+     "ctgr_id": "050303",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "title": "모리와 함께한 화요일"
+    },
+    "found_at": "2027-01-02"
+   },
    "물고기는-존재하지-않는다": {
     "fields": {
      "brcd": "4801189327157",
@@ -23555,6 +26199,19 @@
     },
     "found_at": "2026-12-16"
    },
+   "불편한-사람과-뻔뻔하게-대화하는-법": {
+    "fields": {
+     "brcd": "4801188469834",
+     "code": "yongsan",
+     "ctgr_id": "0303",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "2002794801",
+     "title": "불편한 사람과 뻔뻔하게 대화하는 법"
+    },
+    "found_at": "2027-01-02"
+   },
    "불편한-편의점-2": {
     "fields": {
      "brcd": "4801161571370",
@@ -23567,6 +26224,19 @@
      "title": "불편한 편의점 2(단풍 에디션)"
     },
     "found_at": "2026-12-15"
+   },
+   "불편한-한국사": {
+    "fields": {
+     "brcd": "4808968334757",
+     "code": "yongsan",
+     "ctgr_id": "1715",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1118402601",
+     "title": "불편한 한국사"
+    },
+    "found_at": "2027-01-02"
    },
    "비가-오면-열리는-상점": {
     "fields": {
@@ -23740,6 +26410,19 @@
      "title": "어디서 살 것인가"
     },
     "found_at": "2026-12-15"
+   },
+   "어른답게-말합니다": {
+    "fields": {
+     "brcd": "4808901250014",
+     "code": "yongsan",
+     "ctgr_id": "0303",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1112490101",
+     "title": "강원국의 어른답게 말합니다"
+    },
+    "found_at": "2027-01-02"
    },
    "어른의-어휘력": {
     "fields": {
@@ -23950,6 +26633,19 @@
     },
     "found_at": "2026-12-27"
    },
+   "저속노화-식사법": {
+    "fields": {
+     "brcd": "4801141606863",
+     "code": "yongsan",
+     "ctgr_id": "2301",
+     "ctts_dvsn_code": "001",
+     "platform_code": "Kyobo_New",
+     "service_type": "Owned",
+     "sntn_auth_code": "1000448002",
+     "title": "저속노화 식사법"
+    },
+    "found_at": "2027-01-02"
+   },
    "저주토끼": {
     "fields": {
      "brcd": "4801187206423",
@@ -24113,7 +26809,7 @@
    }
   }
  },
- "generated_at": "2027-01-02T08:25+09:00",
+ "generated_at": "2027-01-02T11:11+09:00",
  "libraries": {
   "dobong": {
    "books": [
@@ -24247,9 +26943,51 @@
     {
      "slug": "h마트에서-울다",
      "status": "available"
+    },
+    {
+     "slug": "십-년-가게",
+     "status": "available"
+    },
+    {
+     "reserved": 2,
+     "slug": "해변의-카프카",
+     "status": "loaned"
+    },
+    {
+     "slug": "태평천하",
+     "status": "available"
+    },
+    {
+     "slug": "하드씽",
+     "status": "available"
+    },
+    {
+     "slug": "규칙-없음",
+     "status": "available"
+    },
+    {
+     "reserved": 3,
+     "slug": "테오",
+     "status": "loaned"
+    },
+    {
+     "slug": "한여름-밤의-꿈",
+     "status": "available"
+    },
+    {
+     "slug": "그릿",
+     "status": "available"
+    },
+    {
+     "slug": "어떻게-민주주의는-무너지는가",
+     "status": "available"
+    },
+    {
+     "slug": "보랏빛-소가-온다",
+     "status": "available"
     }
    ],
-   "checked_at": "2027-01-02T08:25+09:00",
+   "checked_at": "2027-01-02T11:11+09:00",
    "guide": "dobong"
   },
   "dongdaemun": {
@@ -24377,9 +27115,50 @@
     {
      "slug": "분쟁-지역을-읽으면-세계가-보인다",
      "status": "available"
+    },
+    {
+     "slug": "십-년-가게",
+     "status": "available"
+    },
+    {
+     "reserved": 1,
+     "slug": "최소한의-삼국지",
+     "status": "loaned"
+    },
+    {
+     "slug": "모든-요일의-여행",
+     "status": "available"
+    },
+    {
+     "slug": "검은-꽃",
+     "status": "available"
+    },
+    {
+     "slug": "우리와-당신들",
+     "status": "available"
+    },
+    {
+     "slug": "오페라의-유령",
+     "status": "available"
+    },
+    {
+     "slug": "쓰기의-말들",
+     "status": "available"
+    },
+    {
+     "slug": "개인주의자-선언",
+     "status": "available"
+    },
+    {
+     "slug": "아몬드",
+     "status": "available"
+    },
+    {
+     "slug": "마당을-나온-암탉",
+     "status": "available"
     }
    ],
-   "checked_at": "2027-01-02T08:25+09:00",
+   "checked_at": "2027-01-02T11:11+09:00",
    "guide": "dongdaemun"
   },
   "dongjak": {
@@ -24507,9 +27286,46 @@
     {
      "slug": "더-마인드",
      "status": "available"
+    },
+    {
+     "slug": "월가의-영웅",
+     "status": "available"
+    },
+    {
+     "slug": "나의-아름다운-정원",
+     "status": "available"
+    },
+    {
+     "slug": "시민-불복종",
+     "status": "available"
+    },
+    {
+     "slug": "황현필의-진보를-위한-역사",
+     "status": "available"
+    },
+    {
+     "slug": "서울-자가에-대기업-다니는-김-부장-이야기",
+     "status": "available"
+    },
+    {
+     "slug": "마케팅이다",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "처음-만나는-양자의-세계",
+     "status": "loaned"
+    },
+    {
+     "slug": "달리기를-말할-때-내가-하고-싶은-이야기",
+     "status": "available"
+    },
+    {
+     "slug": "최소한의-세계사",
+     "status": "available"
     }
    ],
-   "checked_at": "2027-01-02T08:25+09:00",
+   "checked_at": "2027-01-02T11:11+09:00",
    "guide": "dongjak"
   },
   "eunpyeong": {
@@ -24649,9 +27465,45 @@
     {
      "slug": "사랑의-기술",
      "status": "available"
+    },
+    {
+     "slug": "젊은-예술가의-초상",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "과자-사면-과학-드립니다",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "말뚝들",
+     "status": "loaned"
+    },
+    {
+     "slug": "오페라의-유령",
+     "status": "available"
+    },
+    {
+     "slug": "홍길동전",
+     "status": "available"
+    },
+    {
+     "slug": "가끔은-격하게-외로워야-한다",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "내가-생각한-인생이-아니야",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "사회계약론",
+     "status": "loaned"
     }
    ],
-   "checked_at": "2027-01-02T08:25+09:00",
+   "checked_at": "2027-01-02T11:11+09:00",
    "guide": "eunpyeong"
   },
   "gangbuk": {
@@ -24947,9 +27799,52 @@
     {
      "slug": "다시-역사의-쓸모",
      "status": "available"
+    },
+    {
+     "reserved": 2,
+     "slug": "바깥은-여름",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "작은-땅의-야수들",
+     "status": "loaned"
+    },
+    {
+     "slug": "모든-요일의-여행",
+     "status": "available"
+    },
+    {
+     "slug": "자기-신뢰",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "음악소설집",
+     "status": "loaned"
+    },
+    {
+     "slug": "베어타운",
+     "status": "available"
+    },
+    {
+     "slug": "틀리지-않는-법",
+     "status": "available"
+    },
+    {
+     "slug": "1등의-습관",
+     "status": "available"
+    },
+    {
+     "slug": "말의-시나리오",
+     "status": "available"
+    },
+    {
+     "slug": "무궁화꽃이-피었습니다",
+     "status": "available"
     }
    ],
-   "checked_at": "2027-01-02T08:25+09:00",
+   "checked_at": "2027-01-02T11:11+09:00",
    "guide": "gangdong"
   },
   "gangnam": {
@@ -24972,7 +27867,7 @@
     },
     {
      "slug": "파이-이야기",
-     "status": "failed"
+     "status": "available"
     },
     {
      "slug": "감정은-습관이다",
@@ -24980,7 +27875,7 @@
     },
     {
      "slug": "불안-세대",
-     "status": "failed"
+     "status": "available"
     },
     {
      "reserved": 0,
@@ -24997,7 +27892,7 @@
     },
     {
      "slug": "알면서도-알지-못하는-것들",
-     "status": "failed"
+     "status": "available"
     },
     {
      "slug": "부의-인문학",
@@ -25013,10 +27908,10 @@
     },
     {
      "slug": "여행의-이유",
-     "status": "failed"
+     "status": "available"
     },
     {
-     "reserved": 9,
+     "reserved": 10,
      "slug": "빵충-사육-준수-사항",
      "status": "loaned"
     },
@@ -25026,7 +27921,7 @@
     },
     {
      "slug": "나의-하루는-4시-30분에-시작된다",
-     "status": "failed"
+     "status": "available"
     },
     {
      "slug": "신경-끄기의-기술",
@@ -25070,10 +27965,55 @@
     },
     {
      "slug": "히가시노-게이고의-무한도전",
+     "status": "available"
+    },
+    {
+     "slug": "리틀-라이프",
+     "status": "available"
+    },
+    {
+     "slug": "이중-하나는-거짓말",
+     "status": "available"
+    },
+    {
+     "slug": "꿈의-해석",
+     "status": "available"
+    },
+    {
+     "slug": "안나-카레니나",
+     "status": "failed"
+    },
+    {
+     "slug": "한국에-남자가-너무-많아서",
+     "status": "available"
+    },
+    {
+     "slug": "베어타운",
+     "status": "available"
+    },
+    {
+     "slug": "군중심리",
+     "status": "available"
+    },
+    {
+     "slug": "틀리지-않는-법",
+     "status": "available"
+    },
+    {
+     "slug": "경제신문이-말하지-않는-경제-이야기",
+     "status": "available"
+    },
+    {
+     "reserved": 1,
+     "slug": "도시와-그-불확실한-벽",
+     "status": "loaned"
+    },
+    {
+     "slug": "최소한의-세계사",
      "status": "failed"
     }
    ],
-   "checked_at": "2027-01-02T08:25+09:00",
+   "checked_at": "2027-01-02T11:11+09:00",
    "guide": "gangnam"
   },
   "gangseo": {
@@ -25201,9 +28141,49 @@
     {
      "slug": "나의-눈부신-친구",
      "status": "available"
+    },
+    {
+     "slug": "완벽하지-않은-것들에-대한-사랑",
+     "status": "available"
+    },
+    {
+     "slug": "이-책은-돈-버는-법에-관한-이야기",
+     "status": "available"
+    },
+    {
+     "slug": "책-한번-써봅시다",
+     "status": "available"
+    },
+    {
+     "slug": "불편한-한국사",
+     "status": "available"
+    },
+    {
+     "slug": "다시-책으로",
+     "status": "available"
+    },
+    {
+     "slug": "행복한-왕자",
+     "status": "available"
+    },
+    {
+     "slug": "한여름-밤의-꿈",
+     "status": "available"
+    },
+    {
+     "slug": "벌거벗은-한국사-근현대편",
+     "status": "available"
+    },
+    {
+     "slug": "다가오는-말들",
+     "status": "available"
+    },
+    {
+     "slug": "기획자의-습관",
+     "status": "available"
     }
    ],
-   "checked_at": "2027-01-02T08:25+09:00",
+   "checked_at": "2027-01-02T11:11+09:00",
    "guide": "gangseo"
   },
   "geumcheon": {
@@ -25335,9 +28315,51 @@
     {
      "slug": "더-마인드",
      "status": "available"
+    },
+    {
+     "slug": "용의자들",
+     "status": "available"
+    },
+    {
+     "slug": "동백꽃",
+     "status": "available"
+    },
+    {
+     "slug": "안나-카레니나",
+     "status": "available"
+    },
+    {
+     "slug": "인생은-호르몬",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "말뚝들",
+     "status": "loaned"
+    },
+    {
+     "slug": "단순-생활자",
+     "status": "available"
+    },
+    {
+     "slug": "허삼관-매혈기",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "주아쌤의-툭-치면-탁-나오는-영어회화",
+     "status": "loaned"
+    },
+    {
+     "slug": "다시-책은-도끼다",
+     "status": "available"
+    },
+    {
+     "slug": "하얼빈",
+     "status": "available"
     }
    ],
-   "checked_at": "2027-01-02T08:25+09:00",
+   "checked_at": "2027-01-02T11:11+09:00",
    "guide": "geumcheon"
   },
   "guro": {
@@ -25417,8 +28439,9 @@
      "status": "available"
     },
     {
+     "reserved": 0,
      "slug": "작별하지-않는다",
-     "status": "available"
+     "status": "loaned"
     },
     {
      "slug": "책과-우연들",
@@ -25466,9 +28489,49 @@
      "reserved": 0,
      "slug": "긴긴밤",
      "status": "loaned"
+    },
+    {
+     "slug": "완벽하지-않은-것들에-대한-사랑",
+     "status": "available"
+    },
+    {
+     "slug": "걸리버-여행기",
+     "status": "available"
+    },
+    {
+     "slug": "톰-소여의-모험",
+     "status": "available"
+    },
+    {
+     "slug": "나는-ai와-공부한다",
+     "status": "available"
+    },
+    {
+     "slug": "도둑맞은-집중력",
+     "status": "available"
+    },
+    {
+     "slug": "글쓰기의-최전선",
+     "status": "available"
+    },
+    {
+     "slug": "해저-2만-리",
+     "status": "available"
+    },
+    {
+     "slug": "천근아의-느린-아이-부모-수업",
+     "status": "available"
+    },
+    {
+     "slug": "다시-책은-도끼다",
+     "status": "available"
+    },
+    {
+     "slug": "하얼빈",
+     "status": "available"
     }
    ],
-   "checked_at": "2027-01-02T08:25+09:00",
+   "checked_at": "2027-01-02T11:11+09:00",
    "guide": "guro"
   },
   "gwanak": {
@@ -25588,9 +28651,53 @@
     {
      "slug": "방구석-노트북-하나로-월급-독립-프로젝트",
      "status": "available"
+    },
+    {
+     "slug": "리틀-라이프",
+     "status": "available"
+    },
+    {
+     "slug": "월가의-영웅",
+     "status": "available"
+    },
+    {
+     "slug": "동백꽃",
+     "status": "available"
+    },
+    {
+     "slug": "나를-찾아줘",
+     "status": "available"
+    },
+    {
+     "slug": "황현필의-진보를-위한-역사",
+     "status": "available"
+    },
+    {
+     "slug": "말이-칼이-될-때",
+     "status": "available"
+    },
+    {
+     "slug": "우리는-각자의-세계가-된다",
+     "status": "available"
+    },
+    {
+     "slug": "마케팅이다",
+     "status": "available"
+    },
+    {
+     "slug": "천근아의-느린-아이-부모-수업",
+     "status": "available"
+    },
+    {
+     "slug": "도시와-그-불확실한-벽",
+     "status": "available"
+    },
+    {
+     "slug": "기획자의-습관",
+     "status": "available"
     }
    ],
-   "checked_at": "2027-01-02T08:25+09:00",
+   "checked_at": "2027-01-02T11:11+09:00",
    "guide": "gwanak"
   },
   "gwangjin": {
@@ -25718,9 +28825,49 @@
     {
      "slug": "h마트에서-울다",
      "status": "available"
+    },
+    {
+     "slug": "생각한다는-착각",
+     "status": "available"
+    },
+    {
+     "slug": "최소한의-삼국지",
+     "status": "available"
+    },
+    {
+     "slug": "하드씽",
+     "status": "available"
+    },
+    {
+     "slug": "1차원이-되고-싶어",
+     "status": "available"
+    },
+    {
+     "slug": "어른답게-말합니다",
+     "status": "available"
+    },
+    {
+     "slug": "사양",
+     "status": "available"
+    },
+    {
+     "slug": "쓰기의-말들",
+     "status": "available"
+    },
+    {
+     "slug": "개인주의자-선언",
+     "status": "available"
+    },
+    {
+     "slug": "아몬드",
+     "status": "available"
+    },
+    {
+     "slug": "라쇼몽",
+     "status": "available"
     }
    ],
-   "checked_at": "2027-01-02T08:25+09:00",
+   "checked_at": "2027-01-02T11:11+09:00",
    "guide": "gwangjin"
   },
   "jongno": {
@@ -25843,9 +28990,55 @@
     {
      "slug": "다시-역사의-쓸모",
      "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "바깥은-여름",
+     "status": "loaned"
+    },
+    {
+     "slug": "작은-땅의-야수들",
+     "status": "available"
+    },
+    {
+     "slug": "리어-왕",
+     "status": "available"
+    },
+    {
+     "slug": "과학자의-서재",
+     "status": "available"
+    },
+    {
+     "slug": "한국에-남자가-너무-많아서",
+     "status": "available"
+    },
+    {
+     "slug": "쇼코의-미소",
+     "status": "available"
+    },
+    {
+     "slug": "페스트",
+     "status": "available"
+    },
+    {
+     "slug": "더블린-사람들",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "단-한-번의-삶",
+     "status": "loaned"
+    },
+    {
+     "slug": "말의-시나리오",
+     "status": "available"
+    },
+    {
+     "slug": "라쇼몽",
+     "status": "available"
     }
    ],
-   "checked_at": "2027-01-02T08:25+09:00",
+   "checked_at": "2027-01-02T11:11+09:00",
    "guide": "jongno"
   },
   "junggu": {
@@ -25976,9 +29169,50 @@
     {
      "slug": "생각한다는-착각",
      "status": "available"
+    },
+    {
+     "slug": "저속노화-식사법",
+     "status": "available"
+    },
+    {
+     "slug": "태평천하",
+     "status": "available"
+    },
+    {
+     "slug": "보물섬",
+     "status": "available"
+    },
+    {
+     "slug": "디디미니의-맛있어서-평생-습관-되는-다이어트-레시피",
+     "status": "available"
+    },
+    {
+     "slug": "쇼코의-미소",
+     "status": "available"
+    },
+    {
+     "slug": "홍길동전",
+     "status": "available"
+    },
+    {
+     "slug": "여자의-일생",
+     "status": "available"
+    },
+    {
+     "reserved": 2,
+     "slug": "단-한-번의-삶",
+     "status": "loaned"
+    },
+    {
+     "slug": "모리와-함께한-화요일",
+     "status": "available"
+    },
+    {
+     "slug": "데카메론",
+     "status": "available"
     }
    ],
-   "checked_at": "2027-01-02T08:25+09:00",
+   "checked_at": "2027-01-02T11:11+09:00",
    "guide": "junggu"
   },
   "jungnang": {
@@ -26111,9 +29345,50 @@
     {
      "slug": "붙잡지-않는-삶",
      "status": "available"
+    },
+    {
+     "slug": "아주-희미한-빛으로도",
+     "status": "available"
+    },
+    {
+     "slug": "출근길의-주문",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "새는-날아가면서-뒤돌아보지-않는다",
+     "status": "loaned"
+    },
+    {
+     "slug": "도련님",
+     "status": "available"
+    },
+    {
+     "slug": "희망-버리기-기술",
+     "status": "available"
+    },
+    {
+     "slug": "페스트",
+     "status": "available"
+    },
+    {
+     "slug": "몽유도원",
+     "status": "available"
+    },
+    {
+     "slug": "검은-사슴",
+     "status": "available"
+    },
+    {
+     "slug": "위기의-역사",
+     "status": "available"
+    },
+    {
+     "slug": "무궁화꽃이-피었습니다",
+     "status": "available"
     }
    ],
-   "checked_at": "2027-01-02T08:25+09:00",
+   "checked_at": "2027-01-02T11:11+09:00",
    "guide": "jungnang"
   },
   "mapo": {
@@ -26243,9 +29518,50 @@
     {
      "slug": "그녀-이름은",
      "status": "available"
+    },
+    {
+     "slug": "언스크립티드",
+     "status": "available"
+    },
+    {
+     "slug": "붉은-칼",
+     "status": "available"
+    },
+    {
+     "slug": "가짜-감정",
+     "status": "available"
+    },
+    {
+     "slug": "아주-오래된-농담",
+     "status": "available"
+    },
+    {
+     "slug": "김약국의-딸들",
+     "status": "available"
+    },
+    {
+     "reserved": 18,
+     "slug": "테오",
+     "status": "loaned"
+    },
+    {
+     "slug": "몽유도원",
+     "status": "available"
+    },
+    {
+     "slug": "일하는-사람을-위한-철학",
+     "status": "available"
+    },
+    {
+     "slug": "다가오는-말들",
+     "status": "available"
+    },
+    {
+     "slug": "위기의-역사",
+     "status": "available"
     }
    ],
-   "checked_at": "2027-01-02T08:25+09:00",
+   "checked_at": "2027-01-02T11:11+09:00",
    "guide": "mapo"
   },
   "nowon": {
@@ -26377,9 +29693,58 @@
      "reserved": 0,
      "slug": "자유로부터의-도피",
      "status": "loaned"
+    },
+    {
+     "reserved": 9,
+     "slug": "긴긴밤",
+     "status": "loaned"
+    },
+    {
+     "reserved": 1,
+     "slug": "여름의-빌라",
+     "status": "loaned"
+    },
+    {
+     "reserved": 1,
+     "slug": "해변의-카프카",
+     "status": "loaned"
+    },
+    {
+     "slug": "시민-불복종",
+     "status": "available"
+    },
+    {
+     "slug": "사랑에-빠지지-말-것-사랑을-할-것",
+     "status": "available"
+    },
+    {
+     "reserved": 43,
+     "slug": "도둑맞은-집중력",
+     "status": "loaned"
+    },
+    {
+     "slug": "15소년-표류기",
+     "status": "available"
+    },
+    {
+     "slug": "디-에센셜-한강",
+     "status": "available"
+    },
+    {
+     "slug": "일하는-사람을-위한-철학",
+     "status": "available"
+    },
+    {
+     "reserved": 12,
+     "slug": "채식주의자",
+     "status": "loaned"
+    },
+    {
+     "slug": "이웃집-백만장자",
+     "status": "available"
     }
    ],
-   "checked_at": "2027-01-02T08:25+09:00",
+   "checked_at": "2027-01-02T11:11+09:00",
    "guide": "nowon"
   },
   "sen_owned": {
@@ -26496,9 +29861,61 @@
     {
      "slug": "면역에-관하여",
      "status": "available"
+    },
+    {
+     "slug": "부서지는-아이들",
+     "status": "available"
+    },
+    {
+     "slug": "부의-본능",
+     "status": "available"
+    },
+    {
+     "reserved": 1,
+     "slug": "죽음이란-무엇인가",
+     "status": "loaned"
+    },
+    {
+     "slug": "꿈의-해석",
+     "status": "available"
+    },
+    {
+     "slug": "과학자의-서재",
+     "status": "available"
+    },
+    {
+     "reserved": 1,
+     "slug": "음악소설집",
+     "status": "loaned"
+    },
+    {
+     "reserved": 2,
+     "slug": "죽음의-수용소에서",
+     "status": "loaned"
+    },
+    {
+     "slug": "우리는-각자의-세계가-된다",
+     "status": "available"
+    },
+    {
+     "slug": "더블린-사람들",
+     "status": "available"
+    },
+    {
+     "slug": "날씨가-좋으면-찾아가겠어요",
+     "status": "available"
+    },
+    {
+     "reserved": 2,
+     "slug": "스토너",
+     "status": "loaned"
+    },
+    {
+     "slug": "데카메론",
+     "status": "available"
     }
    ],
-   "checked_at": "2027-01-02T08:25+09:00",
+   "checked_at": "2027-01-02T11:11+09:00",
    "guide": "sen"
   },
   "seocho": {
@@ -26626,9 +30043,56 @@
      "reserved": 0,
      "slug": "유진과-유진",
      "status": "loaned"
+    },
+    {
+     "slug": "히가시노-게이고의-무한도전",
+     "status": "available"
+    },
+    {
+     "slug": "덕혜옹주",
+     "status": "available"
+    },
+    {
+     "reserved": 5,
+     "slug": "이중-하나는-거짓말",
+     "status": "loaned"
+    },
+    {
+     "slug": "걸리버-여행기",
+     "status": "available"
+    },
+    {
+     "slug": "나를-찾아줘",
+     "status": "available"
+    },
+    {
+     "reserved": 1,
+     "slug": "과자-사면-과학-드립니다",
+     "status": "loaned"
+    },
+    {
+     "slug": "말이-칼이-될-때",
+     "status": "available"
+    },
+    {
+     "slug": "군중심리",
+     "status": "available"
+    },
+    {
+     "slug": "보바리-부인",
+     "status": "available"
+    },
+    {
+     "slug": "경제신문이-말하지-않는-경제-이야기",
+     "status": "available"
+    },
+    {
+     "reserved": 4,
+     "slug": "달리기를-말할-때-내가-하고-싶은-이야기",
+     "status": "loaned"
     }
    ],
-   "checked_at": "2027-01-02T08:25+09:00",
+   "checked_at": "2027-01-02T11:11+09:00",
    "guide": "seocho"
   },
   "seodaemun_owned": {
@@ -26757,9 +30221,50 @@
     {
      "slug": "그녀-이름은",
      "status": "available"
+    },
+    {
+     "slug": "언스크립티드",
+     "status": "available"
+    },
+    {
+     "slug": "사랑의-기술",
+     "status": "available"
+    },
+    {
+     "slug": "책-한번-써봅시다",
+     "status": "available"
+    },
+    {
+     "slug": "인생은-호르몬",
+     "status": "available"
+    },
+    {
+     "slug": "김약국의-딸들",
+     "status": "available"
+    },
+    {
+     "slug": "15소년-표류기",
+     "status": "available"
+    },
+    {
+     "slug": "해저-2만-리",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "허삼관-매혈기",
+     "status": "loaned"
+    },
+    {
+     "slug": "날씨가-좋으면-찾아가겠어요",
+     "status": "available"
+    },
+    {
+     "slug": "채식주의자",
+     "status": "available"
     }
    ],
-   "checked_at": "2027-01-02T08:25+09:00",
+   "checked_at": "2027-01-02T11:11+09:00",
    "guide": "seodaemun"
   },
   "seongdong": {
@@ -26890,9 +30395,51 @@
     {
      "slug": "분쟁-지역을-읽으면-세계가-보인다",
      "status": "available"
+    },
+    {
+     "slug": "부의-본능",
+     "status": "available"
+    },
+    {
+     "slug": "새는-날아가면서-뒤돌아보지-않는다",
+     "status": "available"
+    },
+    {
+     "slug": "아주-오래된-농담",
+     "status": "available"
+    },
+    {
+     "slug": "디디미니의-맛있어서-평생-습관-되는-다이어트-레시피",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "우리와-당신들",
+     "status": "loaned"
+    },
+    {
+     "slug": "불편한-사람과-뻔뻔하게-대화하는-법",
+     "status": "available"
+    },
+    {
+     "slug": "처음-만나는-양자의-세계",
+     "status": "available"
+    },
+    {
+     "slug": "가끔은-격하게-외로워야-한다",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "어떻게-민주주의는-무너지는가",
+     "status": "loaned"
+    },
+    {
+     "slug": "황태자비-납치사건",
+     "status": "available"
     }
    ],
-   "checked_at": "2027-01-02T08:25+09:00",
+   "checked_at": "2027-01-02T11:11+09:00",
    "guide": "seongdong"
   },
   "seoul": {
@@ -26946,7 +30493,7 @@
      "status": "available"
     },
     {
-     "reserved": 9,
+     "reserved": 10,
      "slug": "아주-작은-습관의-힘",
      "status": "loaned"
     },
@@ -27024,9 +30571,60 @@
      "reserved": 0,
      "slug": "부서지는-아이들",
      "status": "loaned"
+    },
+    {
+     "slug": "브릿마리-여기-있다",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "죽음이란-무엇인가",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "금오신화",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "도련님",
+     "status": "loaned"
+    },
+    {
+     "slug": "규칙-없음",
+     "status": "available"
+    },
+    {
+     "slug": "행복한-왕자",
+     "status": "available"
+    },
+    {
+     "reserved": 0,
+     "slug": "사양",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "소크라테스의-변명",
+     "status": "loaned"
+    },
+    {
+     "reserved": 0,
+     "slug": "1등의-습관",
+     "status": "loaned"
+    },
+    {
+     "reserved": 5,
+     "slug": "스토너",
+     "status": "loaned"
+    },
+    {
+     "slug": "필경사-바틀비",
+     "status": "available"
     }
    ],
-   "checked_at": "2027-01-02T08:25+09:00",
+   "checked_at": "2027-01-02T11:11+09:00",
    "guide": "seoul"
   },
   "yangcheon_owned": {
@@ -27153,9 +30751,45 @@
     {
      "slug": "여름의-빌라",
      "status": "available"
+    },
+    {
+     "slug": "나의-아름다운-정원",
+     "status": "available"
+    },
+    {
+     "slug": "톰-소여의-모험",
+     "status": "available"
+    },
+    {
+     "slug": "사랑에-빠지지-말-것-사랑을-할-것",
+     "status": "available"
+    },
+    {
+     "slug": "다시-책으로",
+     "status": "available"
+    },
+    {
+     "slug": "글쓰기의-최전선",
+     "status": "available"
+    },
+    {
+     "slug": "보바리-부인",
+     "status": "available"
+    },
+    {
+     "slug": "벌거벗은-한국사-근현대편",
+     "status": "available"
+    },
+    {
+     "slug": "내가-생각한-인생이-아니야",
+     "status": "available"
+    },
+    {
+     "slug": "평균의-종말",
+     "status": "available"
     }
    ],
-   "checked_at": "2027-01-02T08:25+09:00",
+   "checked_at": "2027-01-02T11:11+09:00",
    "guide": "yangcheon"
   },
   "yongsan": {
@@ -27285,9 +30919,49 @@
     {
      "slug": "메리골드-마음-식물원",
      "status": "available"
+    },
+    {
+     "slug": "저속노화-식사법",
+     "status": "available"
+    },
+    {
+     "slug": "리어-왕",
+     "status": "available"
+    },
+    {
+     "slug": "불편한-한국사",
+     "status": "available"
+    },
+    {
+     "slug": "1차원이-되고-싶어",
+     "status": "available"
+    },
+    {
+     "slug": "어른답게-말합니다",
+     "status": "available"
+    },
+    {
+     "slug": "불편한-사람과-뻔뻔하게-대화하는-법",
+     "status": "available"
+    },
+    {
+     "slug": "디-에센셜-한강",
+     "status": "available"
+    },
+    {
+     "slug": "검은-사슴",
+     "status": "available"
+    },
+    {
+     "slug": "모리와-함께한-화요일",
+     "status": "available"
+    },
+    {
+     "slug": "마당을-나온-암탉",
+     "status": "available"
     }
    ],
-   "checked_at": "2027-01-02T08:25+09:00",
+   "checked_at": "2027-01-02T11:11+09:00",
    "guide": "yongsan"
   }
  },
